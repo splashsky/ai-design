@@ -249,14 +249,27 @@ export default {
     container.innerHTML = `
       <style>
         .app-cvs-stage {
-          padding: calc(20px * var(--ds-density, 1));
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          min-width: 0;
+          min-height: 100%;
+          padding: var(--ds-stage-pad-y) var(--ds-stage-pad-x);
           font-family: var(--ds-font-sans);
           color: var(--ds-text);
         }
 
+        .app-cvs-stage .ds-mono,
+        .app-cvs-stage .ds-badge {
+          font-variant-numeric: tabular-nums;
+        }
+
         .app-cvs-window {
+          flex: 1;
           display: flex;
           flex-direction: column;
+          min-width: 0;
           min-height: 616px;
           background: var(--ds-surface);
           position: relative;
@@ -265,10 +278,10 @@ export default {
         /* ---------- Top Toolbar ---------- */
         .app-cvs-toolbar {
           display: grid;
-          grid-template-columns: 1fr auto 1fr;
+          grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
           align-items: center;
-          gap: 10px;
-          padding: calc(8px * var(--ds-density, 1)) calc(12px * var(--ds-density, 1));
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-2) var(--ds-space-3);
           background: var(--ds-surface);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
         }
@@ -278,18 +291,18 @@ export default {
         .app-cvs-toolbar-right {
           display: flex;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-2);
           min-width: 0;
         }
 
         .app-cvs-toolbar-center {
           justify-content: center;
-          gap: 10px;
+          gap: var(--ds-space-3);
         }
 
         .app-cvs-toolbar-right {
           justify-content: flex-end;
-          gap: 8px;
+          gap: var(--ds-space-2);
         }
 
         .app-cvs-toolgroup {
@@ -300,6 +313,7 @@ export default {
           border-radius: var(--ds-radius-md);
           background: var(--ds-surface-inset);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
+          flex-shrink: 0;
         }
 
         .app-cvs-toolbtn {
@@ -307,8 +321,10 @@ export default {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 30px;
-          height: 28px;
+          width: calc(30px * var(--ds-density, 1));
+          height: calc(28px * var(--ds-density, 1));
+          min-width: 28px;
+          min-height: 28px;
           border: 1px solid transparent;
           border-radius: var(--ds-radius-sm);
           background: transparent;
@@ -332,16 +348,18 @@ export default {
         .app-cvs-crumb {
           display: flex;
           align-items: center;
-          gap: 5px;
-          font-size: 12.5px;
+          gap: var(--ds-space-1);
+          font-size: var(--ds-text-sm);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
           max-width: 230px;
+          min-width: 0;
         }
 
         .app-cvs-crumb-muted {
           color: var(--ds-text-muted);
+          flex-shrink: 0;
         }
 
         .app-cvs-crumb-title {
@@ -358,6 +376,7 @@ export default {
           background: var(--ds-surface-inset);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           overflow: hidden;
+          flex-shrink: 0;
         }
 
         .app-cvs-zoom-btn {
@@ -366,10 +385,12 @@ export default {
           background: transparent;
           color: var(--ds-text);
           font-family: var(--ds-font-mono);
-          font-size: 11.5px;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
-          height: 26px;
-          padding: 0 7px;
+          font-variant-numeric: tabular-nums;
+          height: calc(28px * var(--ds-density, 1));
+          min-height: 26px;
+          padding: 0 var(--ds-space-2);
           cursor: pointer;
           transition: background 120ms ease;
         }
@@ -379,7 +400,7 @@ export default {
         }
 
         .app-cvs-zoom-val {
-          min-width: 44px;
+          min-width: 48px;
           text-align: center;
           border-left: var(--ds-border-width, 1px) solid var(--ds-border);
           border-right: var(--ds-border-width, 1px) solid var(--ds-border);
@@ -389,12 +410,13 @@ export default {
           display: inline-flex;
           align-items: center;
           margin-right: 2px;
+          flex-shrink: 0;
         }
 
         .app-cvs-avatar {
-          width: 26px;
-          height: 26px;
-          font-size: 10px;
+          width: 28px;
+          height: 28px;
+          font-size: var(--ds-text-2xs);
           border: 2px solid var(--ds-surface);
           margin-left: -7px;
         }
@@ -416,9 +438,10 @@ export default {
         /* ---------- 3-Column Studio Body ---------- */
         .app-cvs-body {
           display: grid;
-          grid-template-columns: 220px minmax(0, 1fr) 244px;
+          grid-template-columns: 220px minmax(0, 1fr) 252px;
           flex: 1;
           min-height: 556px;
+          min-width: 0;
         }
 
         /* ---------- Left Layers & Tokens Panel ---------- */
@@ -431,33 +454,34 @@ export default {
         }
 
         .app-cvs-panel-tabs {
-          padding: 0 10px;
-          gap: 2px;
+          padding: 0 var(--ds-space-2);
+          gap: var(--ds-space-1);
           background: var(--ds-bg-subtle);
           flex-shrink: 0;
         }
 
         .app-cvs-panel-tab {
-          padding: 9px 10px;
-          font-size: 12px;
+          padding: var(--ds-space-2) var(--ds-space-3);
+          font-size: var(--ds-text-xs);
         }
 
         .app-cvs-left-scroll {
-          padding: 10px 8px;
+          padding: var(--ds-space-3) var(--ds-space-2);
           flex: 1;
           overflow-y: auto;
           display: flex;
           flex-direction: column;
-          gap: 3px;
+          gap: var(--ds-space-1);
         }
 
         .app-cvs-section-meta {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 2px 6px 6px;
-          font-size: 10.5px;
+          padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-2);
+          font-size: var(--ds-text-2xs);
           font-weight: 600;
+          font-variant-numeric: tabular-nums;
           letter-spacing: var(--ds-label-tracking, 0.04em);
           text-transform: uppercase;
           color: var(--ds-text-muted);
@@ -467,12 +491,12 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 6px;
-          padding: 6px 7px;
+          gap: var(--ds-space-2);
+          padding: calc(6px * var(--ds-density, 1)) var(--ds-space-2);
           border-radius: var(--ds-radius-sm);
           border: 1px solid transparent;
           color: var(--ds-text-secondary);
-          font-size: 12.5px;
+          font-size: var(--ds-text-sm);
           cursor: pointer;
           user-select: none;
           transition: background 110ms ease, color 110ms ease, border-color 110ms ease;
@@ -497,19 +521,19 @@ export default {
         .app-cvs-layer-main {
           display: flex;
           align-items: center;
-          gap: 7px;
+          gap: var(--ds-space-2);
           min-width: 0;
           flex: 1;
         }
 
         .app-cvs-layer-glyph {
-          width: 18px;
-          height: 18px;
+          width: 20px;
+          height: 20px;
           border-radius: 4px;
           background: var(--ds-surface-inset);
           color: var(--ds-text-muted);
           font-family: var(--ds-font-mono);
-          font-size: 10.5px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           display: inline-flex;
           align-items: center;
@@ -537,8 +561,8 @@ export default {
 
         .app-cvs-icon-btn {
           appearance: none;
-          width: 22px;
-          height: 22px;
+          width: 24px;
+          height: 24px;
           border: none;
           border-radius: 4px;
           background: transparent;
@@ -562,7 +586,7 @@ export default {
         .app-cvs-token-list {
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: var(--ds-space-2);
         }
 
         .app-cvs-token-pill {
@@ -570,8 +594,8 @@ export default {
           width: 100%;
           display: flex;
           align-items: center;
-          gap: 9px;
-          padding: 7px 9px;
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-2);
           border-radius: var(--ds-radius-sm);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-surface);
@@ -601,16 +625,16 @@ export default {
 
         .app-cvs-token-name {
           font-family: var(--ds-font-mono);
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 600;
           color: var(--ds-text);
-          line-height: 1.2;
+          line-height: 1.25;
         }
 
         .app-cvs-token-role {
-          font-size: 10.5px;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
-          line-height: 1.25;
+          line-height: 1.3;
         }
 
         /* ---------- Center Dot-Grid Workspace ---------- */
@@ -620,7 +644,7 @@ export default {
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 36px 24px 44px;
+          padding: var(--ds-space-8) var(--ds-space-6) var(--ds-space-12);
           background-color: var(--ds-surface-inset);
           background-image: radial-gradient(
             circle,
@@ -635,12 +659,23 @@ export default {
           cursor: crosshair;
         }
 
+        .app-cvs-artboard-scaler {
+          position: relative;
+          flex-shrink: 0;
+          width: 480px;
+          height: 392px;
+        }
+
         .app-cvs-artboard-wrap {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 480px;
           display: flex;
           flex-direction: column;
           align-items: flex-start;
           transition: transform 140ms ease;
-          transform-origin: center center;
+          transform-origin: top left;
         }
 
         .app-cvs-artboard-label {
@@ -648,8 +683,9 @@ export default {
           align-items: center;
           justify-content: space-between;
           width: 480px;
-          margin-bottom: 8px;
-          font-size: 11.5px;
+          margin-bottom: var(--ds-space-2);
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text-muted);
           user-select: none;
         }
@@ -756,15 +792,16 @@ export default {
         .app-cvs-dim-pill {
           position: absolute;
           left: 50%;
-          bottom: -24px;
+          bottom: -26px;
           transform: translateX(-50%);
-          padding: 2px 7px;
+          padding: 2px var(--ds-space-2);
           border-radius: var(--ds-radius-sm);
           background: var(--ds-accent);
           color: var(--ds-text-on-accent);
           font-family: var(--ds-font-mono);
-          font-size: 10.5px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
+          font-variant-numeric: tabular-nums;
           white-space: nowrap;
           box-shadow: var(--ds-shadow-sm);
         }
@@ -776,13 +813,13 @@ export default {
           z-index: 45;
           display: inline-flex;
           align-items: center;
-          gap: 5px;
-          padding: 3px 8px 3px 4px;
+          gap: var(--ds-space-1);
+          padding: 3px var(--ds-space-2) 3px var(--ds-space-1);
           border-radius: var(--ds-radius-pill);
           background: var(--ds-surface-elevated);
           border: 1.5px solid var(--ds-accent);
           color: var(--ds-text);
-          font-size: 10.5px;
+          font-size: var(--ds-text-2xs);
           font-weight: 600;
           box-shadow: var(--ds-shadow-md);
           white-space: nowrap;
@@ -790,33 +827,40 @@ export default {
         }
 
         .app-cvs-pin-dot {
-          width: 18px;
-          height: 18px;
+          min-width: 20px;
+          height: 20px;
+          padding: 0 4px;
           border-radius: var(--ds-radius-pill);
           background: var(--ds-accent);
           color: var(--ds-text-on-accent);
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-size: 9px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
+          line-height: 1;
         }
 
         .app-cvs-status-bar {
           position: absolute;
-          left: 12px;
-          bottom: 10px;
+          left: var(--ds-space-3);
+          bottom: var(--ds-space-2);
           display: inline-flex;
           align-items: center;
-          gap: 8px;
-          padding: 4px 10px;
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-1) var(--ds-space-3);
           border-radius: var(--ds-radius-pill);
           background: var(--ds-surface);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           color: var(--ds-text-muted);
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
+          font-variant-numeric: tabular-nums;
           box-shadow: var(--ds-shadow-sm);
           pointer-events: none;
+          max-width: calc(100% - 24px);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
         /* ---------- Right Properties Inspector ---------- */
@@ -833,14 +877,14 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
-          padding: 11px 12px;
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-3) var(--ds-panel-pad);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-surface);
         }
 
         .app-cvs-insp-name {
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           font-weight: 700;
           color: var(--ds-text);
           white-space: nowrap;
@@ -849,15 +893,15 @@ export default {
         }
 
         .app-cvs-insp-sec {
-          padding: 11px 12px;
+          padding: var(--ds-space-3) var(--ds-panel-pad);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
           display: flex;
           flex-direction: column;
-          gap: 9px;
+          gap: var(--ds-space-2);
         }
 
         .app-cvs-insp-title {
-          font-size: 10.5px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: var(--ds-label-tracking, 0.04em);
@@ -870,14 +914,15 @@ export default {
         .app-cvs-grid-xy {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 6px;
+          gap: var(--ds-space-2);
         }
 
         .app-cvs-num-field {
           display: flex;
           align-items: center;
-          gap: 5px;
-          padding: 0 7px;
+          gap: var(--ds-space-1);
+          padding: 0 var(--ds-space-2);
+          min-width: 0;
           border-radius: var(--ds-radius-input);
           border: var(--ds-border-width, 1px) solid var(--ds-border-strong);
           background: var(--ds-surface);
@@ -890,27 +935,30 @@ export default {
 
         .app-cvs-num-prefix {
           font-family: var(--ds-font-mono);
-          font-size: 10.5px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           color: var(--ds-text-muted);
           user-select: none;
+          flex-shrink: 0;
         }
 
         .app-cvs-num-input {
-          min-height: 28px !important;
+          min-width: 0;
+          min-height: calc(30px * var(--ds-density, 1)) !important;
           padding: 3px 2px !important;
           border: none !important;
           background: transparent !important;
           box-shadow: none !important;
           font-family: var(--ds-font-mono) !important;
-          font-size: 12px !important;
+          font-size: var(--ds-text-xs) !important;
+          font-variant-numeric: tabular-nums;
           width: 100%;
         }
 
         .app-cvs-align-row {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 4px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: var(--ds-space-1);
         }
 
         .app-cvs-align-btn {
@@ -918,13 +966,15 @@ export default {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 4px;
-          height: 28px;
+          gap: var(--ds-space-1);
+          min-width: 0;
+          height: calc(30px * var(--ds-density, 1));
+          padding: 0 var(--ds-space-1);
           border-radius: var(--ds-radius-sm);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-surface);
           color: var(--ds-text-secondary);
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 500;
           cursor: pointer;
           transition: background 110ms ease, color 110ms ease, border-color 110ms ease;
@@ -939,41 +989,42 @@ export default {
         .app-cvs-slider-row {
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: var(--ds-space-1);
         }
 
         .app-cvs-slider-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          font-size: 11.5px;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-secondary);
         }
 
         .app-cvs-slider-val {
           font-family: var(--ds-font-mono);
-          font-size: 11px;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text);
         }
 
         .app-cvs-swatches {
           display: flex;
           flex-wrap: wrap;
-          gap: 5px;
+          gap: var(--ds-space-1);
         }
 
         .app-cvs-swatch-pill {
           appearance: none;
           display: inline-flex;
           align-items: center;
-          gap: 5px;
-          padding: 4px 8px;
+          gap: var(--ds-space-1);
+          padding: var(--ds-space-1) var(--ds-space-2);
           border-radius: var(--ds-radius-pill);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-surface);
           color: var(--ds-text-secondary);
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 600;
           cursor: pointer;
           transition: border-color 110ms ease, background 110ms ease, color 110ms ease;
@@ -1002,31 +1053,32 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
-          font-size: 12px;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-secondary);
         }
 
         .app-cvs-compact-input {
-          min-height: 32px !important;
-          padding: 5px 9px !important;
-          font-size: 12.5px !important;
+          min-height: calc(34px * var(--ds-density, 1)) !important;
+          padding: var(--ds-space-1) var(--ds-space-2) !important;
+          font-size: var(--ds-text-sm) !important;
+          font-variant-numeric: tabular-nums;
         }
 
         .app-cvs-actions-grid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 6px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: var(--ds-space-2);
         }
 
         .app-cvs-empty {
-          padding: 24px 14px;
+          padding: var(--ds-space-6) var(--ds-panel-pad);
           text-align: center;
-          font-size: 12.5px;
+          font-size: var(--ds-text-sm);
           color: var(--ds-text-muted);
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: var(--ds-space-3);
           align-items: center;
         }
 
@@ -1034,15 +1086,15 @@ export default {
         .app-cvs-toast {
           position: absolute;
           left: 50%;
-          bottom: 14px;
+          bottom: var(--ds-space-4);
           transform: translate(-50%, 10px);
           opacity: 0;
           pointer-events: none;
-          padding: 7px 14px;
+          padding: var(--ds-space-2) var(--ds-space-4);
           border-radius: var(--ds-radius-pill);
           background: var(--ds-text);
           color: var(--ds-text-inverse);
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
           box-shadow: var(--ds-shadow-md);
           transition: opacity 150ms ease, transform 150ms ease;
@@ -1058,39 +1110,160 @@ export default {
         /* Container-Responsive Layout */
         @container ds-stage (max-width: 1020px) {
           .app-cvs-toolbar {
-            grid-template-columns: 1fr;
-            gap: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--ds-space-2);
+          }
+          .app-cvs-toolbar-left {
+            order: 1;
+          }
+          .app-cvs-toolbar-right {
+            order: 2;
+            flex-wrap: wrap;
+          }
+          .app-cvs-toolbar-center {
+            order: 3;
+            flex: 1 1 100%;
+            justify-content: space-between;
+            padding-top: var(--ds-space-2);
+            border-top: var(--ds-border-width, 1px) solid var(--ds-border);
+          }
+          .app-cvs-crumb {
+            max-width: none;
+          }
+          .app-cvs-body {
+            grid-template-columns: 190px minmax(0, 1fr) 216px;
+          }
+          .app-cvs-workspace {
+            padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-10);
+          }
+        }
+
+        @container ds-stage (max-width: 840px) {
+          .app-cvs-window {
+            min-height: 0;
+          }
+          .app-cvs-body {
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            grid-template-rows: auto auto;
+            min-height: 0;
+          }
+          .app-cvs-workspace {
+            grid-column: 1 / -1;
+            grid-row: 1;
+            min-height: 430px;
+            padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-10);
+            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          }
+          .app-cvs-left {
+            grid-column: 1;
+            grid-row: 2;
+            max-height: 480px;
+            border-right: var(--ds-border-width, 1px) solid var(--ds-border);
+          }
+          .app-cvs-right {
+            grid-column: 2;
+            grid-row: 2;
+            max-height: 480px;
+            border-left: none;
+          }
+        }
+
+        @container ds-stage (max-width: 560px) {
+          .app-cvs-toolbar {
+            padding: var(--ds-space-2);
+            gap: var(--ds-space-2);
           }
           .app-cvs-toolbar-left,
           .app-cvs-toolbar-center,
           .app-cvs-toolbar-right {
+            width: 100%;
             justify-content: space-between;
             flex-wrap: wrap;
           }
+          .app-cvs-avatars {
+            display: none;
+          }
+          .app-cvs-toolgroup {
+            flex: 1;
+            justify-content: space-between;
+          }
+          .app-cvs-toolbtn {
+            flex: 1;
+            min-width: 36px;
+            min-height: 36px;
+          }
+          .app-cvs-zoom-btn {
+            min-height: 34px;
+            padding: 0 var(--ds-space-3);
+          }
+          .app-cvs-toolbar-right .ds-btn {
+            flex: 1;
+            min-height: 36px;
+          }
           .app-cvs-body {
-            grid-template-columns: 200px minmax(0, 1fr);
-          }
-          .app-cvs-right {
-            grid-column: 1 / -1;
-            border-left: none;
-            border-top: var(--ds-border-width, 1px) solid var(--ds-border);
-          }
-        }
-
-        @container ds-stage (max-width: 680px) {
-          .app-cvs-stage {
-            padding: 12px;
-          }
-          .app-cvs-body {
-            grid-template-columns: 1fr;
-          }
-          .app-cvs-left {
-            border-right: none;
-            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
-            max-height: 220px;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto auto auto;
           }
           .app-cvs-workspace {
-            padding: 20px 12px 36px;
+            grid-column: 1;
+            grid-row: 1;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: var(--ds-space-3);
+            min-height: 0;
+            padding: var(--ds-space-4) var(--ds-space-3);
+            overflow-x: hidden;
+          }
+          .app-cvs-status-bar {
+            position: static;
+            max-width: 100%;
+          }
+          .app-cvs-left {
+            grid-column: 1;
+            grid-row: 2;
+            height: auto;
+            max-height: none;
+            border-right: none;
+            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          }
+          .app-cvs-left-scroll {
+            overflow-y: visible;
+          }
+          .app-cvs-right {
+            grid-column: 1;
+            grid-row: 3;
+            height: auto;
+            max-height: none;
+            overflow-y: visible;
+          }
+          .app-cvs-layer-row {
+            min-height: 40px;
+            padding: var(--ds-space-2);
+          }
+          .app-cvs-icon-btn {
+            width: 32px;
+            height: 32px;
+          }
+          .app-cvs-num-input {
+            min-height: 36px !important;
+          }
+          .app-cvs-align-btn {
+            height: 36px;
+          }
+          .app-cvs-swatch-pill {
+            min-height: 32px;
+            padding: var(--ds-space-1) var(--ds-space-3);
+          }
+          .app-cvs-compact-input {
+            min-height: 38px !important;
+          }
+          .app-cvs-toast {
+            max-width: calc(100% - 24px);
+            overflow: hidden;
+            text-overflow: ellipsis;
           }
         }
       </style>
@@ -1135,14 +1308,16 @@ export default {
             </aside>
 
             <main class="app-cvs-workspace" data-workspace aria-label="Interactive dot-grid artboard">
-              <div class="app-cvs-artboard-wrap" data-artboard-wrap>
-                <div class="app-cvs-artboard-label">
-                  <span class="app-cvs-artboard-title">Desktop / Hero Card • 480×360</span>
-                  <span class="ds-mono" data-layer-count>6 layers</span>
-                </div>
-                <div class="app-cvs-artboard" data-artboard>
-                  <div class="app-cvs-artboard-clip" data-artboard-layers></div>
-                  <div data-artboard-overlay></div>
+              <div class="app-cvs-artboard-scaler" data-artboard-scaler>
+                <div class="app-cvs-artboard-wrap" data-artboard-wrap>
+                  <div class="app-cvs-artboard-label">
+                    <span class="app-cvs-artboard-title">Desktop / Hero Card • 480×360</span>
+                    <span class="ds-mono" data-layer-count>6 layers</span>
+                  </div>
+                  <div class="app-cvs-artboard" data-artboard>
+                    <div class="app-cvs-artboard-clip" data-artboard-layers></div>
+                    <div data-artboard-overlay></div>
+                  </div>
                 </div>
               </div>
               <div class="app-cvs-status-bar" data-status-bar>
@@ -1162,6 +1337,7 @@ export default {
     const zoomLabelEl = container.querySelector('[data-zoom-label]');
     const leftContentEl = container.querySelector('[data-left-content]');
     const workspaceEl = container.querySelector('[data-workspace]');
+    const artboardScalerEl = container.querySelector('[data-artboard-scaler]');
     const artboardWrapEl = container.querySelector('[data-artboard-wrap]');
     const artboardEl = container.querySelector('[data-artboard]');
     const artboardLayersEl = container.querySelector('[data-artboard-layers]');
@@ -1185,6 +1361,25 @@ export default {
       return layers.find((l) => l.id === selectedId) || null;
     }
 
+    function getEffectiveScale() {
+      const rect = artboardEl.getBoundingClientRect();
+      return rect.width > 0 ? rect.width / ARTBOARD_W : zoom / 100;
+    }
+
+    function updateArtboardScale() {
+      if (!workspaceEl || !artboardWrapEl || !artboardScalerEl) return;
+      const cs = getComputedStyle(workspaceEl);
+      const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const availW = workspaceEl.clientWidth - padX;
+      const fitScale = availW > 40 ? clamp(availW / ARTBOARD_W, 0.45, 1) : 1;
+      const totalScale = (zoom / 100) * fitScale;
+      const naturalH = artboardWrapEl.offsetHeight || (ARTBOARD_H + 32);
+
+      artboardWrapEl.style.transform = `scale(${totalScale})`;
+      artboardScalerEl.style.width = `${Math.floor(ARTBOARD_W * totalScale)}px`;
+      artboardScalerEl.style.height = `${Math.ceil(naturalH * totalScale)}px`;
+    }
+
     function renderToolbar() {
       toolGroupEl.innerHTML = TOOLS.map((t) => `
         <button
@@ -1198,7 +1393,7 @@ export default {
       `).join('');
 
       zoomLabelEl.textContent = `${zoom}%`;
-      artboardWrapEl.style.transform = `scale(${zoom / 100})`;
+      updateArtboardScale();
       workspaceEl.classList.toggle('is-create-cursor', activeTool !== 'select');
 
       const toolObj = TOOLS.find((t) => t.id === activeTool);
@@ -1678,7 +1873,7 @@ export default {
 
       if (activeTool === 'rect' || activeTool === 'frame' || activeTool === 'text') {
         const rect = artboardEl.getBoundingClientRect();
-        const scale = zoom / 100;
+        const scale = getEffectiveScale();
         const x = (e.clientX - rect.left) / scale;
         const y = (e.clientY - rect.top) / scale;
         addNewLayer(activeTool, { x, y });
@@ -1687,7 +1882,7 @@ export default {
 
       if (activeTool === 'comment') {
         const rect = artboardEl.getBoundingClientRect();
-        const scale = zoom / 100;
+        const scale = getEffectiveScale();
         const x = clamp(Math.round((e.clientX - rect.left) / scale), 28, ARTBOARD_W - 28);
         const y = clamp(Math.round((e.clientY - rect.top) / scale), 32, ARTBOARD_H - 12);
         comments.push({
@@ -1740,7 +1935,7 @@ export default {
 
     window.addEventListener('pointermove', (e) => {
       if (!dragState) return;
-      const scale = zoom / 100;
+      const scale = getEffectiveScale();
       const dx = (e.clientX - dragState.startX) / scale;
       const dy = (e.clientY - dragState.startY) / scale;
       const { layer } = dragState;
@@ -1964,10 +2159,19 @@ export default {
       }
     }, { signal });
 
+    let workspaceRO = null;
+    if (typeof ResizeObserver === 'function' && workspaceEl) {
+      workspaceRO = new ResizeObserver(() => {
+        updateArtboardScale();
+      });
+      workspaceRO.observe(workspaceEl);
+    }
+
     renderAll();
 
     return () => {
       clearTimeout(toastTimer);
+      if (workspaceRO) workspaceRO.disconnect();
       ac.abort();
     };
   },
