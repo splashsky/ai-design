@@ -32,6 +32,51 @@ async function copyText(text) {
   }
 }
 
+function parseRgbString(str) {
+  if (!str) return null;
+  const s = str.trim();
+  // rgb(r, g, b) / rgba(r, g, b, a) / rgb(r g b / a)
+  const rgbMatch = s.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+  if (rgbMatch) {
+    return [Number(rgbMatch[1]), Number(rgbMatch[2]), Number(rgbMatch[3])];
+  }
+  // color(srgb r g b) where channels are 0..1
+  const srgbMatch = s.match(/^color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i);
+  if (srgbMatch) {
+    return [
+      Math.round(Number(srgbMatch[1]) * 255),
+      Math.round(Number(srgbMatch[2]) * 255),
+      Math.round(Number(srgbMatch[3]) * 255),
+    ];
+  }
+  return null;
+}
+
+function relativeLuminance([r, g, b]) {
+  const toLinear = (c) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+}
+
+function contrastRatio(rgb1, rgb2) {
+  if (!rgb1 || !rgb2) return null;
+  const l1 = relativeLuminance(rgb1);
+  const l2 = relativeLuminance(rgb2);
+  const lighter = Math.max(l1, l2);
+  const darker = Math.min(l1, l2);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function wcagGrade(ratio) {
+  if (ratio == null) return { label: '—', badgeClass: '' };
+  if (ratio >= 7) return { label: 'AAA', badgeClass: 'ds-badge-success' };
+  if (ratio >= 4.5) return { label: 'AA', badgeClass: 'ds-badge-success' };
+  if (ratio >= 3) return { label: 'AA Large', badgeClass: 'ds-badge-warning' };
+  return { label: 'Low', badgeClass: 'ds-badge-danger' };
+}
+
 const COLOR_TOKENS = [
   { token: '--ds-bg', role: 'Page Canvas' },
   { token: '--ds-bg-subtle', role: 'Subtle Canvas' },
@@ -48,6 +93,25 @@ const COLOR_TOKENS = [
   { token: '--ds-warning', role: 'Status Warning' },
   { token: '--ds-danger', role: 'Status Danger' },
   { token: '--ds-info', role: 'Status Info' },
+];
+
+const CONTRAST_PAIRS = [
+  { key: 'text-bg', label: 'Text on BG', fg: '--ds-text', bg: '--ds-bg' },
+  { key: 'text-surface', label: 'Text on Surface', fg: '--ds-text', bg: '--ds-surface' },
+  { key: 'on-accent', label: 'On-Accent on Accent', fg: '--ds-text-on-accent', bg: '--ds-accent' },
+];
+
+const RADIUS_TOKENS = [
+  { token: '--ds-radius-sm', label: 'Small' },
+  { token: '--ds-radius-md', label: 'Medium' },
+  { token: '--ds-radius-lg', label: 'Large' },
+  { token: '--ds-radius-btn', label: 'Button' },
+];
+
+const SHADOW_TOKENS = [
+  { token: '--ds-shadow-sm', label: 'Elevation SM' },
+  { token: '--ds-shadow-md', label: 'Elevation MD' },
+  { token: '--ds-shadow-lg', label: 'Elevation LG' },
 ];
 
 const TYPE_SPECIMENS = [
@@ -80,7 +144,7 @@ const TAB_PANELS = {
 export default {
   id: 'spec',
   label: 'Spec & CSS',
-  description: 'Interactive component kitchen sink, live computed color tokens, typography scale, and raw design.css preview.',
+  description: 'Interactive component playground, live computed color tokens, WCAG contrast checker, elevation & radius specimen, and raw design.css.',
 
   mount(container, ctx = {}) {
     const controller = new AbortController();
@@ -97,6 +161,8 @@ export default {
 
     let activeTab = 'overview';
     let isLoadingDemo = false;
+    let buttonClicks = 0;
+    let activeSegmented = 'Comfortable';
     let rafId = null;
 
     const styles = `
@@ -145,6 +211,37 @@ export default {
           gap: 12px;
           flex-wrap: wrap;
           margin-bottom: 16px;
+        }
+        .app-spec-contrast-strip {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 12px;
+          margin-bottom: 16px;
+        }
+        .app-spec-contrast-card {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 12px 14px;
+        }
+        .app-spec-contrast-left {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-width: 0;
+        }
+        .app-spec-contrast-chip {
+          width: 34px;
+          height: 34px;
+          border-radius: var(--ds-radius-sm);
+          border: var(--ds-border-width) solid var(--ds-border);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          font-size: 13px;
+          flex-shrink: 0;
         }
         .app-spec-swatch-grid {
           display: grid;
@@ -202,6 +299,45 @@ export default {
           font-family: var(--ds-font-mono);
           font-size: 11px;
           color: var(--ds-text-muted);
+        }
+        .app-spec-shape-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 18px;
+        }
+        .app-spec-radius-row {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .app-spec-radius-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          text-align: center;
+        }
+        .app-spec-radius-box {
+          width: 60px;
+          height: 60px;
+          background: var(--ds-accent-soft);
+          border: 2px solid var(--ds-accent);
+        }
+        .app-spec-shadow-row {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 14px;
+        }
+        .app-spec-shadow-box {
+          padding: 16px 12px;
+          border-radius: var(--ds-radius-md);
+          background: var(--ds-surface-elevated);
+          border: var(--ds-border-width) solid var(--ds-border);
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          min-height: 92px;
+          justify-content: center;
         }
         .app-spec-type-list {
           display: flex;
@@ -264,6 +400,13 @@ export default {
           flex-direction: column;
           gap: 14px;
         }
+        .app-spec-panel-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
         .app-spec-row {
           display: flex;
           align-items: center;
@@ -289,12 +432,28 @@ export default {
           box-shadow: var(--ds-focus-ring);
           border-color: var(--ds-accent);
         }
+        .app-spec-control-block {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          padding: 12px 14px;
+          border-radius: var(--ds-radius-md);
+          border: var(--ds-border-width) solid var(--ds-border);
+          background: var(--ds-bg-subtle);
+        }
+        .app-spec-control-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
         .app-spec-check-row {
           display: flex;
           align-items: center;
           gap: 16px;
           flex-wrap: wrap;
-          font-size: 14px;
+          font-size: 13.5px;
         }
         .app-spec-check-label {
           display: inline-flex;
@@ -302,10 +461,14 @@ export default {
           gap: 8px;
           cursor: pointer;
           color: var(--ds-text-secondary);
+          user-select: none;
         }
-        .app-spec-range {
-          width: 100%;
-          accent-color: var(--ds-accent);
+        .app-spec-toggle-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
         }
         .app-spec-alerts {
           display: flex;
@@ -333,10 +496,14 @@ export default {
         }
         @media (max-width: 960px) {
           .app-spec-swatch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+          .app-spec-contrast-strip { grid-template-columns: 1fr; }
+          .app-spec-shape-grid { grid-template-columns: 1fr; }
           .app-spec-gallery-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 600px) {
           .app-spec-swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .app-spec-radius-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .app-spec-shadow-row { grid-template-columns: 1fr; }
           .app-spec-type-row { grid-template-columns: 1fr; gap: 8px; }
           .app-spec-form-grid { grid-template-columns: 1fr; }
         }
@@ -372,12 +539,28 @@ export default {
           <section class="app-spec-section">
             <div class="app-spec-sec-head">
               <div>
-                <h2 class="ds-h2" style="margin:0;">Computed Color Palette</h2>
+                <h2 class="ds-h2" style="margin:0;">Computed Color Palette &amp; WCAG Contrast</h2>
                 <p style="margin:4px 0 0;font-size:13px;color:var(--ds-text-muted);">
                   Live values read from <code>.ds-stage</code> via <code>getComputedStyle</code>. Click any swatch to copy.
                 </p>
               </div>
               <span class="ds-badge">${COLOR_TOKENS.length} Semantic Tokens</span>
+            </div>
+
+            <div class="app-spec-contrast-strip" aria-label="Live WCAG contrast ratios">
+              ${CONTRAST_PAIRS.map(
+                (pair) => `
+                <div class="ds-card app-spec-contrast-card" data-contrast-card="${esc(pair.key)}">
+                  <div class="app-spec-contrast-left">
+                    <span class="app-spec-contrast-chip" style="background:var(${esc(pair.bg)});color:var(${esc(pair.fg)});">Aa</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:12.5px;font-weight:600;color:var(--ds-text);">${esc(pair.label)}</div>
+                      <div style="font-size:11px;font-family:var(--ds-font-mono);color:var(--ds-text-muted);" data-contrast-ratio="${esc(pair.key)}">measuring…</div>
+                    </div>
+                  </div>
+                  <span class="ds-badge" data-contrast-grade="${esc(pair.key)}">—</span>
+                </div>`
+              ).join('')}
             </div>
 
             <div class="app-spec-swatch-grid">
@@ -394,6 +577,52 @@ export default {
                   </div>
                 </button>`
               ).join('')}
+            </div>
+          </section>
+
+          <section class="app-spec-section">
+            <div class="app-spec-sec-head">
+              <div>
+                <h2 class="ds-h2" style="margin:0;">Elevation &amp; Radius Specimen</h2>
+                <p style="margin:4px 0 0;font-size:13px;color:var(--ds-text-muted);">
+                  Resolved corner radii and shadow layers defining the brand's spatial feel.
+                </p>
+              </div>
+            </div>
+
+            <div class="app-spec-shape-grid">
+              <div class="ds-card app-spec-panel">
+                <div class="app-spec-panel-head">
+                  <h3 class="ds-h3" style="margin:0;">Corner Radii</h3>
+                  <span class="ds-badge">4 Tokens</span>
+                </div>
+                <div class="app-spec-radius-row">
+                  ${RADIUS_TOKENS.map(
+                    (r) => `
+                    <div class="app-spec-radius-item">
+                      <div class="app-spec-radius-box" style="border-radius:var(${esc(r.token)});" data-radius-box="${esc(r.token)}"></div>
+                      <div style="font-size:12px;font-weight:600;color:var(--ds-text);">${esc(r.label)}</div>
+                      <div class="app-spec-token-val" data-radius-val="${esc(r.token)}">…</div>
+                    </div>`
+                  ).join('')}
+                </div>
+              </div>
+
+              <div class="ds-card app-spec-panel">
+                <div class="app-spec-panel-head">
+                  <h3 class="ds-h3" style="margin:0;">Elevation Shadows</h3>
+                  <span class="ds-badge">3 Layers</span>
+                </div>
+                <div class="app-spec-shadow-row">
+                  ${SHADOW_TOKENS.map(
+                    (s) => `
+                    <div class="app-spec-shadow-box" style="box-shadow:var(${esc(s.token)});" data-shadow-box="${esc(s.token)}">
+                      <strong style="font-size:12.5px;color:var(--ds-text);">${esc(s.label)}</strong>
+                      <span class="app-spec-token-val" style="word-break:break-word;" data-shadow-val="${esc(s.token)}">…</span>
+                    </div>`
+                  ).join('')}
+                </div>
+              </div>
             </div>
           </section>
 
@@ -433,17 +662,23 @@ export default {
 
             <div class="app-spec-gallery-grid">
               <div class="ds-card app-spec-panel">
-                <h3 class="ds-h3" style="margin:0;">Buttons</h3>
-                <div class="app-spec-row">
-                  <button type="button" class="ds-btn ds-btn-primary">Primary</button>
-                  <button type="button" class="ds-btn ds-btn-secondary">Secondary</button>
-                  <button type="button" class="ds-btn ds-btn-ghost">Ghost</button>
-                  <button type="button" class="ds-btn ds-btn-danger">Danger</button>
+                <div class="app-spec-panel-head">
+                  <h3 class="ds-h3" style="margin:0;">Button State Matrix</h3>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span class="ds-badge ds-badge-accent" data-btn-clicks style="font-family:var(--ds-font-mono);">Clicks: 0</span>
+                    <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-reset-clicks style="min-height:24px;padding:0 8px;font-size:11px;">Reset</button>
+                  </div>
                 </div>
                 <div class="app-spec-row">
-                  <button type="button" class="ds-btn ds-btn-primary ds-btn-sm">Small</button>
+                  <button type="button" class="ds-btn ds-btn-primary" data-demo-click>Primary</button>
+                  <button type="button" class="ds-btn ds-btn-secondary" data-demo-click>Secondary</button>
+                  <button type="button" class="ds-btn ds-btn-ghost" data-demo-click>Ghost</button>
+                  <button type="button" class="ds-btn ds-btn-danger" data-demo-click>Danger</button>
+                </div>
+                <div class="app-spec-row">
+                  <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-demo-click>Small</button>
                   <button type="button" class="ds-btn ds-btn-secondary" disabled>Disabled</button>
-                  <button type="button" class="ds-btn ds-btn-primary" data-loading-demo>Toggle Loading</button>
+                  <button type="button" class="ds-btn ds-btn-primary" data-loading-demo>Loading State</button>
                 </div>
 
                 <h3 class="ds-h3" style="margin:8px 0 0;">Badges &amp; Pills</h3>
@@ -454,56 +689,110 @@ export default {
                   <span class="ds-badge ds-badge-warning">Warning</span>
                   <span class="ds-badge ds-badge-danger">Danger</span>
                 </div>
+
+                <div class="app-spec-control-block" style="margin-top:4px;">
+                  <div class="app-spec-control-head">
+                    <span class="app-spec-field-label">Segmented Control</span>
+                    <span class="ds-badge" data-seg-val>${esc(activeSegmented)}</span>
+                  </div>
+                  <div class="ds-segmented" role="group" aria-label="Density mode">
+                    <button type="button" class="${activeSegmented === 'Compact' ? 'is-active' : ''}" data-seg-opt="Compact">Compact</button>
+                    <button type="button" class="${activeSegmented === 'Comfortable' ? 'is-active' : ''}" data-seg-opt="Comfortable">Comfortable</button>
+                    <button type="button" class="${activeSegmented === 'Airy' ? 'is-active' : ''}" data-seg-opt="Airy">Airy</button>
+                  </div>
+                </div>
               </div>
 
               <div class="ds-card app-spec-panel">
-                <h3 class="ds-h3" style="margin:0;">Form Controls</h3>
+                <div class="app-spec-panel-head">
+                  <h3 class="ds-h3" style="margin:0;">Live Form Controls Sandbox</h3>
+                  <span class="ds-badge">Interactive</span>
+                </div>
+
                 <div class="app-spec-form-grid">
                   <label class="app-spec-field">
                     <span class="app-spec-field-label">Text Input</span>
                     <input type="text" class="ds-input" placeholder="Enter workspace name" />
                   </label>
                   <label class="app-spec-field">
-                    <span class="app-spec-field-label">Focused Preview</span>
-                    <input type="text" class="ds-input app-spec-focused-demo" value="Focused state ring" />
-                  </label>
-                  <label class="app-spec-field">
-                    <span class="app-spec-field-label">Select</span>
+                    <span class="app-spec-field-label">Select Dropdown</span>
                     <select class="ds-select">
                       <option>Production (US-East)</option>
                       <option>Staging (EU-Central)</option>
                       <option>Edge Mesh (Global)</option>
                     </select>
                   </label>
-                  <label class="app-spec-field">
-                    <span class="app-spec-field-label">Density Slider (<span data-range-val>100</span>%)</span>
-                    <input type="range" class="app-spec-range" min="75" max="125" value="100" data-range-input />
-                  </label>
                 </div>
 
                 <label class="app-spec-field">
                   <span class="app-spec-field-label">Textarea</span>
-                  <textarea class="ds-textarea" rows="2" placeholder="Write release notes or token annotations..."></textarea>
+                  <textarea class="ds-textarea" rows="2" placeholder="Write release notes or token annotations..." style="min-height:68px;"></textarea>
                 </label>
 
-                <div class="app-spec-check-row">
-                  <label class="app-spec-check-label">
-                    <input type="checkbox" checked style="accent-color:var(--ds-accent);" />
-                    <span>Enable tokens</span>
-                  </label>
-                  <label class="app-spec-check-label">
-                    <input type="radio" name="spec-radio" checked style="accent-color:var(--ds-accent);" />
-                    <span>Semantic</span>
-                  </label>
-                  <label class="app-spec-check-label">
-                    <input type="radio" name="spec-radio" style="accent-color:var(--ds-accent);" />
-                    <span>Strict</span>
-                  </label>
-                  <label class="app-spec-check-label">
-                    <input type="checkbox" class="ds-toggle" checked role="switch" aria-label="Auto-sync theme" />
-                    <span>Auto-sync</span>
-                  </label>
+                <div class="app-spec-control-block">
+                  <div class="app-spec-control-head">
+                    <span class="app-spec-field-label">Checkboxes</span>
+                    <span class="ds-badge ds-badge-accent" data-check-count style="font-family:var(--ds-font-mono);">2 / 3 selected</span>
+                  </div>
+                  <div class="app-spec-check-row">
+                    <label class="app-spec-check-label">
+                      <input type="checkbox" class="ds-checkbox" data-demo-check checked />
+                      <span>Semantic tokens</span>
+                    </label>
+                    <label class="app-spec-check-label">
+                      <input type="checkbox" class="ds-checkbox" data-demo-check checked />
+                      <span>Focus rings</span>
+                    </label>
+                    <label class="app-spec-check-label">
+                      <input type="checkbox" class="ds-checkbox" data-demo-check />
+                      <span>Reduced motion</span>
+                    </label>
+                  </div>
                 </div>
+
+                <div class="app-spec-control-block">
+                  <div class="app-spec-control-head">
+                    <span class="app-spec-field-label">Radio Group</span>
+                    <span class="ds-badge" data-radio-val>Semantic</span>
+                  </div>
+                  <div class="app-spec-check-row" role="radiogroup" aria-label="Token strictness">
+                    <label class="app-spec-check-label">
+                      <input type="radio" class="ds-radio" name="spec-radio" value="Semantic" checked data-demo-radio />
+                      <span>Semantic</span>
+                    </label>
+                    <label class="app-spec-check-label">
+                      <input type="radio" class="ds-radio" name="spec-radio" value="Strict" data-demo-radio />
+                      <span>Strict</span>
+                    </label>
+                    <label class="app-spec-check-label">
+                      <input type="radio" class="ds-radio" name="spec-radio" value="Adaptive" data-demo-radio />
+                      <span>Adaptive</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="app-spec-control-block">
+                  <div class="app-spec-toggle-row">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <button type="button" role="switch" class="ds-toggle is-on" aria-checked="true" aria-label="Auto-sync theme" data-demo-toggle="sync"></button>
+                      <span style="font-size:13.5px;color:var(--ds-text-secondary);">Auto-sync theme</span>
+                      <span class="ds-badge ds-badge-success" data-toggle-status="sync">On</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <button type="button" role="switch" class="ds-toggle" aria-checked="false" aria-label="High contrast" data-demo-toggle="contrast"></button>
+                      <span style="font-size:13.5px;color:var(--ds-text-secondary);">High contrast</span>
+                      <span class="ds-badge" data-toggle-status="contrast">Off</span>
+                    </div>
+                  </div>
+                </div>
+
+                <label class="app-spec-field">
+                  <div class="app-spec-control-head">
+                    <span class="app-spec-field-label">Range Slider</span>
+                    <span class="ds-badge ds-badge-accent" style="font-family:var(--ds-font-mono);"><span data-range-val>100</span>%</span>
+                  </div>
+                  <input type="range" class="ds-slider" min="75" max="125" value="100" data-range-input />
+                </label>
               </div>
 
               <div class="ds-card app-spec-panel">
@@ -627,6 +916,61 @@ export default {
         if (valEl) valEl.textContent = raw;
       });
 
+      // Live WCAG Contrast Checker via getComputedStyle on probe elements
+      const probe = document.createElement('span');
+      probe.style.position = 'absolute';
+      probe.style.visibility = 'hidden';
+      probe.style.pointerEvents = 'none';
+      container.appendChild(probe);
+
+      const resolveTokenRgb = (token) => {
+        probe.style.color = '';
+        probe.style.color = `var(${token})`;
+        return parseRgbString(getComputedStyle(probe).color);
+      };
+
+      CONTRAST_PAIRS.forEach((pair) => {
+        const fgRgb = resolveTokenRgb(pair.fg);
+        const bgRgb = resolveTokenRgb(pair.bg);
+        const ratio = contrastRatio(fgRgb, bgRgb);
+        const grade = wcagGrade(ratio);
+
+        const ratioEl = container.querySelector(`[data-contrast-ratio="${CSS.escape(pair.key)}"]`);
+        const gradeEl = container.querySelector(`[data-contrast-grade="${CSS.escape(pair.key)}"]`);
+        if (ratioEl) {
+          ratioEl.textContent = ratio != null ? `${ratio.toFixed(1)}:1` : 'n/a';
+        }
+        if (gradeEl) {
+          gradeEl.textContent = grade.label;
+          gradeEl.className = `ds-badge ${grade.badgeClass}`.trim();
+        }
+      });
+
+      probe.remove();
+
+      // Elevation & Radius Specimens
+      RADIUS_TOKENS.forEach((r) => {
+        const box = container.querySelector(`[data-radius-box="${CSS.escape(r.token)}"]`);
+        const valEl = container.querySelector(`[data-radius-val="${CSS.escape(r.token)}"]`);
+        if (valEl) {
+          const raw = computed.getPropertyValue(r.token).trim();
+          const resolved = box ? getComputedStyle(box).borderTopLeftRadius : raw;
+          valEl.textContent = raw || resolved || '0px';
+        }
+      });
+
+      SHADOW_TOKENS.forEach((s) => {
+        const box = container.querySelector(`[data-shadow-box="${CSS.escape(s.token)}"]`);
+        const valEl = container.querySelector(`[data-shadow-val="${CSS.escape(s.token)}"]`);
+        if (valEl) {
+          const raw = computed.getPropertyValue(s.token).trim();
+          const resolved = box ? getComputedStyle(box).boxShadow : raw;
+          const display = raw || resolved || 'none';
+          valEl.textContent = display.length > 42 ? `${display.slice(0, 42)}…` : display;
+          valEl.title = display;
+        }
+      });
+
       TYPE_SPECIMENS.forEach((spec) => {
         const sampleEl = container.querySelector(`[data-type-sample="${CSS.escape(spec.key)}"]`);
         const metaEl = container.querySelector(`[data-type-meta="${CSS.escape(spec.key)}"]`);
@@ -652,6 +996,34 @@ export default {
         { signal }
       );
     }
+
+    container.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.target && e.target.closest('input, textarea, select')) {
+          e.stopPropagation();
+        }
+      },
+      { signal }
+    );
+
+    container.addEventListener(
+      'change',
+      (e) => {
+        if (e.target.matches('[data-demo-check]')) {
+          const checks = Array.from(container.querySelectorAll('[data-demo-check]'));
+          const checked = checks.filter((c) => c.checked).length;
+          const badge = container.querySelector('[data-check-count]');
+          if (badge) badge.textContent = `${checked} / ${checks.length} selected`;
+          return;
+        }
+        if (e.target.matches('[data-demo-radio]')) {
+          const badge = container.querySelector('[data-radio-val]');
+          if (badge) badge.textContent = e.target.value;
+        }
+      },
+      { signal }
+    );
 
     container.addEventListener(
       'click',
@@ -689,12 +1061,54 @@ export default {
           return;
         }
 
+        if (e.target.closest('[data-demo-click]')) {
+          buttonClicks += 1;
+          const counter = container.querySelector('[data-btn-clicks]');
+          if (counter) counter.textContent = `Clicks: ${buttonClicks}`;
+          return;
+        }
+
+        if (e.target.closest('[data-reset-clicks]')) {
+          buttonClicks = 0;
+          const counter = container.querySelector('[data-btn-clicks]');
+          if (counter) counter.textContent = 'Clicks: 0';
+          return;
+        }
+
         const loadBtn = e.target.closest('[data-loading-demo]');
         if (loadBtn) {
           isLoadingDemo = !isLoadingDemo;
+          buttonClicks += 1;
+          const counter = container.querySelector('[data-btn-clicks]');
+          if (counter) counter.textContent = `Clicks: ${buttonClicks}`;
           loadBtn.innerHTML = isLoadingDemo
             ? `<span class="app-spec-spinner" aria-hidden="true"></span> Loading…`
-            : 'Toggle Loading';
+            : 'Loading State';
+          return;
+        }
+
+        const segBtn = e.target.closest('[data-seg-opt]');
+        if (segBtn) {
+          activeSegmented = segBtn.dataset.segOpt;
+          container.querySelectorAll('[data-seg-opt]').forEach((b) => {
+            b.classList.toggle('is-active', b.dataset.segOpt === activeSegmented);
+          });
+          const readout = container.querySelector('[data-seg-val]');
+          if (readout) readout.textContent = activeSegmented;
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-demo-toggle]');
+        if (toggleBtn) {
+          const key = toggleBtn.dataset.demoToggle;
+          const next = toggleBtn.getAttribute('aria-checked') !== 'true';
+          toggleBtn.setAttribute('aria-checked', String(next));
+          toggleBtn.classList.toggle('is-on', next);
+          const statusEl = container.querySelector(`[data-toggle-status="${CSS.escape(key)}"]`);
+          if (statusEl) {
+            statusEl.textContent = next ? 'On' : 'Off';
+            statusEl.className = next ? 'ds-badge ds-badge-success' : 'ds-badge';
+          }
           return;
         }
 

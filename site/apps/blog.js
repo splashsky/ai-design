@@ -9,6 +9,12 @@ function esc(value) {
 
 const CATEGORIES = ['All', 'Design Systems', 'Engineering', 'Product', 'Culture'];
 
+const PROSE_SIZES = {
+  sm: { label: 'A-', size: '15.5px' },
+  md: { label: 'A', size: '17px' },
+  lg: { label: 'A+', size: '19px' },
+};
+
 const ARTICLES = [
   {
     id: 'living-design-systems',
@@ -19,6 +25,42 @@ const ARTICLES = [
     deck: 'How semantic CSS custom properties decouple visual identity from component structure—allowing one interface to speak three hundred distinct brand languages.',
     author: { name: 'Elena Rostova', initials: 'ER', role: 'Principal Design Systems Architect' },
     likes: 184,
+    highlight: {
+      quote: 'A design system is not a museum of static components—it is a living grammar that lets product teams express brand character without sacrificing usability.',
+      count: 64,
+    },
+    initialComments: [
+      {
+        id: 'c-lds-1',
+        author: 'Devon Park',
+        initials: 'DP',
+        role: 'Design Engineer',
+        time: '2 hours ago',
+        body: 'Separating --ds-text-on-accent from --ds-text saved us from a dozen contrast regressions when we shipped our high-chroma lime campaign theme.',
+        upvotes: 19,
+        upvoted: false,
+      },
+      {
+        id: 'c-lds-2',
+        author: 'Nadia Okafor',
+        initials: 'NO',
+        role: 'Staff UI Architect',
+        time: '5 hours ago',
+        body: 'Encoding --ds-density as a multiplier is such an underrated pattern. Going from airy editorial reading to dense financial tables without duplicating spacing tokens is magic.',
+        upvotes: 14,
+        upvoted: false,
+      },
+      {
+        id: 'c-lds-3',
+        author: 'Liam Vance',
+        initials: 'LV',
+        role: 'Product Designer',
+        time: 'Yesterday',
+        body: 'The two-tier primitive vs semantic table is going straight into our onboarding handbook. Crystal clear distinction.',
+        upvotes: 8,
+        upvoted: false,
+      },
+    ],
     toc: [
       { id: 'sec-contract', label: 'The Semantic Token Contract' },
       { id: 'sec-density', label: 'Typography, Rhythm & Density' },
@@ -116,6 +158,32 @@ const ARTICLES = [
     deck: 'Perception research shows that software feels instantaneously responsive below 50 milliseconds. Here is how frontend teams budget every frame.',
     author: { name: 'Marcus Chen', initials: 'MC', role: 'Staff Frontend Engineer' },
     likes: 142,
+    highlight: {
+      quote: 'The fastest JavaScript is the JavaScript you never execute on the critical interaction path.',
+      count: 47,
+    },
+    initialComments: [
+      {
+        id: 'c-sub-1',
+        author: 'Hana Kim',
+        initials: 'HK',
+        role: 'Performance Engineer',
+        time: '3 hours ago',
+        body: 'Swapping JS-driven theme contexts for native CSS custom properties dropped our theme switch p99 from 112ms to 4ms.',
+        upvotes: 22,
+        upvoted: false,
+      },
+      {
+        id: 'c-sub-2',
+        author: 'Theo Alvarez',
+        initials: 'TA',
+        role: 'Frontend Lead',
+        time: '1 day ago',
+        body: 'Keeping event handlers under 8ms on mid-tier hardware is the best litmus test. Most teams only profile on M-series laptops.',
+        upvotes: 11,
+        upvoted: false,
+      },
+    ],
     toc: [
       { id: 'sec-perception', label: 'The 50ms Perception Threshold' },
       { id: 'sec-optimistic', label: 'Optimistic UI & Local State' },
@@ -191,6 +259,32 @@ const ARTICLES = [
     deck: 'Clear prose exposes fuzzy thinking faster than any wireframe. Inside the two-page narrative memo that aligns engineering, design, and leadership.',
     author: { name: 'Sora Takahashi', initials: 'ST', role: 'VP of Product Strategy' },
     likes: 119,
+    highlight: {
+      quote: 'If you cannot articulate the user\'s workflow in clear prose, no amount of visual polish will rescue the product.',
+      count: 38,
+    },
+    initialComments: [
+      {
+        id: 'c-wb-1',
+        author: 'Claire Beaumont',
+        initials: 'CB',
+        role: 'Group PM',
+        time: '6 hours ago',
+        body: 'Adding an explicit "Non-Goals" section cut our scope creep in half. Everyone aligns faster when boundaries are written in plain English.',
+        upvotes: 17,
+        upvoted: false,
+      },
+      {
+        id: 'c-wb-2',
+        author: 'Omar Farooq',
+        initials: 'OF',
+        role: 'Principal Engineer',
+        time: '2 days ago',
+        body: 'Silent reading for the first 10 minutes of review meetings completely changed the quality of feedback from quieter team members.',
+        upvotes: 13,
+        upvoted: false,
+      },
+    ],
     toc: [
       { id: 'sec-clarity', label: 'Prose as a Prototype' },
       { id: 'sec-structure', label: 'The Two-Page Spec Structure' },
@@ -254,10 +348,23 @@ const ARTICLES = [
   },
 ];
 
+function findScrollParents(el) {
+  const parents = [];
+  let node = el?.parentElement;
+  while (node) {
+    const cs = getComputedStyle(node);
+    if (/(auto|scroll|overlay)/.test(cs.overflowY || cs.overflow)) {
+      parents.push(node);
+    }
+    node = node.parentElement;
+  }
+  return parents;
+}
+
 export default {
   id: 'blog',
   label: 'Blog',
-  description: 'Editorial publication and long-form article reader with category filters, search, TOC, and interactive reactions.',
+  description: 'Editorial publication and long-form article reader with live reading progress, typography controls, highlights, and comments.',
 
   mount(container, ctx = {}) {
     const controller = new AbortController();
@@ -267,9 +374,18 @@ export default {
     let activeArticleId = ARTICLES[0].id;
     let activeCategory = 'All';
     let searchQuery = '';
+    let proseSizeKey = 'md';
+    let proseFont = 'serif'; // 'serif' | 'sans'
+    let readingProgress = 0;
+
     const likedMap = new Map(ARTICLES.map((a) => [a.id, false]));
     const likeCounts = new Map(ARTICLES.map((a) => [a.id, a.likes]));
     const savedMap = new Map(ARTICLES.map((a) => [a.id, false]));
+    const highlightSavedMap = new Map(ARTICLES.map((a) => [a.id, false]));
+    const highlightCountMap = new Map(ARTICLES.map((a) => [a.id, a.highlight.count]));
+    const commentsMap = new Map(
+      ARTICLES.map((a) => [a.id, a.initialComments.map((c) => ({ ...c }))])
+    );
 
     const styles = `
       <style>
@@ -293,6 +409,19 @@ export default {
           z-index: 20;
           display: block;
           padding: 0;
+        }
+        .app-blog-progress-track {
+          position: relative;
+          width: 100%;
+          height: 2.5px;
+          background: color-mix(in srgb, var(--ds-border) 60%, transparent);
+          overflow: hidden;
+        }
+        .app-blog-progress-fill {
+          height: 100%;
+          width: 0%;
+          background: var(--ds-accent);
+          transition: width 80ms linear;
         }
         .app-blog-nav-top {
           display: flex;
@@ -393,12 +522,12 @@ export default {
           display: grid;
           grid-template-columns: 230px minmax(0, 1fr);
           gap: calc(44px * var(--ds-density, 1));
-          padding: calc(40px * var(--ds-density, 1)) 0 calc(56px * var(--ds-density, 1));
+          padding: calc(36px * var(--ds-density, 1)) 0 calc(56px * var(--ds-density, 1));
           align-items: start;
         }
         .app-blog-toc {
           position: sticky;
-          top: 124px;
+          top: 128px;
           display: flex;
           flex-direction: column;
           gap: 14px;
@@ -442,6 +571,31 @@ export default {
           max-width: 720px;
           min-width: 0;
         }
+        .app-blog-reader-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+          padding: 10px 14px;
+          margin-bottom: 22px;
+          border-radius: var(--ds-radius-md);
+          border: var(--ds-border-width) solid var(--ds-border);
+          background: var(--ds-bg-subtle);
+        }
+        .app-blog-reader-group {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .app-blog-reader-label {
+          font-size: 11px;
+          font-weight: 700;
+          text-transform: var(--ds-label-transform);
+          letter-spacing: var(--ds-label-tracking);
+          color: var(--ds-text-muted);
+        }
         .app-blog-meta {
           display: flex;
           align-items: center;
@@ -477,6 +631,10 @@ export default {
           font-size: 17px;
           line-height: 1.78;
           color: var(--ds-text-secondary);
+          transition: font-size 160ms ease;
+        }
+        .app-blog-prose.is-sans {
+          font-family: var(--ds-font-sans);
         }
         .app-blog-prose p {
           margin: 0 0 20px;
@@ -493,7 +651,7 @@ export default {
           color: var(--ds-text);
         }
         .app-blog-prose blockquote {
-          font-family: var(--ds-font-serif);
+          font-family: inherit;
           margin: calc(24px * var(--ds-density, 1)) 0;
         }
         .app-blog-prose pre,
@@ -515,8 +673,66 @@ export default {
           border-radius: var(--ds-radius-sm);
           color: var(--ds-text);
         }
-        .app-blog-newsletter {
+        .app-blog-discussion {
           margin-top: calc(40px * var(--ds-density, 1));
+          padding-top: calc(32px * var(--ds-density, 1));
+          border-top: var(--ds-border-width) solid var(--ds-border);
+          display: flex;
+          flex-direction: column;
+          gap: calc(20px * var(--ds-density, 1));
+        }
+        .app-blog-highlight-card {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          border-left: 3px solid var(--ds-accent);
+          background: color-mix(in srgb, var(--ds-accent) 6%, var(--ds-surface));
+        }
+        .app-blog-highlight-quote {
+          margin: 0;
+          font-family: var(--ds-font-serif);
+          font-size: 15.5px;
+          line-height: 1.6;
+          color: var(--ds-text);
+        }
+        .app-blog-comment-list {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .app-blog-comment {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          padding: 16px;
+        }
+        .app-blog-comment-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .app-blog-comment-author {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .app-blog-comment-form {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          padding: 16px;
+        }
+        .app-blog-comment-actions {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        .app-blog-newsletter {
+          margin-top: calc(36px * var(--ds-density, 1));
           color: var(--ds-text);
         }
         .app-blog-news-row {
@@ -592,11 +808,77 @@ export default {
       `;
     }
 
+    function renderCommentsSection(article) {
+      const comments = commentsMap.get(article.id) || [];
+      const hlSaved = highlightSavedMap.get(article.id);
+      const hlCount = highlightCountMap.get(article.id) ?? article.highlight.count;
+
+      return `
+        <section class="app-blog-discussion" aria-label="Highlights and reader comments">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <h2 class="ds-h2" style="margin:0;">Highlights &amp; Discussion</h2>
+            <span class="ds-badge">${comments.length} ${comments.length === 1 ? 'Comment' : 'Comments'}</span>
+          </div>
+
+          <div class="ds-card app-blog-highlight-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span class="ds-badge ds-badge-accent">Top Reader Highlight</span>
+              <button type="button" class="ds-btn ${hlSaved ? 'ds-btn-primary' : 'ds-btn-ghost'} ds-btn-sm" data-toggle-highlight="${esc(article.id)}" aria-pressed="${hlSaved}">
+                ${hlSaved ? '★ Highlighted' : '☆ Highlight'} (${hlCount})
+              </button>
+            </div>
+            <p class="app-blog-highlight-quote">“${esc(article.highlight.quote)}”</p>
+          </div>
+
+          <div class="app-blog-comment-list" data-comment-list>
+            ${comments
+              .map(
+                (c) => `
+              <div class="ds-card app-blog-comment">
+                <div class="app-blog-comment-head">
+                  <div class="app-blog-comment-author">
+                    <div class="ds-avatar" aria-hidden="true">${esc(c.initials)}</div>
+                    <div>
+                      <div style="font-size:13.5px;font-weight:600;color:var(--ds-text);">${esc(c.author)}</div>
+                      <div style="font-size:12px;color:var(--ds-text-muted);">${esc(c.role)} • ${esc(c.time)}</div>
+                    </div>
+                  </div>
+                  <button type="button" class="ds-btn ${c.upvoted ? 'ds-btn-primary' : 'ds-btn-secondary'} ds-btn-sm" data-upvote-comment="${esc(c.id)}" aria-pressed="${c.upvoted}">
+                    ▲ ${c.upvotes}
+                  </button>
+                </div>
+                <p style="margin:0;font-size:14px;line-height:1.6;color:var(--ds-text-secondary);">${esc(c.body)}</p>
+              </div>`
+              )
+              .join('')}
+          </div>
+
+          <form class="ds-card app-blog-comment-form" data-comment-form novalidate>
+            <label for="blog-comment-input" style="font-size:13px;font-weight:600;color:var(--ds-text);">Add a comment</label>
+            <textarea
+              id="blog-comment-input"
+              class="ds-textarea"
+              name="comment"
+              rows="3"
+              placeholder="Share a takeaway, question, or counter-perspective..."
+              style="min-height:82px;"
+            ></textarea>
+            <div class="app-blog-comment-actions">
+              <span style="font-size:12px;color:var(--ds-text-muted);">Posting as <strong>Reader</strong> • Markdown not required</span>
+              <button type="submit" class="ds-btn ds-btn-primary ds-btn-sm">Post Comment</button>
+            </div>
+            <div data-comment-feedback hidden></div>
+          </form>
+        </section>
+      `;
+    }
+
     function renderArticleView() {
       const article = ARTICLES.find((a) => a.id === activeArticleId) || ARTICLES[0];
       const isLiked = likedMap.get(article.id);
       const count = likeCounts.get(article.id) ?? article.likes;
       const isSaved = savedMap.get(article.id);
+      const sizeInfo = PROSE_SIZES[proseSizeKey] || PROSE_SIZES.md;
 
       return `
         <aside class="app-blog-toc" aria-label="Table of contents">
@@ -622,7 +904,32 @@ export default {
           </div>
         </aside>
 
-        <article class="app-blog-article">
+        <article class="app-blog-article" data-blog-article-body>
+          <div class="app-blog-reader-bar" role="toolbar" aria-label="Reader typography controls">
+            <div class="app-blog-reader-group">
+              <span class="app-blog-reader-label">Size</span>
+              <div class="ds-segmented" role="group" aria-label="Font size">
+                ${Object.entries(PROSE_SIZES)
+                  .map(
+                    ([key, item]) => `
+                  <button type="button" class="${key === proseSizeKey ? 'is-active' : ''}" data-prose-size="${esc(key)}" aria-pressed="${key === proseSizeKey}">
+                    ${esc(item.label)}
+                  </button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="app-blog-reader-group">
+              <span class="app-blog-reader-label">Typeface</span>
+              <div class="ds-segmented" role="group" aria-label="Prose typeface">
+                <button type="button" class="${proseFont === 'serif' ? 'is-active' : ''}" data-prose-font="serif" aria-pressed="${proseFont === 'serif'}">Serif</button>
+                <button type="button" class="${proseFont === 'sans' ? 'is-active' : ''}" data-prose-font="sans" aria-pressed="${proseFont === 'sans'}">Sans</button>
+              </div>
+              <span class="ds-badge" data-progress-pct style="font-family:var(--ds-font-mono);">${Math.round(readingProgress)}% read</span>
+            </div>
+          </div>
+
           <div class="app-blog-meta">
             <span class="ds-badge ds-badge-accent">${esc(article.category)}</span>
             <span>${esc(article.readTime)}</span>
@@ -652,9 +959,11 @@ export default {
             </div>
           </div>
 
-          <div class="app-blog-prose">
+          <div class="app-blog-prose ${proseFont === 'sans' ? 'is-sans' : ''}" data-prose-el style="font-size:${sizeInfo.size};">
             ${article.bodyHtml}
           </div>
+
+          ${renderCommentsSection(article)}
 
           <section id="blog-newsletter" class="ds-card ds-card-featured app-blog-newsletter">
             <span class="ds-badge ds-badge-accent" style="margin-bottom:8px;">Weekly Dispatch</span>
@@ -728,6 +1037,10 @@ export default {
               </button>`
             ).join('')}
           </div>
+
+          <div class="app-blog-progress-track" aria-hidden="true">
+            <div class="app-blog-progress-fill" data-reading-progress></div>
+          </div>
         </header>
 
         <section class="app-blog-switcher" aria-label="Featured essays">
@@ -756,6 +1069,105 @@ export default {
       </div>
     `;
 
+    const updateReadingProgress = () => {
+      const articleEl = container.querySelector('[data-blog-article-body]');
+      const fillEl = container.querySelector('[data-reading-progress]');
+      if (!articleEl || !fillEl) return;
+
+      const scrollParents = findScrollParents(container);
+      const viewportTop = scrollParents.length ? scrollParents[0].getBoundingClientRect().top : 0;
+      const viewportHeight = scrollParents.length ? scrollParents[0].clientHeight : window.innerHeight;
+      const rect = articleEl.getBoundingClientRect();
+
+      const totalScrollable = Math.max(1, rect.height - viewportHeight * 0.65);
+      const scrolled = Math.max(0, viewportTop + 120 - rect.top);
+      readingProgress = Math.max(0, Math.min(100, (scrolled / totalScrollable) * 100));
+
+      fillEl.style.width = `${readingProgress.toFixed(1)}%`;
+      const pctBadge = container.querySelector('[data-progress-pct]');
+      if (pctBadge) pctBadge.textContent = `${Math.round(readingProgress)}% read`;
+    };
+
+    const scrollTargets = [window, document, ...findScrollParents(container)];
+    scrollTargets.forEach((target) => {
+      target.addEventListener('scroll', updateReadingProgress, { passive: true, signal });
+    });
+    window.addEventListener('resize', updateReadingProgress, { passive: true, signal });
+
+    function wireDynamicForms() {
+      const subForm = container.querySelector('[data-blog-subscribe]');
+      if (subForm && !subForm.dataset.wired) {
+        subForm.dataset.wired = '1';
+        subForm.addEventListener(
+          'submit',
+          (e) => {
+            e.preventDefault();
+            const feedback = subForm.querySelector('[data-blog-sub-feedback]');
+            const emailInput = subForm.querySelector('input[name="email"]');
+            const cadence = subForm.querySelector('select[name="cadence"]')?.value || 'Weekly Digest';
+            const email = (emailInput?.value || '').trim();
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              if (feedback) {
+                feedback.hidden = false;
+                feedback.innerHTML = `<div class="ds-alert" style="border-color:var(--ds-danger);color:var(--ds-danger);" role="alert">Please enter a valid email address.</div>`;
+              }
+              emailInput?.focus();
+              return;
+            }
+
+            if (feedback) {
+              feedback.hidden = false;
+              feedback.innerHTML = `<div class="ds-alert" style="border-color:var(--ds-success);" role="status"><strong>Subscribed!</strong> ${esc(email)} will receive the ${esc(cadence)}.</div>`;
+            }
+            subForm.reset();
+          },
+          { signal }
+        );
+      }
+
+      const commentForm = container.querySelector('[data-comment-form]');
+      if (commentForm && !commentForm.dataset.wired) {
+        commentForm.dataset.wired = '1';
+        commentForm.addEventListener(
+          'submit',
+          (e) => {
+            e.preventDefault();
+            const textarea = commentForm.querySelector('textarea[name="comment"]');
+            const feedback = commentForm.querySelector('[data-comment-feedback]');
+            const text = (textarea?.value || '').trim();
+
+            if (!text) {
+              if (feedback) {
+                feedback.hidden = false;
+                feedback.innerHTML = `<div class="ds-alert" style="border-color:var(--ds-danger);color:var(--ds-danger);" role="alert">Write a quick thought before posting.</div>`;
+              }
+              textarea?.focus();
+              return;
+            }
+
+            const list = commentsMap.get(activeArticleId) || [];
+            list.unshift({
+              id: `c-user-${Date.now()}`,
+              author: 'You',
+              initials: 'YO',
+              role: 'Reader',
+              time: 'Just now',
+              body: text,
+              upvotes: 1,
+              upvoted: true,
+            });
+            commentsMap.set(activeArticleId, list);
+            const rd = container.querySelector('[data-blog-reader]');
+            if (rd) rd.innerHTML = renderArticleView();
+            wireDynamicForms();
+            updateReadingProgress();
+          },
+          { signal }
+        );
+      }
+    }
+
     const refreshDynamicSections = () => {
       const sw = container.querySelector('[data-blog-switcher]');
       const rd = container.querySelector('[data-blog-reader]');
@@ -763,7 +1175,8 @@ export default {
       if (sw) sw.innerHTML = renderSwitcher();
       if (rd) rd.innerHTML = renderArticleView();
       if (rl) rl.innerHTML = renderRelatedStories();
-      wireNewsletterForm();
+      wireDynamicForms();
+      updateReadingProgress();
     };
 
     const openArticle = (id) => {
@@ -774,39 +1187,8 @@ export default {
       if (reader) reader.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    function wireNewsletterForm() {
-      const form = container.querySelector('[data-blog-subscribe]');
-      if (!form || form.dataset.wired) return;
-      form.dataset.wired = '1';
-      form.addEventListener(
-        'submit',
-        (e) => {
-          e.preventDefault();
-          const feedback = form.querySelector('[data-blog-sub-feedback]');
-          const emailInput = form.querySelector('input[name="email"]');
-          const cadence = form.querySelector('select[name="cadence"]')?.value || 'Weekly Digest';
-          const email = (emailInput?.value || '').trim();
-
-          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            if (feedback) {
-              feedback.hidden = false;
-              feedback.innerHTML = `<div class="ds-alert" style="border-color:var(--ds-danger);color:var(--ds-danger);" role="alert">Please enter a valid email address.</div>`;
-            }
-            emailInput?.focus();
-            return;
-          }
-
-          if (feedback) {
-            feedback.hidden = false;
-            feedback.innerHTML = `<div class="ds-alert" style="border-color:var(--ds-success);" role="status"><strong>Subscribed!</strong> ${esc(email)} will receive the ${esc(cadence)}.</div>`;
-          }
-          form.reset();
-        },
-        { signal }
-      );
-    }
-
-    wireNewsletterForm();
+    wireDynamicForms();
+    updateReadingProgress();
 
     const searchInput = container.querySelector('[data-blog-search]');
     if (searchInput) {
@@ -857,6 +1239,33 @@ export default {
           return;
         }
 
+        const sizeBtn = e.target.closest('[data-prose-size]');
+        if (sizeBtn) {
+          proseSizeKey = sizeBtn.dataset.proseSize;
+          const sizeInfo = PROSE_SIZES[proseSizeKey] || PROSE_SIZES.md;
+          container.querySelectorAll('[data-prose-size]').forEach((b) => {
+            const active = b.dataset.proseSize === proseSizeKey;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          const proseEl = container.querySelector('[data-prose-el]');
+          if (proseEl) proseEl.style.fontSize = sizeInfo.size;
+          return;
+        }
+
+        const fontBtn = e.target.closest('[data-prose-font]');
+        if (fontBtn) {
+          proseFont = fontBtn.dataset.proseFont;
+          container.querySelectorAll('[data-prose-font]').forEach((b) => {
+            const active = b.dataset.proseFont === proseFont;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          const proseEl = container.querySelector('[data-prose-el]');
+          if (proseEl) proseEl.classList.toggle('is-sans', proseFont === 'sans');
+          return;
+        }
+
         const tocBtn = e.target.closest('[data-toc-target]');
         if (tocBtn) {
           container.querySelectorAll('[data-toc-target]').forEach((b) => {
@@ -875,7 +1284,8 @@ export default {
           likeCounts.set(id, (likeCounts.get(id) ?? 0) + (next ? 1 : -1));
           const rd = container.querySelector('[data-blog-reader]');
           if (rd) rd.innerHTML = renderArticleView();
-          wireNewsletterForm();
+          wireDynamicForms();
+          updateReadingProgress();
           return;
         }
 
@@ -885,7 +1295,37 @@ export default {
           savedMap.set(id, !savedMap.get(id));
           const rd = container.querySelector('[data-blog-reader]');
           if (rd) rd.innerHTML = renderArticleView();
-          wireNewsletterForm();
+          wireDynamicForms();
+          updateReadingProgress();
+          return;
+        }
+
+        const hlBtn = e.target.closest('[data-toggle-highlight]');
+        if (hlBtn) {
+          const id = hlBtn.dataset.toggleHighlight;
+          const next = !highlightSavedMap.get(id);
+          highlightSavedMap.set(id, next);
+          highlightCountMap.set(id, (highlightCountMap.get(id) ?? 0) + (next ? 1 : -1));
+          const rd = container.querySelector('[data-blog-reader]');
+          if (rd) rd.innerHTML = renderArticleView();
+          wireDynamicForms();
+          updateReadingProgress();
+          return;
+        }
+
+        const upvoteBtn = e.target.closest('[data-upvote-comment]');
+        if (upvoteBtn) {
+          const cid = upvoteBtn.dataset.upvoteComment;
+          const list = commentsMap.get(activeArticleId) || [];
+          const target = list.find((c) => c.id === cid);
+          if (target) {
+            target.upvoted = !target.upvoted;
+            target.upvotes += target.upvoted ? 1 : -1;
+            const rd = container.querySelector('[data-blog-reader]');
+            if (rd) rd.innerHTML = renderArticleView();
+            wireDynamicForms();
+            updateReadingProgress();
+          }
           return;
         }
 
@@ -906,6 +1346,10 @@ export default {
     container.addEventListener(
       'keydown',
       (e) => {
+        if (e.target && e.target.closest('input, textarea, select')) {
+          e.stopPropagation();
+          return;
+        }
         if (e.key === 'Enter' || e.key === ' ') {
           const card = e.target.closest('.app-blog-story-card[data-open-article]');
           if (card) {

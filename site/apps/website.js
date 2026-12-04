@@ -7,6 +7,31 @@ function esc(value) {
     .replace(/'/g, '&#39;');
 }
 
+async function copyText(text) {
+  const value = String(text ?? '');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = value;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const FEATURES = [
   {
     tag: 'Runtime',
@@ -43,6 +68,36 @@ const FEATURES = [
     title: 'Autonomous Autoscaling',
     desc: 'Scale seamlessly from zero to millions of concurrent connections without provisioning a single cluster.',
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>`,
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      'Moving our checkout API to Acme Cloud cut global P95 latency from 190ms to 36ms in a single afternoon—without rewriting a line of application code.',
+    author: 'Maya Lin',
+    initials: 'ML',
+    role: 'VP of Engineering, Verve Pay',
+    metric: '5.2× faster P95',
+    stars: 5,
+  },
+  {
+    quote:
+      'Ephemeral branch previews with seeded Postgres databases turned design-system QA from a two-day staging bottleneck into a five-minute PR review.',
+    author: 'Jonas Berg',
+    initials: 'JB',
+    role: 'Staff Platform Architect, Northstar',
+    metric: '68% faster PRs',
+    stars: 5,
+  },
+  {
+    quote:
+      'During Black Friday we peaked at 140k req/s across 184 PoPs with zero cold starts and zero manual cluster scaling. Our on-call engineers slept through the night.',
+    author: 'Priya Nair',
+    initials: 'PN',
+    role: 'CTO, Looma Commerce',
+    metric: '99.998% uptime',
+    stars: 5,
   },
 ];
 
@@ -135,10 +190,20 @@ const ENVIRONMENTS = {
   },
 };
 
+const QUICK_APPS = [
+  { id: 'chat', label: 'Chat' },
+  { id: 'music', label: 'Music' },
+  { id: 'mail', label: 'Mail' },
+  { id: 'canvas', label: 'Canvas' },
+  { id: 'settings', label: 'Settings' },
+  { id: 'blog', label: 'Blog' },
+  { id: 'spec', label: 'Spec & CSS' },
+];
+
 export default {
   id: 'website',
   label: 'Website',
-  description: 'SaaS marketing landing page with hero, live preview, bento features, interactive pricing, and waitlist.',
+  description: 'SaaS marketing landing page with hero, live preview, bento features, testimonials, interactive pricing, and waitlist.',
 
   mount(container, ctx = {}) {
     const controller = new AbortController();
@@ -148,6 +213,7 @@ export default {
     let billing = 'annual';
     let activeEnv = 'production';
     let selectedPlan = null;
+    let checkoutInitiated = false;
 
     const styles = `
       <style>
@@ -341,10 +407,38 @@ export default {
         .app-web-bar:nth-child(3n) {
           background: var(--ds-accent-secondary);
         }
+        .app-web-code-wrap {
+          display: flex;
+          flex-direction: column;
+          border: var(--ds-border-width) solid var(--ds-border);
+          border-radius: var(--ds-radius-md);
+          overflow: hidden;
+          background: var(--ds-surface-inset);
+        }
+        .app-web-code-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 6px 10px 6px 12px;
+          border-bottom: var(--ds-border-width) solid var(--ds-border);
+          background: var(--ds-bg-subtle);
+          font-family: var(--ds-font-mono);
+          font-size: 11px;
+          color: var(--ds-text-muted);
+        }
+        .app-web-copy-btn {
+          min-height: 26px !important;
+          padding: 0 10px !important;
+          font-size: 11px !important;
+          gap: 5px !important;
+        }
         .app-web-code {
           margin: 0;
           font-size: 12px;
           overflow-x: auto;
+          border: none !important;
+          border-radius: 0 !important;
         }
         .app-web-metrics {
           padding: calc(24px * var(--ds-density, 1)) 0 calc(40px * var(--ds-density, 1));
@@ -404,6 +498,44 @@ export default {
           align-items: center;
           justify-content: center;
         }
+        .app-web-testimonials-sec {
+          background: var(--ds-bg-subtle);
+        }
+        .app-web-quote-card {
+          display: flex;
+          flex-direction: column;
+          gap: calc(14px * var(--ds-density, 1));
+          height: 100%;
+        }
+        .app-web-quote-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .app-web-stars {
+          display: inline-flex;
+          align-items: center;
+          gap: 2px;
+          color: var(--ds-warning);
+          font-size: 13px;
+          letter-spacing: 0.04em;
+        }
+        .app-web-quote-text {
+          margin: 0;
+          font-size: 14px;
+          line-height: 1.62;
+          color: var(--ds-text-secondary);
+          flex: 1;
+        }
+        .app-web-quote-author {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding-top: 12px;
+          border-top: var(--ds-border-width) solid var(--ds-border);
+        }
         .app-web-pricing-controls {
           display: flex;
           justify-content: center;
@@ -442,6 +574,12 @@ export default {
           flex-direction: column;
           gap: calc(16px * var(--ds-density, 1));
           height: 100%;
+          transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+        }
+        .app-web-plan-card.is-selected {
+          border-color: var(--ds-accent);
+          box-shadow: var(--ds-focus-ring), var(--ds-shadow-md);
+          background: color-mix(in srgb, var(--ds-accent) 4%, var(--ds-surface-elevated));
         }
         .app-web-plan-price {
           display: flex;
@@ -477,6 +615,19 @@ export default {
           color: var(--ds-accent);
           flex-shrink: 0;
         }
+        .app-web-plan-summary {
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          border-color: var(--ds-accent);
+          background: color-mix(in srgb, var(--ds-accent) 7%, var(--ds-surface));
+        }
+        .app-web-plan-summary-actions {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
         .app-web-waitlist-card {
           padding: calc(32px * var(--ds-density, 1));
           max-width: 780px;
@@ -489,6 +640,39 @@ export default {
           margin-top: calc(20px * var(--ds-density, 1));
           align-items: center;
         }
+        .app-web-form-extras {
+          display: flex;
+          flex-direction: column;
+          gap: calc(14px * var(--ds-density, 1));
+          margin-top: calc(16px * var(--ds-density, 1));
+          padding-top: calc(16px * var(--ds-density, 1));
+          border-top: var(--ds-border-width) solid var(--ds-border);
+        }
+        .app-web-radio-group {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+        .app-web-radio-label {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--ds-text-muted);
+          text-transform: var(--ds-label-transform);
+          letter-spacing: var(--ds-label-tracking);
+        }
+        .app-web-choice {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13.5px;
+          color: var(--ds-text-secondary);
+          cursor: pointer;
+          user-select: none;
+        }
+        .app-web-choice:hover {
+          color: var(--ds-text);
+        }
         .app-web-footer {
           border-top: var(--ds-border-width) solid var(--ds-border);
           background: var(--ds-bg-subtle);
@@ -498,7 +682,7 @@ export default {
           display: grid;
           grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr));
           gap: calc(28px * var(--ds-density, 1));
-          margin-bottom: calc(32px * var(--ds-density, 1));
+          margin-bottom: calc(28px * var(--ds-density, 1));
         }
         .app-web-footer-title {
           font-size: 12px;
@@ -518,13 +702,28 @@ export default {
           font-size: 13px;
           color: var(--ds-text-muted);
         }
+        .app-web-footer-apps {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+          padding: 16px 0;
+          border-top: var(--ds-border-width) solid var(--ds-border);
+        }
+        .app-web-footer-app-links {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex-wrap: wrap;
+        }
         .app-web-footer-bottom {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 16px;
           flex-wrap: wrap;
-          padding-top: 20px;
+          padding-top: 18px;
           border-top: var(--ds-border-width) solid var(--ds-border);
           font-size: 13px;
           color: var(--ds-text-muted);
@@ -581,7 +780,16 @@ export default {
           ${env.bars.map((h) => `<div class="app-web-bar" style="height:${h}%"></div>`).join('')}
         </div>
 
-        <pre class="ds-code app-web-code"><code>${esc(env.snippet)}</code></pre>
+        <div class="app-web-code-wrap">
+          <div class="app-web-code-bar">
+            <span>${esc(env.label)} snippet</span>
+            <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm app-web-copy-btn" data-copy-snippet aria-label="Copy snippet">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre class="ds-code app-web-code"><code>${esc(env.snippet)}</code></pre>
+        </div>
       `;
     }
 
@@ -593,10 +801,13 @@ export default {
         const btnClass = plan.featured || isSelected ? 'ds-btn ds-btn-primary' : 'ds-btn ds-btn-secondary';
 
         return `
-          <div class="${cardClass} app-web-plan-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="${cardClass} app-web-plan-card ${isSelected ? 'is-selected' : ''}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <h3 class="ds-h3" style="margin:0;">${esc(plan.name)}</h3>
-              ${plan.badge ? `<span class="ds-badge ds-badge-accent">${esc(plan.badge)}</span>` : ''}
+              <div style="display:flex;align-items:center;gap:6px;">
+                ${isSelected ? `<span class="ds-badge ds-badge-success">✓ Selected</span>` : ''}
+                ${plan.badge ? `<span class="ds-badge ds-badge-accent">${esc(plan.badge)}</span>` : ''}
+              </div>
             </div>
             <p style="margin:0;font-size:14px;color:var(--ds-text-muted);">${esc(plan.tagline)}</p>
             <div class="app-web-plan-price">
@@ -617,12 +828,46 @@ export default {
                 )
                 .join('')}
             </ul>
-            <button type="button" class="${btnClass}" style="width:100%;" data-select-plan="${esc(plan.id)}">
+            <button type="button" class="${btnClass}" style="width:100%;" data-select-plan="${esc(plan.id)}" aria-pressed="${isSelected}">
               ${isSelected ? `✓ ${esc(plan.name)} Selected` : esc(plan.cta)}
             </button>
           </div>
         `;
       }).join('');
+    }
+
+    function renderPricingFeedback() {
+      const feedback = container.querySelector('[data-pricing-feedback]');
+      if (!feedback) return;
+      if (!selectedPlan) {
+        feedback.hidden = true;
+        feedback.innerHTML = '';
+        return;
+      }
+      const plan = PLANS.find((p) => p.id === selectedPlan);
+      if (!plan) return;
+      const price = billing === 'annual' ? plan.annual : plan.monthly;
+      feedback.hidden = false;
+      feedback.innerHTML = `
+        <div class="ds-alert app-web-plan-summary" role="status">
+          <div>
+            <strong>${esc(plan.name)} plan selected</strong> —
+            <span style="font-family:var(--ds-font-mono);font-weight:600;">$${price}/seat/mo</span>
+            (${esc(billing)} billing).
+            ${
+              checkoutInitiated
+                ? `<span style="color:var(--ds-success);font-weight:600;"> Checkout ready — enter your work email below to provision.</span>`
+                : ' Ready to activate your workspace.'
+            }
+          </div>
+          <div class="app-web-plan-summary-actions">
+            <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-plan-checkout>
+              ${checkoutInitiated ? '✓ Ready in Form ↓' : 'Proceed to Checkout'}
+            </button>
+            <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-plan-clear>Clear</button>
+          </div>
+        </div>
+      `;
     }
 
     container.innerHTML = `
@@ -640,9 +885,9 @@ export default {
 
             <nav class="app-web-links" aria-label="Primary navigation">
               <button type="button" class="app-web-link" data-scroll-to="web-features">Product</button>
+              <button type="button" class="app-web-link" data-scroll-to="web-testimonials">Customers</button>
               <button type="button" class="app-web-link" data-scroll-to="web-pricing">Pricing</button>
               <button type="button" class="app-web-link" data-scroll-to="web-preview">Docs</button>
-              <button type="button" class="app-web-link" data-scroll-to="web-metrics">Customers</button>
             </nav>
 
             <div class="app-web-nav-actions">
@@ -724,6 +969,38 @@ export default {
           </div>
         </section>
 
+        <section id="web-testimonials" class="app-web-section app-web-testimonials-sec">
+          <div class="app-web-container">
+            <div class="app-web-section-head">
+              <span class="ds-badge ds-badge-accent" style="margin-bottom:10px;">Customer Stories</span>
+              <h2 class="ds-h2" style="margin:0 0 10px;">Trusted by teams shipping at global scale.</h2>
+              <p style="margin:0;color:var(--ds-text-secondary);">
+                From lean product studios to high-throughput commerce platforms, engineers rely on Acme Cloud when milliseconds matter.
+              </p>
+            </div>
+
+            <div class="ds-grid-3">
+              ${TESTIMONIALS.map(
+                (t) => `
+                <article class="ds-card app-web-quote-card">
+                  <div class="app-web-quote-top">
+                    <span class="app-web-stars" aria-label="${t.stars} out of 5 stars">${'★'.repeat(t.stars)}</span>
+                    <span class="ds-badge ds-badge-success">${esc(t.metric)}</span>
+                  </div>
+                  <p class="app-web-quote-text">“${esc(t.quote)}”</p>
+                  <div class="app-web-quote-author">
+                    <div class="ds-avatar" aria-hidden="true">${esc(t.initials)}</div>
+                    <div>
+                      <div style="font-size:13.5px;font-weight:600;color:var(--ds-text);">${esc(t.author)}</div>
+                      <div style="font-size:12px;color:var(--ds-text-muted);">${esc(t.role)}</div>
+                    </div>
+                  </div>
+                </article>`
+              ).join('')}
+            </div>
+          </div>
+        </section>
+
         <section id="web-pricing" class="app-web-section">
           <div class="app-web-container">
             <div class="app-web-section-head is-centered">
@@ -749,14 +1026,14 @@ export default {
               ${renderPricingCards()}
             </div>
 
-            <div data-pricing-feedback style="max-width:680px;margin:20px auto 0;" hidden></div>
+            <div data-pricing-feedback style="max-width:760px;margin:20px auto 0;" hidden></div>
           </div>
         </section>
 
         <section id="web-waitlist" class="app-web-section">
           <div class="app-web-container">
             <div class="ds-card app-web-waitlist-card">
-              <span class="ds-badge ds-badge-accent" style="margin-bottom:10px;">Early Access & Trial</span>
+              <span class="ds-badge ds-badge-accent" style="margin-bottom:10px;">Early Access &amp; Trial</span>
               <h2 class="ds-h2" style="margin:0 0 8px;">Provision your Acme Cloud workspace in 30 seconds.</h2>
               <p style="margin:0;color:var(--ds-text-secondary);">
                 Join 2.4M+ developers receiving release notes, architecture deep-dives, and instant sandbox access.
@@ -781,6 +1058,34 @@ export default {
                   </select>
                   <button type="submit" class="ds-btn ds-btn-primary">Request Access</button>
                 </div>
+
+                <div class="app-web-form-extras">
+                  <div class="app-web-radio-group" role="radiogroup" aria-label="Team size">
+                    <span class="app-web-radio-label">Team size:</span>
+                    <label class="app-web-choice">
+                      <input type="radio" class="ds-radio" name="teamSize" value="1–10" checked />
+                      <span>1–10</span>
+                    </label>
+                    <label class="app-web-choice">
+                      <input type="radio" class="ds-radio" name="teamSize" value="11–50" />
+                      <span>11–50</span>
+                    </label>
+                    <label class="app-web-choice">
+                      <input type="radio" class="ds-radio" name="teamSize" value="51–250" />
+                      <span>51–250</span>
+                    </label>
+                    <label class="app-web-choice">
+                      <input type="radio" class="ds-radio" name="teamSize" value="250+" />
+                      <span>250+</span>
+                    </label>
+                  </div>
+
+                  <label class="app-web-choice">
+                    <input type="checkbox" class="ds-checkbox" name="teardowns" checked />
+                    <span>Send me monthly design-system teardowns</span>
+                  </label>
+                </div>
+
                 <div data-form-feedback style="margin-top:14px;" hidden></div>
               </form>
             </div>
@@ -815,7 +1120,7 @@ export default {
                 <ul class="app-web-footer-list">
                   <li>Documentation</li>
                   <li>API Reference</li>
-                  <li>CLI & SDKs</li>
+                  <li>CLI &amp; SDKs</li>
                   <li>System Status</li>
                 </ul>
               </div>
@@ -833,9 +1138,21 @@ export default {
                 <ul class="app-web-footer-list">
                   <li>Privacy Policy</li>
                   <li>Terms of Service</li>
-                  <li>DPA & GDPR</li>
+                  <li>DPA &amp; GDPR</li>
                   <li>Cookie Settings</li>
                 </ul>
+              </div>
+            </div>
+
+            <div class="app-web-footer-apps">
+              <span style="font-size:12px;font-weight:600;color:var(--ds-text-muted);text-transform:var(--ds-label-transform);letter-spacing:var(--ds-label-tracking);">
+                Preview ${esc(theme.name)} in other apps:
+              </span>
+              <div class="app-web-footer-app-links">
+                ${QUICK_APPS.map(
+                  (app) => `
+                  <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-switch-app="${esc(app.id)}">${esc(app.label)}</button>`
+                ).join('')}
               </div>
             </div>
 
@@ -843,7 +1160,7 @@ export default {
               <span>© 2026 Acme Cloud, Inc. All rights reserved.</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-switch-app="blog">Read the Blog →</button>
-                <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm" data-switch-app="spec">Open Spec & CSS</button>
+                <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm" data-switch-app="spec">Open Spec &amp; CSS</button>
               </div>
             </div>
           </div>
@@ -864,12 +1181,36 @@ export default {
     };
 
     container.addEventListener(
-      'click',
+      'keydown',
       (e) => {
+        if (e.target && e.target.closest('input, textarea, select')) {
+          e.stopPropagation();
+        }
+      },
+      { signal }
+    );
+
+    container.addEventListener(
+      'click',
+      async (e) => {
         const scrollBtn = e.target.closest('[data-scroll-to]');
         if (scrollBtn) {
           e.preventDefault();
           scrollToId(scrollBtn.dataset.scrollTo);
+          return;
+        }
+
+        const copySnippetBtn = e.target.closest('[data-copy-snippet]');
+        if (copySnippetBtn) {
+          const env = ENVIRONMENTS[activeEnv] || ENVIRONMENTS.production;
+          await copyText(env.snippet);
+          const labelSpan = copySnippetBtn.querySelector('span');
+          if (labelSpan) {
+            labelSpan.textContent = 'Copied!';
+            setTimeout(() => {
+              if (labelSpan.isConnected) labelSpan.textContent = 'Copy';
+            }, 1400);
+          }
           return;
         }
 
@@ -889,25 +1230,35 @@ export default {
           });
           const grid = container.querySelector('[data-pricing-grid]');
           if (grid) grid.innerHTML = renderPricingCards();
+          renderPricingFeedback();
           return;
         }
 
         const planBtn = e.target.closest('[data-select-plan]');
         if (planBtn) {
           selectedPlan = planBtn.dataset.selectPlan;
-          const plan = PLANS.find((p) => p.id === selectedPlan);
+          checkoutInitiated = false;
           const grid = container.querySelector('[data-pricing-grid]');
           if (grid) grid.innerHTML = renderPricingCards();
-          const feedback = container.querySelector('[data-pricing-feedback]');
-          if (feedback && plan) {
-            const price = billing === 'annual' ? plan.annual : plan.monthly;
-            feedback.hidden = false;
-            feedback.innerHTML = `
-              <div class="ds-alert" role="status">
-                <strong>${esc(plan.name)} plan selected</strong> — $${price}/seat/mo (${esc(billing)} billing). Enter your email below to activate your workspace.
-              </div>
-            `;
-          }
+          renderPricingFeedback();
+          return;
+        }
+
+        if (e.target.closest('[data-plan-checkout]')) {
+          checkoutInitiated = true;
+          renderPricingFeedback();
+          scrollToId('web-waitlist');
+          const emailInput = container.querySelector('input[name="email"]');
+          if (emailInput) setTimeout(() => emailInput.focus({ preventScroll: true }), 260);
+          return;
+        }
+
+        if (e.target.closest('[data-plan-clear]')) {
+          selectedPlan = null;
+          checkoutInitiated = false;
+          const grid = container.querySelector('[data-pricing-grid]');
+          if (grid) grid.innerHTML = renderPricingCards();
+          renderPricingFeedback();
           return;
         }
 
@@ -949,8 +1300,13 @@ export default {
           const feedback = container.querySelector('[data-form-feedback]');
           const emailInput = form.querySelector('input[name="email"]');
           const roleSelect = form.querySelector('select[name="role"]');
+          const teamRadio = form.querySelector('input[name="teamSize"]:checked');
+          const teardownsBox = form.querySelector('input[name="teardowns"]');
+
           const email = (emailInput?.value || '').trim();
           const role = roleSelect?.value || 'Engineering Lead';
+          const teamSize = teamRadio?.value || '1–10';
+          const wantsTeardowns = Boolean(teardownsBox?.checked);
 
           if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             if (feedback) {
@@ -966,14 +1322,15 @@ export default {
           }
 
           const planNote = selectedPlan
-            ? ` with the ${PLANS.find((p) => p.id === selectedPlan)?.name || selectedPlan} (${billing}) tier`
+            ? ` on the ${PLANS.find((p) => p.id === selectedPlan)?.name || selectedPlan} (${billing}) plan`
             : '';
+          const teardownNote = wantsTeardowns ? ' Monthly design-system teardowns enabled.' : '';
 
           if (feedback) {
             feedback.hidden = false;
             feedback.innerHTML = `
               <div class="ds-alert" style="border-color:var(--ds-success);" role="status">
-                <strong>You're on the list!</strong> We sent a magic setup link to <code>${esc(email)}</code> (${esc(role)})${esc(planNote)}.
+                <strong>You're on the list!</strong> We sent a magic setup link to <code>${esc(email)}</code> (${esc(role)}, team of ${esc(teamSize)})${esc(planNote)}.${esc(teardownNote)}
               </div>
             `;
           }
