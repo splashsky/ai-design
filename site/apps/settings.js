@@ -844,9 +844,9 @@ export default {
             <div class="ms-row-text">
               <div class="ms-row-title">Audio Channel</div>
             </div>
-            <div class="ds-segmented" role="tablist">
-              <button type="button" class="${state.soundTab === 'output' ? 'is-active' : ''}" data-sound-tab="output">Output</button>
-              <button type="button" class="${state.soundTab === 'input' ? 'is-active' : ''}" data-sound-tab="input">Input</button>
+            <div class="ds-segmented app-set-segmented" role="tablist">
+              <button type="button" class="app-set-seg-btn ${state.soundTab === 'output' ? 'is-active' : ''}" data-sound-tab="output">Output</button>
+              <button type="button" class="app-set-seg-btn ${state.soundTab === 'input' ? 'is-active' : ''}" data-sound-tab="input">Input</button>
             </div>
           </div>
           <div class="ms-divider"></div>
@@ -1061,8 +1061,8 @@ export default {
           </div>
           ${state.updateStatus === 'downloading' ? `
             <div class="ms-progress-wrap">
-              <div class="ms-progress-track">
-                <div class="ms-progress-fill" style="width:${state.updateProgress}%;"></div>
+              <div class="ms-progress-track app-set-progress-track">
+                <div class="ms-progress-fill app-set-progress-fill" style="width:${state.updateProgress}%;"></div>
               </div>
             </div>
           ` : ''}
@@ -1153,7 +1153,7 @@ export default {
         { id: 'larger', label: 'Larger Text', res: '1168 × 755', size: '17px' },
         { id: 'default', label: 'Default', res: '1728 × 1117', size: '14px' },
         { id: 'more', label: 'More Space', res: '2056 × 1329', size: '12px' },
-        { id: 'max', label: 'Max Density', res: '2560 × 1654', size: '10px' },
+        { id: 'max', label: 'Max Density', res: '2560 × 1654', size: '10.5px' },
       ];
       const activeScale = scales.find((s) => s.id === state.displayScale) || scales[1];
       return `
@@ -1547,7 +1547,10 @@ export default {
       }
 
       const sideNav = container.querySelector('[data-sidebar-list]');
-      if (sideNav) sideNav.innerHTML = renderSidebarContent();
+      if (sideNav) {
+        sideNav.classList.toggle('is-searching', Boolean(searchQuery.trim()));
+        sideNav.innerHTML = renderSidebarContent();
+      }
 
       const clearBtn = container.querySelector('[data-search-clear]');
       if (clearBtn) clearBtn.hidden = !searchQuery;
@@ -1578,13 +1581,22 @@ export default {
     container.innerHTML = `
       <style>
         .ms-stage-pad {
-          padding: calc(18px * var(--ds-density, 1));
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          min-width: 0;
+          min-height: 100%;
+          padding: var(--ds-stage-pad-y) var(--ds-stage-pad-x);
         }
         .ms-window {
+          flex: 1;
+          width: 100%;
+          min-width: 0;
           display: grid;
-          grid-template-columns: 260px minmax(0, 1fr);
-          min-height: 620px;
-          max-height: 760px;
+          grid-template-columns: clamp(220px, 23cqi, 264px) minmax(0, 1fr);
+          min-height: 600px;
+          max-height: 780px;
           background: var(--ds-bg);
           color: var(--ds-text);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
@@ -1592,18 +1604,23 @@ export default {
           box-shadow: var(--ds-shadow-lg);
           overflow: hidden;
           font-family: var(--ds-font-sans);
-          font-size: 13.5px;
+          font-size: var(--ds-text-sm);
           line-height: 1.4;
-        }
-        @media (max-width: 780px) {
-          .ms-window {
-            grid-template-columns: 1fr;
-            max-height: none;
-          }
         }
         .ms-reduce-motion * {
           transition: none !important;
           animation: none !important;
+        }
+        .ms-window .ds-mono,
+        .ms-window .ds-badge,
+        .ms-window [data-readout],
+        .ms-kv-v,
+        .ms-count-badge,
+        .ms-tick-lbl,
+        .ms-storage-head .ms-row-sub,
+        .ms-monitor-win,
+        .ms-select-sm {
+          font-variant-numeric: tabular-nums;
         }
 
         /* Left Recessed Sidebar */
@@ -1612,28 +1629,24 @@ export default {
           border-right: var(--ds-border-width, 1px) solid var(--ds-border);
           display: flex;
           flex-direction: column;
+          min-width: 0;
           min-height: 0;
           padding: 0;
           gap: 0;
         }
-        @media (max-width: 780px) {
-          .ms-sidebar {
-            border-right: none;
-            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
-          }
-        }
         .ms-sidebar-top {
-          padding: 14px 12px 10px;
+          padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-2);
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-shrink: 0;
+          min-width: 0;
         }
         .ms-traffic {
           display: flex;
           align-items: center;
-          gap: 7px;
-          padding-left: 4px;
+          gap: calc(7px * var(--ds-density, 1));
+          padding-left: var(--ds-space-1);
         }
         .ms-traffic .app-set-dot {
           width: 12px;
@@ -1641,15 +1654,17 @@ export default {
           border-radius: 9999px;
           display: inline-block;
           border: 1px solid rgba(0, 0, 0, 0.12);
+          flex-shrink: 0;
         }
         .ms-search-wrap {
           position: relative;
           display: flex;
           align-items: center;
+          min-width: 0;
         }
         .ms-search-icon {
           position: absolute;
-          left: 9px;
+          left: var(--ds-space-2);
           width: 14px;
           height: 14px;
           color: var(--ds-text-muted);
@@ -1658,10 +1673,11 @@ export default {
         }
         .ms-search-input {
           width: 100%;
-          min-height: 30px;
-          height: 30px;
-          padding: 4px 26px 4px 29px;
-          font-size: 13px;
+          min-width: 0;
+          min-height: calc(30px * var(--ds-density, 1));
+          height: calc(30px * var(--ds-density, 1));
+          padding: var(--ds-space-1) calc(26px * var(--ds-density, 1)) var(--ds-space-1) calc(28px * var(--ds-density, 1));
+          font-size: var(--ds-text-xs);
           background: var(--ds-surface-inset);
           color: var(--ds-text);
           border: 1px solid var(--ds-border);
@@ -1676,14 +1692,14 @@ export default {
         }
         .ms-search-clear {
           position: absolute;
-          right: 6px;
+          right: var(--ds-space-1);
           width: 18px;
           height: 18px;
           border-radius: 9999px;
           border: none;
           background: var(--ds-border-strong);
           color: var(--ds-surface);
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           line-height: 1;
           cursor: pointer;
           display: inline-flex;
@@ -1697,10 +1713,11 @@ export default {
         .ms-profile-row {
           appearance: none;
           width: 100%;
+          min-width: 0;
           display: flex;
           align-items: center;
-          gap: 10px;
-          padding: 7px 8px;
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-2);
           border-radius: var(--ds-radius-md);
           border: 1px solid transparent;
           background: transparent;
@@ -1723,12 +1740,12 @@ export default {
           opacity: 0.85;
         }
         .ms-avatar-38 {
-          width: 38px;
-          height: 38px;
+          width: calc(36px * var(--ds-density, 1));
+          height: calc(36px * var(--ds-density, 1));
           border-radius: 9999px;
           background: var(--ds-accent-gradient, var(--ds-accent));
           color: var(--ds-text-on-accent);
-          font-size: 13px;
+          font-size: var(--ds-text-xs);
           font-weight: 700;
           display: inline-flex;
           align-items: center;
@@ -1736,12 +1753,12 @@ export default {
           flex-shrink: 0;
         }
         .ms-avatar-xl {
-          width: 72px;
-          height: 72px;
+          width: calc(68px * var(--ds-density, 1));
+          height: calc(68px * var(--ds-density, 1));
           border-radius: 9999px;
           background: var(--ds-accent-gradient, var(--ds-accent));
           color: var(--ds-text-on-accent);
-          font-size: 24px;
+          font-size: var(--ds-text-xl);
           font-weight: 700;
           display: inline-flex;
           align-items: center;
@@ -1751,16 +1768,18 @@ export default {
         .ms-profile-info {
           min-width: 0;
           flex: 1;
+          display: flex;
+          flex-direction: column;
         }
         .ms-profile-name {
           font-weight: 600;
-          font-size: 13.5px;
+          font-size: var(--ds-text-sm);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
         }
         .ms-profile-sub {
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
           white-space: nowrap;
           overflow: hidden;
@@ -1770,36 +1789,46 @@ export default {
         /* Sidebar Navigation List */
         .ms-side-scroll {
           flex: 1;
+          min-width: 0;
+          min-height: 0;
           overflow-y: auto;
-          padding: 4px 10px 14px;
+          padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-3);
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: var(--ds-space-3);
         }
         .ms-side-group {
           display: flex;
           flex-direction: column;
           gap: 2px;
+          min-width: 0;
         }
         .ms-side-group-lbl {
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.04em;
           color: var(--ds-text-muted);
-          padding: 4px 8px 2px;
+          padding: var(--ds-space-1) var(--ds-space-2) 2px;
         }
         .ms-side-item {
-          padding: 6px 8px;
+          padding: calc(6px * var(--ds-density, 1)) var(--ds-space-2);
           border-radius: var(--ds-radius-sm);
-          gap: 9px;
-          font-size: 13px;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-xs);
           font-weight: 500;
           color: var(--ds-text);
           align-items: center;
+          min-width: 0;
         }
-        .ms-window[data-icon-size="small"] .ms-side-item { padding: 4px 8px; font-size: 12.5px; }
-        .ms-window[data-icon-size="large"] .ms-side-item { padding: 8px 9px; font-size: 14px; }
+        .ms-window[data-icon-size="small"] .ms-side-item {
+          padding: var(--ds-space-1) var(--ds-space-2);
+          font-size: var(--ds-text-xs);
+        }
+        .ms-window[data-icon-size="large"] .ms-side-item {
+          padding: var(--ds-space-2) var(--ds-space-2);
+          font-size: var(--ds-text-sm);
+        }
         .ms-side-item.is-active {
           background: var(--ds-accent);
           color: var(--ds-text-on-accent);
@@ -1822,11 +1851,11 @@ export default {
           line-height: 1.25;
         }
         .ms-side-sub {
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
           display: inline-flex;
           align-items: center;
-          gap: 4px;
+          gap: var(--ds-space-1);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1845,13 +1874,20 @@ export default {
           flex-direction: column;
           align-items: flex-start;
           gap: 1px;
-          padding: 6px 9px;
+          padding: calc(6px * var(--ds-density, 1)) var(--ds-space-2);
         }
-        .ms-hit-title { font-size: 12.5px; font-weight: 600; }
-        .ms-hit-pane { font-size: 11px; color: var(--ds-text-muted); }
+        .ms-hit-title {
+          font-size: var(--ds-text-xs);
+          font-weight: 600;
+          max-width: 100%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .ms-hit-pane { font-size: var(--ds-text-2xs); color: var(--ds-text-muted); }
         .ms-search-empty {
-          padding: 16px 10px;
-          font-size: 12.5px;
+          padding: var(--ds-space-4) var(--ds-space-2);
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
           text-align: center;
         }
@@ -1890,7 +1926,7 @@ export default {
           align-items: center;
           justify-content: center;
           font-weight: 700;
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           flex-shrink: 0;
         }
 
@@ -1903,13 +1939,13 @@ export default {
           background: var(--ds-bg);
         }
         .ms-pane-header {
-          height: 52px;
+          min-height: calc(50px * var(--ds-density, 1));
           flex-shrink: 0;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
-          padding: 0 20px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-space-2) var(--ds-card-pad);
           background: color-mix(in srgb, var(--ds-bg) 88%, var(--ds-surface));
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
           backdrop-filter: blur(12px);
@@ -1924,18 +1960,20 @@ export default {
         .ms-header-left {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
           min-width: 0;
+          flex: 1;
         }
         .ms-nav-pair {
           display: inline-flex;
           align-items: center;
           gap: 2px;
+          flex-shrink: 0;
         }
         .ms-nav-btn {
           appearance: none;
-          width: 26px;
-          height: 26px;
+          width: calc(28px * var(--ds-density, 1));
+          height: calc(28px * var(--ds-density, 1));
           border-radius: var(--ds-radius-sm);
           border: 1px solid transparent;
           background: transparent;
@@ -1958,13 +1996,14 @@ export default {
         .ms-pane-title {
           margin: 0;
           font-family: var(--ds-font-display);
-          font-size: 16px;
+          font-size: var(--ds-text-md);
           font-weight: var(--ds-heading-weight, 700);
           letter-spacing: var(--ds-heading-tracking, -0.015em);
           color: var(--ds-text);
           display: inline-flex;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-1);
+          min-width: 0;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1978,9 +2017,9 @@ export default {
         .ms-crumb-sep { color: var(--ds-text-muted); font-weight: 400; }
 
         .ms-saved-pill {
-          font-size: 11.5px;
+          font-size: var(--ds-text-2xs);
           font-weight: 600;
-          padding: 3px 10px;
+          padding: 3px var(--ds-space-2);
           border-radius: var(--ds-radius-pill);
           background: color-mix(in srgb, var(--ds-success) 14%, var(--ds-surface));
           color: var(--ds-success);
@@ -1990,6 +2029,7 @@ export default {
           transition: opacity 160ms ease, transform 160ms ease;
           pointer-events: none;
           white-space: nowrap;
+          flex-shrink: 0;
         }
         .ms-saved-pill.is-visible {
           opacity: 1;
@@ -1998,34 +2038,41 @@ export default {
 
         .ms-pane-scroll {
           flex: 1;
+          min-width: 0;
+          min-height: 0;
           overflow-y: auto;
-          padding: 18px 22px 28px;
+          padding: var(--ds-panel-pad) var(--ds-card-pad) var(--ds-space-6);
+        }
+        .ms-pane-content {
           display: flex;
           flex-direction: column;
-          gap: 14px;
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
         .ms-search-banner {
-          font-size: 12px;
-          padding: 7px 12px;
+          font-size: var(--ds-text-xs);
+          padding: var(--ds-space-2) var(--ds-space-3);
           border-radius: var(--ds-radius-sm);
           background: var(--ds-accent-soft);
           color: var(--ds-text);
           border: 1px solid color-mix(in srgb, var(--ds-accent) 26%, transparent);
+          overflow-wrap: break-word;
         }
 
         /* Grouped Inset Preference Cards */
         .ms-section-label {
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           font-weight: 700;
           color: var(--ds-text-secondary);
-          padding: 4px 4px 0;
-          margin-bottom: -6px;
+          padding: var(--ds-space-1) var(--ds-space-1) 0;
+          margin-bottom: calc(var(--ds-space-1) * -1.25);
         }
         .ms-group {
           background: var(--ds-surface);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           border-radius: var(--ds-radius-md);
           overflow: hidden;
+          min-width: 0;
         }
         .ms-danger-group {
           border-color: color-mix(in srgb, var(--ds-danger) 35%, var(--ds-border));
@@ -2033,22 +2080,26 @@ export default {
         .ms-divider {
           height: var(--ds-border-width, 1px);
           background: var(--ds-border);
-          margin-left: 14px;
+          margin-left: var(--ds-panel-pad);
         }
         .ms-row {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 14px;
-          padding: 11px 14px;
-          min-height: 44px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-space-3) var(--ds-panel-pad);
+          min-height: calc(44px * var(--ds-density, 1));
           flex-wrap: wrap;
+          min-width: 0;
         }
         .ms-row-top { align-items: flex-start; }
         .ms-row-stack {
           flex-direction: column;
           align-items: stretch;
-          gap: 12px;
+          gap: var(--ds-space-3);
+        }
+        .ms-row-head {
+          min-width: 0;
         }
         .ms-row-clickable {
           cursor: pointer;
@@ -2060,32 +2111,44 @@ export default {
         .ms-row-lead {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
           min-width: 0;
+          flex: 1 1 180px;
         }
         .ms-row-text {
           min-width: 0;
-          flex: 1;
+          flex: 1 1 180px;
         }
         .ms-row-title {
-          font-size: 13.5px;
+          font-size: var(--ds-text-sm);
           font-weight: 500;
           color: var(--ds-text);
           display: flex;
           align-items: center;
-          gap: 7px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
+          min-width: 0;
+          overflow-wrap: break-word;
         }
         .ms-row-sub {
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
-          margin-top: 1px;
+          margin-top: 2px;
+          min-width: 0;
+          overflow-wrap: break-word;
+        }
+        .ms-row-sub code {
+          font-family: var(--ds-font-mono);
+          font-size: 0.94em;
+          overflow-wrap: anywhere;
         }
         .ms-inline-actions {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
+          max-width: 100%;
+          min-width: 0;
         }
         .ms-dimmed { opacity: 0.55; }
 
@@ -2093,6 +2156,7 @@ export default {
         .ms-toggle {
           width: 38px;
           height: 22px;
+          flex-shrink: 0;
         }
         .ms-toggle::after {
           width: 16px;
@@ -2105,30 +2169,33 @@ export default {
         .ms-select {
           width: auto;
           min-width: 130px;
-          max-width: 220px;
-          min-height: 28px;
-          height: 28px;
-          padding: 2px 10px;
-          font-size: 12.5px;
+          max-width: 230px;
+          min-height: calc(30px * var(--ds-density, 1));
+          height: calc(30px * var(--ds-density, 1));
+          padding: 2px var(--ds-space-2);
+          font-size: var(--ds-text-xs);
         }
         .ms-select-sm {
           width: auto;
           min-width: 82px;
-          min-height: 28px;
-          height: 28px;
-          padding: 2px 8px;
-          font-size: 12.5px;
+          min-height: calc(30px * var(--ds-density, 1));
+          height: calc(30px * var(--ds-density, 1));
+          padding: 2px var(--ds-space-2);
+          font-size: var(--ds-text-xs);
         }
         .ms-slider-box {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          max-width: 100%;
+          min-width: 0;
         }
         .ms-slider {
           width: 140px;
+          max-width: 100%;
         }
         .ms-tick-lbl {
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
           white-space: nowrap;
         }
@@ -2144,6 +2211,7 @@ export default {
           height: 14px;
           color: var(--ds-text-muted);
           display: inline-flex;
+          flex-shrink: 0;
         }
         .ms-check-slot {
           width: 14px;
@@ -2168,7 +2236,7 @@ export default {
           border-radius: 9999px;
           background: var(--ds-danger);
           color: #FFFFFF;
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           display: inline-flex;
           align-items: center;
@@ -2179,10 +2247,7 @@ export default {
         .ms-mode-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 10px;
-        }
-        @media (max-width: 520px) {
-          .ms-mode-grid { grid-template-columns: 1fr; }
+          gap: var(--ds-space-2);
         }
         .ms-mode-tile {
           appearance: none;
@@ -2190,13 +2255,14 @@ export default {
           border-radius: var(--ds-radius-md);
           background: var(--ds-bg-subtle);
           color: var(--ds-text);
-          padding: 8px;
+          padding: var(--ds-space-2);
           cursor: pointer;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 6px;
+          gap: calc(6px * var(--ds-density, 1));
           font-family: var(--ds-font-sans);
+          min-width: 0;
           transition: border-color 130ms ease, background 130ms ease;
         }
         .ms-mode-tile:hover { background: var(--ds-surface-hover); }
@@ -2204,8 +2270,8 @@ export default {
           border-color: var(--ds-accent);
           background: color-mix(in srgb, var(--ds-accent) 7%, var(--ds-surface));
         }
-        .ms-mode-label { font-size: 12.5px; font-weight: 600; }
-        .ms-mode-sub { font-size: 11px; color: var(--ds-text-muted); margin-top: -3px; }
+        .ms-mode-label { font-size: var(--ds-text-xs); font-weight: 600; }
+        .ms-mode-sub { font-size: var(--ds-text-2xs); color: var(--ds-text-muted); margin-top: -2px; text-align: center; }
 
         .ms-mini-desk {
           width: 100%;
@@ -2285,7 +2351,7 @@ export default {
         .ms-accent-dots {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
         }
         .ms-accent-dot {
@@ -2306,29 +2372,32 @@ export default {
         .ms-theme-meta {
           display: flex;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
         }
         .ms-radio-col {
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
         .ms-radio-opt {
           display: inline-flex;
           align-items: center;
-          gap: 7px;
-          font-size: 12.5px;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-secondary);
           cursor: pointer;
+          min-width: 0;
         }
         .ms-preview-well {
-          margin: 0 14px 12px;
-          padding: 10px 12px;
+          margin: 0 var(--ds-panel-pad) var(--ds-space-3);
+          padding: var(--ds-space-2) var(--ds-space-3);
           border-radius: var(--ds-radius-sm);
           background: var(--ds-bg-subtle);
           color: var(--ds-text-secondary);
           line-height: 1.45;
+          overflow-wrap: break-word;
         }
 
         /* Wi-Fi Signal & Details Drawer */
@@ -2337,6 +2406,7 @@ export default {
           align-items: flex-end;
           gap: 2px;
           height: 14px;
+          flex-shrink: 0;
         }
         .ms-sig-b {
           width: 3px;
@@ -2349,22 +2419,27 @@ export default {
         .ms-sig-b3 { height: 10px; }
         .ms-sig-b4 { height: 14px; }
         .ms-drawer {
-          padding: 10px 14px 14px;
+          padding: var(--ds-space-3) var(--ds-panel-pad);
           background: var(--ds-bg-subtle);
           border-top: var(--ds-border-width, 1px) solid var(--ds-border);
         }
         .ms-kv-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 8px 16px;
+          gap: var(--ds-space-2) var(--ds-space-4);
         }
         .ms-kv-grid > div {
           display: flex;
           flex-direction: column;
-          gap: 1px;
+          gap: 2px;
+          min-width: 0;
         }
-        .ms-kv-k { font-size: 11px; color: var(--ds-text-muted); }
-        .ms-kv-v { font-size: 12.5px; color: var(--ds-text); }
+        .ms-kv-k { font-size: var(--ds-text-2xs); color: var(--ds-text-muted); }
+        .ms-kv-v {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text);
+          overflow-wrap: anywhere;
+        }
 
         /* Notifications Mini Illustrations */
         .ms-notif-illus {
@@ -2430,7 +2505,7 @@ export default {
           border: 1px solid var(--ds-accent);
         }
         .ms-notif-empty {
-          font-size: 13px;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
           margin-top: 6px;
         }
@@ -2441,37 +2516,39 @@ export default {
           flex-direction: column;
           align-items: center;
           text-align: center;
-          padding: 12px 0 4px;
-          gap: 6px;
+          padding: var(--ds-space-3) 0 var(--ds-space-1);
+          gap: var(--ds-space-2);
         }
         .ms-os-emblem {
-          width: 64px;
-          height: 64px;
+          width: calc(62px * var(--ds-density, 1));
+          height: calc(62px * var(--ds-density, 1));
           border-radius: 16px;
           background: var(--ds-accent-gradient, var(--ds-accent));
           color: var(--ds-text-on-accent);
           font-family: var(--ds-font-display);
-          font-size: 24px;
+          font-size: var(--ds-text-xl);
           font-weight: 800;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           box-shadow: var(--ds-shadow-md);
+          flex-shrink: 0;
         }
         .ms-os-emblem.ms-emblem-sm {
-          width: 42px;
-          height: 42px;
+          width: calc(40px * var(--ds-density, 1));
+          height: calc(40px * var(--ds-density, 1));
           border-radius: 10px;
-          font-size: 16px;
+          font-size: var(--ds-text-md);
           box-shadow: var(--ds-shadow-sm);
         }
         .ms-about-title {
-          margin: 4px 0 0;
+          margin: var(--ds-space-1) 0 0;
           font-family: var(--ds-font-display);
-          font-size: 18px;
+          font-size: var(--ds-text-lg);
           font-weight: var(--ds-heading-weight, 700);
+          overflow-wrap: break-word;
         }
-        .ms-progress-wrap { padding: 0 14px 14px; }
+        .ms-progress-wrap { padding: 0 var(--ds-panel-pad) var(--ds-space-3); }
         .ms-progress-track {
           height: 6px;
           border-radius: 9999px;
@@ -2488,7 +2565,7 @@ export default {
           display: flex;
           justify-content: space-between;
           align-items: baseline;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
         }
         .ms-storage-bar {
@@ -2504,8 +2581,8 @@ export default {
         .ms-storage-legend {
           display: flex;
           flex-wrap: wrap;
-          gap: 12px;
-          font-size: 11.5px;
+          gap: var(--ds-space-2) var(--ds-space-3);
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
         }
         .ms-legend-item {
@@ -2519,11 +2596,12 @@ export default {
           height: 9px;
           border-radius: 3px;
           display: inline-block;
+          flex-shrink: 0;
         }
 
         /* Displays Monitor & Resolution Tiles */
         .ms-display-stage {
-          padding: 16px 14px 12px;
+          padding: var(--ds-space-4) var(--ds-panel-pad) var(--ds-space-3);
           display: flex;
           justify-content: center;
           background: var(--ds-bg-subtle);
@@ -2532,9 +2610,10 @@ export default {
           display: flex;
           flex-direction: column;
           align-items: center;
+          max-width: 100%;
         }
         .ms-monitor-screen {
-          width: 210px;
+          width: min(210px, 100%);
           height: 122px;
           border-radius: 8px;
           border: 4px solid var(--ds-text);
@@ -2563,7 +2642,7 @@ export default {
           display: flex;
           flex-direction: column;
           gap: 2px;
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 600;
           box-shadow: var(--ds-shadow-sm);
         }
@@ -2576,10 +2655,7 @@ export default {
         .ms-scale-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 8px;
-        }
-        @media (max-width: 540px) {
-          .ms-scale-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          gap: var(--ds-space-2);
         }
         .ms-scale-tile {
           appearance: none;
@@ -2587,13 +2663,14 @@ export default {
           border-radius: var(--ds-radius-md);
           background: var(--ds-bg-subtle);
           color: var(--ds-text);
-          padding: 10px 6px;
+          padding: var(--ds-space-2) var(--ds-space-1);
           cursor: pointer;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 4px;
+          gap: var(--ds-space-1);
           font-family: var(--ds-font-sans);
+          min-width: 0;
         }
         .ms-scale-tile.is-selected {
           border-color: var(--ds-accent);
@@ -2605,8 +2682,9 @@ export default {
           height: 24px;
         }
         .ms-scale-lbl {
-          font-size: 11.5px;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-secondary);
+          text-align: center;
         }
 
         /* Privacy Checkboxes & Keyboard Keycaps */
@@ -2614,18 +2692,180 @@ export default {
         .ms-kbd-group {
           display: inline-flex;
           align-items: center;
-          gap: 4px;
+          gap: var(--ds-space-1);
+          flex-wrap: wrap;
         }
         .ms-kbd {
           min-width: 22px;
           padding: 2px 6px;
-          font-size: 11.5px;
+          font-size: var(--ds-text-2xs);
           font-family: var(--ds-font-mono);
           border-radius: 5px;
           background: var(--ds-surface-inset);
           border: 1px solid var(--ds-border-strong);
           color: var(--ds-text);
           box-shadow: 0 1px 0 var(--ds-border-strong);
+        }
+
+        /* Container-Responsive Tiers (Desktop / Narrow Desktop / Tablet / Mobile) */
+        @container ds-stage (max-width: 1020px) {
+          .ms-window {
+            grid-template-columns: 224px minmax(0, 1fr);
+          }
+          .ms-pane-header {
+            padding: var(--ds-space-2) var(--ds-panel-pad);
+          }
+          .ms-pane-scroll {
+            padding: var(--ds-panel-pad) var(--ds-panel-pad) var(--ds-space-5);
+          }
+        }
+
+        @container ds-stage (max-width: 840px) {
+          .ms-window {
+            grid-template-columns: 196px minmax(0, 1fr);
+            min-height: 540px;
+          }
+          .ms-sidebar-top {
+            padding: var(--ds-space-2);
+            gap: var(--ds-space-2);
+          }
+          .ms-side-scroll {
+            padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-3);
+            gap: var(--ds-space-2);
+          }
+          .ms-profile-row {
+            padding: var(--ds-space-1);
+            gap: var(--ds-space-2);
+          }
+          .ms-avatar-38 {
+            width: 32px;
+            height: 32px;
+          }
+          .ms-pane-scroll {
+            padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-5);
+          }
+          .ms-row {
+            padding: var(--ds-space-2) var(--ds-space-3);
+            gap: var(--ds-space-2);
+          }
+          .ms-divider {
+            margin-left: var(--ds-space-3);
+          }
+          .ms-scale-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @container ds-stage (max-width: 560px) {
+          .ms-stage-pad {
+            padding: var(--ds-space-2);
+          }
+          .ms-window {
+            grid-template-columns: minmax(0, 1fr);
+            min-height: 0;
+            max-height: none;
+            border-radius: var(--ds-radius-md);
+          }
+          .ms-sidebar {
+            border-right: none;
+            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          }
+          .ms-sidebar-top {
+            padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-1);
+            gap: var(--ds-space-2);
+          }
+          .ms-traffic {
+            display: none;
+          }
+          .ms-profile-row {
+            padding: var(--ds-space-1) var(--ds-space-2);
+          }
+          .ms-side-scroll {
+            flex-direction: row;
+            align-items: center;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            gap: var(--ds-space-1);
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .ms-side-scroll::-webkit-scrollbar {
+            display: none;
+          }
+          .ms-side-scroll.is-searching {
+            flex-direction: column;
+            align-items: stretch;
+            overflow-x: hidden;
+            overflow-y: auto;
+            max-height: 220px;
+          }
+          .ms-side-scroll:not(.is-searching) .ms-side-group {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--ds-space-1);
+            flex-shrink: 0;
+          }
+          .ms-side-scroll:not(.is-searching) .ms-side-group + .ms-side-group {
+            padding-left: var(--ds-space-2);
+            border-left: 1px solid var(--ds-border);
+          }
+          .ms-side-scroll:not(.is-searching) .ms-side-item {
+            flex-shrink: 0;
+            width: auto;
+            padding: var(--ds-space-1) var(--ds-space-2);
+            border-radius: var(--ds-radius-pill);
+            background: var(--ds-surface);
+            border: 1px solid var(--ds-border);
+          }
+          .ms-side-scroll:not(.is-searching) .ms-side-item.is-active {
+            background: var(--ds-accent);
+            border-color: var(--ds-accent);
+          }
+          .ms-side-scroll:not(.is-searching) .ms-side-sub {
+            display: none;
+          }
+          .ms-pane-header {
+            min-height: calc(44px * var(--ds-density, 1));
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .ms-pane-scroll {
+            overflow-y: visible;
+            padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-4);
+          }
+          .ms-row {
+            padding: var(--ds-space-3);
+            gap: var(--ds-space-2);
+          }
+          .ms-row > .ms-row-text,
+          .ms-row > .ms-row-lead {
+            flex: 1 1 160px;
+          }
+          .ms-select {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+          }
+          .ms-slider-box {
+            width: 100%;
+          }
+          .ms-slider {
+            flex: 1;
+            width: auto;
+            min-width: 0;
+          }
+          .ms-inline-actions {
+            justify-content: flex-start;
+          }
+          .ms-mode-grid {
+            grid-template-columns: 1fr;
+          }
+          .ms-kv-grid {
+            grid-template-columns: 1fr;
+          }
+          .ms-preview-well {
+            margin: 0 var(--ds-space-3) var(--ds-space-3);
+          }
         }
       </style>
 
@@ -2677,7 +2917,7 @@ export default {
             </header>
 
             <div class="ms-pane-scroll" data-pane-scroll>
-              <div data-pane-content></div>
+              <div class="ms-pane-content" data-pane-content></div>
             </div>
           </section>
         </div>
