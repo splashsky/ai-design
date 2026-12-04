@@ -110,7 +110,7 @@ const ARTICLES = [
         When auditing an existing codebase, map each style property to its proper abstraction tier before writing overrides:
       </p>
 
-      <div style="overflow-x:auto;">
+      <div class="ds-table-wrap app-blog-table-wrap">
         <table class="ds-table">
           <thead>
             <tr>
@@ -220,7 +220,7 @@ const ARTICLES = [
       </div>
 
       <h2 id="sec-budget" class="ds-h2">Frame Budget Breakdown</h2>
-      <div style="overflow-x:auto;">
+      <div class="ds-table-wrap app-blog-table-wrap">
         <table class="ds-table">
           <thead>
             <tr>
@@ -316,7 +316,7 @@ const ARTICLES = [
       </div>
 
       <h2 id="sec-rituals" class="ds-h2">Review Rituals That Scale</h2>
-      <div style="overflow-x:auto;">
+      <div class="ds-table-wrap app-blog-table-wrap">
         <table class="ds-table">
           <thead>
             <tr>
@@ -393,17 +393,27 @@ export default {
           background: var(--ds-bg);
           color: var(--ds-text);
           font-family: var(--ds-font-sans);
-          font-size: var(--ds-body-size);
+          font-size: var(--ds-text-base);
           line-height: var(--ds-body-line-height);
           min-height: 100%;
+          overflow-x: clip;
         }
-        .app-blog * { box-sizing: border-box; }
+        .app-blog *,
+        .app-blog *::before,
+        .app-blog *::after {
+          box-sizing: border-box;
+        }
         .app-blog-wrap {
+          width: 100%;
           max-width: 1120px;
           margin: 0 auto;
-          padding: 0 24px;
+          padding-inline: var(--ds-stage-pad-x);
+          min-width: 0;
         }
-        .app-blog-nav {
+        .app-blog-num {
+          font-variant-numeric: tabular-nums;
+        }
+        .app-blog .app-blog-nav {
           position: sticky;
           top: 0;
           z-index: 20;
@@ -427,21 +437,25 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: calc(16px * var(--ds-density, 1));
-          padding: calc(14px * var(--ds-density, 1)) 24px calc(10px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          padding: var(--ds-space-3) var(--ds-stage-pad-x) var(--ds-space-2);
           max-width: 1120px;
           margin: 0 auto;
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-blog-masthead {
           display: flex;
           align-items: baseline;
-          gap: 10px;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+          min-width: 0;
         }
         .app-blog-title {
           font-family: var(--ds-font-display);
-          font-size: 22px;
+          font-size: var(--ds-text-xl);
           font-weight: var(--ds-heading-weight);
+          line-height: 1.18;
           letter-spacing: var(--ds-heading-tracking);
           color: var(--ds-text);
           margin: 0;
@@ -449,33 +463,39 @@ export default {
         .app-blog-nav-controls {
           display: flex;
           align-items: center;
-          gap: calc(10px * var(--ds-density, 1));
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-blog-search {
-          width: 210px;
+          width: clamp(160px, 22cqi, 220px);
+          min-width: 0;
         }
         .app-blog-catbar {
           max-width: 1120px;
           margin: 0 auto;
-          padding: 0 24px calc(12px * var(--ds-density, 1));
+          padding: 0 var(--ds-stage-pad-x) var(--ds-space-3);
           display: flex;
           align-items: center;
-          gap: calc(8px * var(--ds-density, 1));
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-blog-pill {
           border: var(--ds-border-width) solid var(--ds-border);
           background: var(--ds-surface);
           color: var(--ds-text-secondary);
           font: inherit;
-          font-size: 13px;
+          font-size: var(--ds-text-xs);
           font-weight: 500;
+          line-height: 1.3;
           text-transform: var(--ds-label-transform);
           letter-spacing: var(--ds-label-tracking);
-          padding: calc(5px * var(--ds-density, 1)) calc(12px * var(--ds-density, 1));
+          padding: var(--ds-space-1) var(--ds-space-3);
           border-radius: var(--ds-badge-radius, var(--ds-radius-pill));
           cursor: pointer;
+          white-space: nowrap;
+          transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
         }
         .app-blog-pill:hover {
           background: var(--ds-surface-hover);
@@ -487,29 +507,30 @@ export default {
           color: var(--ds-text-on-accent);
         }
         .app-blog-switcher {
-          padding: calc(18px * var(--ds-density, 1)) 0;
+          padding: var(--ds-space-4) 0;
           border-bottom: var(--ds-border-width) solid var(--ds-border);
           background: var(--ds-bg-subtle);
         }
         .app-blog-switcher-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: calc(12px * var(--ds-density, 1));
+          gap: var(--ds-grid-gap);
         }
         .app-blog-mini-card {
-          padding: 14px 16px;
+          padding: var(--ds-panel-pad);
           text-align: left;
           cursor: pointer;
           width: 100%;
+          min-width: 0;
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: var(--ds-space-2);
           border: var(--ds-border-width) solid var(--ds-border);
           background: var(--ds-surface);
           color: var(--ds-text);
           font: inherit;
           border-radius: var(--ds-radius-md);
-          transition: border-color 140ms ease, background 140ms ease;
+          transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
         }
         .app-blog-mini-card:hover {
           background: var(--ds-surface-hover);
@@ -518,22 +539,47 @@ export default {
           border-color: var(--ds-accent);
           box-shadow: var(--ds-shadow-sm);
         }
+        .app-blog-mini-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+          min-width: 0;
+        }
+        .app-blog-mini-title {
+          font-size: var(--ds-text-sm);
+          font-weight: 600;
+          line-height: 1.35;
+          color: var(--ds-text);
+          overflow-wrap: break-word;
+        }
+        .app-blog-mini-meta {
+          font-size: var(--ds-text-xs);
+          line-height: 1.4;
+          color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
+        }
         .app-blog-layout {
           display: grid;
-          grid-template-columns: 230px minmax(0, 1fr);
-          gap: calc(44px * var(--ds-density, 1));
-          padding: calc(36px * var(--ds-density, 1)) 0 calc(56px * var(--ds-density, 1));
+          grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
+          gap: clamp(24px, 3.6cqi, var(--ds-space-12));
+          padding: var(--ds-space-8) 0 var(--ds-space-12);
           align-items: start;
+        }
+        .app-blog-layout > * {
+          min-width: 0;
         }
         .app-blog-toc {
           position: sticky;
           top: 128px;
           display: flex;
           flex-direction: column;
-          gap: 14px;
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
         .app-blog-toc-label {
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.08em;
@@ -546,7 +592,7 @@ export default {
           margin: 0;
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: var(--ds-space-1);
           border-left: var(--ds-border-width) solid var(--ds-border);
         }
         .app-blog-toc-btn {
@@ -554,116 +600,218 @@ export default {
           border: none;
           border-left: 2px solid transparent;
           margin-left: -1px;
-          padding: 6px 12px;
+          padding: var(--ds-space-2) var(--ds-space-3);
           text-align: left;
           font: inherit;
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
+          line-height: 1.38;
           color: var(--ds-text-muted);
           cursor: pointer;
           width: 100%;
+          transition: color 140ms ease, border-color 140ms ease;
         }
         .app-blog-toc-btn:hover,
         .app-blog-toc-btn.is-active {
           color: var(--ds-accent);
           border-left-color: var(--ds-accent);
         }
+        .app-blog-toc-card {
+          padding: var(--ds-panel-pad);
+          margin-top: var(--ds-space-2);
+          display: flex;
+          flex-direction: column;
+          gap: var(--ds-space-2);
+        }
+        .app-blog-toc-card-kicker {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          line-height: 1.35;
+        }
+        .app-blog-toc-card-name {
+          font-size: var(--ds-text-sm);
+          font-weight: 600;
+          color: var(--ds-text);
+          line-height: 1.35;
+        }
         .app-blog-article {
-          max-width: 720px;
+          max-width: 68ch;
+          width: 100%;
           min-width: 0;
         }
         .app-blog-reader-bar {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
-          padding: 10px 14px;
-          margin-bottom: 22px;
+          padding: var(--ds-space-2) var(--ds-space-4);
+          margin-bottom: var(--ds-space-5);
           border-radius: var(--ds-radius-md);
           border: var(--ds-border-width) solid var(--ds-border);
           background: var(--ds-bg-subtle);
+          min-width: 0;
         }
         .app-blog-reader-group {
           display: inline-flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-blog-reader-label {
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           text-transform: var(--ds-label-transform);
           letter-spacing: var(--ds-label-tracking);
           color: var(--ds-text-muted);
+          white-space: nowrap;
+        }
+        .app-blog-progress-badge {
+          font-family: var(--ds-font-mono);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
         }
         .app-blog-meta {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
-          font-size: 13px;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
-          margin-bottom: 14px;
+          margin-bottom: var(--ds-space-3);
+          font-variant-numeric: tabular-nums;
+        }
+        .app-blog-article-title {
+          margin: 0 0 var(--ds-space-3);
+          font-size: var(--ds-text-2xl);
+          line-height: 1.15;
+          letter-spacing: var(--ds-heading-tracking);
+          text-wrap: balance;
+        }
+        .app-blog-deck {
+          margin: 0;
+          font-size: var(--ds-text-md);
+          line-height: 1.58;
+          color: var(--ds-text-secondary);
         }
         .app-blog-author-bar {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 16px;
+          gap: var(--ds-space-4);
           flex-wrap: wrap;
-          padding: 16px 0;
-          margin: 22px 0 28px;
+          padding: var(--ds-space-4) 0;
+          margin: var(--ds-space-5) 0 var(--ds-space-6);
           border-top: var(--ds-border-width) solid var(--ds-border);
           border-bottom: var(--ds-border-width) solid var(--ds-border);
+          min-width: 0;
         }
         .app-blog-author-info {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: var(--ds-space-3);
+          min-width: 0;
+        }
+        .app-blog-author-name {
+          font-weight: 600;
+          font-size: var(--ds-text-sm);
+          line-height: 1.35;
+          color: var(--ds-text);
+        }
+        .app-blog-author-role {
+          font-size: var(--ds-text-xs);
+          line-height: 1.35;
+          color: var(--ds-text-muted);
         }
         .app-blog-reactions {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+          font-variant-numeric: tabular-nums;
         }
         .app-blog-prose {
           font-family: var(--ds-font-serif);
-          font-size: 17px;
-          line-height: 1.78;
+          font-size: var(--ds-text-md);
+          line-height: 1.72;
           color: var(--ds-text-secondary);
+          max-width: 68ch;
+          overflow-wrap: break-word;
+          min-width: 0;
           transition: font-size 160ms ease;
         }
         .app-blog-prose.is-sans {
           font-family: var(--ds-font-sans);
+          line-height: 1.68;
         }
         .app-blog-prose p {
-          margin: 0 0 20px;
+          margin: 0 0 var(--ds-space-5);
+          text-wrap: pretty;
+        }
+        .app-blog-prose > p:first-of-type::first-letter {
+          float: left;
+          font-family: var(--ds-font-display);
+          font-size: 3.1em;
+          line-height: 0.86;
+          font-weight: var(--ds-heading-weight);
+          color: var(--ds-text);
+          padding-right: 0.14em;
+          padding-top: 0.06em;
         }
         .app-blog-prose h2 {
-          margin: 34px 0 12px;
+          margin: var(--ds-space-8) 0 var(--ds-space-3);
           font-family: var(--ds-font-display);
+          font-size: var(--ds-text-xl);
+          line-height: 1.22;
+          letter-spacing: var(--ds-heading-tracking);
           color: var(--ds-text);
-          scroll-margin-top: 130px;
+          scroll-margin-top: 132px;
         }
         .app-blog-prose h3 {
-          margin: 24px 0 10px;
+          margin: var(--ds-space-6) 0 var(--ds-space-2);
           font-family: var(--ds-font-display);
+          font-size: var(--ds-text-lg);
+          line-height: 1.28;
           color: var(--ds-text);
         }
         .app-blog-prose blockquote {
           font-family: inherit;
-          margin: calc(24px * var(--ds-density, 1)) 0;
+          font-size: 1.06em;
+          line-height: 1.56;
+          margin: var(--ds-space-6) 0;
+          padding: var(--ds-space-4) var(--ds-space-5);
         }
         .app-blog-prose pre,
         .app-blog-prose .ds-well,
-        .app-blog-prose table {
+        .app-blog-prose .app-blog-table-wrap {
           font-family: var(--ds-font-sans);
-          margin: calc(24px * var(--ds-density, 1)) 0;
+          margin: var(--ds-space-6) 0;
+        }
+        .app-blog-prose .ds-well {
+          padding: var(--ds-panel-pad);
+          font-size: var(--ds-text-sm);
+          line-height: 1.6;
         }
         .app-blog-prose pre {
           font-family: var(--ds-font-mono);
-          font-size: 13px;
+          font-size: var(--ds-text-xs);
+          line-height: 1.62;
+          padding: var(--ds-space-4);
+          max-width: 100%;
           overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+        .app-blog-prose .app-blog-table-wrap {
+          width: 100%;
+          max-width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          border-radius: var(--ds-radius-md);
+        }
+        .app-blog-prose table {
+          margin: 0;
+          font-size: var(--ds-text-sm);
+          font-variant-numeric: tabular-nums;
         }
         .app-blog-prose code:not(pre code) {
           font-family: var(--ds-font-mono);
@@ -672,95 +820,274 @@ export default {
           padding: 2px 6px;
           border-radius: var(--ds-radius-sm);
           color: var(--ds-text);
+          overflow-wrap: anywhere;
         }
         .app-blog-discussion {
-          margin-top: calc(40px * var(--ds-density, 1));
-          padding-top: calc(32px * var(--ds-density, 1));
+          margin-top: var(--ds-space-10);
+          padding-top: var(--ds-space-8);
           border-top: var(--ds-border-width) solid var(--ds-border);
           display: flex;
           flex-direction: column;
-          gap: calc(20px * var(--ds-density, 1));
+          gap: var(--ds-space-5);
+          min-width: 0;
+        }
+        .app-blog-section-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--ds-space-3);
+          flex-wrap: wrap;
+          min-width: 0;
         }
         .app-blog-highlight-card {
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-card-pad);
           border-left: 3px solid var(--ds-accent);
           background: color-mix(in srgb, var(--ds-accent) 6%, var(--ds-surface));
+          min-width: 0;
         }
         .app-blog-highlight-quote {
           margin: 0;
           font-family: var(--ds-font-serif);
-          font-size: 15.5px;
+          font-size: var(--ds-text-md);
           line-height: 1.6;
           color: var(--ds-text);
         }
         .app-blog-comment-list {
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
         .app-blog-comment {
           display: flex;
           flex-direction: column;
-          gap: 10px;
-          padding: 16px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-card-pad);
+          min-width: 0;
         }
         .app-blog-comment-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-blog-comment-author {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-3);
+          min-width: 0;
+        }
+        .app-blog-comment-body {
+          margin: 0;
+          font-size: var(--ds-text-sm);
+          line-height: 1.62;
+          color: var(--ds-text-secondary);
+          overflow-wrap: break-word;
         }
         .app-blog-comment-form {
           display: flex;
           flex-direction: column;
-          gap: 10px;
-          padding: 16px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-card-pad);
+          min-width: 0;
+        }
+        .app-blog-comment-label {
+          font-size: var(--ds-text-sm);
+          font-weight: 600;
+          color: var(--ds-text);
         }
         .app-blog-comment-actions {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
         }
+        .app-blog-comment-hint {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+        }
         .app-blog-newsletter {
-          margin-top: calc(36px * var(--ds-density, 1));
+          margin-top: var(--ds-space-8);
           color: var(--ds-text);
+          min-width: 0;
+        }
+        .app-blog-news-copy {
+          margin: 0;
+          font-size: var(--ds-text-sm);
+          line-height: 1.55;
+          color: var(--ds-text-muted);
         }
         .app-blog-news-row {
           display: grid;
-          grid-template-columns: 1.2fr 0.9fr auto;
-          gap: calc(10px * var(--ds-density, 1));
-          margin-top: calc(16px * var(--ds-density, 1));
+          grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) auto;
+          gap: var(--ds-space-3);
+          margin-top: var(--ds-space-4);
+        }
+        .app-blog-news-row > * {
+          min-width: 0;
         }
         .app-blog-related {
           border-top: var(--ds-border-width) solid var(--ds-border);
-          padding: calc(44px * var(--ds-density, 1)) 0 calc(56px * var(--ds-density, 1));
+          padding: var(--ds-section-gap) 0 calc(var(--ds-section-gap) + var(--ds-space-3));
           background: var(--ds-bg-subtle);
+        }
+        .app-blog-related-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--ds-space-3);
+          margin-bottom: var(--ds-space-5);
+          flex-wrap: wrap;
         }
         .app-blog-story-card {
           display: flex;
           flex-direction: column;
-          gap: calc(10px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          padding: var(--ds-card-pad);
           cursor: pointer;
           height: 100%;
+          min-width: 0;
         }
         .app-blog-story-card:hover {
           border-color: var(--ds-accent);
         }
-        @media (max-width: 860px) {
-          .app-blog-layout { grid-template-columns: 1fr; gap: 24px; }
-          .app-blog-toc { position: static; }
-          .app-blog-switcher-grid { grid-template-columns: 1fr; }
-          .app-blog-news-row { grid-template-columns: 1fr; }
+        .app-blog-story-title {
+          margin: 0;
+          font-size: var(--ds-text-md);
+          line-height: 1.3;
+        }
+        .app-blog-story-excerpt {
+          margin: 0;
+          font-size: var(--ds-text-sm);
+          line-height: 1.55;
+          color: var(--ds-text-secondary);
+          flex: 1;
+        }
+        .app-blog-story-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          padding-top: var(--ds-space-2);
+          border-top: var(--ds-border-width) solid var(--ds-border);
+        }
+
+        @container ds-stage (max-width: 1020px) {
+          .app-blog-layout {
+            grid-template-columns: 200px minmax(0, 1fr);
+            gap: var(--ds-space-6);
+          }
+          .app-blog-switcher-grid {
+            gap: var(--ds-space-3);
+          }
+        }
+
+        @container ds-stage (max-width: 840px) {
+          .app-blog-layout {
+            grid-template-columns: 1fr;
+            gap: var(--ds-space-6);
+            padding: var(--ds-space-6) 0 var(--ds-space-10);
+          }
+          .app-blog-toc {
+            position: static;
+            padding: var(--ds-panel-pad);
+            border-radius: var(--ds-radius-md);
+            background: var(--ds-bg-subtle);
+            border: var(--ds-border-width) solid var(--ds-border);
+          }
+          .app-blog-toc-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--ds-space-1) var(--ds-space-3);
+            border-left: none;
+          }
+          .app-blog-toc-btn {
+            margin-left: 0;
+            border-left-width: 2px;
+            padding: var(--ds-space-1) var(--ds-space-2);
+          }
+          .app-blog-toc-card {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: var(--ds-space-1);
+          }
+          .app-blog-toc-card .ds-btn {
+            width: auto !important;
+          }
+          .app-blog-article {
+            max-width: 100%;
+          }
+          .app-blog-news-row {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          }
+          .app-blog-news-row button[type="submit"] {
+            grid-column: 1 / -1;
+          }
+        }
+
+        @container ds-stage (max-width: 560px) {
+          .app-blog .app-blog-nav {
+            padding: 0;
+          }
+          .app-blog-nav-top {
+            padding: var(--ds-space-2) var(--ds-stage-pad-x);
+            gap: var(--ds-space-2);
+          }
+          .app-blog-nav-controls {
+            width: 100%;
+          }
+          .app-blog-search {
+            flex: 1 1 140px;
+            width: auto;
+          }
+          .app-blog-catbar {
+            padding: 0 var(--ds-stage-pad-x) var(--ds-space-2);
+            gap: var(--ds-space-1);
+          }
+          .app-blog-switcher {
+            padding: var(--ds-space-3) 0;
+          }
+          .app-blog-switcher-grid {
+            grid-template-columns: 1fr;
+            gap: var(--ds-space-2);
+          }
+          .app-blog-layout {
+            padding: var(--ds-space-5) 0 var(--ds-space-8);
+            gap: var(--ds-space-5);
+          }
+          .app-blog-toc-list {
+            grid-template-columns: 1fr;
+          }
+          .app-blog-reader-bar {
+            padding: var(--ds-space-2) var(--ds-space-3);
+            gap: var(--ds-space-2);
+          }
+          .app-blog-prose > p:first-of-type::first-letter {
+            font-size: 2.55em;
+          }
+          .app-blog-prose blockquote {
+            padding: var(--ds-space-3) var(--ds-space-4);
+          }
+          .app-blog-prose pre {
+            padding: var(--ds-space-3);
+          }
+          .app-blog-news-row {
+            grid-template-columns: 1fr;
+          }
+          .app-blog-news-row button[type="submit"] {
+            grid-column: auto;
+          }
         }
       </style>
     `;
@@ -795,12 +1122,12 @@ export default {
             .map(
               (a) => `
             <button type="button" class="app-blog-mini-card ${a.id === activeArticleId ? 'is-active' : ''}" data-open-article="${esc(a.id)}">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div class="app-blog-mini-head">
                 <span class="ds-badge ${a.id === activeArticleId ? 'ds-badge-accent' : ''}">${esc(a.category)}</span>
-                <span style="font-size:12px;color:var(--ds-text-muted);">${esc(a.readTime)}</span>
+                <span class="app-blog-mini-meta">${esc(a.readTime)}</span>
               </div>
-              <strong style="font-size:14px;line-height:1.35;">${esc(a.title)}</strong>
-              <span style="font-size:12px;color:var(--ds-text-muted);">${esc(a.author.name)} • ${esc(a.date)}</span>
+              <strong class="app-blog-mini-title">${esc(a.title)}</strong>
+              <span class="app-blog-mini-meta">${esc(a.author.name)} • ${esc(a.date)}</span>
             </button>`
             )
             .join('')}
@@ -815,15 +1142,15 @@ export default {
 
       return `
         <section class="app-blog-discussion" aria-label="Highlights and reader comments">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div class="app-blog-section-head">
             <h2 class="ds-h2" style="margin:0;">Highlights &amp; Discussion</h2>
-            <span class="ds-badge">${comments.length} ${comments.length === 1 ? 'Comment' : 'Comments'}</span>
+            <span class="ds-badge app-blog-num">${comments.length} ${comments.length === 1 ? 'Comment' : 'Comments'}</span>
           </div>
 
           <div class="ds-card app-blog-highlight-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div class="app-blog-section-head">
               <span class="ds-badge ds-badge-accent">Top Reader Highlight</span>
-              <button type="button" class="ds-btn ${hlSaved ? 'ds-btn-primary' : 'ds-btn-ghost'} ds-btn-sm" data-toggle-highlight="${esc(article.id)}" aria-pressed="${hlSaved}">
+              <button type="button" class="ds-btn ${hlSaved ? 'ds-btn-primary' : 'ds-btn-ghost'} ds-btn-sm app-blog-num" data-toggle-highlight="${esc(article.id)}" aria-pressed="${hlSaved}">
                 ${hlSaved ? '★ Highlighted' : '☆ Highlight'} (${hlCount})
               </button>
             </div>
@@ -838,23 +1165,23 @@ export default {
                 <div class="app-blog-comment-head">
                   <div class="app-blog-comment-author">
                     <div class="ds-avatar" aria-hidden="true">${esc(c.initials)}</div>
-                    <div>
-                      <div style="font-size:13.5px;font-weight:600;color:var(--ds-text);">${esc(c.author)}</div>
-                      <div style="font-size:12px;color:var(--ds-text-muted);">${esc(c.role)} • ${esc(c.time)}</div>
+                    <div style="min-width:0;">
+                      <div class="app-blog-author-name">${esc(c.author)}</div>
+                      <div class="app-blog-author-role app-blog-num">${esc(c.role)} • ${esc(c.time)}</div>
                     </div>
                   </div>
-                  <button type="button" class="ds-btn ${c.upvoted ? 'ds-btn-primary' : 'ds-btn-secondary'} ds-btn-sm" data-upvote-comment="${esc(c.id)}" aria-pressed="${c.upvoted}">
+                  <button type="button" class="ds-btn ${c.upvoted ? 'ds-btn-primary' : 'ds-btn-secondary'} ds-btn-sm app-blog-num" data-upvote-comment="${esc(c.id)}" aria-pressed="${c.upvoted}">
                     ▲ ${c.upvotes}
                   </button>
                 </div>
-                <p style="margin:0;font-size:14px;line-height:1.6;color:var(--ds-text-secondary);">${esc(c.body)}</p>
+                <p class="app-blog-comment-body">${esc(c.body)}</p>
               </div>`
               )
               .join('')}
           </div>
 
           <form class="ds-card app-blog-comment-form" data-comment-form novalidate>
-            <label for="blog-comment-input" style="font-size:13px;font-weight:600;color:var(--ds-text);">Add a comment</label>
+            <label for="blog-comment-input" class="app-blog-comment-label">Add a comment</label>
             <textarea
               id="blog-comment-input"
               class="ds-textarea"
@@ -864,7 +1191,7 @@ export default {
               style="min-height:82px;"
             ></textarea>
             <div class="app-blog-comment-actions">
-              <span style="font-size:12px;color:var(--ds-text-muted);">Posting as <strong>Reader</strong> • Markdown not required</span>
+              <span class="app-blog-comment-hint">Posting as <strong>Reader</strong> • Markdown not required</span>
               <button type="submit" class="ds-btn ds-btn-primary ds-btn-sm">Post Comment</button>
             </div>
             <div data-comment-feedback hidden></div>
@@ -895,9 +1222,11 @@ export default {
               )
               .join('')}
           </ul>
-          <div class="ds-card" style="padding:14px;margin-top:8px;">
-            <div style="font-size:12px;color:var(--ds-text-muted);margin-bottom:6px;">Active Typography</div>
-            <div style="font-size:13px;font-weight:600;margin-bottom:10px;">${esc(theme.name)} System</div>
+          <div class="ds-card app-blog-toc-card">
+            <div style="min-width:0;">
+              <div class="app-blog-toc-card-kicker">Active Typography</div>
+              <div class="app-blog-toc-card-name">${esc(theme.name)} System</div>
+            </div>
             <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" style="width:100%;" data-switch-app="spec">
               Inspect Type Scale →
             </button>
@@ -926,7 +1255,7 @@ export default {
                 <button type="button" class="${proseFont === 'serif' ? 'is-active' : ''}" data-prose-font="serif" aria-pressed="${proseFont === 'serif'}">Serif</button>
                 <button type="button" class="${proseFont === 'sans' ? 'is-active' : ''}" data-prose-font="sans" aria-pressed="${proseFont === 'sans'}">Sans</button>
               </div>
-              <span class="ds-badge" data-progress-pct style="font-family:var(--ds-font-mono);">${Math.round(readingProgress)}% read</span>
+              <span class="ds-badge app-blog-progress-badge" data-progress-pct>${Math.round(readingProgress)}% read</span>
             </div>
           </div>
 
@@ -937,20 +1266,20 @@ export default {
             <time>${esc(article.date)}</time>
           </div>
 
-          <h1 class="ds-h1" style="margin:0 0 14px;">${esc(article.title)}</h1>
-          <p class="ds-lead" style="margin:0;color:var(--ds-text-secondary);">${esc(article.deck)}</p>
+          <h1 class="ds-h1 app-blog-article-title">${esc(article.title)}</h1>
+          <p class="ds-lead app-blog-deck">${esc(article.deck)}</p>
 
           <div class="app-blog-author-bar">
             <div class="app-blog-author-info">
               <div class="ds-avatar" aria-hidden="true">${esc(article.author.initials)}</div>
-              <div>
-                <div style="font-weight:600;font-size:14px;color:var(--ds-text);">${esc(article.author.name)}</div>
-                <div style="font-size:12px;color:var(--ds-text-muted);">${esc(article.author.role)}</div>
+              <div style="min-width:0;">
+                <div class="app-blog-author-name">${esc(article.author.name)}</div>
+                <div class="app-blog-author-role">${esc(article.author.role)}</div>
               </div>
             </div>
 
             <div class="app-blog-reactions">
-              <button type="button" class="ds-btn ${isLiked ? 'ds-btn-primary' : 'ds-btn-secondary'} ds-btn-sm" data-toggle-like="${esc(article.id)}" aria-pressed="${isLiked}">
+              <button type="button" class="ds-btn ${isLiked ? 'ds-btn-primary' : 'ds-btn-secondary'} ds-btn-sm app-blog-num" data-toggle-like="${esc(article.id)}" aria-pressed="${isLiked}">
                 ${isLiked ? '♥' : '♡'} ${count}
               </button>
               <button type="button" class="ds-btn ${isSaved ? 'ds-btn-primary' : 'ds-btn-ghost'} ds-btn-sm" data-toggle-save="${esc(article.id)}" aria-pressed="${isSaved}">
@@ -966,9 +1295,9 @@ export default {
           ${renderCommentsSection(article)}
 
           <section id="blog-newsletter" class="ds-card ds-card-featured app-blog-newsletter">
-            <span class="ds-badge ds-badge-accent" style="margin-bottom:8px;">Weekly Dispatch</span>
-            <h3 class="ds-h3" style="margin:0 0 6px;color:var(--ds-text);">Get essays on craft &amp; systems in your inbox.</h3>
-            <p style="margin:0;font-size:14px;color:var(--ds-text-muted);">
+            <span class="ds-badge ds-badge-accent" style="margin-bottom:var(--ds-space-2);">Weekly Dispatch</span>
+            <h3 class="ds-h3" style="margin:0 0 var(--ds-space-1);color:var(--ds-text);">Get essays on craft &amp; systems in your inbox.</h3>
+            <p class="app-blog-news-copy">
               One thoughtful issue every Thursday. Zero spam, unsubscribe in one click.
             </p>
             <form data-blog-subscribe novalidate>
@@ -980,7 +1309,7 @@ export default {
                 </select>
                 <button type="submit" class="ds-btn ds-btn-primary">Subscribe</button>
               </div>
-              <div data-blog-sub-feedback style="margin-top:12px;" hidden></div>
+              <div data-blog-sub-feedback style="margin-top:var(--ds-space-3);" hidden></div>
             </form>
           </section>
         </article>
@@ -992,13 +1321,13 @@ export default {
         const isCurrent = a.id === activeArticleId;
         return `
           <article class="ds-card app-blog-story-card" data-open-article="${esc(a.id)}" tabindex="0" role="button">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div class="app-blog-mini-head">
               <span class="ds-badge ${isCurrent ? 'ds-badge-accent' : ''}">${esc(a.category)}</span>
-              <span style="font-size:12px;color:var(--ds-text-muted);">${esc(a.readTime)}</span>
+              <span class="app-blog-mini-meta">${esc(a.readTime)}</span>
             </div>
-            <h3 class="ds-h3" style="margin:0;font-size:18px;">${esc(a.title)}</h3>
-            <p style="margin:0;font-size:14px;color:var(--ds-text-secondary);flex:1;">${esc(a.excerpt)}</p>
-            <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ds-text-muted);padding-top:8px;border-top:var(--ds-border-width) solid var(--ds-border);">
+            <h3 class="ds-h3 app-blog-story-title">${esc(a.title)}</h3>
+            <p class="app-blog-story-excerpt">${esc(a.excerpt)}</p>
+            <div class="app-blog-story-foot">
               <span>${esc(a.author.name)}</span>
               <strong style="color:var(--ds-accent);">${isCurrent ? 'Currently Reading' : 'Read Story →'}</strong>
             </div>
@@ -1014,7 +1343,7 @@ export default {
           <div class="app-blog-nav-top">
             <div class="app-blog-masthead">
               <h1 class="app-blog-title">The Signal Journal</h1>
-              <span class="ds-badge">Issue 48</span>
+              <span class="ds-badge app-blog-num">Issue 48</span>
             </div>
 
             <div class="app-blog-nav-controls">
@@ -1057,7 +1386,7 @@ export default {
 
         <section class="app-blog-related">
           <div class="app-blog-wrap">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+            <div class="app-blog-related-head">
               <h2 class="ds-h2" style="margin:0;">Related Stories</h2>
               <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-switch-app="website">← Back to Marketing Site</button>
             </div>
