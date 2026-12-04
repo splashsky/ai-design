@@ -386,33 +386,43 @@ export default {
     container.innerHTML = `
       <style>
         .app-mail-stage {
-          padding: calc(20px * var(--ds-density, 1));
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          min-width: 0;
+          padding: var(--ds-stage-pad-y) var(--ds-stage-pad-x);
         }
         .app-mail-window {
           position: relative;
+          flex: 1;
           display: flex;
           flex-direction: column;
-          min-height: 680px;
-          max-height: 780px;
+          width: 100%;
+          min-width: 0;
+          min-height: 660px;
+          max-height: 820px;
           background: var(--ds-surface);
           color: var(--ds-text);
           font-family: var(--ds-font-sans);
-          font-size: var(--ds-body-size, 15px);
+          font-size: var(--ds-text-base);
+          overflow: hidden;
         }
         .app-mail-titlebar {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
-          padding: calc(10px * var(--ds-density, 1)) calc(14px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          padding: var(--ds-space-2) var(--ds-space-4);
           background: var(--ds-bg-subtle);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
           flex-shrink: 0;
+          min-width: 0;
         }
         .app-mail-titlebar-left {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: var(--ds-space-3);
           min-width: 0;
         }
         .app-mail-dots {
@@ -433,36 +443,47 @@ export default {
         .app-mail-brand {
           font-family: var(--ds-font-display);
           font-weight: var(--ds-heading-weight, 700);
-          font-size: 0.9rem;
+          font-size: var(--ds-text-sm);
           letter-spacing: var(--ds-heading-tracking, -0.02em);
           color: var(--ds-text);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+          min-width: 0;
         }
         .app-mail-titlebar-right {
           display: flex;
           align-items: center;
-          gap: 10px;
-          flex-shrink: 0;
+          gap: var(--ds-space-2);
+          min-width: 0;
+          flex-shrink: 1;
         }
         .app-mail-account-pill {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
-          padding: 3px 10px;
+          gap: var(--ds-space-2);
+          max-width: 100%;
+          min-width: 0;
+          padding: var(--ds-space-1) var(--ds-space-3);
           border-radius: var(--ds-radius-pill);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-surface);
           color: var(--ds-text-muted);
           font-family: var(--ds-font-mono);
-          font-size: 0.74rem;
+          font-size: var(--ds-text-xs);
+        }
+        .app-mail-account-email {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
         .app-mail-sync-dot {
           width: 7px;
           height: 7px;
           border-radius: var(--ds-radius-pill);
           background: var(--ds-success);
+          flex-shrink: 0;
         }
 
         /* 3-Column Split Layout */
@@ -471,6 +492,7 @@ export default {
           grid-template-columns: 208px 310px minmax(0, 1fr);
           flex: 1;
           min-height: 0;
+          min-width: 0;
           overflow: hidden;
         }
 
@@ -479,15 +501,17 @@ export default {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          gap: calc(14px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
           overflow-y: auto;
-          padding: calc(14px * var(--ds-density, 1)) calc(12px * var(--ds-density, 1));
+          padding: var(--ds-panel-pad) var(--ds-space-3);
           min-height: 0;
+          min-width: 0;
         }
         .app-mail-rail-top {
           display: flex;
           flex-direction: column;
-          gap: calc(14px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
         .app-mail-compose-btn {
           width: 100%;
@@ -498,10 +522,11 @@ export default {
           display: flex;
           flex-direction: column;
           gap: 2px;
+          min-width: 0;
         }
         .app-mail-nav-heading {
-          padding: 4px 10px 6px;
-          font-size: 0.7rem;
+          padding: var(--ds-space-1) var(--ds-space-2);
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: var(--ds-label-tracking, 0.06em);
@@ -509,30 +534,37 @@ export default {
         }
         .app-mail-folder-btn {
           justify-content: space-between;
-          padding: calc(7px * var(--ds-density, 1)) calc(10px * var(--ds-density, 1));
-          font-size: 0.86rem;
+          padding: calc(7px * var(--ds-density, 1)) var(--ds-space-2);
+          font-size: var(--ds-text-sm);
+          min-width: 0;
         }
         .app-mail-folder-left {
           display: inline-flex;
           align-items: center;
-          gap: 9px;
+          gap: var(--ds-space-2);
           min-width: 0;
+        }
+        .app-mail-folder-left > span:last-child {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
         .app-mail-folder-icon {
           width: 16px;
           text-align: center;
-          font-size: 0.85rem;
+          font-size: var(--ds-text-sm);
           opacity: 0.85;
           flex-shrink: 0;
         }
         .app-mail-folder-count {
           font-family: var(--ds-font-mono);
-          font-size: 0.74rem;
+          font-size: var(--ds-text-xs);
           font-variant-numeric: tabular-nums;
           padding: 1px 6px;
           border-radius: var(--ds-radius-pill);
           background: var(--ds-surface-inset);
           color: var(--ds-text-muted);
+          flex-shrink: 0;
         }
         .ds-sidebar-item.is-active .app-mail-folder-count {
           background: color-mix(in srgb, var(--ds-accent) 18%, transparent);
@@ -545,19 +577,22 @@ export default {
           flex-shrink: 0;
         }
         .app-mail-storage {
-          padding: calc(10px * var(--ds-density, 1));
+          padding: var(--ds-space-3);
           border-radius: var(--ds-radius-md);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-surface);
           display: flex;
           flex-direction: column;
-          gap: 7px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
         .app-mail-storage-row {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          font-size: 0.74rem;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text-muted);
         }
         .app-mail-storage-row strong {
@@ -572,52 +607,66 @@ export default {
           border-right: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-bg);
           min-height: 0;
+          min-width: 0;
           overflow: hidden;
         }
         .app-mail-list-header {
-          padding: calc(12px * var(--ds-density, 1));
+          padding: var(--ds-space-3);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-surface);
           display: flex;
           flex-direction: column;
-          gap: calc(9px * var(--ds-density, 1));
+          gap: var(--ds-space-2);
           flex-shrink: 0;
+          min-width: 0;
         }
         .app-mail-list-title-row {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
         .app-mail-list-title {
           font-family: var(--ds-font-display);
           font-weight: var(--ds-heading-weight, 700);
-          font-size: 0.95rem;
+          font-size: var(--ds-text-md);
           color: var(--ds-text);
           display: inline-flex;
           align-items: center;
-          gap: 7px;
+          gap: var(--ds-space-2);
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .app-mail-list-count {
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+          flex-shrink: 0;
         }
         .app-mail-search-wrap {
           position: relative;
           display: flex;
           align-items: center;
+          min-width: 0;
         }
         .app-mail-search-input {
           min-height: calc(34px * var(--ds-density, 1)) !important;
-          padding: 5px 28px 5px 10px !important;
-          font-size: 0.84rem !important;
+          padding: var(--ds-space-1) 30px var(--ds-space-1) var(--ds-space-3) !important;
+          font-size: var(--ds-text-sm) !important;
         }
         .app-mail-search-clear {
           position: absolute;
           right: 6px;
-          width: 20px;
-          height: 20px;
+          width: 22px;
+          height: 22px;
           border: none;
           border-radius: var(--ds-radius-pill);
           background: var(--ds-surface-inset);
           color: var(--ds-text-muted);
-          font-size: 0.78rem;
+          font-size: var(--ds-text-xs);
           line-height: 1;
           cursor: pointer;
           display: none;
@@ -637,9 +686,10 @@ export default {
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
         .app-mail-segmented > button {
-          padding: calc(5px * var(--ds-density, 1)) 6px;
-          font-size: 0.78rem;
+          padding: calc(5px * var(--ds-density, 1)) var(--ds-space-2);
+          font-size: var(--ds-text-xs);
           text-align: center;
+          min-width: 0;
         }
         .app-mail-list-scroll {
           flex: 1;
@@ -649,12 +699,13 @@ export default {
         .app-mail-row {
           display: flex;
           flex-direction: column;
-          gap: 4px;
-          padding: calc(11px * var(--ds-density, 1)) calc(12px * var(--ds-density, 1));
+          gap: var(--ds-space-1);
+          padding: var(--ds-space-3);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-surface);
           cursor: pointer;
           position: relative;
+          min-width: 0;
           transition: background 120ms ease, border-color 120ms ease;
         }
         .app-mail-row:hover {
@@ -668,13 +719,15 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
         .app-mail-row-sender-wrap {
           display: flex;
           align-items: center;
-          gap: 7px;
+          gap: var(--ds-space-2);
           min-width: 0;
+          flex: 1;
         }
         .app-mail-unread-dot {
           width: 8px;
@@ -684,12 +737,13 @@ export default {
           flex-shrink: 0;
         }
         .app-mail-row-sender {
-          font-size: 0.86rem;
+          font-size: var(--ds-text-sm);
           font-weight: 500;
           color: var(--ds-text-secondary);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+          min-width: 0;
         }
         .app-mail-row.is-unread .app-mail-row-sender {
           font-weight: 700;
@@ -698,12 +752,13 @@ export default {
         .app-mail-row-meta {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-1);
           flex-shrink: 0;
         }
         .app-mail-row-time {
           font-family: var(--ds-font-mono);
-          font-size: 0.72rem;
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text-muted);
           white-space: nowrap;
         }
@@ -712,7 +767,7 @@ export default {
           border: none;
           background: transparent;
           color: var(--ds-text-muted);
-          font-size: 0.95rem;
+          font-size: var(--ds-text-md);
           line-height: 1;
           padding: 2px;
           border-radius: var(--ds-radius-sm);
@@ -727,43 +782,46 @@ export default {
           color: var(--ds-warning);
         }
         .app-mail-row-subject {
-          font-size: 0.84rem;
+          font-size: var(--ds-text-sm);
           font-weight: 500;
           color: var(--ds-text);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
+          min-width: 0;
         }
         .app-mail-row.is-unread .app-mail-row-subject {
           font-weight: 700;
         }
         .app-mail-row-snippet {
-          font-size: 0.79rem;
-          line-height: 1.4;
+          font-size: var(--ds-text-xs);
+          line-height: 1.45;
           color: var(--ds-text-muted);
           display: -webkit-box;
           -webkit-line-clamp: 2;
           -webkit-box-orient: vertical;
           overflow: hidden;
+          overflow-wrap: break-word;
         }
         .app-mail-row-chips {
           display: flex;
           align-items: center;
           flex-wrap: wrap;
-          gap: 5px;
+          gap: var(--ds-space-1);
           margin-top: 2px;
+          min-width: 0;
         }
         .app-mail-chip {
           display: inline-flex;
           align-items: center;
-          gap: 4px;
-          padding: 1px 7px;
+          gap: var(--ds-space-1);
+          padding: 2px var(--ds-space-2);
           border-radius: var(--ds-badge-radius, 9999px);
-          font-size: 0.68rem;
+          font-size: var(--ds-text-2xs);
           font-weight: 600;
           letter-spacing: var(--ds-label-tracking, 0.02em);
           text-transform: var(--ds-label-transform, none);
-          line-height: 1.4;
+          line-height: 1.35;
         }
         .app-mail-chip--design {
           background: color-mix(in srgb, var(--ds-accent) 14%, transparent);
@@ -782,14 +840,31 @@ export default {
           color: var(--ds-warning);
         }
         .app-mail-list-empty {
-          padding: 36px 20px;
+          padding: var(--ds-space-8) var(--ds-space-5);
           text-align: center;
           color: var(--ds-text-muted);
-          font-size: 0.86rem;
+          font-size: var(--ds-text-sm);
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
+        }
+        .app-mail-empty-icon {
+          font-size: var(--ds-text-lg);
+          line-height: 1;
+        }
+        .app-mail-empty-icon--lg {
+          font-size: var(--ds-text-xl);
+          line-height: 1;
+        }
+        .app-mail-empty-title {
+          font-size: var(--ds-text-base);
+          font-weight: 600;
+          color: var(--ds-text);
+        }
+        .app-mail-empty-desc {
+          font-size: var(--ds-text-sm);
+          max-width: 34ch;
         }
 
         /* Column 3: Right Email Reader & Quick Reply Pane */
@@ -798,6 +873,7 @@ export default {
           flex-direction: column;
           background: var(--ds-surface);
           min-height: 0;
+          min-width: 0;
           overflow: hidden;
         }
         .app-mail-toolbar {
@@ -805,23 +881,26 @@ export default {
           align-items: center;
           justify-content: space-between;
           flex-wrap: wrap;
-          gap: 6px;
-          padding: calc(9px * var(--ds-density, 1)) calc(16px * var(--ds-density, 1));
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-2) var(--ds-panel-pad);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-bg-subtle);
           flex-shrink: 0;
+          min-width: 0;
         }
         .app-mail-toolbar-group {
           display: flex;
           align-items: center;
           flex-wrap: wrap;
-          gap: 5px;
+          gap: var(--ds-space-1);
+          min-width: 0;
         }
         .app-mail-tool-btn {
           min-height: calc(30px * var(--ds-density, 1)) !important;
-          padding: 0 10px !important;
-          font-size: 0.78rem !important;
-          gap: 5px !important;
+          padding: 0 var(--ds-space-3) !important;
+          font-size: var(--ds-text-xs) !important;
+          gap: var(--ds-space-1) !important;
+          white-space: nowrap;
         }
         .app-mail-tool-btn.is-starred {
           color: var(--ds-warning);
@@ -831,78 +910,103 @@ export default {
         .app-mail-reader-scroll {
           flex: 1;
           overflow-y: auto;
-          padding: calc(20px * var(--ds-density, 1)) calc(24px * var(--ds-density, 1));
+          padding: var(--ds-card-pad) var(--ds-space-6);
           display: flex;
           flex-direction: column;
-          gap: calc(18px * var(--ds-density, 1));
+          gap: var(--ds-space-5);
           min-height: 0;
+          min-width: 0;
         }
         .app-mail-subject-block {
           display: flex;
           flex-direction: column;
-          gap: 10px;
-          padding-bottom: calc(14px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          padding-bottom: var(--ds-space-4);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          min-width: 0;
         }
         .app-mail-subject-top {
           display: flex;
           align-items: flex-start;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
+          min-width: 0;
+        }
+        .app-mail-subject-top .ds-h2 {
+          flex: 1 1 220px;
+          min-width: 0;
+          overflow-wrap: break-word;
         }
         .app-mail-sender-bar {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-mail-sender-info {
           display: flex;
           align-items: center;
-          gap: 11px;
+          gap: var(--ds-space-3);
           min-width: 0;
+          flex: 1 1 200px;
+        }
+        .app-mail-sender-info .ds-avatar {
+          flex-shrink: 0;
         }
         .app-mail-sender-meta {
           display: flex;
           flex-direction: column;
           gap: 2px;
           min-width: 0;
+          flex: 1;
         }
         .app-mail-sender-line {
           display: flex;
           align-items: baseline;
           flex-wrap: wrap;
-          gap: 6px;
-          font-size: 0.9rem;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-base);
+          min-width: 0;
         }
         .app-mail-sender-line strong {
           color: var(--ds-text);
           font-weight: 700;
+          overflow-wrap: break-word;
         }
         .app-mail-sender-addr {
           font-family: var(--ds-font-mono);
-          font-size: 0.77rem;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
+          overflow-wrap: anywhere;
+          min-width: 0;
         }
         .app-mail-recipients {
-          font-size: 0.78rem;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
+          overflow-wrap: anywhere;
+          min-width: 0;
         }
         .app-mail-timestamp {
           font-family: var(--ds-font-mono);
-          font-size: 0.76rem;
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text-muted);
           white-space: nowrap;
+          flex-shrink: 0;
         }
         .app-mail-message-body {
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: var(--ds-space-3);
+          max-width: 68ch;
           color: var(--ds-text-secondary);
-          font-size: 0.93rem;
-          line-height: var(--ds-body-line-height, 1.6);
+          font-size: var(--ds-text-base);
+          line-height: 1.64;
+          overflow-wrap: break-word;
+          min-width: 0;
         }
         .app-mail-message-body p {
           margin: 0;
@@ -911,10 +1015,11 @@ export default {
           border-radius: var(--ds-radius-md);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-bg-subtle);
-          padding: calc(13px * var(--ds-density, 1)) calc(15px * var(--ds-density, 1));
+          padding: var(--ds-panel-pad);
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
         .app-mail-callout--accent { border-left: 3px solid var(--ds-accent); }
         .app-mail-callout--info { border-left: 3px solid var(--ds-info); }
@@ -922,58 +1027,68 @@ export default {
         .app-mail-callout--warning { border-left: 3px solid var(--ds-warning); }
         .app-mail-callout--danger { border-left: 3px solid var(--ds-danger); }
         .app-mail-callout-title {
-          font-size: 0.78rem;
+          font-size: var(--ds-text-xs);
           font-weight: 700;
           text-transform: var(--ds-label-transform, uppercase);
           letter-spacing: var(--ds-label-tracking, 0.04em);
           color: var(--ds-text);
+          overflow-wrap: break-word;
         }
         .app-mail-callout-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 10px;
+          gap: var(--ds-space-3);
         }
         .app-mail-callout-item {
           display: flex;
           flex-direction: column;
           gap: 2px;
+          min-width: 0;
         }
         .app-mail-callout-k {
-          font-size: 0.72rem;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
         }
         .app-mail-callout-v {
           font-family: var(--ds-font-mono);
-          font-size: 0.82rem;
+          font-size: var(--ds-text-sm);
+          font-variant-numeric: tabular-nums;
           font-weight: 600;
           color: var(--ds-text);
+          overflow-wrap: break-word;
         }
         .app-mail-quoted {
           border-left: 2px solid var(--ds-border-strong);
-          padding: 8px 14px;
+          padding: var(--ds-space-2) var(--ds-space-4);
           background: var(--ds-surface-inset);
           border-radius: 0 var(--ds-radius-sm) var(--ds-radius-sm) 0;
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: var(--ds-space-1);
+          min-width: 0;
         }
         .app-mail-quoted-meta {
-          font-size: 0.75rem;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
           font-weight: 600;
+          overflow-wrap: break-word;
         }
         .app-mail-quoted-text {
-          font-size: 0.84rem;
+          font-size: var(--ds-text-sm);
+          line-height: 1.55;
           color: var(--ds-text-secondary);
           margin: 0;
+          overflow-wrap: break-word;
         }
         .app-mail-attachments {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
         .app-mail-attachments-label {
-          font-size: 0.74rem;
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: var(--ds-label-tracking, 0.04em);
@@ -982,19 +1097,22 @@ export default {
         .app-mail-attachments-list {
           display: flex;
           flex-wrap: wrap;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
         .app-mail-attach-chip {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
-          padding: 7px 11px;
+          gap: var(--ds-space-2);
+          max-width: 100%;
+          min-width: 0;
+          padding: var(--ds-space-2) var(--ds-space-3);
           border-radius: var(--ds-radius-md);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-bg-subtle);
           color: var(--ds-text);
           font-family: var(--ds-font-sans);
-          font-size: 0.8rem;
+          font-size: var(--ds-text-sm);
           cursor: pointer;
           transition: background 120ms ease, border-color 120ms ease, transform 100ms ease;
         }
@@ -1005,80 +1123,103 @@ export default {
         }
         .app-mail-attach-kind {
           font-family: var(--ds-font-mono);
-          font-size: 0.68rem;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
-          padding: 2px 5px;
+          padding: 2px 6px;
           border-radius: var(--ds-radius-sm);
           background: var(--ds-accent-soft);
           color: var(--ds-accent);
+          flex-shrink: 0;
+        }
+        .app-mail-attach-name {
+          min-width: 0;
+          overflow-wrap: anywhere;
+          text-align: left;
         }
         .app-mail-attach-size {
           font-family: var(--ds-font-mono);
-          font-size: 0.74rem;
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text-muted);
+          white-space: nowrap;
+          flex-shrink: 0;
         }
 
         /* Live Thread Replies */
         .app-mail-thread-replies {
           display: flex;
           flex-direction: column;
-          gap: 10px;
-          padding-top: 6px;
+          gap: var(--ds-space-3);
+          padding-top: var(--ds-space-2);
+          min-width: 0;
         }
         .app-mail-reply-card {
           border-radius: var(--ds-radius-md);
           border: var(--ds-border-width, 1px) solid color-mix(in srgb, var(--ds-accent) 28%, var(--ds-border));
           background: color-mix(in srgb, var(--ds-accent) 5%, var(--ds-surface));
-          padding: calc(12px * var(--ds-density, 1)) calc(14px * var(--ds-density, 1));
+          padding: var(--ds-panel-pad);
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
         .app-mail-reply-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
-          font-size: 0.8rem;
+          flex-wrap: wrap;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-sm);
+          min-width: 0;
         }
         .app-mail-reply-head strong {
           color: var(--ds-text);
+          min-width: 0;
+          overflow-wrap: anywhere;
         }
         .app-mail-reply-text {
           margin: 0;
-          font-size: 0.88rem;
+          font-size: var(--ds-text-sm);
+          line-height: 1.62;
           color: var(--ds-text-secondary);
           white-space: pre-wrap;
+          overflow-wrap: break-word;
         }
 
         /* Quick Reply Box */
         .app-mail-quick-reply {
           border-top: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-bg-subtle);
-          padding: calc(12px * var(--ds-density, 1)) calc(20px * var(--ds-density, 1));
+          padding: var(--ds-space-3) var(--ds-space-5);
           display: flex;
           flex-direction: column;
-          gap: 9px;
+          gap: var(--ds-space-2);
           flex-shrink: 0;
+          min-width: 0;
         }
         .app-mail-quick-reply-label {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          font-size: 0.76rem;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
+          min-width: 0;
         }
         .app-mail-quick-textarea {
           min-height: 68px !important;
           max-height: 140px;
-          font-size: 0.88rem !important;
+          font-size: var(--ds-text-sm) !important;
         }
         .app-mail-quick-actions {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
+        }
+        .app-mail-quick-hint {
+          font-size: var(--ds-text-xs);
         }
         .app-mail-reader-empty {
           flex: 1;
@@ -1086,8 +1227,8 @@ export default {
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 10px;
-          padding: 40px 24px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-space-10) var(--ds-space-6);
           text-align: center;
           color: var(--ds-text-muted);
         }
@@ -1102,7 +1243,7 @@ export default {
           display: none;
           align-items: center;
           justify-content: center;
-          padding: calc(20px * var(--ds-density, 1));
+          padding: var(--ds-space-5);
         }
         .app-mail-compose-backdrop.is-open {
           display: flex;
@@ -1117,34 +1258,38 @@ export default {
           overflow: hidden;
           display: flex;
           flex-direction: column;
+          min-width: 0;
         }
         .app-mail-compose-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: calc(12px * var(--ds-density, 1)) calc(16px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          padding: var(--ds-space-3) var(--ds-space-4);
           background: var(--ds-bg-subtle);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
         }
         .app-mail-compose-title {
           font-family: var(--ds-font-display);
           font-weight: var(--ds-heading-weight, 700);
-          font-size: 0.96rem;
+          font-size: var(--ds-text-base);
           color: var(--ds-text);
         }
         .app-mail-compose-form {
-          padding: calc(16px * var(--ds-density, 1));
+          padding: var(--ds-card-pad);
           display: flex;
           flex-direction: column;
-          gap: calc(11px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
         .app-mail-field {
           display: flex;
           flex-direction: column;
-          gap: 5px;
+          gap: var(--ds-space-1);
+          min-width: 0;
         }
         .app-mail-field label {
-          font-size: 0.75rem;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
           text-transform: var(--ds-label-transform, none);
           letter-spacing: var(--ds-label-tracking, 0.02em);
@@ -1154,28 +1299,35 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
-          padding: calc(12px * var(--ds-density, 1)) calc(16px * var(--ds-density, 1));
+          flex-wrap: wrap;
+          gap: var(--ds-space-3);
+          padding: var(--ds-space-3) var(--ds-space-4);
           background: var(--ds-bg-subtle);
           border-top: var(--ds-border-width, 1px) solid var(--ds-border);
+        }
+        .app-mail-compose-from {
+          font-size: var(--ds-text-xs);
+          overflow-wrap: anywhere;
+          min-width: 0;
         }
         .app-mail-compose-btns {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          flex-shrink: 0;
         }
 
         /* Toast Notification */
         .app-mail-toast {
           position: absolute;
-          bottom: 16px;
-          right: 16px;
+          bottom: var(--ds-space-4);
+          right: var(--ds-space-4);
           z-index: 30;
-          padding: 9px 14px;
+          padding: var(--ds-space-2) var(--ds-space-4);
           border-radius: var(--ds-radius-md);
           background: var(--ds-text);
           color: var(--ds-bg);
-          font-size: 0.82rem;
+          font-size: var(--ds-text-sm);
           font-weight: 600;
           box-shadow: var(--ds-shadow-md);
           opacity: 0;
@@ -1188,47 +1340,165 @@ export default {
           transform: translateY(0);
         }
 
-        /* Responsive Adaptation */
-        @container ds-stage (max-width: 960px) {
+        /* Container-Responsive Adaptation (Desktop -> Narrow Desktop -> Tablet -> Mobile) */
+        @container ds-stage (max-width: 1020px) {
           .app-mail-body {
-            grid-template-columns: 188px 260px minmax(0, 1fr);
+            grid-template-columns: 184px 264px minmax(0, 1fr);
+          }
+          .app-mail-reader-scroll {
+            padding: var(--ds-panel-pad) var(--ds-card-pad);
+          }
+          .app-mail-quick-reply {
+            padding: var(--ds-space-3) var(--ds-card-pad);
+          }
+          .app-mail-callout-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @container ds-stage (max-width: 840px) {
+          .app-mail-window {
+            min-height: 0;
+            max-height: none;
+          }
+          .app-mail-body {
+            grid-template-columns: minmax(220px, 265px) minmax(0, 1fr);
+            grid-template-rows: auto minmax(540px, 660px);
+          }
+          .app-mail-rail {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: var(--ds-space-2);
+            padding: var(--ds-space-2) var(--ds-space-3);
+            border-right: none;
+            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+          }
+          .app-mail-rail-top {
+            flex-direction: row;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: var(--ds-space-2);
+            min-width: max-content;
+          }
+          .app-mail-compose-btn {
+            width: auto;
+            flex-shrink: 0;
+            white-space: nowrap;
+          }
+          .app-mail-nav-group {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--ds-space-1);
+            flex-shrink: 0;
+          }
+          .app-mail-nav-group[data-rail-labels] {
+            padding-left: var(--ds-space-2);
+            border-left: var(--ds-border-width, 1px) solid var(--ds-border);
+          }
+          .app-mail-nav-heading,
+          .app-mail-storage {
+            display: none;
+          }
+          .app-mail-folder-btn {
+            width: auto;
+            flex-shrink: 0;
+            white-space: nowrap;
+            gap: var(--ds-space-2);
+            padding: var(--ds-space-1) var(--ds-space-3);
           }
           .app-mail-callout-grid {
             grid-template-columns: 1fr;
           }
+          .app-mail-toolbar {
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .app-mail-reader-scroll {
+            padding: var(--ds-panel-pad);
+          }
+          .app-mail-quick-reply {
+            padding: var(--ds-space-3);
+          }
         }
-        @container ds-stage (max-width: 760px) {
-          .app-mail-window {
-            max-height: none;
+
+        @container ds-stage (max-width: 560px) {
+          .app-mail-titlebar {
+            flex-wrap: wrap;
+            gap: var(--ds-space-2);
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .app-mail-titlebar-right {
+            max-width: 100%;
           }
           .app-mail-body {
-            grid-template-columns: 1fr;
-          }
-          .app-mail-rail {
-            border-right: none;
-            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto auto auto;
+            overflow: visible;
           }
           .app-mail-list-pane {
             border-right: none;
             border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
-            max-height: 320px;
+            max-height: 290px;
           }
-        }
-        @media (max-width: 820px) {
-          .app-mail-window {
-            max-height: none;
+          .app-mail-reader-pane {
+            overflow: visible;
           }
-          .app-mail-body {
-            grid-template-columns: 1fr;
+          .app-mail-reader-scroll {
+            overflow-y: visible;
+            padding: var(--ds-card-pad);
+            gap: var(--ds-space-4);
           }
-          .app-mail-rail {
-            border-right: none;
-            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          .app-mail-toolbar {
+            gap: var(--ds-space-2);
           }
-          .app-mail-list-pane {
-            border-right: none;
-            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
-            max-height: 320px;
+          .app-mail-tool-btn {
+            min-height: 34px !important;
+            padding: 0 var(--ds-space-2) !important;
+          }
+          .app-mail-sender-bar {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--ds-space-2);
+          }
+          .app-mail-timestamp {
+            white-space: normal;
+          }
+          .app-mail-attach-chip {
+            width: 100%;
+            justify-content: flex-start;
+          }
+          .app-mail-quick-actions {
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--ds-space-2);
+          }
+          .app-mail-compose-backdrop {
+            padding: var(--ds-space-2);
+            align-items: flex-start;
+            overflow-y: auto;
+          }
+          .app-mail-compose-sheet {
+            width: calc(100% - 16px);
+            max-width: none;
+            margin: var(--ds-space-2) auto;
+          }
+          .app-mail-compose-foot {
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--ds-space-2);
+          }
+          .app-mail-compose-btns {
+            justify-content: flex-end;
+          }
+          .app-mail-toast {
+            left: var(--ds-space-3);
+            right: var(--ds-space-3);
+            bottom: var(--ds-space-3);
+            text-align: center;
           }
         }
       </style>
@@ -1247,7 +1517,7 @@ export default {
             <div class="app-mail-titlebar-right">
               <span class="app-mail-account-pill">
                 <span class="app-mail-sync-dot" aria-hidden="true"></span>
-                <span>${esc(userEmail)}</span>
+                <span class="app-mail-account-email">${esc(userEmail)}</span>
               </span>
             </div>
           </div>
@@ -1286,7 +1556,7 @@ export default {
               <div class="app-mail-list-header">
                 <div class="app-mail-list-title-row">
                   <div class="app-mail-list-title" data-list-heading>Inbox</div>
-                  <span class="ds-muted ds-mono" style="font-size: 0.75rem;" data-list-count></span>
+                  <span class="ds-muted ds-mono app-mail-list-count" data-list-count></span>
                 </div>
                 <div class="app-mail-search-wrap">
                   <input
@@ -1329,7 +1599,7 @@ export default {
                 </div>
               </div>
               <div class="app-mail-compose-foot">
-                <span class="ds-muted" style="font-size: 0.76rem;">From: <span class="ds-mono">${esc(userEmail)}</span></span>
+                <span class="ds-muted app-mail-compose-from">From: <span class="ds-mono">${esc(userEmail)}</span></span>
                 <div class="app-mail-compose-btns">
                   <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm" data-action="save-draft">Save Draft</button>
                   <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-action="send-compose">Send</button>
@@ -1506,7 +1776,7 @@ export default {
       if (filtered.length === 0) {
         listItemsEl.innerHTML = `
           <div class="app-mail-list-empty">
-            <div style="font-size: 1.4rem;" aria-hidden="true">✉</div>
+            <div class="app-mail-empty-icon" aria-hidden="true">✉</div>
             <div>No messages match this view.</div>
             ${
               searchQuery || listFilter !== 'all'
@@ -1566,9 +1836,9 @@ export default {
       if (!email) {
         readerEl.innerHTML = `
           <div class="app-mail-reader-empty">
-            <div style="font-size: 1.8rem;" aria-hidden="true">📭</div>
-            <div style="font-weight: 600; color: var(--ds-text);">No message selected</div>
-            <div style="font-size: 0.85rem;">Pick a conversation from the list or compose a new email.</div>
+            <div class="app-mail-empty-icon--lg" aria-hidden="true">📭</div>
+            <div class="app-mail-empty-title">No message selected</div>
+            <div class="app-mail-empty-desc">Pick a conversation from the list or compose a new email.</div>
             <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-action="open-compose">Compose Message</button>
           </div>
         `;
@@ -1628,7 +1898,7 @@ export default {
                       data-download-size="${esc(att.size)}"
                     >
                       <span class="app-mail-attach-kind">${esc(att.kind)}</span>
-                      <span>${esc(att.name)}</span>
+                      <span class="app-mail-attach-name">${esc(att.name)}</span>
                       <span class="app-mail-attach-size">• ${esc(att.size)}</span>
                     </button>
                   `
@@ -1727,7 +1997,7 @@ export default {
             data-quick-reply-input
           ></textarea>
           <div class="app-mail-quick-actions">
-            <span class="ds-muted" style="font-size: 0.76rem;">Appends live to thread & saves copy in Sent</span>
+            <span class="ds-muted app-mail-quick-hint">Appends live to thread & saves copy in Sent</span>
             <button type="button" class="ds-btn ds-btn-primary ds-btn-sm" data-action="send-quick-reply">Send Reply</button>
           </div>
         </div>
