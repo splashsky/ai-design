@@ -863,11 +863,11 @@ export default {
           <div class="app-mus-lyrics-panel">
             <div class="app-mus-lyrics-head">
               ${renderCoverArt(track.art, 'sm')}
-              <div style="min-width:0;">
+              <div class="app-mus-lyrics-meta">
                 <div class="app-mus-lyrics-kicker">SYNCED LYRICS • CLICK ANY LINE TO SEEK</div>
                 <div class="app-mus-lyrics-track">${esc(track.title)} — <span>${esc(track.artist)}</span></div>
               </div>
-              ${track.hires ? '<span class="ds-badge ds-badge-accent">HI-RES</span>' : ''}
+              ${track.hires ? '<span class="ds-badge ds-badge-accent app-mus-tag">HI-RES</span>' : ''}
             </div>
             <div class="app-mus-lyrics-lines">
               ${track.lyrics
@@ -905,7 +905,7 @@ export default {
                   <div class="app-mus-track-artist">${esc(current.artist)} • ${esc(current.album)}</div>
                 </div>
                 <span class="ds-badge ds-badge-accent">${state.isPlaying ? 'Playing' : 'Paused'}</span>
-                <span class="ds-mono ds-muted">${formatTime(current.duration)}</span>
+                <span class="ds-mono ds-muted app-mus-queue-dur">${formatTime(current.duration)}</span>
               </div>
             </div>
 
@@ -930,7 +930,7 @@ export default {
                             <div class="app-mus-track-title">${esc(t.title)}</div>
                             <div class="app-mus-track-artist">${esc(t.artist)}</div>
                           </div>
-                          <span class="ds-mono ds-muted">${formatTime(t.duration)}</span>
+                          <span class="ds-mono ds-muted app-mus-queue-dur">${formatTime(t.duration)}</span>
                           <button
                             type="button"
                             class="app-mus-icon-btn"
@@ -1012,7 +1012,7 @@ export default {
                                <span class="app-mus-num-play" aria-hidden="true">▶</span>`
                         }
                       </td>
-                      <td>
+                      <td class="app-mus-col-title">
                         <div class="app-mus-title-cell">
                           ${renderCoverArt(t.art, 'mini')}
                           <div class="app-mus-title-stack">
@@ -1193,17 +1193,26 @@ export default {
     container.innerHTML = `
       <style>
         .app-mus-stage {
-          padding: calc(20px * var(--ds-density, 1));
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          min-width: 0;
+          padding: var(--ds-stage-pad-y) var(--ds-stage-pad-x);
         }
 
         .app-mus-window {
           position: relative;
           display: flex;
           flex-direction: column;
-          min-height: 640px;
+          flex: 1;
+          width: 100%;
+          min-width: 0;
+          min-height: 620px;
           background: var(--ds-surface);
           color: var(--ds-text);
           font-family: var(--ds-font-sans);
+          overflow: hidden;
         }
 
         /* Top Window Chrome */
@@ -1211,21 +1220,24 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
-          padding: calc(10px * var(--ds-density, 1)) calc(16px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          padding: var(--ds-space-2) var(--ds-panel-pad);
           background: var(--ds-bg-subtle);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          min-width: 0;
         }
 
         .app-mus-titlebar-left {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
 
         .app-mus-dots {
           display: inline-flex;
           gap: 7px;
+          flex-shrink: 0;
         }
 
         .app-mus-dot {
@@ -1236,57 +1248,74 @@ export default {
         }
 
         .app-mus-app-title {
-          font-size: 0.85rem;
+          font-size: var(--ds-text-sm);
           font-weight: 700;
           color: var(--ds-text);
           letter-spacing: var(--ds-label-tracking, 0.01em);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .app-mus-titlebar-right {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          flex-shrink: 0;
         }
 
         /* Main 2-column Body */
         .app-mus-shell {
           display: grid;
-          grid-template-columns: 228px minmax(0, 1fr);
+          grid-template-columns: 224px minmax(0, 1fr);
           flex: 1;
           min-height: 0;
+          min-width: 0;
         }
 
         .app-mus-sidebar {
-          padding: calc(14px * var(--ds-density, 1)) calc(12px * var(--ds-density, 1));
-          gap: calc(14px * var(--ds-density, 1));
+          padding: var(--ds-panel-pad) var(--ds-space-3);
+          gap: var(--ds-space-4);
           overflow-y: auto;
+          min-width: 0;
         }
 
         .app-mus-side-section {
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: var(--ds-space-1);
+          min-width: 0;
+        }
+
+        .app-mus-sidebar nav {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          min-width: 0;
         }
 
         .app-mus-side-heading {
-          padding: 4px 10px 6px;
+          padding: var(--ds-space-1) var(--ds-space-2);
+          font-size: var(--ds-text-2xs);
         }
 
         .app-mus-nav-item {
           justify-content: flex-start;
-          padding: calc(8px * var(--ds-density, 1)) calc(10px * var(--ds-density, 1));
-          font-size: 0.875rem;
+          padding: var(--ds-space-2) var(--ds-space-3);
+          font-size: var(--ds-text-sm);
+          min-width: 0;
         }
 
         .app-mus-nav-icon {
           width: 18px;
           text-align: center;
-          font-size: 0.85rem;
+          font-size: var(--ds-text-sm);
           flex-shrink: 0;
         }
 
         .app-mus-nav-label {
           flex: 1;
+          min-width: 0;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1294,7 +1323,9 @@ export default {
 
         .app-mus-count-badge {
           padding: 1px 7px;
-          font-size: 0.7rem;
+          font-size: var(--ds-text-2xs);
+          font-variant-numeric: tabular-nums;
+          flex-shrink: 0;
         }
 
         .app-mus-live-dot {
@@ -1307,8 +1338,9 @@ export default {
         }
 
         .app-mus-playlist-item {
-          padding: calc(6px * var(--ds-density, 1)) calc(8px * var(--ds-density, 1));
-          gap: 10px;
+          padding: calc(6px * var(--ds-density, 1)) var(--ds-space-2);
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
 
         .app-mus-playlist-meta {
@@ -1319,7 +1351,7 @@ export default {
         }
 
         .app-mus-playlist-name {
-          font-size: 0.84rem;
+          font-size: var(--ds-text-sm);
           font-weight: 600;
           color: inherit;
           white-space: nowrap;
@@ -1328,8 +1360,12 @@ export default {
         }
 
         .app-mus-playlist-sub {
-          font-size: 0.72rem;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         /* Geometric Cover Art */
@@ -1399,8 +1435,8 @@ export default {
         }
 
         .app-mus-art-hero {
-          width: 156px;
-          height: 156px;
+          width: clamp(112px, 14cqi, 152px);
+          height: clamp(112px, 14cqi, 152px);
           border-radius: var(--ds-radius-md);
           box-shadow: var(--ds-shadow-md);
         }
@@ -1410,26 +1446,32 @@ export default {
           display: flex;
           flex-direction: column;
           min-width: 0;
+          min-height: 0;
           background: var(--ds-bg);
         }
 
         .app-mus-hero {
           display: flex;
           align-items: flex-end;
-          gap: calc(22px * var(--ds-density, 1));
-          padding: calc(24px * var(--ds-density, 1)) calc(26px * var(--ds-density, 1));
+          gap: var(--ds-grid-gap);
+          padding: var(--ds-card-pad) var(--ds-stage-pad-x);
           background: linear-gradient(
             180deg,
             color-mix(in srgb, var(--ds-accent) 13%, var(--ds-bg-subtle)) 0%,
             var(--ds-bg) 100%
           );
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          min-width: 0;
+        }
+
+        .app-mus-hero-art-wrap {
+          flex-shrink: 0;
         }
 
         .app-mus-hero-body {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: var(--ds-space-2);
           min-width: 0;
           flex: 1;
         }
@@ -1437,21 +1479,23 @@ export default {
         .app-mus-hero-badges {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
         }
 
         .app-mus-hero-stats {
-          font-size: 0.8rem;
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
         }
 
         .app-mus-hero-title {
+          font-size: clamp(1.35rem, 3.1cqi, 2.2rem);
           line-height: 1.08;
         }
 
         .app-mus-hero-sub {
           margin: 0;
-          font-size: 0.9rem;
+          font-size: var(--ds-text-sm);
           color: var(--ds-text-secondary);
           max-width: 62ch;
         }
@@ -1459,9 +1503,9 @@ export default {
         .app-mus-hero-actions {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
-          margin-top: 6px;
+          margin-top: var(--ds-space-1);
         }
 
         .app-mus-hero-actions .is-toggled {
@@ -1475,49 +1519,57 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
-          padding: calc(14px * var(--ds-density, 1)) calc(26px * var(--ds-density, 1));
+          padding: var(--ds-space-3) var(--ds-stage-pad-x);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
           background: var(--ds-bg);
+          min-width: 0;
         }
 
         .app-mus-filter-wrap {
           width: 240px;
           max-width: 100%;
+          min-width: 0;
         }
 
         .app-mus-filter-input {
+          width: 100%;
           min-height: calc(34px * var(--ds-density, 1));
-          padding: 5px 11px;
-          font-size: 0.85rem;
+          padding: var(--ds-space-1) var(--ds-space-3);
+          font-size: var(--ds-text-sm);
         }
 
         .app-mus-stage-body {
           flex: 1;
-          padding: calc(12px * var(--ds-density, 1)) calc(26px * var(--ds-density, 1)) calc(22px * var(--ds-density, 1));
+          min-width: 0;
+          padding: var(--ds-space-3) var(--ds-stage-pad-x) var(--ds-space-5);
           overflow-y: auto;
         }
 
         /* Tracklist Table */
         .app-mus-table-wrap {
+          width: 100%;
+          max-width: 100%;
           overflow-x: auto;
         }
 
         .app-mus-table {
           width: 100%;
           border-collapse: collapse;
+          table-layout: fixed;
         }
 
         .app-mus-table th {
-          font-size: 0.72rem;
+          font-size: var(--ds-text-2xs);
           text-transform: var(--ds-label-transform, uppercase);
           letter-spacing: var(--ds-label-tracking, 0.05em);
           color: var(--ds-text-muted);
           font-weight: 600;
-          padding: 8px 10px;
+          padding: var(--ds-space-2) var(--ds-space-2);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
           text-align: left;
+          white-space: nowrap;
         }
 
         .app-mus-row {
@@ -1526,7 +1578,7 @@ export default {
         }
 
         .app-mus-row td {
-          padding: calc(9px * var(--ds-density, 1)) 10px;
+          padding: var(--ds-space-2) var(--ds-space-2);
           border-bottom: var(--ds-border-width, 1px) solid color-mix(in srgb, var(--ds-border) 65%, transparent);
           vertical-align: middle;
         }
@@ -1543,12 +1595,18 @@ export default {
           width: 40px;
           text-align: center;
           color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
+          font-size: var(--ds-text-xs);
+        }
+
+        .app-mus-num-text {
+          font-variant-numeric: tabular-nums;
         }
 
         .app-mus-num-play {
           display: none;
           color: var(--ds-accent);
-          font-size: 0.8rem;
+          font-size: var(--ds-text-xs);
         }
 
         .app-mus-row:hover .app-mus-num-text {
@@ -1585,15 +1643,20 @@ export default {
           100% { transform: scaleY(1); }
         }
 
+        .app-mus-col-title {
+          overflow: hidden;
+        }
+
         .app-mus-title-cell {
           display: flex;
           align-items: center;
-          gap: 11px;
-          min-width: 180px;
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
 
         .app-mus-title-stack {
           min-width: 0;
+          flex: 1;
           display: flex;
           flex-direction: column;
           gap: 2px;
@@ -1602,14 +1665,18 @@ export default {
         .app-mus-title-line {
           display: flex;
           align-items: center;
-          gap: 6px;
-          flex-wrap: wrap;
+          gap: var(--ds-space-1);
+          min-width: 0;
         }
 
         .app-mus-track-title {
           font-weight: 600;
-          font-size: 0.9rem;
+          font-size: var(--ds-text-sm);
           color: var(--ds-text);
+          min-width: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .app-mus-track-title.is-current {
@@ -1617,23 +1684,37 @@ export default {
         }
 
         .app-mus-track-artist {
-          font-size: 0.8rem;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
+          min-width: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .app-mus-tag {
           padding: 1px 5px;
-          font-size: 0.65rem;
-          line-height: 1.25;
+          font-size: var(--ds-text-2xs);
+          line-height: 1.2;
+          flex-shrink: 0;
+        }
+
+        .app-mus-col-album {
+          width: 27%;
+          overflow: hidden;
         }
 
         .app-mus-album-text {
-          font-size: 0.85rem;
+          display: block;
+          font-size: var(--ds-text-sm);
           color: var(--ds-text-secondary);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .app-mus-col-like {
-          width: 42px;
+          width: 44px;
           text-align: center;
         }
 
@@ -1643,13 +1724,14 @@ export default {
           background: transparent;
           color: var(--ds-text-muted);
           cursor: pointer;
-          width: 30px;
-          height: 30px;
+          width: 32px;
+          height: 32px;
           border-radius: var(--ds-radius-pill);
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-size: 1rem;
+          font-size: var(--ds-text-base);
+          flex-shrink: 0;
           transition: color 130ms ease, background 130ms ease, transform 120ms ease;
         }
 
@@ -1664,43 +1746,55 @@ export default {
         }
 
         .app-mus-col-dur {
-          width: 66px;
+          width: 60px;
           text-align: right;
-          font-size: 0.83rem;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
         }
 
         /* Synced Lyrics View */
         .app-mus-lyrics-panel {
           max-width: 680px;
           margin-inline: auto;
-          padding: calc(10px * var(--ds-density, 1)) 0;
+          padding: var(--ds-space-2) 0;
           display: flex;
           flex-direction: column;
-          gap: 20px;
+          gap: var(--ds-space-5);
+          min-width: 0;
         }
 
         .app-mus-lyrics-head {
           display: flex;
           align-items: center;
-          gap: 12px;
-          padding: 12px 14px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-panel-pad);
           border-radius: var(--ds-radius-md);
           background: var(--ds-surface);
           border: var(--ds-border-width, 1px) solid var(--ds-border);
+          min-width: 0;
+        }
+
+        .app-mus-lyrics-meta {
+          min-width: 0;
+          flex: 1;
         }
 
         .app-mus-lyrics-kicker {
-          font-size: 0.7rem;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           letter-spacing: 0.06em;
           color: var(--ds-accent);
         }
 
         .app-mus-lyrics-track {
-          font-size: 0.95rem;
+          font-size: var(--ds-text-base);
           font-weight: 700;
           color: var(--ds-text);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .app-mus-lyrics-track span {
@@ -1711,7 +1805,8 @@ export default {
         .app-mus-lyrics-lines {
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
 
         .app-mus-lyric-line {
@@ -1719,10 +1814,10 @@ export default {
           border: none;
           background: transparent;
           text-align: left;
-          padding: 6px 10px;
+          padding: var(--ds-space-2) var(--ds-space-3);
           border-radius: var(--ds-radius-md);
           font-family: var(--ds-font-display);
-          font-size: clamp(1.15rem, 2.2cqi, 1.55rem);
+          font-size: clamp(1.08rem, 2.2cqi, 1.5rem);
           font-weight: var(--ds-heading-weight, 700);
           letter-spacing: var(--ds-heading-tracking, -0.02em);
           line-height: 1.3;
@@ -1750,52 +1845,58 @@ export default {
         .app-mus-queue-panel {
           display: flex;
           flex-direction: column;
-          gap: 20px;
-          padding-top: 6px;
+          gap: var(--ds-space-5);
+          padding-top: var(--ds-space-1);
+          min-width: 0;
         }
 
         .app-mus-queue-section {
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
 
         .app-mus-queue-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
         }
 
         .app-mus-queue-controls {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
         }
 
         .app-mus-queue-now {
           display: flex;
           align-items: center;
-          gap: 12px;
-          padding: 12px 14px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-panel-pad);
           border-radius: var(--ds-radius-md);
           background: var(--ds-accent-soft);
           border: var(--ds-border-width, 1px) solid color-mix(in srgb, var(--ds-accent) 30%, var(--ds-border));
+          min-width: 0;
         }
 
         .app-mus-queue-list {
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: var(--ds-space-1);
+          min-width: 0;
         }
 
         .app-mus-queue-row {
           display: flex;
           align-items: center;
-          gap: 12px;
-          padding: 8px 10px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-space-2) var(--ds-space-3);
           border-radius: var(--ds-radius-md);
           cursor: pointer;
+          min-width: 0;
           transition: background 120ms ease;
         }
 
@@ -1806,7 +1907,9 @@ export default {
         .app-mus-queue-idx {
           width: 22px;
           text-align: center;
-          font-size: 0.8rem;
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
+          flex-shrink: 0;
         }
 
         .app-mus-queue-meta {
@@ -1814,19 +1917,26 @@ export default {
           min-width: 0;
         }
 
+        .app-mus-queue-dur {
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
+          flex-shrink: 0;
+        }
+
         .app-mus-icon-btn {
           appearance: none;
           border: none;
           background: transparent;
           color: var(--ds-text-muted);
-          width: 26px;
-          height: 26px;
+          width: 28px;
+          height: 28px;
           border-radius: var(--ds-radius-sm);
           cursor: pointer;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-size: 0.8rem;
+          font-size: var(--ds-text-xs);
+          flex-shrink: 0;
         }
 
         .app-mus-icon-btn:hover {
@@ -1835,29 +1945,30 @@ export default {
         }
 
         .app-mus-empty {
-          padding: 36px 16px;
+          padding: var(--ds-space-8) var(--ds-space-4);
           text-align: center;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 12px;
+          gap: var(--ds-space-3);
         }
 
         /* Bottom Persistent Now-Playing Transport Bar */
         .app-mus-transport {
           display: grid;
-          grid-template-columns: minmax(180px, 1fr) minmax(260px, 1.55fr) minmax(170px, 1fr);
+          grid-template-columns: minmax(170px, 1fr) minmax(260px, 1.5fr) minmax(160px, 1fr);
           align-items: center;
-          gap: 16px;
-          padding: calc(12px * var(--ds-density, 1)) calc(18px * var(--ds-density, 1));
+          gap: var(--ds-grid-gap);
+          padding: var(--ds-space-3) var(--ds-panel-pad);
           background: var(--ds-surface-elevated, var(--ds-surface));
           border-top: var(--ds-border-width, 1px) solid var(--ds-border);
+          min-width: 0;
         }
 
         .app-mus-tp-left {
           display: flex;
           align-items: center;
-          gap: 11px;
+          gap: var(--ds-space-3);
           min-width: 0;
         }
 
@@ -1868,7 +1979,7 @@ export default {
 
         .app-mus-tp-title {
           font-weight: 700;
-          font-size: 0.88rem;
+          font-size: var(--ds-text-sm);
           color: var(--ds-text);
           white-space: nowrap;
           overflow: hidden;
@@ -1876,7 +1987,7 @@ export default {
         }
 
         .app-mus-tp-artist {
-          font-size: 0.78rem;
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
           white-space: nowrap;
           overflow: hidden;
@@ -1887,14 +1998,14 @@ export default {
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-1);
           min-width: 0;
         }
 
         .app-mus-tp-controls {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
         }
 
         .app-mus-ctrl-btn {
@@ -1903,14 +2014,15 @@ export default {
           border: none;
           background: transparent;
           color: var(--ds-text-secondary);
-          width: 32px;
-          height: 32px;
+          width: 34px;
+          height: 34px;
           border-radius: var(--ds-radius-pill);
           cursor: pointer;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-size: 0.95rem;
+          font-size: var(--ds-text-base);
+          flex-shrink: 0;
           transition: background 120ms ease, color 120ms ease;
         }
 
@@ -1926,12 +2038,15 @@ export default {
 
         .app-mus-repeat-one {
           position: absolute;
-          right: 2px;
-          top: 2px;
-          font-size: 0.58rem;
+          right: 0;
+          top: 0;
+          font-size: var(--ds-text-2xs);
+          line-height: 1;
           font-weight: 800;
-          width: 12px;
-          height: 12px;
+          font-variant-numeric: tabular-nums;
+          min-width: 14px;
+          height: 14px;
+          padding: 0 3px;
           border-radius: var(--ds-radius-pill);
           background: var(--ds-accent);
           color: var(--ds-text-on-accent);
@@ -1941,31 +2056,36 @@ export default {
         }
 
         .app-mus-play-main {
-          min-height: 36px;
+          min-height: 38px;
           width: 38px;
           height: 38px;
           padding: 0;
           border-radius: var(--ds-radius-pill);
-          font-size: 0.95rem;
+          font-size: var(--ds-text-base);
+          flex-shrink: 0;
         }
 
         .app-mus-scrubber-row {
           width: 100%;
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
 
         .app-mus-time {
-          font-size: 0.74rem;
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text-muted);
-          min-width: 38px;
+          min-width: 40px;
           text-align: center;
+          flex-shrink: 0;
         }
 
         .app-mus-scrubber-track {
           position: relative;
           flex: 1;
+          min-width: 0;
           height: 18px;
           display: flex;
           align-items: center;
@@ -2004,31 +2124,33 @@ export default {
           display: flex;
           align-items: center;
           justify-content: flex-end;
-          gap: 6px;
+          gap: var(--ds-space-1);
+          min-width: 0;
         }
 
         .app-mus-vol-group {
           display: flex;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-1);
           width: 118px;
+          flex-shrink: 0;
         }
 
         .app-mus-vol-slider {
-          width: 82px;
+          width: 78px;
           margin: 0;
         }
 
         /* Toast */
         .app-mus-toast {
           position: absolute;
-          right: 18px;
+          right: var(--ds-panel-pad);
           bottom: 92px;
-          padding: 7px 14px;
+          padding: var(--ds-space-2) var(--ds-space-4);
           border-radius: var(--ds-radius-pill);
           background: var(--ds-text);
           color: var(--ds-text-inverse);
-          font-size: 0.78rem;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
           box-shadow: var(--ds-shadow-md);
           opacity: 0;
@@ -2043,52 +2165,233 @@ export default {
           transform: translateY(0);
         }
 
-        /* Responsive Layout */
-        @container ds-stage (max-width: 860px) {
+        /* Narrow Desktop */
+        @container ds-stage (max-width: 1020px) {
           .app-mus-shell {
-            grid-template-columns: 1fr;
+            grid-template-columns: 192px minmax(0, 1fr);
           }
           .app-mus-sidebar {
-            border-right: none;
-            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
-          }
-          .app-mus-hero {
-            flex-direction: column;
-            align-items: flex-start;
+            padding: var(--ds-space-3) var(--ds-space-2);
           }
           .app-mus-col-album {
-            display: none;
+            width: 24%;
           }
           .app-mus-transport {
-            grid-template-columns: 1fr;
-            gap: 12px;
+            grid-template-columns: minmax(145px, 1fr) minmax(220px, 1.45fr) minmax(140px, 0.9fr);
+            gap: var(--ds-space-3);
           }
-          .app-mus-tp-right {
-            justify-content: flex-start;
+          .app-mus-vol-group {
+            width: 102px;
+          }
+          .app-mus-vol-slider {
+            width: 64px;
           }
         }
 
-        @media (max-width: 860px) {
+        /* Tablet */
+        @container ds-stage (max-width: 840px) {
           .app-mus-shell {
             grid-template-columns: 1fr;
           }
           .app-mus-sidebar {
             border-right: none;
             border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+            padding: var(--ds-space-2) var(--ds-panel-pad);
+            gap: var(--ds-space-2);
+            overflow-x: auto;
+            overflow-y: visible;
+          }
+          .app-mus-side-section {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--ds-space-2);
+          }
+          .app-mus-side-heading {
+            padding: 0;
+            flex-shrink: 0;
+          }
+          .app-mus-sidebar nav {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--ds-space-1);
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex: 1;
+            min-width: 0;
+          }
+          .app-mus-sidebar nav::-webkit-scrollbar {
+            display: none;
+          }
+          .app-mus-nav-item,
+          .app-mus-playlist-item {
+            width: auto;
+            flex: 0 0 auto;
+            white-space: nowrap;
+            border-radius: var(--ds-radius-pill);
+            padding: var(--ds-space-1) var(--ds-space-3);
+          }
+          .app-mus-playlist-item .app-mus-art-mini {
+            width: 22px;
+            height: 22px;
+            border-radius: var(--ds-radius-pill);
+          }
+          .app-mus-playlist-sub {
+            display: none;
           }
           .app-mus-hero {
-            flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
           }
           .app-mus-col-album {
             display: none;
           }
+          .app-mus-filter-wrap {
+            width: 200px;
+          }
           .app-mus-transport {
-            grid-template-columns: 1fr;
-            gap: 12px;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: var(--ds-space-3);
+          }
+          .app-mus-tp-left {
+            grid-column: 1;
+            grid-row: 1;
           }
           .app-mus-tp-right {
-            justify-content: flex-start;
+            grid-column: 2;
+            grid-row: 1;
+            justify-content: flex-end;
+          }
+          .app-mus-tp-center {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            width: 100%;
+          }
+          .app-mus-toast {
+            bottom: 136px;
+          }
+        }
+
+        /* Mobile */
+        @container ds-stage (max-width: 560px) {
+          .app-mus-stage {
+            padding: var(--ds-space-2);
+          }
+          .app-mus-window {
+            min-height: 0;
+            height: auto;
+          }
+          .app-mus-titlebar {
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .app-mus-side-heading {
+            display: none;
+          }
+          .app-mus-sidebar {
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .app-mus-hero {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: var(--ds-space-4) var(--ds-space-3);
+            gap: var(--ds-space-3);
+          }
+          .app-mus-art-hero {
+            width: 120px;
+            height: 120px;
+          }
+          .app-mus-hero-body {
+            align-items: center;
+            width: 100%;
+          }
+          .app-mus-hero-badges,
+          .app-mus-hero-actions {
+            justify-content: center;
+          }
+          .app-mus-toolbar {
+            flex-direction: column;
+            align-items: stretch;
+            padding: var(--ds-space-2) var(--ds-space-3);
+            gap: var(--ds-space-2);
+          }
+          .app-mus-toolbar .ds-segmented {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+          .app-mus-filter-wrap {
+            width: 100%;
+          }
+          .app-mus-stage-body {
+            overflow-y: visible;
+            padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-4);
+          }
+          .app-mus-table th,
+          .app-mus-row td {
+            padding: var(--ds-space-2) var(--ds-space-1);
+          }
+          .app-mus-col-num {
+            width: 28px;
+          }
+          .app-mus-col-like {
+            width: 40px;
+          }
+          .app-mus-col-dur {
+            width: 46px;
+          }
+          .app-mus-title-cell {
+            gap: var(--ds-space-2);
+          }
+          .app-mus-title-cell .app-mus-art-mini {
+            width: 30px;
+            height: 30px;
+          }
+          .app-mus-like-btn {
+            width: 36px;
+            height: 36px;
+          }
+          .app-mus-queue-now {
+            flex-wrap: wrap;
+            gap: var(--ds-space-2);
+            padding: var(--ds-space-3);
+          }
+          .app-mus-queue-row {
+            gap: var(--ds-space-2);
+            padding: var(--ds-space-2);
+          }
+          .app-mus-transport {
+            grid-template-columns: 1fr;
+            gap: var(--ds-space-2);
+            padding: var(--ds-space-3);
+          }
+          .app-mus-tp-left {
+            grid-column: 1;
+            grid-row: 1;
+            width: 100%;
+          }
+          .app-mus-tp-center {
+            grid-column: 1;
+            grid-row: 2;
+            width: 100%;
+            gap: var(--ds-space-2);
+          }
+          .app-mus-tp-right {
+            display: none;
+          }
+          .app-mus-tp-controls {
+            gap: var(--ds-space-2);
+          }
+          .app-mus-ctrl-btn {
+            width: 38px;
+            height: 38px;
+          }
+          .app-mus-play-main {
+            width: 42px;
+            height: 42px;
+            min-height: 42px;
+          }
+          .app-mus-toast {
+            bottom: 148px;
+            right: var(--ds-space-3);
           }
         }
       </style>
