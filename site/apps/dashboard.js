@@ -19,39 +19,206 @@ const RAIL_ITEMS = [
 ];
 
 const STATUS_TABS = ['All', 'In Progress', 'In Review', 'Done', 'Blocked'];
+const STATUS_OPTIONS = ['In Progress', 'In Review', 'Done', 'Blocked'];
+
+const PRIORITY_RANK = { High: 3, Medium: 2, Low: 1 };
+const STATUS_RANK = { Blocked: 4, 'In Progress': 3, 'In Review': 2, Done: 1 };
 
 const INITIAL_ISSUES = [
-  { id: 'DS-418', title: 'Audit WCAG AA contrast across dark-mode theme tokens', tag: 'Design', priority: 'High', assignee: 'AR', assigneeName: 'Alex Rivera', status: 'In Progress', updated: '4m ago' },
-  { id: 'DS-417', title: 'Zero-downtime edge cache invalidation for design.css bundles', tag: 'Infra', priority: 'High', assignee: 'MK', assigneeName: 'Maya Kim', status: 'In Review', updated: '22m ago' },
-  { id: 'DS-416', title: 'Add keyboard focus-visible ring tokens to modal primitives', tag: 'Design', priority: 'Medium', assignee: 'JL', assigneeName: 'Jordan Lee', status: 'In Progress', updated: '1h ago' },
-  { id: 'DS-415', title: 'Rate-limit token export endpoint for anonymous clients', tag: 'Security', priority: 'High', assignee: 'SP', assigneeName: 'Sam Patel', status: 'Blocked', updated: '2h ago' },
-  { id: 'DS-414', title: 'Ship automated visual regression snapshots for 300 brands', tag: 'API', priority: 'Medium', assignee: 'EC', assigneeName: 'Elena Cruz', status: 'Done', updated: '3h ago' },
-  { id: 'DS-413', title: 'Optimize tabular numerals & dense row height on data tables', tag: 'Design', priority: 'Low', assignee: 'AR', assigneeName: 'Alex Rivera', status: 'Done', updated: '5h ago' },
-  { id: 'DS-412', title: 'Stream structured JSON build logs to terminal emulator tab', tag: 'Infra', priority: 'Medium', assignee: 'MK', assigneeName: 'Maya Kim', status: 'In Review', updated: '6h ago' },
+  {
+    id: 'DS-418',
+    title: 'Audit WCAG AA contrast across dark-mode theme tokens',
+    tag: 'Design',
+    priority: 'High',
+    assignee: 'AR',
+    assigneeName: 'Alex Rivera',
+    status: 'In Progress',
+    updated: '4m ago',
+    updatedMins: 4,
+    description: 'Verify foreground/background contrast ratios for --ds-text, --ds-text-muted, and --ds-text-on-accent across all dark-mode themes in the 300-company catalog.',
+    subtasks: [
+      { id: 'st-1', text: 'Run automated contrast audit on dark themes', done: true },
+      { id: 'st-2', text: 'Fix --ds-text-on-accent for bright yellow/lime brands', done: true },
+      { id: 'st-3', text: 'Verify focus ring visibility on surface-inset', done: false },
+    ],
+    comments: [
+      { author: 'Maya Kim', initials: 'MK', time: '18m ago', text: 'Flagged 4 neon accent themes where button labels should switch to dark ink.' },
+    ],
+  },
+  {
+    id: 'DS-417',
+    title: 'Zero-downtime edge cache invalidation for design.css bundles',
+    tag: 'Infra',
+    priority: 'High',
+    assignee: 'MK',
+    assigneeName: 'Maya Kim',
+    status: 'In Review',
+    updated: '22m ago',
+    updatedMins: 22,
+    description: 'Introduce surrogate-key purging on CDN edge nodes so updated design.css files propagate globally within 250ms without cold-cache spikes.',
+    subtasks: [
+      { id: 'st-1', text: 'Attach theme slug surrogate keys to CSS responses', done: true },
+      { id: 'st-2', text: 'Benchmark p99 purge latency across 38 PoPs', done: true },
+      { id: 'st-3', text: 'Sign off canary soak test in ap-northeast-1', done: false },
+    ],
+    comments: [
+      { author: 'Sam Patel', initials: 'SP', time: '35m ago', text: 'Canary hit 0.00% 5xx over the last 10k requests. Ready for final review.' },
+    ],
+  },
+  {
+    id: 'DS-416',
+    title: 'Add keyboard focus-visible ring tokens to modal primitives',
+    tag: 'Design',
+    priority: 'Medium',
+    assignee: 'JL',
+    assigneeName: 'Jordan Lee',
+    status: 'In Progress',
+    updated: '1h ago',
+    updatedMins: 60,
+    description: 'Standardize --ds-focus-ring across drawers, dialogs, segmented controls, and icon buttons so keyboard navigation feels crisp across all brands.',
+    subtasks: [
+      { id: 'st-1', text: 'Audit focus-visible states in stage-base.css', done: true },
+      { id: 'st-2', text: 'Add Escape key trap & focus return to drawers', done: false },
+    ],
+    comments: [],
+  },
+  {
+    id: 'DS-415',
+    title: 'Rate-limit token export endpoint for anonymous clients',
+    tag: 'Security',
+    priority: 'High',
+    assignee: 'SP',
+    assigneeName: 'Sam Patel',
+    status: 'Blocked',
+    updated: '2h ago',
+    updatedMins: 120,
+    description: 'Apply sliding-window token bucket limits (120 req/min) on /api/export while keeping authenticated studio sessions unrestricted.',
+    subtasks: [
+      { id: 'st-1', text: 'Configure Redis edge counters', done: true },
+      { id: 'st-2', text: 'Await security sign-off on Retry-After headers', done: false },
+    ],
+    comments: [
+      { author: 'Elena Cruz', initials: 'EC', time: '1h ago', text: 'Blocked pending legal review on burst headers for enterprise proxies.' },
+    ],
+  },
+  {
+    id: 'DS-414',
+    title: 'Ship automated visual regression snapshots for 300 brands',
+    tag: 'API',
+    priority: 'Medium',
+    assignee: 'EC',
+    assigneeName: 'Elena Cruz',
+    status: 'Done',
+    updated: '3h ago',
+    updatedMins: 180,
+    description: 'Capture headless Playwright screenshots for light/dark and desktop/mobile viewports on every PR touching design-md/ stylesheets.',
+    subtasks: [
+      { id: 'st-1', text: 'Parallelize snapshot workers across 8 shards', done: true },
+      { id: 'st-2', text: 'Upload perceptual diff report to PR checks', done: true },
+    ],
+    comments: [
+      { author: 'Alex Rivera', initials: 'AR', time: '3h ago', text: 'All 300 themes rendered cleanly in 48 seconds!' },
+    ],
+  },
+  {
+    id: 'DS-413',
+    title: 'Optimize tabular numerals & dense row height on data tables',
+    tag: 'Design',
+    priority: 'Low',
+    assignee: 'AR',
+    assigneeName: 'Alex Rivera',
+    status: 'Done',
+    updated: '5h ago',
+    updatedMins: 300,
+    description: 'Ensure numeric columns use font-variant-numeric: tabular-nums and scale smoothly with --ds-density.',
+    subtasks: [
+      { id: 'st-1', text: 'Apply tabular-nums to KPI and table IDs', done: true },
+      { id: 'st-2', text: 'Verify compact density (0.85) row alignment', done: true },
+    ],
+    comments: [],
+  },
+  {
+    id: 'DS-412',
+    title: 'Stream structured JSON build logs to terminal emulator tab',
+    tag: 'Infra',
+    priority: 'Medium',
+    assignee: 'MK',
+    assigneeName: 'Maya Kim',
+    status: 'In Review',
+    updated: '6h ago',
+    updatedMins: 360,
+    description: 'Emit timestamped INFO/OK/WARN/ERR frames from the edge build worker so the Terminal showcase app renders live deploy streams.',
+    subtasks: [
+      { id: 'st-1', text: 'Define log frame schema', done: true },
+      { id: 'st-2', text: 'Wire filter chips for severity levels', done: true },
+      { id: 'st-3', text: 'Add animated demo stream command', done: false },
+    ],
+    comments: [],
+  },
 ];
 
-const WEEKLY_THROUGHPUT = [
-  { day: 'Mon', count: 18, pct: 58 },
-  { day: 'Tue', count: 24, pct: 77 },
-  { day: 'Wed', count: 21, pct: 68 },
-  { day: 'Thu', count: 31, pct: 100 },
-  { day: 'Fri', count: 27, pct: 87 },
-  { day: 'Sat', count: 14, pct: 45 },
-  { day: 'Sun', count: 19, pct: 61 },
+const ANALYTICS_DATA = {
+  '7D': {
+    total: 154,
+    avgDaily: '22.0 / day',
+    cycleTime: '1.8 days',
+    sla: '99.4%',
+    bars: [
+      { label: 'Mon', count: 18, pct: 58 },
+      { label: 'Tue', count: 24, pct: 77 },
+      { label: 'Wed', count: 21, pct: 68 },
+      { label: 'Thu', count: 31, pct: 100 },
+      { label: 'Fri', count: 27, pct: 87 },
+      { label: 'Sat', count: 14, pct: 45 },
+      { label: 'Sun', count: 19, pct: 61 },
+    ],
+  },
+  '30D': {
+    total: 642,
+    avgDaily: '21.4 / day',
+    cycleTime: '2.1 days',
+    sla: '98.9%',
+    bars: [
+      { label: 'W1', count: 148, pct: 78 },
+      { label: 'W2', count: 162, pct: 86 },
+      { label: 'W3', count: 143, pct: 76 },
+      { label: 'W4', count: 189, pct: 100 },
+    ],
+  },
+  '90D': {
+    total: 1890,
+    avgDaily: '21.0 / day',
+    cycleTime: '2.3 days',
+    sla: '99.1%',
+    bars: [
+      { label: 'Oct', count: 590, pct: 84 },
+      { label: 'Nov', count: 602, pct: 86 },
+      { label: 'Dec', count: 698, pct: 100 },
+    ],
+  },
+};
+
+const INITIAL_DEPLOYMENTS = [
+  { id: 'dep-us', env: 'Production — us-east-1', commit: 'a84c21f', prevCommit: '971b08c', status: 'Healthy', tone: 'success', progress: 100, time: '6m ago', traffic: '100%' },
+  { id: 'dep-eu', env: 'Production — eu-west-1', commit: 'a84c21f', prevCommit: '971b08c', status: 'Healthy', tone: 'success', progress: 100, time: '7m ago', traffic: '100%' },
+  { id: 'dep-canary', env: 'Canary — ap-northeast-1', commit: 'f19d04e', prevCommit: 'a84c21f', status: 'Rolling out', tone: 'accent', progress: 72, time: 'Just now', traffic: '25%' },
+  { id: 'dep-stage', env: 'Staging — preview-300', commit: '9b2e77a', prevCommit: 'f19d04e', status: 'Verifying', tone: 'warning', progress: 48, time: '12m ago', traffic: 'Internal' },
 ];
 
-const DEPLOYMENTS = [
-  { env: 'Production — us-east-1', commit: 'a84c21f', status: 'Healthy', tone: 'success', progress: 100, time: '6m ago' },
-  { env: 'Production — eu-west-1', commit: 'a84c21f', status: 'Healthy', tone: 'success', progress: 100, time: '7m ago' },
-  { env: 'Canary — ap-northeast-1', commit: 'f19d04e', status: 'Rolling out', tone: 'accent', progress: 72, time: 'Just now' },
-  { env: 'Staging — preview-300', commit: '9b2e77a', status: 'Verifying', tone: 'warning', progress: 48, time: '12m ago' },
+const INITIAL_TEAM = [
+  { id: 'tm-ar', initials: 'AR', name: 'Alex Rivera', role: 'Design Systems Lead', tz: 'PST (UTC-8)', online: true, focus: 'Token contrast & typography' },
+  { id: 'tm-mk', initials: 'MK', name: 'Maya Kim', role: 'Staff Infra Engineer', tz: 'EST (UTC-5)', online: true, focus: 'Edge CDN & zero-downtime deploys' },
+  { id: 'tm-jl', initials: 'JL', name: 'Jordan Lee', role: 'Frontend Architect', tz: 'CST (UTC-6)', online: true, focus: 'Accessibility & keyboard primitives' },
+  { id: 'tm-sp', initials: 'SP', name: 'Sam Patel', role: 'Security Engineer', tz: 'GMT (UTC+0)', online: false, focus: 'API rate limiting & auth' },
+  { id: 'tm-ec', initials: 'EC', name: 'Elena Cruz', role: 'QA Automation Lead', tz: 'CET (UTC+1)', online: true, focus: 'Visual regression & CI shards' },
+  { id: 'tm-pn', initials: 'PN', name: 'Priya Nair', role: 'Product Designer', tz: 'IST (UTC+5:30)', online: false, focus: 'Mobile density & responsive grids' },
 ];
 
 function nextStatus(current) {
   if (current === 'In Progress') return 'In Review';
   if (current === 'In Review') return 'Done';
   if (current === 'Done') return 'In Progress';
-  return 'In Progress'; // Blocked -> In Progress
+  return 'In Progress';
 }
 
 function statusBadgeClass(status) {
@@ -67,10 +234,15 @@ function priorityBadgeClass(priority) {
   return 'ds-badge';
 }
 
+function parseIssueNum(id) {
+  const m = String(id || '').match(/\d+/);
+  return m ? Number(m[0]) : 0;
+}
+
 export default {
   id: 'dashboard',
   label: 'Dashboard',
-  description: 'High-signal SaaS operations workspace with live KPI cards, filterable issue tracker, quick-create bar, throughput chart, and deployment feed.',
+  description: 'High-signal SaaS operations workspace with live KPI cards, sortable & bulk-selectable issue tracker, slide-over detail drawer, deployment controls, analytics, and team roster.',
 
   mount(container, ctx = {}) {
     const theme = ctx.theme || {};
@@ -83,7 +255,20 @@ export default {
     let showCreateBar = false;
     let unreadNotifications = 3;
     let nextIssueNum = 419;
-    let issues = INITIAL_ISSUES.map((item) => ({ ...item }));
+    let sortCol = 'id';
+    let sortDir = 'desc';
+    let selectedIssueId = null;
+    let analyticsRange = '7D';
+    let deployNotice = '';
+    const selectedIds = new Set();
+
+    let issues = INITIAL_ISSUES.map((item) => ({
+      ...item,
+      subtasks: item.subtasks.map((s) => ({ ...s })),
+      comments: item.comments.map((c) => ({ ...c })),
+    }));
+    let deployments = INITIAL_DEPLOYMENTS.map((d) => ({ ...d }));
+    let teamMembers = INITIAL_TEAM.map((m) => ({ ...m }));
 
     container.innerHTML = `
       <style>
@@ -91,6 +276,7 @@ export default {
           padding: calc(20px * var(--ds-density, 1));
         }
         .app-dash-shell {
+          position: relative;
           display: grid;
           grid-template-columns: 214px minmax(0, 1fr);
           background: var(--ds-bg);
@@ -101,7 +287,7 @@ export default {
           overflow: hidden;
           font-family: var(--ds-font-sans);
           font-size: var(--ds-body-size, 15px);
-          min-height: 620px;
+          min-height: 640px;
         }
         @media (max-width: 860px) {
           .app-dash-shell {
@@ -189,6 +375,7 @@ export default {
           display: flex;
           flex-direction: column;
           min-width: 0;
+          position: relative;
         }
         .app-dash-topbar {
           display: flex;
@@ -258,6 +445,20 @@ export default {
           flex-direction: column;
           gap: calc(16px * var(--ds-density, 1));
         }
+        .app-dash-view-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        .app-dash-view-title {
+          font-family: var(--ds-font-display);
+          font-size: 18px;
+          font-weight: var(--ds-heading-weight, 700);
+          letter-spacing: var(--ds-heading-tracking, -0.02em);
+          color: var(--ds-text);
+        }
         .app-dash-kpi-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -294,6 +495,7 @@ export default {
           letter-spacing: var(--ds-heading-tracking, -0.02em);
           line-height: 1.1;
           color: var(--ds-text);
+          font-variant-numeric: tabular-nums;
         }
         .app-dash-spark {
           display: grid;
@@ -372,6 +574,24 @@ export default {
           background: var(--ds-accent-soft);
           color: var(--ds-accent);
         }
+        .app-dash-bulk-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+          padding: 10px 16px;
+          background: var(--ds-accent-soft);
+          border-bottom: 1px solid color-mix(in srgb, var(--ds-accent) 30%, transparent);
+          font-size: 13px;
+          color: var(--ds-text);
+        }
+        .app-dash-bulk-actions {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
         .app-dash-table {
           width: 100%;
           border-collapse: collapse;
@@ -379,21 +599,56 @@ export default {
         }
         .app-dash-table th {
           text-align: left;
-          padding: 9px 14px;
+          padding: 9px 12px;
           font-size: 11.5px;
           text-transform: uppercase;
           letter-spacing: var(--ds-label-tracking, 0.04em);
           color: var(--ds-text-muted);
           background: var(--ds-surface-inset);
           border-bottom: 1px solid var(--ds-border);
+          white-space: nowrap;
+        }
+        .app-dash-sort-btn {
+          appearance: none;
+          border: none;
+          background: transparent;
+          color: inherit;
+          font: inherit;
+          text-transform: inherit;
+          letter-spacing: inherit;
+          cursor: pointer;
+          padding: 0;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+        }
+        .app-dash-sort-btn:hover {
+          color: var(--ds-text);
+        }
+        .app-dash-sort-arrow {
+          font-size: 11px;
+          opacity: 0.45;
+        }
+        .app-dash-sort-btn.is-sorted {
+          color: var(--ds-accent);
+        }
+        .app-dash-sort-btn.is-sorted .app-dash-sort-arrow {
+          opacity: 1;
         }
         .app-dash-table td {
-          padding: 10px 14px;
+          padding: 10px 12px;
           border-bottom: 1px solid var(--ds-border);
           vertical-align: middle;
         }
-        .app-dash-table tbody tr:hover {
+        .app-dash-table tbody tr[data-issue-row] {
+          cursor: pointer;
+          transition: background 100ms ease;
+        }
+        .app-dash-table tbody tr[data-issue-row]:hover {
           background: var(--ds-surface-hover);
+        }
+        .app-dash-table tbody tr.is-selected-row {
+          background: color-mix(in srgb, var(--ds-accent-soft) 65%, transparent);
         }
         .app-dash-status-btn {
           appearance: none;
@@ -418,6 +673,7 @@ export default {
           justify-content: center;
           font-size: 11px;
           font-weight: 700;
+          flex-shrink: 0;
         }
         .app-dash-bottom-grid {
           display: grid;
@@ -439,16 +695,19 @@ export default {
           align-items: center;
           justify-content: space-between;
           gap: 8px;
+          flex-wrap: wrap;
           font-weight: 700;
           font-size: 14px;
         }
         .app-dash-chart {
           display: grid;
-          grid-template-columns: repeat(7, 1fr);
           align-items: end;
           gap: 10px;
-          height: 150px;
-          padding-top: 24px;
+          height: 155px;
+          padding-top: 26px;
+        }
+        .app-dash-chart--tall {
+          height: 210px;
         }
         .app-dash-bar-col {
           display: flex;
@@ -461,7 +720,7 @@ export default {
         }
         .app-dash-bar-track {
           width: 100%;
-          max-width: 34px;
+          max-width: 44px;
           height: 100%;
           background: var(--ds-surface-inset);
           border-radius: var(--ds-radius-sm);
@@ -510,12 +769,24 @@ export default {
           flex-direction: column;
           gap: 6px;
         }
+        .app-dash-deploy-card {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
         .app-dash-deploy-row {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 8px;
+          flex-wrap: wrap;
           font-size: 13px;
+        }
+        .app-dash-deploy-actions {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
         }
         .app-dash-dot {
           width: 8px;
@@ -533,59 +804,191 @@ export default {
         .app-dash-progress-fill {
           height: 100%;
           border-radius: var(--ds-radius-pill);
+          transition: width 220ms ease;
+        }
+        .app-dash-team-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+          gap: calc(12px * var(--ds-density, 1));
+        }
+        .app-dash-member-card {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .app-dash-member-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+        }
+        .app-dash-notice {
+          padding: 10px 14px;
+          border-radius: var(--ds-radius-md);
+          background: var(--ds-accent-soft);
+          border: 1px solid color-mix(in srgb, var(--ds-accent) 30%, transparent);
+          color: var(--ds-text);
+          font-size: 13px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+        }
+
+        /* Slide-over Issue Detail Drawer */
+        .app-dash-drawer-backdrop {
+          position: absolute;
+          inset: 0;
+          background: color-mix(in srgb, var(--ds-text) 24%, transparent);
+          z-index: 20;
+          display: flex;
+          justify-content: flex-end;
+        }
+        .app-dash-drawer {
+          width: min(460px, 100%);
+          height: 100%;
+          background: var(--ds-surface-elevated, var(--ds-surface));
+          color: var(--ds-text);
+          border-left: var(--ds-border-width, 1px) solid var(--ds-border);
+          box-shadow: var(--ds-shadow-lg);
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          animation: appDashSlideIn 160ms ease-out;
+        }
+        @keyframes appDashSlideIn {
+          from { transform: translateX(28px); opacity: 0.4; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+        .app-dash-drawer-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 14px 18px;
+          border-bottom: 1px solid var(--ds-border);
+          background: var(--ds-surface);
+        }
+        .app-dash-drawer-close {
+          appearance: none;
+          width: 30px;
+          height: 30px;
+          border-radius: var(--ds-radius-sm);
+          border: 1px solid var(--ds-border);
+          background: var(--ds-surface);
+          color: var(--ds-text);
+          font-size: 18px;
+          line-height: 1;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .app-dash-drawer-close:hover {
+          background: var(--ds-surface-hover);
+        }
+        .app-dash-drawer-body {
+          flex: 1;
+          overflow-y: auto;
+          padding: 16px 18px 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .app-dash-field-label {
+          display: block;
+          font-size: 11.5px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: var(--ds-label-tracking, 0.04em);
+          color: var(--ds-text-muted);
+          margin-bottom: 6px;
+        }
+        .app-dash-subtask-list {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          margin-top: 8px;
+        }
+        .app-dash-subtask-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          cursor: pointer;
+        }
+        .app-dash-subtask-item.is-done {
+          color: var(--ds-text-muted);
+          text-decoration: line-through;
+        }
+        .app-dash-comment-list {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-bottom: 10px;
+        }
+        .app-dash-comment {
+          padding: 10px 12px;
+          border-radius: var(--ds-radius-md);
+          background: var(--ds-bg-subtle, var(--ds-surface-inset));
+          border: 1px solid var(--ds-border);
+          font-size: 13px;
         }
       </style>
 
       <div class="app-dash-stage">
         <div class="app-dash-shell">
-        <aside class="ds-sidebar app-dash-rail">
-          <div>
-            <div class="app-dash-brand">
-              <span class="app-dash-logo">${esc((themeName[0] || 'D').toUpperCase())}</span>
-              <div style="min-width:0;">
-                <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(themeName)}</div>
-                <div style="font-size:11.5px;color:var(--ds-text-muted);">Ops Workspace</div>
+          <aside class="ds-sidebar app-dash-rail">
+            <div>
+              <div class="app-dash-brand">
+                <span class="app-dash-logo">${esc((themeName[0] || 'D').toUpperCase())}</span>
+                <div style="min-width:0;">
+                  <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(themeName)}</div>
+                  <div style="font-size:11.5px;color:var(--ds-text-muted);">Ops Workspace</div>
+                </div>
+              </div>
+              <nav class="app-dash-rail-nav" data-rail-nav aria-label="Workspace sections"></nav>
+            </div>
+            <div class="app-dash-rail-foot">
+              <div style="font-weight:600;margin-bottom:4px;">Cluster Health</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;color:var(--ds-text-muted);">
+                <span><span class="app-dash-dot" style="background:var(--ds-success);"></span>99.98% uptime</span>
+                <span class="ds-mono">${esc(themeSlug)}</span>
               </div>
             </div>
-            <nav class="app-dash-rail-nav" data-rail-nav aria-label="Workspace sections"></nav>
-          </div>
-          <div class="app-dash-rail-foot">
-            <div style="font-weight:600;margin-bottom:4px;">Cluster Health</div>
-            <div style="display:flex;align-items:center;justify-content:space-between;color:var(--ds-text-muted);">
-              <span><span class="app-dash-dot" style="background:var(--ds-success);"></span>99.98% uptime</span>
-              <span class="ds-mono">${esc(themeSlug)}</span>
-            </div>
-          </div>
-        </aside>
+          </aside>
 
-        <div class="app-dash-main">
-          <header class="app-dash-topbar">
-            <div class="app-dash-topbar-left">
-              <input
-                type="search"
-                class="ds-input app-dash-search"
-                data-dash-search
-                placeholder="Filter issues by ID, title, tag, or owner..."
-                aria-label="Filter issues"
-              />
-            </div>
-            <div class="app-dash-topbar-right">
-              <button type="button" class="app-dash-bell" data-bell title="Notifications" aria-label="Notifications">
-                🔔
-                <span class="app-dash-bell-badge" data-bell-count>${unreadNotifications}</span>
-              </button>
-              <button type="button" class="ds-btn ds-btn-primary" data-toggle-create>+ New Issue</button>
-            </div>
-          </header>
+          <div class="app-dash-main">
+            <header class="app-dash-topbar">
+              <div class="app-dash-topbar-left">
+                <input
+                  type="search"
+                  class="ds-input app-dash-search"
+                  data-dash-search
+                  placeholder="Filter issues by ID, title, tag, or owner..."
+                  aria-label="Filter issues"
+                />
+              </div>
+              <div class="app-dash-topbar-right">
+                <button type="button" class="app-dash-bell" data-bell title="Notifications" aria-label="Notifications">
+                  🔔
+                  <span class="app-dash-bell-badge" data-bell-count>${unreadNotifications}</span>
+                </button>
+                <button type="button" class="ds-btn ds-btn-primary" data-toggle-create>+ New Issue</button>
+              </div>
+            </header>
 
-          <div class="app-dash-content" data-dash-content></div>
-        </div>
+            <div class="app-dash-content" data-dash-content></div>
+          </div>
+
+          <div data-drawer-host></div>
         </div>
       </div>
     `;
 
     const railNavEl = container.querySelector('[data-rail-nav]');
     const contentEl = container.querySelector('[data-dash-content]');
+    const drawerHostEl = container.querySelector('[data-drawer-host]');
     const searchInput = container.querySelector('[data-dash-search]');
     const bellCountEl = container.querySelector('[data-bell-count]');
 
@@ -593,12 +996,33 @@ export default {
       return issues.filter((i) => i.status !== 'Done').length;
     }
 
+    function getFilteredSortedIssues() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = issues.filter((item) => {
+        if (activeTab !== 'All' && item.status !== activeTab) return false;
+        if (!q) return true;
+        const hay = `${item.id} ${item.title} ${item.tag} ${item.priority} ${item.assigneeName} ${item.status}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const dir = sortDir === 'asc' ? 1 : -1;
+      return filtered.slice().sort((a, b) => {
+        if (sortCol === 'id') return (parseIssueNum(a.id) - parseIssueNum(b.id)) * dir;
+        if (sortCol === 'priority') return ((PRIORITY_RANK[a.priority] || 0) - (PRIORITY_RANK[b.priority] || 0)) * dir;
+        if (sortCol === 'status') return ((STATUS_RANK[a.status] || 0) - (STATUS_RANK[b.status] || 0)) * dir;
+        if (sortCol === 'updated') return ((a.updatedMins ?? 0) - (b.updatedMins ?? 0)) * dir;
+        return 0;
+      });
+    }
+
     function renderRail() {
       const openCount = getOpenCount();
+      const onlineCount = teamMembers.filter((m) => m.online).length;
       railNavEl.innerHTML = RAIL_ITEMS.map((item) => `
         <button type="button" class="ds-sidebar-item app-dash-rail-item ${activeRail === item.id ? 'is-active' : ''}" data-rail="${item.id}">
           <span><span style="margin-right:8px;" aria-hidden="true">${item.icon}</span>${esc(item.label)}</span>
           ${item.id === 'issues' ? `<span class="ds-badge ds-badge-accent" style="font-size:11px;">${openCount}</span>` : ''}
+          ${item.id === 'team' ? `<span class="ds-badge ds-badge-success" style="font-size:11px;">${onlineCount}</span>` : ''}
         </button>
       `).join('');
     }
@@ -607,27 +1031,151 @@ export default {
       return `<div class="app-dash-spark" aria-hidden="true">${values.map((v) => `<span style="height:${v}%;"></span>`).join('')}</div>`;
     }
 
-    function renderContent() {
+    function renderCreateBarHtml() {
+      if (!showCreateBar) return '';
+      return `
+        <form class="ds-card app-dash-create" data-create-form>
+          <input type="text" class="ds-input" data-new-title placeholder="Issue title (e.g. Refine focus ring contrast on buttons)..." required />
+          <select class="ds-select" data-new-priority aria-label="Priority">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <select class="ds-select" data-new-tag aria-label="Tag">
+            <option value="Design">Design</option>
+            <option value="Infra">Infra</option>
+            <option value="API">API</option>
+            <option value="Security">Security</option>
+          </select>
+          <button type="submit" class="ds-btn ds-btn-primary">Create Issue</button>
+          <button type="button" class="ds-btn ds-btn-ghost" data-cancel-create>Cancel</button>
+        </form>
+      `;
+    }
+
+    function renderSortHeader(col, label, alignRight = false) {
+      const isSorted = sortCol === col;
+      const arrow = isSorted ? (sortDir === 'asc' ? '↑' : '↓') : '↕';
+      return `
+        <th style="${alignRight ? 'text-align:right;' : ''}">
+          <button type="button" class="app-dash-sort-btn ${isSorted ? 'is-sorted' : ''}" data-sort-col="${col}" title="Sort by ${label}">
+            ${esc(label)} <span class="app-dash-sort-arrow" aria-hidden="true">${arrow}</span>
+          </button>
+        </th>
+      `;
+    }
+
+    function renderIssuesTableHtml() {
+      const filteredIssues = getFilteredSortedIssues();
+      const visibleIds = filteredIssues.map((i) => i.id);
+      const selectedVisibleCount = visibleIds.filter((id) => selectedIds.has(id)).length;
+      const allVisibleSelected = visibleIds.length > 0 && selectedVisibleCount === visibleIds.length;
+
+      return `
+        <div class="ds-card app-dash-table-card">
+          <div class="app-dash-table-head">
+            <div class="ds-tabs app-dash-tabs" role="tablist">
+              ${STATUS_TABS.map((tab) => {
+                const count = tab === 'All' ? issues.length : issues.filter((i) => i.status === tab).length;
+                return `
+                  <button type="button" class="ds-tab app-dash-tab ${activeTab === tab ? 'is-active' : ''}" data-status-tab="${esc(tab)}" role="tab" aria-selected="${activeTab === tab}">
+                    ${esc(tab)} <span style="opacity:0.7;margin-left:3px;">(${count})</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <span style="font-size:12px;color:var(--ds-text-muted);">Click any row for details • click status pill to cycle</span>
+          </div>
+
+          ${selectedIds.size > 0 ? `
+            <div class="app-dash-bulk-bar" role="region" aria-label="Bulk selection actions">
+              <span><strong>${selectedIds.size} selected</strong></span>
+              <div class="app-dash-bulk-actions">
+                <button type="button" class="ds-btn ds-btn-primary" style="height:30px;padding:0 10px;font-size:12px;" data-bulk-action="done">✓ Mark Done</button>
+                <button type="button" class="ds-btn ds-btn-secondary" style="height:30px;padding:0 10px;font-size:12px;" data-bulk-action="archive">Archive</button>
+                <button type="button" class="ds-btn ds-btn-ghost" style="height:30px;padding:0 10px;font-size:12px;" data-bulk-action="clear">Clear</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="overflow-x:auto;">
+            <table class="ds-table app-dash-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">
+                    <input type="checkbox" class="ds-checkbox" data-select-all aria-label="Select all visible issues" ${allVisibleSelected ? 'checked' : ''} />
+                  </th>
+                  ${renderSortHeader('id', 'ID')}
+                  <th>Issue &amp; Tag</th>
+                  ${renderSortHeader('priority', 'Priority')}
+                  <th>Assignee</th>
+                  ${renderSortHeader('status', 'Status')}
+                  ${renderSortHeader('updated', 'Updated', true)}
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredIssues.length ? filteredIssues.map((item) => {
+                  const isChecked = selectedIds.has(item.id);
+                  const isActiveRow = selectedIssueId === item.id;
+                  return `
+                    <tr data-issue-row="${esc(item.id)}" class="${isChecked || isActiveRow ? 'is-selected-row' : ''}">
+                      <td data-checkbox-cell>
+                        <input type="checkbox" class="ds-checkbox" data-select-id="${esc(item.id)}" aria-label="Select ${esc(item.id)}" ${isChecked ? 'checked' : ''} />
+                      </td>
+                      <td class="ds-mono" style="font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;">${esc(item.id)}</td>
+                      <td>
+                        <div style="font-weight:600;color:var(--ds-text);">${esc(item.title)}</div>
+                        <span class="ds-badge" style="margin-top:4px;font-size:11px;">${esc(item.tag)}</span>
+                      </td>
+                      <td><span class="${priorityBadgeClass(item.priority)}">${esc(item.priority)}</span></td>
+                      <td>
+                        <div style="display:inline-flex;align-items:center;gap:7px;">
+                          <span class="ds-avatar app-dash-avatar" title="${esc(item.assigneeName)}">${esc(item.assignee)}</span>
+                          <span style="font-size:12.5px;color:var(--ds-text-secondary);">${esc(item.assigneeName)}</span>
+                        </div>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          class="app-dash-status-btn ${statusBadgeClass(item.status)}"
+                          data-cycle-id="${esc(item.id)}"
+                          title="Click to cycle status"
+                        >
+                          ${esc(item.status)}
+                        </button>
+                      </td>
+                      <td style="text-align:right;color:var(--ds-text-muted);white-space:nowrap;font-size:12px;">${esc(item.updated)}</td>
+                    </tr>
+                  `;
+                }).join('') : `
+                  <tr>
+                    <td colspan="7" style="text-align:center;padding:24px;color:var(--ds-text-muted);">
+                      No issues match your current filter.
+                    </td>
+                  </tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOverviewView() {
       const openCount = getOpenCount();
       const doneCount = issues.filter((i) => i.status === 'Done').length;
       const blockedCount = issues.filter((i) => i.status === 'Blocked').length;
-
-      const q = searchQuery.trim().toLowerCase();
-      const filteredIssues = issues.filter((item) => {
-        if (activeTab !== 'All' && item.status !== activeTab) return false;
-        if (!q) return true;
-        const hay = `${item.id} ${item.title} ${item.tag} ${item.priority} ${item.assigneeName} ${item.status}`.toLowerCase();
-        return hay.includes(q);
-      });
+      const healthyDeps = deployments.filter((d) => d.tone === 'success').length;
+      const weekly = ANALYTICS_DATA['7D'];
 
       const kpis = [
-        { label: 'Active Deployments', value: '14', badge: '+2 today', badgeCls: 'ds-badge ds-badge-success', spark: [40, 55, 50, 70, 65, 85, 80, 100] },
+        { label: 'Active Deployments', value: String(deployments.length), badge: `${healthyDeps} healthy`, badgeCls: 'ds-badge ds-badge-success', spark: [40, 55, 50, 70, 65, 85, 80, 100] },
         { label: 'Open Issues', value: String(openCount), badge: blockedCount ? `${blockedCount} blocked` : `${doneCount} resolved`, badgeCls: blockedCount ? 'ds-badge ds-badge-warning' : 'ds-badge ds-badge-success', spark: [90, 82, 75, 80, 68, 60, 55, Math.max(25, Math.min(100, openCount * 14))] },
         { label: 'Median Latency', value: '18.4ms', badge: '-12% p50', badgeCls: 'ds-badge ds-badge-accent', spark: [78, 70, 66, 60, 58, 52, 48, 42] },
         { label: 'Error Budget', value: '99.4%', badge: 'Healthy', badgeCls: 'ds-badge ds-badge-success', spark: [95, 92, 98, 96, 94, 99, 97, 99] },
       ];
 
-      contentEl.innerHTML = `
+      return `
         <div class="ds-grid-4 app-dash-kpi-grid">
           ${kpis.map((k) => `
             <div class="ds-card app-dash-kpi">
@@ -641,106 +1189,24 @@ export default {
           `).join('')}
         </div>
 
-        ${showCreateBar ? `
-          <form class="ds-card app-dash-create" data-create-form>
-            <input type="text" class="ds-input" data-new-title placeholder="Issue title (e.g. Refine focus ring contrast on buttons)..." required />
-            <select class="ds-select" data-new-priority aria-label="Priority">
-              <option value="High">High</option>
-              <option value="Medium" selected>Medium</option>
-              <option value="Low">Low</option>
-            </select>
-            <select class="ds-select" data-new-tag aria-label="Tag">
-              <option value="Design">Design</option>
-              <option value="Infra">Infra</option>
-              <option value="API">API</option>
-              <option value="Security">Security</option>
-            </select>
-            <button type="submit" class="ds-btn ds-btn-primary">Create Issue</button>
-            <button type="button" class="ds-btn ds-btn-ghost" data-cancel-create>Cancel</button>
-          </form>
-        ` : ''}
-
-        <div class="ds-card app-dash-table-card">
-          <div class="app-dash-table-head">
-            <div class="ds-tabs app-dash-tabs" role="tablist">
-              ${STATUS_TABS.map((tab) => {
-                const count = tab === 'All' ? issues.length : issues.filter((i) => i.status === tab).length;
-                return `
-                  <button type="button" class="ds-tab app-dash-tab ${activeTab === tab ? 'is-active' : ''}" data-status-tab="${esc(tab)}" role="tab" aria-selected="${activeTab === tab}">
-                    ${esc(tab)} <span style="opacity:0.7;margin-left:3px;">(${count})</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-            <span style="font-size:12px;color:var(--ds-text-muted);">Click any status pill to cycle state</span>
-          </div>
-
-          <div style="overflow-x:auto;">
-            <table class="ds-table app-dash-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Issue &amp; Tag</th>
-                  <th>Priority</th>
-                  <th>Assignee</th>
-                  <th>Status</th>
-                  <th style="text-align:right;">Updated</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${filteredIssues.length ? filteredIssues.map((item) => `
-                  <tr>
-                    <td class="ds-mono" style="font-weight:600;white-space:nowrap;">${esc(item.id)}</td>
-                    <td>
-                      <div style="font-weight:600;color:var(--ds-text);">${esc(item.title)}</div>
-                      <span class="ds-badge" style="margin-top:4px;font-size:11px;">${esc(item.tag)}</span>
-                    </td>
-                    <td><span class="${priorityBadgeClass(item.priority)}">${esc(item.priority)}</span></td>
-                    <td>
-                      <div style="display:inline-flex;align-items:center;gap:7px;">
-                        <span class="ds-avatar app-dash-avatar" title="${esc(item.assigneeName)}">${esc(item.assignee)}</span>
-                        <span style="font-size:12.5px;color:var(--ds-text-secondary);">${esc(item.assigneeName)}</span>
-                      </div>
-                    </td>
-                    <td>
-                      <button
-                        type="button"
-                        class="app-dash-status-btn ${statusBadgeClass(item.status)}"
-                        data-cycle-id="${esc(item.id)}"
-                        title="Click to cycle status"
-                      >
-                        ${esc(item.status)}
-                      </button>
-                    </td>
-                    <td style="text-align:right;color:var(--ds-text-muted);white-space:nowrap;font-size:12px;">${esc(item.updated)}</td>
-                  </tr>
-                `).join('') : `
-                  <tr>
-                    <td colspan="6" style="text-align:center;padding:24px;color:var(--ds-text-muted);">
-                      No issues match your current filter.
-                    </td>
-                  </tr>
-                `}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        ${renderCreateBarHtml()}
+        ${renderIssuesTableHtml()}
 
         <div class="app-dash-bottom-grid">
           <div class="ds-card app-dash-panel">
             <div class="app-dash-panel-title">
               <span>Weekly Throughput</span>
-              <span class="ds-badge ds-badge-accent">154 completed</span>
+              <span class="ds-badge ds-badge-accent">${weekly.total} completed</span>
             </div>
-            <div class="app-dash-chart" role="img" aria-label="Weekly issue throughput bar chart">
-              ${WEEKLY_THROUGHPUT.map((d) => `
+            <div class="app-dash-chart" style="grid-template-columns:repeat(${weekly.bars.length}, 1fr);" role="img" aria-label="Weekly issue throughput bar chart">
+              ${weekly.bars.map((d) => `
                 <div class="app-dash-bar-col">
                   <div class="app-dash-bar-track">
                     <div class="app-dash-bar-fill" style="height:${d.pct}%;">
-                      <span class="app-dash-bar-tip">${d.day}: ${d.count}</span>
+                      <span class="app-dash-bar-tip">${esc(d.label)}: ${d.count}</span>
                     </div>
                   </div>
-                  <span style="font-size:11.5px;color:var(--ds-text-muted);">${d.day}</span>
+                  <span style="font-size:11.5px;color:var(--ds-text-muted);">${esc(d.label)}</span>
                 </div>
               `).join('')}
             </div>
@@ -749,11 +1215,11 @@ export default {
           <div class="ds-card app-dash-panel">
             <div class="app-dash-panel-title">
               <span>Deployment Health</span>
-              <span class="ds-badge ds-badge-success">4 regions</span>
+              <span class="ds-badge ds-badge-success">${deployments.length} regions</span>
             </div>
             <div class="app-dash-deploy-list">
-              ${DEPLOYMENTS.map((dep) => {
-                const colorVar = dep.tone === 'success' ? '--ds-success' : dep.tone === 'warning' ? '--ds-warning' : '--ds-accent';
+              ${deployments.map((dep) => {
+                const colorVar = dep.tone === 'success' ? '--ds-success' : dep.tone === 'warning' ? '--ds-warning' : dep.tone === 'danger' ? '--ds-danger' : '--ds-accent';
                 return `
                   <div class="app-dash-deploy-item">
                     <div class="app-dash-deploy-row">
@@ -770,6 +1236,229 @@ export default {
           </div>
         </div>
       `;
+    }
+
+    function renderIssuesView() {
+      const openCount = getOpenCount();
+      const doneCount = issues.filter((i) => i.status === 'Done').length;
+      return `
+        <div class="app-dash-view-head">
+          <div>
+            <div class="app-dash-view-title">Issue Tracker</div>
+            <div style="font-size:13px;color:var(--ds-text-muted);">${openCount} open • ${doneCount} completed across ${issues.length} total issues</div>
+          </div>
+          <span class="ds-badge ds-badge-accent">Sorted by ${esc(sortCol.toUpperCase())} (${sortDir})</span>
+        </div>
+        ${renderCreateBarHtml()}
+        ${renderIssuesTableHtml()}
+      `;
+    }
+
+    function renderDeploymentsView() {
+      return `
+        <div class="app-dash-view-head">
+          <div>
+            <div class="app-dash-view-title">Deployment Pipelines</div>
+            <div style="font-size:13px;color:var(--ds-text-muted);">Manage multi-region edge rollouts, canary promotion, and instant rollbacks</div>
+          </div>
+          <div class="app-dash-deploy-actions">
+            <button type="button" class="ds-btn ds-btn-primary" data-promote-canary>▲ Promote Canary</button>
+            <button type="button" class="ds-btn ds-btn-danger" data-trigger-rollback>↺ Trigger Rollback</button>
+          </div>
+        </div>
+
+        ${deployNotice ? `
+          <div class="app-dash-notice">
+            <span>${esc(deployNotice)}</span>
+            <button type="button" class="ds-btn ds-btn-ghost" style="height:26px;padding:0 8px;font-size:12px;" data-dismiss-notice>Dismiss</button>
+          </div>
+        ` : ''}
+
+        <div class="app-dash-deploy-list">
+          ${deployments.map((dep) => {
+            const colorVar = dep.tone === 'success' ? '--ds-success' : dep.tone === 'warning' ? '--ds-warning' : dep.tone === 'danger' ? '--ds-danger' : '--ds-accent';
+            const badgeCls = dep.tone === 'success' ? 'ds-badge-success' : dep.tone === 'warning' ? 'ds-badge-warning' : dep.tone === 'danger' ? 'ds-badge-danger' : 'ds-badge-accent';
+            return `
+              <div class="ds-card app-dash-deploy-card">
+                <div class="app-dash-deploy-row">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="app-dash-dot" style="background:var(${colorVar});margin-right:0;"></span>
+                    <strong style="font-size:14.5px;">${esc(dep.env)}</strong>
+                    <span class="ds-badge ${badgeCls}">${esc(dep.status)}</span>
+                  </div>
+                  <span class="ds-mono" style="font-size:12px;color:var(--ds-text-muted);">commit ${esc(dep.commit)} • traffic ${esc(dep.traffic)} • ${esc(dep.time)}</span>
+                </div>
+                <div class="ds-progress app-dash-progress">
+                  <div class="app-dash-progress-fill" style="width:${dep.progress}%;background:var(${colorVar});"></div>
+                </div>
+                <div class="app-dash-deploy-row" style="font-size:12px;color:var(--ds-text-muted);">
+                  <span>Rollout progress: <strong style="color:var(--ds-text);">${dep.progress}%</strong></span>
+                  <div class="app-dash-deploy-actions">
+                    <button type="button" class="ds-btn ds-btn-secondary" style="height:28px;padding:0 10px;font-size:12px;" data-dep-promote="${esc(dep.id)}">Promote</button>
+                    <button type="button" class="ds-btn ds-btn-ghost" style="height:28px;padding:0 10px;font-size:12px;" data-dep-rollback="${esc(dep.id)}">Rollback to ${esc(dep.prevCommit)}</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderAnalyticsView() {
+      const data = ANALYTICS_DATA[analyticsRange] || ANALYTICS_DATA['7D'];
+      const tagCounts = ['Design', 'Infra', 'API', 'Security'].map((tag) => ({
+        tag,
+        count: issues.filter((i) => i.tag === tag).length,
+      }));
+      const maxTag = Math.max(1, ...tagCounts.map((t) => t.count));
+
+      return `
+        <div class="app-dash-view-head">
+          <div>
+            <div class="app-dash-view-title">Throughput &amp; Velocity Analytics</div>
+            <div style="font-size:13px;color:var(--ds-text-muted);">Live operational metrics for ${esc(themeName)} workspace</div>
+          </div>
+          <div class="ds-segmented" role="group" aria-label="Analytics timeframe">
+            ${['7D', '30D', '90D'].map((rng) => `
+              <button type="button" class="${analyticsRange === rng ? 'is-active' : ''}" data-analytics-range="${rng}">${rng}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="ds-grid-4 app-dash-kpi-grid">
+          <div class="ds-card app-dash-kpi">
+            <div class="app-dash-kpi-top"><span>Completed (${analyticsRange})</span><span class="ds-badge ds-badge-success">+14%</span></div>
+            <div class="app-dash-kpi-val">${data.total}</div>
+          </div>
+          <div class="ds-card app-dash-kpi">
+            <div class="app-dash-kpi-top"><span>Avg Velocity</span><span class="ds-badge ds-badge-accent">Steady</span></div>
+            <div class="app-dash-kpi-val">${esc(data.avgDaily)}</div>
+          </div>
+          <div class="ds-card app-dash-kpi">
+            <div class="app-dash-kpi-top"><span>Median Cycle Time</span><span class="ds-badge ds-badge-success">-8%</span></div>
+            <div class="app-dash-kpi-val">${esc(data.cycleTime)}</div>
+          </div>
+          <div class="ds-card app-dash-kpi">
+            <div class="app-dash-kpi-top"><span>SLA Adherence</span><span class="ds-badge ds-badge-success">Target 99%</span></div>
+            <div class="app-dash-kpi-val">${esc(data.sla)}</div>
+          </div>
+        </div>
+
+        <div class="app-dash-bottom-grid">
+          <div class="ds-card app-dash-panel">
+            <div class="app-dash-panel-title">
+              <span>Issue Throughput (${analyticsRange})</span>
+              <span class="ds-badge ds-badge-accent">${data.total} resolved</span>
+            </div>
+            <div class="app-dash-chart app-dash-chart--tall" style="grid-template-columns:repeat(${data.bars.length}, 1fr);" role="img" aria-label="Throughput chart for ${analyticsRange}">
+              ${data.bars.map((d) => `
+                <div class="app-dash-bar-col">
+                  <div class="app-dash-bar-track">
+                    <div class="app-dash-bar-fill" style="height:${d.pct}%;">
+                      <span class="app-dash-bar-tip">${esc(d.label)}: ${d.count}</span>
+                    </div>
+                  </div>
+                  <span style="font-size:12px;color:var(--ds-text-muted);">${esc(d.label)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="ds-card app-dash-panel">
+            <div class="app-dash-panel-title">
+              <span>Active Workload by Domain</span>
+              <span class="ds-badge">${issues.length} issues</span>
+            </div>
+            <div class="app-dash-deploy-list">
+              ${tagCounts.map((t) => {
+                const pct = Math.round((t.count / maxTag) * 100);
+                return `
+                  <div class="app-dash-deploy-item">
+                    <div class="app-dash-deploy-row">
+                      <strong>${esc(t.tag)}</strong>
+                      <span class="ds-mono" style="font-size:12px;color:var(--ds-text-muted);">${t.count} issue${t.count === 1 ? '' : 's'}</span>
+                    </div>
+                    <div class="ds-progress app-dash-progress">
+                      <div class="app-dash-progress-fill" style="width:${pct}%;background:var(--ds-accent);"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeamView() {
+      const onlineCount = teamMembers.filter((m) => m.online).length;
+      return `
+        <div class="app-dash-view-head">
+          <div>
+            <div class="app-dash-view-title">Team Roster</div>
+            <div style="font-size:13px;color:var(--ds-text-muted);">${onlineCount} of ${teamMembers.length} members currently online • toggle presence live</div>
+          </div>
+          <span class="ds-badge ds-badge-success">${onlineCount} Online</span>
+        </div>
+
+        <div class="app-dash-team-grid">
+          ${teamMembers.map((m) => {
+            const assignedOpen = issues.filter((i) => i.assignee === m.initials && i.status !== 'Done').length;
+            return `
+              <div class="ds-card app-dash-member-card">
+                <div class="app-dash-member-head">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <span class="ds-avatar app-dash-avatar" style="width:36px;height:36px;font-size:13px;">${esc(m.initials)}</span>
+                    <div style="min-width:0;">
+                      <div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.name)}</div>
+                      <div style="font-size:12px;color:var(--ds-text-muted);">${esc(m.role)}</div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="ds-toggle ${m.online ? 'is-on' : ''}"
+                    data-toggle-member="${esc(m.id)}"
+                    role="switch"
+                    aria-checked="${m.online}"
+                    title="Toggle ${esc(m.name)} online status"
+                  ></button>
+                </div>
+                <div style="font-size:12.5px;color:var(--ds-text-secondary);">${esc(m.focus)}</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ds-text-muted);padding-top:6px;border-top:1px solid var(--ds-border);">
+                  <span>
+                    <span class="app-dash-dot" style="background:var(${m.online ? '--ds-success' : '--ds-text-muted'});"></span>
+                    ${m.online ? 'Online' : 'Offline'} • ${esc(m.tz)}
+                  </span>
+                  <span class="ds-badge">${assignedOpen} open</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderContent() {
+      if (activeRail === 'issues') {
+        contentEl.innerHTML = renderIssuesView();
+      } else if (activeRail === 'deployments') {
+        contentEl.innerHTML = renderDeploymentsView();
+      } else if (activeRail === 'analytics') {
+        contentEl.innerHTML = renderAnalyticsView();
+      } else if (activeRail === 'team') {
+        contentEl.innerHTML = renderTeamView();
+      } else {
+        contentEl.innerHTML = renderOverviewView();
+      }
+
+      // Indeterminate state for select-all checkbox
+      const selectAllEl = contentEl.querySelector('[data-select-all]');
+      if (selectAllEl) {
+        const visibleIds = getFilteredSortedIssues().map((i) => i.id);
+        const count = visibleIds.filter((id) => selectedIds.has(id)).length;
+        selectAllEl.indeterminate = count > 0 && count < visibleIds.length;
+      }
 
       const newTitleInput = contentEl.querySelector('[data-new-title]');
       if (newTitleInput) {
@@ -777,28 +1466,245 @@ export default {
       }
     }
 
+    function renderDrawer() {
+      if (!selectedIssueId) {
+        drawerHostEl.innerHTML = '';
+        return;
+      }
+      const issue = issues.find((i) => i.id === selectedIssueId);
+      if (!issue) {
+        selectedIssueId = null;
+        drawerHostEl.innerHTML = '';
+        return;
+      }
+
+      const totalSub = issue.subtasks.length;
+      const doneSub = issue.subtasks.filter((s) => s.done).length;
+      const pctSub = totalSub ? Math.round((doneSub / totalSub) * 100) : 0;
+
+      drawerHostEl.innerHTML = `
+        <div class="app-dash-drawer-backdrop" data-drawer-backdrop>
+          <aside class="app-dash-drawer" role="dialog" aria-modal="true" aria-label="Issue ${esc(issue.id)} details">
+            <div class="app-dash-drawer-head">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="ds-mono" style="font-weight:700;color:var(--ds-accent);">${esc(issue.id)}</span>
+                <span class="ds-badge">${esc(issue.tag)}</span>
+              </div>
+              <button type="button" class="app-dash-drawer-close" data-close-drawer aria-label="Close detail drawer" title="Close (Esc)">×</button>
+            </div>
+
+            <div class="app-dash-drawer-body">
+              <div>
+                <label class="app-dash-field-label" for="dash-drawer-title-input">Title</label>
+                <input id="dash-drawer-title-input" type="text" class="ds-input" data-drawer-title value="${esc(issue.title)}" style="width:100%;" />
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;">
+                <div>
+                  <label class="app-dash-field-label" for="dash-drawer-priority">Priority</label>
+                  <select id="dash-drawer-priority" class="ds-select" data-drawer-priority style="width:100%;">
+                    ${['High', 'Medium', 'Low'].map((p) => `<option value="${p}" ${issue.priority === p ? 'selected' : ''}>${p}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <span class="app-dash-field-label">Assignee</span>
+                  <div style="display:flex;align-items:center;gap:8px;height:38px;">
+                    <span class="ds-avatar app-dash-avatar">${esc(issue.assignee)}</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:13px;font-weight:600;line-height:1.2;">${esc(issue.assigneeName)}</div>
+                      <div style="font-size:11px;color:var(--ds-text-muted);">Updated ${esc(issue.updated)}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <span class="app-dash-field-label">Status</span>
+                <div class="ds-segmented" style="width:100%;display:grid;grid-template-columns:repeat(4, 1fr);" role="group" aria-label="Issue status">
+                  ${STATUS_OPTIONS.map((st) => `
+                    <button type="button" class="${issue.status === st ? 'is-active' : ''}" data-drawer-status="${esc(st)}" style="font-size:11.5px;padding:6px 4px;">
+                      ${esc(st)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <span class="app-dash-field-label">Description</span>
+                <p style="margin:0;font-size:13.5px;line-height:1.55;color:var(--ds-text-secondary);">${esc(issue.description || 'No description provided.')}</p>
+              </div>
+
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <span class="app-dash-field-label" style="margin:0;">Checklist Sub-tasks</span>
+                  <span class="ds-mono" style="font-size:11.5px;color:var(--ds-text-muted);">${doneSub}/${totalSub} (${pctSub}%)</span>
+                </div>
+                <div class="ds-progress" aria-label="Sub-task completion ${pctSub}%">
+                  <span style="width:${pctSub}%;"></span>
+                </div>
+                <div class="app-dash-subtask-list">
+                  ${issue.subtasks.map((st) => `
+                    <label class="app-dash-subtask-item ${st.done ? 'is-done' : ''}">
+                      <input type="checkbox" class="ds-checkbox" data-subtask-id="${esc(st.id)}" ${st.done ? 'checked' : ''} />
+                      <span>${esc(st.text)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <span class="app-dash-field-label">Activity &amp; Comments (${issue.comments.length})</span>
+                <div class="app-dash-comment-list">
+                  ${issue.comments.length ? issue.comments.map((c) => `
+                    <div class="app-dash-comment">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                        <span style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;">
+                          <span class="ds-avatar app-dash-avatar" style="width:20px;height:20px;font-size:9.5px;">${esc(c.initials)}</span>
+                          ${esc(c.author)}
+                        </span>
+                        <span style="font-size:11px;color:var(--ds-text-muted);">${esc(c.time)}</span>
+                      </div>
+                      <div style="color:var(--ds-text-secondary);line-height:1.45;">${esc(c.text)}</div>
+                    </div>
+                  `).join('') : `<div style="font-size:12.5px;color:var(--ds-text-muted);">No comments yet. Add a note below.</div>`}
+                </div>
+                <form data-comment-form style="display:flex;flex-direction:column;gap:8px;">
+                  <textarea class="ds-textarea" data-comment-input rows="2" placeholder="Write a comment or update..." style="width:100%;font-size:13px;"></textarea>
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="submit" class="ds-btn ds-btn-primary" style="height:32px;padding:0 12px;font-size:12.5px;">Post Comment</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+
+      // Stop global keydown shortcuts inside drawer form controls (allow Escape to close drawer)
+      drawerHostEl.querySelectorAll('input, textarea, select').forEach((el) => {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            e.stopPropagation();
+            selectedIssueId = null;
+            renderDrawer();
+            renderContent();
+            return;
+          }
+          e.stopPropagation();
+        });
+      });
+    }
+
     function renderAll() {
       renderRail();
       renderContent();
     }
 
+    // Search input wiring
     searchInput.addEventListener('keydown', (e) => e.stopPropagation());
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value;
       renderContent();
     });
 
+    // Live input / change handlers inside drawer & table checkboxes
+    container.addEventListener('input', (e) => {
+      const titleInput = e.target.closest('[data-drawer-title]');
+      if (titleInput && selectedIssueId) {
+        const issue = issues.find((i) => i.id === selectedIssueId);
+        if (issue) {
+          issue.title = titleInput.value;
+          issue.updated = 'Just now';
+          issue.updatedMins = 0;
+          renderContent();
+        }
+      }
+    });
+
+    container.addEventListener('change', (e) => {
+      const selectAll = e.target.closest('[data-select-all]');
+      if (selectAll) {
+        const visibleIds = getFilteredSortedIssues().map((i) => i.id);
+        if (selectAll.checked) {
+          visibleIds.forEach((id) => selectedIds.add(id));
+        } else {
+          visibleIds.forEach((id) => selectedIds.delete(id));
+        }
+        renderContent();
+        return;
+      }
+
+      const rowCheck = e.target.closest('[data-select-id]');
+      if (rowCheck) {
+        const id = rowCheck.dataset.selectId;
+        if (rowCheck.checked) selectedIds.add(id);
+        else selectedIds.delete(id);
+        renderContent();
+        return;
+      }
+
+      const prioSelect = e.target.closest('[data-drawer-priority]');
+      if (prioSelect && selectedIssueId) {
+        const issue = issues.find((i) => i.id === selectedIssueId);
+        if (issue) {
+          issue.priority = prioSelect.value;
+          issue.updated = 'Just now';
+          issue.updatedMins = 0;
+          renderAll();
+        }
+        return;
+      }
+
+      const subCheck = e.target.closest('[data-subtask-id]');
+      if (subCheck && selectedIssueId) {
+        const issue = issues.find((i) => i.id === selectedIssueId);
+        if (issue) {
+          const st = issue.subtasks.find((s) => s.id === subCheck.dataset.subtaskId);
+          if (st) {
+            st.done = subCheck.checked;
+            renderDrawer();
+          }
+        }
+      }
+    });
+
     container.addEventListener('click', (e) => {
+      // Close drawer via backdrop or X button
+      if (e.target.closest('[data-close-drawer]') || e.target.matches('[data-drawer-backdrop]')) {
+        selectedIssueId = null;
+        renderDrawer();
+        renderContent();
+        return;
+      }
+
+      // Drawer status segmented control
+      const drawerStatusBtn = e.target.closest('[data-drawer-status]');
+      if (drawerStatusBtn && selectedIssueId) {
+        const issue = issues.find((i) => i.id === selectedIssueId);
+        if (issue) {
+          issue.status = drawerStatusBtn.dataset.drawerStatus;
+          issue.updated = 'Just now';
+          issue.updatedMins = 0;
+          renderAll();
+          renderDrawer();
+        }
+        return;
+      }
+
+      // Rail navigation
       const railBtn = e.target.closest('[data-rail]');
       if (railBtn) {
         activeRail = railBtn.dataset.rail;
-        renderRail();
+        renderAll();
         return;
       }
 
       if (e.target.closest('[data-toggle-create]')) {
         showCreateBar = !showCreateBar;
-        renderContent();
+        if (activeRail !== 'overview' && activeRail !== 'issues') {
+          activeRail = 'issues';
+        }
+        renderAll();
         if (showCreateBar) {
           const input = container.querySelector('[data-new-title]');
           if (input) input.focus();
@@ -826,6 +1732,140 @@ export default {
         return;
       }
 
+      // Column sorting
+      const sortBtn = e.target.closest('[data-sort-col]');
+      if (sortBtn) {
+        const col = sortBtn.dataset.sortCol;
+        if (sortCol === col) {
+          sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          sortCol = col;
+          sortDir = col === 'updated' ? 'asc' : 'desc';
+        }
+        renderContent();
+        return;
+      }
+
+      // Bulk actions
+      const bulkBtn = e.target.closest('[data-bulk-action]');
+      if (bulkBtn) {
+        const action = bulkBtn.dataset.bulkAction;
+        if (action === 'done') {
+          issues.forEach((item) => {
+            if (selectedIds.has(item.id)) {
+              item.status = 'Done';
+              item.updated = 'Just now';
+              item.updatedMins = 0;
+            }
+          });
+          selectedIds.clear();
+          renderAll();
+          if (selectedIssueId) renderDrawer();
+        } else if (action === 'archive') {
+          issues = issues.filter((item) => !selectedIds.has(item.id));
+          if (selectedIssueId && selectedIds.has(selectedIssueId)) {
+            selectedIssueId = null;
+            renderDrawer();
+          }
+          selectedIds.clear();
+          renderAll();
+        } else if (action === 'clear') {
+          selectedIds.clear();
+          renderContent();
+        }
+        return;
+      }
+
+      // Analytics timeframe
+      const rangeBtn = e.target.closest('[data-analytics-range]');
+      if (rangeBtn) {
+        analyticsRange = rangeBtn.dataset.analyticsRange;
+        renderContent();
+        return;
+      }
+
+      // Deployment global actions
+      if (e.target.closest('[data-promote-canary]')) {
+        const canary = deployments.find((d) => d.id === 'dep-canary');
+        if (canary) {
+          canary.progress = 100;
+          canary.status = 'Healthy';
+          canary.tone = 'success';
+          canary.traffic = '100%';
+          canary.time = 'Just now';
+          deployNotice = `Promoted canary ${canary.commit} to 100% traffic in ap-northeast-1.`;
+          renderContent();
+        }
+        return;
+      }
+
+      if (e.target.closest('[data-trigger-rollback]')) {
+        deployments.forEach((d) => {
+          if (d.env.startsWith('Production')) {
+            const current = d.commit;
+            d.commit = d.prevCommit;
+            d.prevCommit = current;
+            d.status = 'Rolled back';
+            d.tone = 'warning';
+            d.progress = 100;
+            d.time = 'Just now';
+          }
+        });
+        deployNotice = 'Triggered instant rollback on Production clusters to previous verified commit.';
+        renderContent();
+        return;
+      }
+
+      const depPromoteBtn = e.target.closest('[data-dep-promote]');
+      if (depPromoteBtn) {
+        const dep = deployments.find((d) => d.id === depPromoteBtn.dataset.depPromote);
+        if (dep) {
+          dep.progress = 100;
+          dep.status = 'Healthy';
+          dep.tone = 'success';
+          dep.traffic = '100%';
+          dep.time = 'Just now';
+          deployNotice = `Promoted ${dep.env} (${dep.commit}) to 100% Healthy.`;
+          renderContent();
+        }
+        return;
+      }
+
+      const depRollbackBtn = e.target.closest('[data-dep-rollback]');
+      if (depRollbackBtn) {
+        const dep = deployments.find((d) => d.id === depRollbackBtn.dataset.depRollback);
+        if (dep) {
+          const old = dep.commit;
+          dep.commit = dep.prevCommit;
+          dep.prevCommit = old;
+          dep.status = 'Rolled back';
+          dep.tone = 'warning';
+          dep.progress = 100;
+          dep.time = 'Just now';
+          deployNotice = `Rolled back ${dep.env} to commit ${dep.commit}.`;
+          renderContent();
+        }
+        return;
+      }
+
+      if (e.target.closest('[data-dismiss-notice]')) {
+        deployNotice = '';
+        renderContent();
+        return;
+      }
+
+      // Team online toggle
+      const memberToggle = e.target.closest('[data-toggle-member]');
+      if (memberToggle) {
+        const member = teamMembers.find((m) => m.id === memberToggle.dataset.toggleMember);
+        if (member) {
+          member.online = !member.online;
+          renderAll();
+        }
+        return;
+      }
+
+      // Status cycle pill inside table (do not open drawer)
       const cycleBtn = e.target.closest('[data-cycle-id]');
       if (cycleBtn) {
         const id = cycleBtn.dataset.cycleId;
@@ -833,38 +1873,96 @@ export default {
         if (target) {
           target.status = nextStatus(target.status);
           target.updated = 'Just now';
+          target.updatedMins = 0;
           renderAll();
+          if (selectedIssueId === id) renderDrawer();
         }
+        return;
+      }
+
+      // Ignore clicks on checkbox cells so they don't open the drawer
+      if (e.target.closest('[data-checkbox-cell]')) {
+        return;
+      }
+
+      // Open Slide-Over Issue Detail Drawer on row click
+      const issueRow = e.target.closest('[data-issue-row]');
+      if (issueRow) {
+        selectedIssueId = issueRow.dataset.issueRow;
+        renderContent();
+        renderDrawer();
       }
     });
 
     container.addEventListener('submit', (e) => {
-      const form = e.target.closest('[data-create-form]');
-      if (!form) return;
-      e.preventDefault();
-      const titleEl = form.querySelector('[data-new-title]');
-      const prioEl = form.querySelector('[data-new-priority]');
-      const tagEl = form.querySelector('[data-new-tag]');
-      const title = (titleEl?.value || '').trim();
-      if (!title) return;
+      const createForm = e.target.closest('[data-create-form]');
+      if (createForm) {
+        e.preventDefault();
+        const titleEl = createForm.querySelector('[data-new-title]');
+        const prioEl = createForm.querySelector('[data-new-priority]');
+        const tagEl = createForm.querySelector('[data-new-tag]');
+        const title = (titleEl?.value || '').trim();
+        if (!title) return;
 
-      issues.unshift({
-        id: `DS-${nextIssueNum++}`,
-        title,
-        tag: tagEl?.value || 'Design',
-        priority: prioEl?.value || 'Medium',
-        assignee: 'AR',
-        assigneeName: 'Alex Rivera',
-        status: 'In Progress',
-        updated: 'Just now',
-      });
-      showCreateBar = false;
-      activeTab = 'All';
-      renderAll();
+        const newId = `DS-${nextIssueNum++}`;
+        issues.unshift({
+          id: newId,
+          title,
+          tag: tagEl?.value || 'Design',
+          priority: prioEl?.value || 'Medium',
+          assignee: 'AR',
+          assigneeName: 'Alex Rivera',
+          status: 'In Progress',
+          updated: 'Just now',
+          updatedMins: 0,
+          description: 'Newly created workspace issue. Update subtasks, priority, or status from this detail drawer.',
+          subtasks: [
+            { id: 'st-1', text: 'Define acceptance criteria', done: false },
+            { id: 'st-2', text: 'Verify across light and dark themes', done: false },
+          ],
+          comments: [],
+        });
+        showCreateBar = false;
+        activeTab = 'All';
+        renderAll();
+        return;
+      }
+
+      const commentForm = e.target.closest('[data-comment-form]');
+      if (commentForm && selectedIssueId) {
+        e.preventDefault();
+        const input = commentForm.querySelector('[data-comment-input]');
+        const text = (input?.value || '').trim();
+        if (!text) return;
+        const issue = issues.find((i) => i.id === selectedIssueId);
+        if (issue) {
+          issue.comments.push({
+            author: 'You',
+            initials: 'YO',
+            time: 'Just now',
+            text,
+          });
+          issue.updated = 'Just now';
+          issue.updatedMins = 0;
+          renderContent();
+          renderDrawer();
+        }
+      }
     });
+
+    function onDocKeydown(e) {
+      if (e.key === 'Escape' && selectedIssueId) {
+        selectedIssueId = null;
+        renderDrawer();
+        renderContent();
+      }
+    }
+    document.addEventListener('keydown', onDocKeydown);
 
     renderAll();
 
-    return () => {};
+    return () => {
+      document.removeEventListener('keydown', onDocKeydown);
+    };
   },
 };

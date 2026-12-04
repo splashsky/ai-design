@@ -56,6 +56,17 @@ function makeAsciiBanner(themeName) {
   ];
 }
 
+function longestCommonPrefix(list) {
+  if (!list.length) return '';
+  let prefix = list[0];
+  for (let i = 1; i < list.length; i++) {
+    while (!list[i].toLowerCase().startsWith(prefix.toLowerCase()) && prefix.length > 0) {
+      prefix = prefix.slice(0, -1);
+    }
+  }
+  return prefix;
+}
+
 const COMMANDS = [
   'help',
   'neofetch',
@@ -63,16 +74,33 @@ const COMMANDS = [
   'random',
   'search',
   'palette',
+  'apps',
+  'open',
+  'era',
+  'tree',
+  'demo',
   'cat',
   'ls',
-  'open',
   'date',
   'whoami',
   'echo',
   'clear',
 ];
 
-const APP_IDS = ['website', 'blog', 'terminal', 'settings', 'dashboard', 'spec'];
+const SHOWCASE_APPS = [
+  { id: 'website', label: 'Website', desc: 'Marketing landing page, pricing & hero' },
+  { id: 'blog', label: 'Blog', desc: 'Long-form editorial article & typography' },
+  { id: 'settings', label: 'Settings', desc: 'Desktop OS preferences & form controls' },
+  { id: 'terminal', label: 'Terminal', desc: 'Interactive ANSI CLI & token inspector' },
+  { id: 'dashboard', label: 'Dashboard', desc: 'SaaS ops workspace, issues & charts' },
+  { id: 'chat', label: 'Chat', desc: 'Team messaging & AI assistant threads' },
+  { id: 'music', label: 'Music', desc: 'Streaming player, queue & waveform' },
+  { id: 'mail', label: 'Mail', desc: 'Inbox triage, threads & compose view' },
+  { id: 'canvas', label: 'Canvas', desc: 'Spatial design board & layer inspector' },
+  { id: 'spec', label: 'Spec', desc: 'Live token table & component specimen' },
+];
+
+const APP_IDS = SHOWCASE_APPS.map((a) => a.id);
 
 const PALETTE_TOKENS = [
   '--ds-bg',
@@ -123,6 +151,7 @@ export default {
     let activeTab = 'zsh';
     let fontSize = 13;
     let logFilter = 'all';
+    let lastOutputText = '';
     const history = [];
     let historyIndex = -1;
     const timers = new Set();
@@ -133,7 +162,7 @@ export default {
       { ts: '09:41:02.502', level: 'info', msg: `verified 42 --ds-* semantic custom properties on :root, .ds-stage` },
       { ts: '09:41:03.018', level: 'ok', msg: `WCAG AA contrast check passed for --ds-text on --ds-bg & --ds-surface` },
       { ts: '09:41:03.441', level: 'warn', msg: `font preload hint: falling back cleanly if custom webfont unavailable` },
-      { ts: '09:41:04.009', level: 'ok', msg: `showcase stage ready — 6 interactive apps mounted in 38ms` },
+      { ts: '09:41:04.009', level: 'ok', msg: `showcase stage ready — 10 interactive apps mounted in 38ms` },
       { ts: '09:42:11.770', level: 'info', msg: `GET /design-md/${slug}/design.css 200 OK (4ms, HIT)` },
       { ts: '09:43:05.128', level: 'err', msg: `retryable timeout on mirror-eu-west-2 — served from local edge cache` },
       { ts: '09:43:05.141', level: 'ok', msg: `failover resolved in 13ms (0 dropped requests)` },
@@ -239,6 +268,31 @@ export default {
           display: flex;
           align-items: center;
           gap: 8px;
+          flex-wrap: wrap;
+        }
+        .app-term-copy-btn {
+          appearance: none;
+          border: 1px solid var(--ds-term-border);
+          background: var(--ds-term-bg);
+          color: var(--ds-term-text);
+          font-family: var(--ds-font-mono);
+          font-size: 11.5px;
+          padding: 4px 9px;
+          border-radius: var(--ds-radius-sm);
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+        }
+        .app-term-copy-btn:hover {
+          border-color: var(--ds-term-accent);
+          color: var(--ds-term-accent);
+          background: color-mix(in srgb, var(--ds-term-accent) 14%, transparent);
+        }
+        .app-term-copy-btn.is-copied {
+          border-color: var(--ds-term-prompt);
+          color: var(--ds-term-prompt);
         }
         .app-term-size-ctrl {
           display: inline-flex;
@@ -277,6 +331,7 @@ export default {
           font-size: var(--app-term-size);
           line-height: 1.62;
           overflow-y: auto;
+          scroll-behavior: smooth;
           max-height: 520px;
           min-height: 440px;
           background: var(--ds-term-bg);
@@ -395,6 +450,18 @@ export default {
           align-items: center;
           gap: 8px;
         }
+        .app-term-apps-list {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+          gap: 6px 14px;
+          margin-top: 6px;
+        }
+        .app-term-apps-row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          min-width: 0;
+        }
         .app-term-chip-link {
           appearance: none;
           background: color-mix(in srgb, var(--ds-term-accent) 14%, transparent);
@@ -406,6 +473,8 @@ export default {
           padding: 2px 8px;
           cursor: pointer;
           margin: 2px 4px 2px 0;
+          flex-shrink: 0;
+          transition: background 120ms ease, color 120ms ease;
         }
         .app-term-chip-link:hover {
           background: var(--ds-term-accent);
@@ -525,6 +594,9 @@ export default {
               </div>
             </div>
             <div class="app-term-bar-right">
+              <button type="button" class="app-term-copy-btn" data-copy-output title="Copy last command output">
+                ⧉ Copy Last Output
+              </button>
               <span class="ds-badge ds-badge-accent">${esc(name)}</span>
               <div class="app-term-size-ctrl" aria-label="Terminal font size">
                 <button type="button" class="app-term-size-btn" data-font-dec title="Decrease font size">−</button>
@@ -551,11 +623,11 @@ export default {
                   autocorrect="off"
                   autocapitalize="off"
                   spellcheck="false"
-                  placeholder="Type a command (try: help, palette, theme stripe, random)..."
+                  placeholder="Type a command (try: help, apps, demo, tree, era 2010)..."
                   aria-label="Terminal command input"
                 />
               </div>
-              <div class="app-term-hint" data-hint>Tip: Use ↑/↓ for history, Tab to autocomplete, or click any quick-command chip below.</div>
+              <div class="app-term-hint" data-hint>Tip: Use ↑/↓ for history, Tab to autocomplete commands/themes/apps, or click any quick-run chip below.</div>
             </div>
 
             <div data-pane="logs" hidden></div>
@@ -571,10 +643,11 @@ export default {
             </div>
             <div class="app-term-status-right">
               <span class="app-term-c-muted">Quick run:</span>
-              <button type="button" class="app-term-quick-cmd" data-quick="neofetch">neofetch</button>
+              <button type="button" class="app-term-quick-cmd" data-quick="apps">apps</button>
+              <button type="button" class="app-term-quick-cmd" data-quick="demo">demo</button>
+              <button type="button" class="app-term-quick-cmd" data-quick="tree">tree</button>
               <button type="button" class="app-term-quick-cmd" data-quick="palette">palette</button>
               <button type="button" class="app-term-quick-cmd" data-quick="random">random</button>
-              <button type="button" class="app-term-quick-cmd" data-quick="cat design.css">cat design.css</button>
               <button type="button" class="app-term-quick-cmd" data-quick="help">help</button>
             </div>
           </div>
@@ -588,20 +661,38 @@ export default {
     const inputEl = container.querySelector('[data-cmd-input]');
     const hintEl = container.querySelector('[data-hint]');
     const fontValEl = container.querySelector('[data-font-val]');
+    const copyBtnEl = container.querySelector('[data-copy-output]');
     const paneZsh = container.querySelector('[data-pane="zsh"]');
     const paneLogs = container.querySelector('[data-pane="logs"]');
     const paneTokens = container.querySelector('[data-pane="tokens"]');
 
-    function scrollToBottom() {
-      bodyEl.scrollTop = bodyEl.scrollHeight;
+    function scheduleTimer(fn, delay) {
+      const id = setTimeout(() => {
+        timers.delete(id);
+        fn();
+      }, delay);
+      timers.add(id);
+      return id;
     }
 
-    function appendHtml(html) {
+    function scrollToBottom(instant = false) {
+      if (typeof bodyEl.scrollTo === 'function') {
+        bodyEl.scrollTo({ top: bodyEl.scrollHeight, behavior: instant ? 'auto' : 'smooth' });
+      } else {
+        bodyEl.scrollTop = bodyEl.scrollHeight;
+      }
+    }
+
+    function appendHtml(html, { isCommandEcho = false } = {}) {
       const div = document.createElement('div');
       div.className = 'app-term-block';
       div.innerHTML = html;
       outputEl.appendChild(div);
+      if (!isCommandEcho) {
+        lastOutputText = (div.innerText || div.textContent || '').trim();
+      }
       scrollToBottom();
+      return div;
     }
 
     function appendEchoedCommand(cmd) {
@@ -609,13 +700,35 @@ export default {
         `<span class="app-term-c-prompt">sky@design-ai</span> ` +
         `<span class="app-term-c-accent">~/design-md/${esc(slug)}</span> ` +
         `<span class="app-term-c-keyword">❯</span> ` +
-        `<span class="app-term-c-cmd">${esc(cmd)}</span>`
+        `<span class="app-term-c-cmd">${esc(cmd)}</span>`,
+        { isCommandEcho: true }
       );
+    }
+
+    function getCurrentEra() {
+      const stage = document.getElementById('ds-stage') || stageHost;
+      return stage?.getAttribute('data-era') === '2010' ? '2010' : 'modern';
+    }
+
+    function applyEra(targetEra) {
+      const current = getCurrentEra();
+      const desired = targetEra === 'toggle' ? (current === '2010' ? 'modern' : '2010') : targetEra;
+      if (desired !== current) {
+        const eraBtn = document.getElementById('btn-toggle-era');
+        if (eraBtn) {
+          eraBtn.click();
+        } else {
+          const stage = document.getElementById('ds-stage') || stageHost;
+          if (stage) stage.setAttribute('data-era', desired);
+        }
+      }
+      return getCurrentEra();
     }
 
     function renderNeofetchHtml() {
       const modeVal = theme.mode || readToken(stageHost, '--ds-mode') || 'light';
       const densityVal = theme.density || readToken(stageHost, '--ds-density') || '1';
+      const eraVal = getCurrentEra();
       const primaryFont = (theme.font || theme.primaryFont || readToken(stageHost, '--ds-font-sans') || 'system-ui')
         .split(',')[0]
         .replace(/['"]/g, '')
@@ -634,10 +747,10 @@ export default {
             <div class="app-term-c-muted">──────────────────────────────</div>
             <div><span class="app-term-kv-k">Theme:</span>    <span class="app-term-kv-v">${esc(name)}</span></div>
             <div><span class="app-term-kv-k">Category:</span> <span class="app-term-kv-v">${esc(category)}</span></div>
-            <div><span class="app-term-kv-k">Mode:</span>     <span class="app-term-c-string">${esc(modeVal)}</span> <span class="app-term-c-muted">•</span> <span class="app-term-kv-k">Density:</span> <span class="app-term-kv-v">${esc(densityVal)}</span></div>
+            <div><span class="app-term-kv-k">Mode:</span>     <span class="app-term-c-string">${esc(modeVal)}</span> <span class="app-term-c-muted">•</span> <span class="app-term-kv-k">Era:</span> <span class="app-term-kv-v">${esc(eraVal)}</span> <span class="app-term-c-muted">•</span> <span class="app-term-kv-k">Density:</span> <span class="app-term-kv-v">${esc(densityVal)}</span></div>
             <div><span class="app-term-kv-k">Font:</span>     <span class="app-term-kv-v">${esc(primaryFont)}</span></div>
             <div><span class="app-term-kv-k">Accent:</span>   <span class="app-term-c-accent">${esc(accentHex)}</span></div>
-            <div><span class="app-term-kv-k">Catalog:</span>  <span class="app-term-kv-v">${catalog.length || 300} design systems loaded</span></div>
+            <div><span class="app-term-kv-k">Catalog:</span>  <span class="app-term-kv-v">${catalog.length || 300} design systems • ${SHOWCASE_APPS.length} showcase apps</span></div>
             <div class="app-term-swatches" aria-label="Active theme palette">${swatches}</div>
           </div>
         </div>
@@ -661,8 +774,9 @@ export default {
       appendHtml(
         `<span class="app-term-c-muted">[09:41:02]</span> <span class="app-term-c-keyword">build</span> compiling theme tokens for <span class="app-term-c-string">${esc(name)}</span>...\n` +
         `<span class="app-term-c-muted">[09:41:02]</span> <span class="app-term-c-prompt">✓</span> design-md/${esc(slug)}/design.css  <span class="app-term-c-muted">${Math.max(1.4, cssText.length / 1024).toFixed(1)} kB</span>\n` +
-        `<span class="app-term-c-muted">[09:41:03]</span> <span class="app-term-c-prompt">✓</span> 6 showcase apps ready in <span class="app-term-c-accent">42ms</span>  <span class="app-term-c-string">(0 warnings)</span>`
+        `<span class="app-term-c-muted">[09:41:03]</span> <span class="app-term-c-prompt">✓</span> ${SHOWCASE_APPS.length} showcase apps ready in <span class="app-term-c-accent">42ms</span>  <span class="app-term-c-string">(0 warnings)</span>`
       );
+      scrollToBottom(true);
     }
 
     function runCommand(raw) {
@@ -691,10 +805,14 @@ export default {
             `  <span class="app-term-c-prompt">theme [slug]</span>      Show active theme or switch immediately (e.g. <span class="app-term-c-string">theme stripe</span>)\n` +
             `  <span class="app-term-c-prompt">random</span>            Switch to a random company design system\n` +
             `  <span class="app-term-c-prompt">search &lt;query&gt;</span>    Search all ${catalog.length || 300} themes by name, slug, or category\n` +
+            `  <span class="app-term-c-prompt">apps</span>              List all ${SHOWCASE_APPS.length} showcase apps (clickable to launch)\n` +
+            `  <span class="app-term-c-prompt">open &lt;app&gt;</span>        Switch app (${APP_IDS.join(', ')})\n` +
+            `  <span class="app-term-c-prompt">era [2010|modern]</span> Toggle or inspect 2008–12 tactile texture layer\n` +
+            `  <span class="app-term-c-prompt">tree</span>              Print colored directory tree of active theme &amp; apps\n` +
+            `  <span class="app-term-c-prompt">demo</span>              Run animated multi-step build &amp; edge deploy stream\n` +
             `  <span class="app-term-c-prompt">palette</span>           Print computed --ds-* hex tokens with color swatches\n` +
             `  <span class="app-term-c-prompt">cat design.css</span>    Inspect the first 45 lines of active design.css\n` +
             `  <span class="app-term-c-prompt">ls</span>                List files in design-md/${esc(slug)}/ and site/apps/\n` +
-            `  <span class="app-term-c-prompt">open &lt;app&gt;</span>        Switch app (${APP_IDS.join(', ')})\n` +
             `  <span class="app-term-c-prompt">date</span> | <span class="app-term-c-prompt">whoami</span> | <span class="app-term-c-prompt">echo &lt;text&gt;</span> | <span class="app-term-c-prompt">clear</span>`
           );
           break;
@@ -702,6 +820,103 @@ export default {
 
         case 'neofetch': {
           appendHtml(renderNeofetchHtml());
+          break;
+        }
+
+        case 'apps': {
+          const rows = SHOWCASE_APPS.map((app) => (
+            `<div class="app-term-apps-row">` +
+            `<button type="button" class="app-term-chip-link" data-open-app="${esc(app.id)}">${esc(app.id)}</button>` +
+            `<span class="app-term-c-muted">${esc(app.desc)}</span>` +
+            `</div>`
+          )).join('');
+          appendHtml(
+            `<span class="app-term-c-accent">Showcase Apps (${SHOWCASE_APPS.length})</span> ` +
+            `<span class="app-term-c-muted">— click any app or run</span> <span class="app-term-c-cmd">open &lt;app&gt;</span>:` +
+            `<div class="app-term-apps-list">${rows}</div>`
+          );
+          break;
+        }
+
+        case 'era': {
+          const current = getCurrentEra();
+          const target = (args[0] || '').toLowerCase();
+          if (!target) {
+            const label = current === '2010' ? '2010 (2008–12 tactile texture layer ON)' : 'modern (clean layered surfaces)';
+            appendHtml(
+              `<span class="app-term-c-keyword">Active era:</span> <span class="app-term-c-accent">${esc(label)}</span>\n` +
+              `<span class="app-term-c-muted">Run</span> <span class="app-term-c-cmd">era 2010</span> <span class="app-term-c-muted">or</span> <span class="app-term-c-cmd">era modern</span> <span class="app-term-c-muted">to switch.</span>`
+            );
+            break;
+          }
+          if (target !== '2010' && target !== 'modern' && target !== 'toggle') {
+            appendHtml(
+              `<span class="app-term-c-error">usage:</span> era [2010|modern]\n` +
+              `<span class="app-term-c-muted">Example:</span> <span class="app-term-c-cmd">era 2010</span> <span class="app-term-c-muted">or</span> <span class="app-term-c-cmd">era modern</span>`
+            );
+            break;
+          }
+          const next = applyEra(target);
+          appendHtml(
+            `<span class="app-term-c-prompt">✓</span> Stage era set to ` +
+            `<span class="app-term-c-accent">${esc(next)}</span> ` +
+            `<span class="app-term-c-muted">(${next === '2010' ? '2008–12 glossy &amp; bevel texture overlay active' : 'modern design tokens active'})</span>`
+          );
+          break;
+        }
+
+        case 'tree': {
+          const cssKb = Math.max(1.4, cssText.length / 1024).toFixed(1);
+          const appTree = SHOWCASE_APPS.map((app, idx) => {
+            const branch = idx === SHOWCASE_APPS.length - 1 ? '└──' : '├──';
+            const fileCls = app.id === 'terminal' ? 'app-term-c-keyword' : 'app-term-c-text';
+            const note = app.id === 'terminal' ? ' <span class="app-term-c-prompt">← active</span>' : '';
+            return `    <span class="app-term-c-muted">${branch}</span> <span class="${fileCls}">${esc(app.id)}.js</span>${note}`;
+          }).join('\n');
+
+          appendHtml(
+            `<span class="app-term-c-accent">.</span>\n` +
+            `<span class="app-term-c-muted">├──</span> <span class="app-term-c-accent">design-md/${esc(slug)}/</span>\n` +
+            `<span class="app-term-c-muted">│   ├──</span> <span class="app-term-c-string">DESIGN.md</span> <span class="app-term-c-muted">(9-section design spec)</span>\n` +
+            `<span class="app-term-c-muted">│   └──</span> <span class="app-term-c-prompt">design.css</span> <span class="app-term-c-muted">(${cssKb} kB)</span>\n` +
+            `<span class="app-term-c-muted">└──</span> <span class="app-term-c-accent">site/apps/</span> <span class="app-term-c-muted">(${SHOWCASE_APPS.length} interactive apps)</span>\n` +
+            appTree
+          );
+          break;
+        }
+
+        case 'demo': {
+          const streamBlock = appendHtml(
+            `<span class="app-term-c-keyword">▶ pipeline</span> <span class="app-term-c-cmd">design-ai deploy --theme ${esc(slug)} --apps all</span>`
+          );
+          const lines = [
+            {
+              delay: 220,
+              html: `<span class="app-term-c-muted">[1/4]</span> <span class="app-term-c-accent">tokens</span>   parsing <span class="app-term-c-string">design-md/${esc(slug)}/design.css</span> → 42 semantic tokens verified`,
+            },
+            {
+              delay: 460,
+              html: `<span class="app-term-c-muted">[2/4]</span> <span class="app-term-c-keyword">contrast</span> WCAG AA audit <span class="app-term-c-prompt">PASS</span>  <span class="app-term-c-string">[██████████████░░░░░░] 70%</span>`,
+            },
+            {
+              delay: 700,
+              html: `<span class="app-term-c-muted">[3/4]</span> <span class="app-term-c-accent">bundle</span>   hydrated <span class="app-term-c-cmd">${SHOWCASE_APPS.length} showcase apps</span> in <span class="app-term-c-string">34ms</span> (gzip 14.8 kB)`,
+            },
+            {
+              delay: 920,
+              html: `<span class="app-term-c-muted">[4/4]</span> <span class="app-term-c-prompt">✓ live</span>   deployed <span class="app-term-c-accent">${esc(name)}</span> to 38 edge PoPs <span class="app-term-c-prompt">[████████████████████] 100%</span>`,
+            },
+          ];
+
+          lines.forEach((step) => {
+            scheduleTimer(() => {
+              const row = document.createElement('div');
+              row.innerHTML = step.html;
+              streamBlock.appendChild(row);
+              lastOutputText = (streamBlock.innerText || streamBlock.textContent || '').trim();
+              scrollToBottom();
+            }, step.delay);
+          });
           break;
         }
 
@@ -835,8 +1050,8 @@ export default {
             `<span class="app-term-c-accent">design-md/${esc(slug)}/</span>\n` +
             `  <span class="app-term-c-string">DESIGN.md</span>      <span class="app-term-c-prompt">design.css</span>\n\n` +
             `<span class="app-term-c-accent">site/apps/</span>\n` +
-            `  website.js     blog.js        <span class="app-term-c-keyword">terminal.js</span>\n` +
-            `  settings.js    dashboard.js   spec.js`
+            `  website.js     blog.js        settings.js    <span class="app-term-c-keyword">terminal.js</span>    dashboard.js\n` +
+            `  chat.js        music.js       mail.js        canvas.js      spec.js`
           );
           break;
         }
@@ -844,9 +1059,13 @@ export default {
         case 'open': {
           const target = (args[0] || '').toLowerCase();
           if (!APP_IDS.includes(target)) {
+            const buttons = APP_IDS.map(
+              (a) => `<button type="button" class="app-term-chip-link" data-open-app="${esc(a)}">${esc(a)}</button>`
+            ).join('');
             appendHtml(
               `<span class="app-term-c-error">usage:</span> open &lt;app&gt;\n` +
-              `<span class="app-term-c-muted">Available apps:</span> ${APP_IDS.map((a) => `<span class="app-term-c-accent">${a}</span>`).join(', ')}`
+              `<span class="app-term-c-muted">Available apps (${APP_IDS.length}):</span>\n` +
+              `<div style="margin-top:6px;">${buttons}</div>`
             );
             break;
           }
@@ -874,6 +1093,7 @@ export default {
 
         case 'clear': {
           outputEl.innerHTML = '';
+          lastOutputText = '';
           break;
         }
 
@@ -971,11 +1191,46 @@ export default {
       fontValEl.textContent = `${fontSize}px`;
     }
 
+    function handleCopyOutput() {
+      const textToCopy = lastOutputText || (outputEl.innerText || outputEl.textContent || '').trim();
+      if (!textToCopy) {
+        hintEl.textContent = 'Nothing to copy yet — run a command first.';
+        return;
+      }
+      const finishFeedback = () => {
+        copyBtnEl.classList.add('is-copied');
+        copyBtnEl.textContent = '✓ Copied';
+        scheduleTimer(() => {
+          copyBtnEl.classList.remove('is-copied');
+          copyBtnEl.textContent = '⧉ Copy Last Output';
+        }, 1500);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(textToCopy).then(finishFeedback).catch(finishFeedback);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = textToCopy;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch {}
+        ta.remove();
+        finishFeedback();
+      }
+    }
+
     // Event wiring
     container.addEventListener('click', (e) => {
       const tabBtn = e.target.closest('[data-tab]');
       if (tabBtn) {
         switchTab(tabBtn.dataset.tab);
+        return;
+      }
+
+      if (e.target.closest('[data-copy-output]')) {
+        handleCopyOutput();
         return;
       }
 
@@ -1002,6 +1257,13 @@ export default {
         return;
       }
 
+      const openAppBtn = e.target.closest('[data-open-app]');
+      if (openAppBtn) {
+        const targetApp = openAppBtn.dataset.openApp;
+        runCommand(`open ${targetApp}`);
+        return;
+      }
+
       const filterBtn = e.target.closest('[data-log-filter]');
       if (filterBtn) {
         logFilter = filterBtn.dataset.logFilter;
@@ -1016,8 +1278,7 @@ export default {
           { delay: 750, level: 'ok', msg: `published to 38 global edge regions (0ms downtime)` },
         ];
         steps.forEach((step) => {
-          const id = setTimeout(() => {
-            timers.delete(id);
+          scheduleTimer(() => {
             const now = new Date();
             const ts = now.toTimeString().slice(0, 8) + '.' + String(now.getMilliseconds()).padStart(3, '0');
             prodLogs.push({ ts, level: step.level, msg: step.msg });
@@ -1026,7 +1287,6 @@ export default {
               scrollToBottom();
             }
           }, step.delay);
-          timers.add(id);
         });
         return;
       }
@@ -1048,14 +1308,14 @@ export default {
     });
 
     inputEl.addEventListener('keydown', (e) => {
-      // Prevent studio-level shortcuts (r, 1-6, /, etc.) from hijacking terminal input
+      // Prevent studio-level shortcuts (r, 1-9, /, etc.) from hijacking terminal input
       e.stopPropagation();
 
       if (e.key === 'Enter') {
         e.preventDefault();
         const val = inputEl.value;
         inputEl.value = '';
-        hintEl.textContent = 'Tip: Use ↑/↓ for history, Tab to autocomplete, or click any quick-command chip below.';
+        hintEl.textContent = 'Tip: Use ↑/↓ for history, Tab to autocomplete commands/themes/apps, or click any quick-run chip below.';
         runCommand(val);
         return;
       }
@@ -1081,38 +1341,66 @@ export default {
       if (e.key === 'l' && e.ctrlKey) {
         e.preventDefault();
         outputEl.innerHTML = '';
+        lastOutputText = '';
         return;
       }
 
       if (e.key === 'Tab') {
         e.preventDefault();
         const val = inputEl.value;
-        const parts = val.split(/\s+/);
-        if (parts.length <= 1) {
+        const hasTrailingSpace = /\s$/.test(val);
+        const parts = val.trim().split(/\s+/).filter(Boolean);
+
+        if (parts.length === 0) {
+          hintEl.textContent = `Commands: ${COMMANDS.join('  ')}`;
+          return;
+        }
+
+        if (parts.length === 1 && !hasTrailingSpace) {
           const prefix = parts[0].toLowerCase();
           const matches = COMMANDS.filter((c) => c.startsWith(prefix));
           if (matches.length === 1) {
-            inputEl.value = matches[0] + (['theme', 'search', 'open', 'cat', 'echo'].includes(matches[0]) ? ' ' : '');
+            const needsArg = ['theme', 'search', 'open', 'cat', 'echo', 'era'].includes(matches[0]);
+            inputEl.value = matches[0] + (needsArg ? ' ' : '');
           } else if (matches.length > 1) {
-            hintEl.textContent = `Suggestions: ${matches.join('  ')}`;
+            const lcp = longestCommonPrefix(matches);
+            if (lcp.length > prefix.length) inputEl.value = lcp;
+            hintEl.textContent = `Commands: ${matches.join('  ')}`;
           }
-        } else if (parts[0].toLowerCase() === 'theme') {
-          const prefix = parts[1].toLowerCase();
-          const matches = catalog.map((t) => t.slug).filter((s) => s && s.toLowerCase().startsWith(prefix));
+          return;
+        }
+
+        const cmd = parts[0].toLowerCase();
+        const partial = hasTrailingSpace ? '' : (parts[1] || '').toLowerCase();
+
+        if (cmd === 'theme') {
+          const slugs = catalog.map((t) => t.slug).filter(Boolean);
+          const matches = slugs.filter((s) => s.toLowerCase().startsWith(partial));
           if (matches.length === 1) {
             inputEl.value = `theme ${matches[0]}`;
           } else if (matches.length > 1) {
-            hintEl.textContent = `Themes: ${matches.slice(0, 8).join('  ')}`;
+            const lcp = longestCommonPrefix(matches);
+            if (lcp.length > partial.length) inputEl.value = `theme ${lcp}`;
+            hintEl.textContent = `Themes (${matches.length}): ${matches.slice(0, 10).join('  ')}`;
           }
-        } else if (parts[0].toLowerCase() === 'open') {
-          const prefix = parts[1].toLowerCase();
-          const matches = APP_IDS.filter((a) => a.startsWith(prefix));
+        } else if (cmd === 'open') {
+          const matches = APP_IDS.filter((a) => a.startsWith(partial));
           if (matches.length === 1) {
             inputEl.value = `open ${matches[0]}`;
           } else if (matches.length > 1) {
+            const lcp = longestCommonPrefix(matches);
+            if (lcp.length > partial.length) inputEl.value = `open ${lcp}`;
             hintEl.textContent = `Apps: ${matches.join('  ')}`;
           }
-        } else if (parts[0].toLowerCase() === 'cat') {
+        } else if (cmd === 'era') {
+          const opts = ['2010', 'modern'];
+          const matches = opts.filter((o) => o.startsWith(partial));
+          if (matches.length === 1) {
+            inputEl.value = `era ${matches[0]}`;
+          } else if (matches.length > 1) {
+            hintEl.textContent = `Era modes: ${matches.join('  ')}`;
+          }
+        } else if (cmd === 'cat') {
           inputEl.value = 'cat design.css';
         }
       }
