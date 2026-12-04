@@ -221,15 +221,29 @@ export default {
           background: var(--ds-bg);
           color: var(--ds-text);
           font-family: var(--ds-font-sans);
-          font-size: var(--ds-body-size);
+          font-size: var(--ds-text-base);
           line-height: var(--ds-body-line-height);
           min-height: 100%;
+          min-width: 0;
+          overflow-x: clip;
         }
         .app-web * { box-sizing: border-box; }
+        .app-web h1,
+        .app-web h2,
+        .app-web h3,
+        .app-web h4 {
+          text-wrap: balance;
+          overflow-wrap: break-word;
+        }
+        .app-web p {
+          overflow-wrap: break-word;
+        }
         .app-web-container {
+          width: 100%;
           max-width: 1120px;
           margin: 0 auto;
-          padding: 0 24px;
+          padding-inline: var(--ds-stage-pad-x);
+          min-width: 0;
         }
         .app-web-nav {
           position: sticky;
@@ -241,23 +255,33 @@ export default {
           width: 100%;
           max-width: 1120px;
           margin: 0 auto;
-          padding: calc(12px * var(--ds-density, 1)) 24px;
+          padding: var(--ds-space-3) var(--ds-stage-pad-x);
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: calc(16px * var(--ds-density, 1));
+          gap: var(--ds-space-3) var(--ds-space-4);
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-web-brand {
           display: inline-flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
           font-family: var(--ds-font-display);
           font-weight: var(--ds-heading-weight);
           letter-spacing: var(--ds-heading-tracking);
           color: var(--ds-text);
           text-decoration: none;
-          font-size: 16px;
+          font-size: var(--ds-text-md);
+          min-width: 0;
+          flex-wrap: wrap;
+        }
+        .app-web-brand-badge {
+          font-weight: 500;
+          max-width: 220px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
         .app-web-logo {
           width: 28px;
@@ -273,19 +297,24 @@ export default {
         .app-web-links {
           display: flex;
           align-items: center;
-          gap: 20px;
+          gap: var(--ds-space-5);
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-web-link {
           background: none;
           border: none;
-          padding: 4px 2px;
+          padding: var(--ds-space-1) var(--ds-space-1);
+          min-height: 36px;
+          display: inline-flex;
+          align-items: center;
           color: var(--ds-text-secondary);
           font: inherit;
-          font-size: 14px;
+          font-size: var(--ds-text-sm);
           font-weight: 500;
           cursor: pointer;
           text-decoration: none;
+          white-space: nowrap;
         }
         .app-web-link:hover {
           color: var(--ds-text);
@@ -293,69 +322,96 @@ export default {
         .app-web-nav-actions {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+          min-width: 0;
         }
         .app-web-hero-wrap {
+          width: 100%;
           max-width: 1120px;
           margin: 0 auto;
-          padding: calc(24px * var(--ds-density, 1)) 24px 0;
+          padding: var(--ds-space-6) var(--ds-stage-pad-x) 0;
         }
         .app-web-hero {
-          padding: calc(44px * var(--ds-density, 1)) calc(36px * var(--ds-density, 1));
+          padding: clamp(20px, 3.8cqi, var(--ds-space-10)) clamp(16px, 3.2cqi, var(--ds-space-8));
         }
         .app-web-hero-grid {
           display: grid;
           grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-          gap: calc(36px * var(--ds-density, 1));
+          gap: clamp(20px, 3.2cqi, var(--ds-space-8));
           align-items: center;
+        }
+        .app-web-hero-grid > * {
+          min-width: 0;
         }
         .app-web-hero-copy {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          gap: calc(18px * var(--ds-density, 1));
+          gap: var(--ds-space-4);
+          min-width: 0;
         }
         .app-web-hero-actions {
           display: flex;
           flex-wrap: wrap;
-          gap: calc(12px * var(--ds-density, 1));
-          padding-top: 4px;
+          gap: var(--ds-space-3);
+          padding-top: var(--ds-space-1);
+          width: 100%;
         }
         .app-web-toast {
           width: 100%;
-          margin-top: 4px;
+          margin-top: var(--ds-space-1);
         }
         .app-web-preview {
           display: flex;
           flex-direction: column;
-          gap: calc(16px * var(--ds-density, 1));
+          gap: var(--ds-space-4);
+          min-width: 0;
+          max-width: 100%;
         }
         .app-web-preview-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-2) var(--ds-space-3);
           flex-wrap: wrap;
-          padding-bottom: 12px;
+          padding-bottom: var(--ds-space-3);
           border-bottom: var(--ds-border-width) solid var(--ds-border);
+          min-width: 0;
+        }
+        .app-web-preview-status {
+          display: flex;
+          align-items: center;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+          min-width: 0;
+        }
+        .app-web-preview-region {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          font-family: var(--ds-font-mono);
         }
         .app-web-env-tabs {
           display: inline-flex;
-          gap: 4px;
+          flex-wrap: wrap;
+          gap: var(--ds-space-1);
           background: var(--ds-surface-inset);
           padding: 3px;
           border-radius: var(--ds-radius-sm);
+          max-width: 100%;
         }
         .app-web-env-btn {
           border: none;
           background: transparent;
           color: var(--ds-text-muted);
           font: inherit;
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
-          padding: 4px 10px;
+          min-height: 30px;
+          padding: var(--ds-space-1) var(--ds-space-2);
           border-radius: calc(var(--ds-radius-sm) - 2px);
           cursor: pointer;
+          white-space: nowrap;
         }
         .app-web-env-btn.is-active {
           background: var(--ds-surface);
@@ -365,34 +421,37 @@ export default {
         .app-web-mini-stats {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 10px;
+          gap: var(--ds-space-2);
         }
         .app-web-mini-stat {
           background: var(--ds-bg-subtle);
           border: var(--ds-border-width) solid var(--ds-border);
           border-radius: var(--ds-radius-sm);
-          padding: 10px 12px;
+          padding: var(--ds-space-2) var(--ds-space-3);
+          min-width: 0;
         }
         .app-web-mini-label {
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
           text-transform: var(--ds-label-transform);
           letter-spacing: var(--ds-label-tracking);
         }
         .app-web-mini-val {
           font-family: var(--ds-font-mono);
-          font-size: 15px;
+          font-size: var(--ds-text-base);
           font-weight: 700;
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text);
           margin-top: 2px;
+          overflow-wrap: break-word;
         }
         .app-web-bars {
           display: grid;
-          grid-template-columns: repeat(12, 1fr);
+          grid-template-columns: repeat(12, minmax(0, 1fr));
           align-items: end;
-          gap: 6px;
-          height: 76px;
-          padding: 10px 12px;
+          gap: clamp(3px, 0.7cqi, 6px);
+          height: clamp(64px, 8cqi, 78px);
+          padding: var(--ds-space-2) var(--ds-space-3);
           background: var(--ds-bg-subtle);
           border: var(--ds-border-width) solid var(--ds-border);
           border-radius: var(--ds-radius-sm);
@@ -414,79 +473,105 @@ export default {
           border-radius: var(--ds-radius-md);
           overflow: hidden;
           background: var(--ds-surface-inset);
+          min-width: 0;
+          max-width: 100%;
         }
         .app-web-code-bar {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
-          padding: 6px 10px 6px 12px;
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-1) var(--ds-space-3);
           border-bottom: var(--ds-border-width) solid var(--ds-border);
           background: var(--ds-bg-subtle);
           font-family: var(--ds-font-mono);
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
+          min-width: 0;
         }
         .app-web-copy-btn {
-          min-height: 26px !important;
-          padding: 0 10px !important;
-          font-size: 11px !important;
+          min-height: 28px !important;
+          padding: 0 var(--ds-space-2) !important;
+          font-size: var(--ds-text-2xs) !important;
           gap: 5px !important;
+          flex-shrink: 0;
         }
         .app-web-code {
           margin: 0;
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           overflow-x: auto;
+          max-width: 100%;
           border: none !important;
           border-radius: 0 !important;
         }
         .app-web-metrics {
-          padding: calc(24px * var(--ds-density, 1)) 0 calc(40px * var(--ds-density, 1));
+          padding: var(--ds-space-6) 0 var(--ds-space-10);
         }
         .app-web-metrics-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: calc(16px * var(--ds-density, 1));
+          gap: var(--ds-grid-gap);
+        }
+        .app-web-metrics-grid > * {
+          min-width: 0;
         }
         .app-web-kpi {
           text-align: left;
         }
         .app-web-kpi-value {
           font-family: var(--ds-font-display);
-          font-size: 28px;
+          font-size: clamp(1.35rem, 2.6cqi, 1.85rem);
           font-weight: var(--ds-heading-weight);
           letter-spacing: var(--ds-heading-tracking);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text);
           line-height: 1.15;
         }
         .app-web-kpi-label {
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           color: var(--ds-text-muted);
-          margin-top: 4px;
+          margin-top: var(--ds-space-1);
         }
         .app-web-section {
-          padding: calc(52px * var(--ds-density, 1)) 0;
+          padding-block: var(--ds-section-gap);
           border-top: var(--ds-border-width) solid var(--ds-border);
         }
         .app-web-section-head {
           max-width: 640px;
-          margin-bottom: calc(32px * var(--ds-density, 1));
+          margin-bottom: var(--ds-space-8);
         }
         .app-web-section-head.is-centered {
           margin-left: auto;
           margin-right: auto;
           text-align: center;
         }
+        .app-web-section-badge {
+          margin-bottom: var(--ds-space-2);
+        }
+        .app-web-section-title {
+          margin: 0 0 var(--ds-space-2);
+        }
+        .app-web-section-sub {
+          margin: 0;
+          color: var(--ds-text-secondary);
+        }
         .app-web-feature-card {
           display: flex;
           flex-direction: column;
-          gap: calc(12px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
         .app-web-feature-top {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: calc(12px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          flex-wrap: wrap;
+        }
+        .app-web-feature-desc {
+          margin: 0;
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-secondary);
         }
         .app-web-icon-box {
           width: 40px;
@@ -497,6 +582,7 @@ export default {
           display: inline-flex;
           align-items: center;
           justify-content: center;
+          flex-shrink: 0;
         }
         .app-web-testimonials-sec {
           background: var(--ds-bg-subtle);
@@ -504,14 +590,15 @@ export default {
         .app-web-quote-card {
           display: flex;
           flex-direction: column;
-          gap: calc(14px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
           height: 100%;
+          min-width: 0;
         }
         .app-web-quote-top {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
         }
         .app-web-stars {
@@ -519,12 +606,12 @@ export default {
           align-items: center;
           gap: 2px;
           color: var(--ds-warning);
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           letter-spacing: 0.04em;
         }
         .app-web-quote-text {
           margin: 0;
-          font-size: 14px;
+          font-size: var(--ds-text-sm);
           line-height: 1.62;
           color: var(--ds-text-secondary);
           flex: 1;
@@ -532,37 +619,57 @@ export default {
         .app-web-quote-author {
           display: flex;
           align-items: center;
-          gap: 10px;
-          padding-top: 12px;
+          gap: var(--ds-space-2);
+          padding-top: var(--ds-space-3);
           border-top: var(--ds-border-width) solid var(--ds-border);
+          min-width: 0;
+        }
+        .app-web-quote-meta {
+          min-width: 0;
+        }
+        .app-web-quote-name {
+          font-size: var(--ds-text-sm);
+          font-weight: 600;
+          color: var(--ds-text);
+          overflow-wrap: break-word;
+        }
+        .app-web-quote-role {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          overflow-wrap: break-word;
         }
         .app-web-pricing-controls {
           display: flex;
           justify-content: center;
-          margin-bottom: calc(28px * var(--ds-density, 1));
+          margin-bottom: var(--ds-space-6);
         }
         .app-web-segmented {
           display: inline-flex;
           align-items: center;
-          gap: 4px;
-          padding: 4px;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: var(--ds-space-1);
+          padding: var(--ds-space-1);
           background: var(--ds-surface-inset);
           border: var(--ds-border-width) solid var(--ds-border);
           border-radius: var(--ds-radius-btn);
+          max-width: 100%;
         }
         .app-web-seg-btn {
           border: none;
           background: transparent;
           color: var(--ds-text-secondary);
           font: inherit;
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           font-weight: 600;
-          padding: 7px 14px;
+          min-height: 36px;
+          padding: var(--ds-space-1) var(--ds-space-3);
           border-radius: calc(var(--ds-radius-btn) - 2px);
           cursor: pointer;
           display: inline-flex;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-2);
+          white-space: nowrap;
         }
         .app-web-seg-btn.is-active {
           background: var(--ds-surface);
@@ -572,8 +679,9 @@ export default {
         .app-web-plan-card {
           display: flex;
           flex-direction: column;
-          gap: calc(16px * var(--ds-density, 1));
+          gap: var(--ds-space-4);
           height: 100%;
+          min-width: 0;
           transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
         }
         .app-web-plan-card.is-selected {
@@ -581,18 +689,47 @@ export default {
           box-shadow: var(--ds-focus-ring), var(--ds-shadow-md);
           background: color-mix(in srgb, var(--ds-accent) 4%, var(--ds-surface-elevated));
         }
+        .app-web-plan-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+        }
+        .app-web-plan-badges {
+          display: flex;
+          align-items: center;
+          gap: var(--ds-space-1);
+          flex-wrap: wrap;
+        }
+        .app-web-plan-tagline {
+          margin: 0;
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-muted);
+        }
         .app-web-plan-price {
           display: flex;
           align-items: baseline;
-          gap: 6px;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
         }
         .app-web-price-num {
           font-family: var(--ds-font-display);
-          font-size: 38px;
+          font-size: clamp(1.9rem, 3.6cqi, 2.5rem);
           font-weight: var(--ds-heading-weight);
           letter-spacing: var(--ds-heading-tracking);
+          font-variant-numeric: tabular-nums;
           line-height: 1;
           color: var(--ds-text);
+        }
+        .app-web-price-unit {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+        }
+        .app-web-plan-billing {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          margin-top: calc(var(--ds-space-2) * -1);
         }
         .app-web-plan-list {
           list-style: none;
@@ -600,62 +737,77 @@ export default {
           margin: 0;
           display: flex;
           flex-direction: column;
-          gap: calc(10px * var(--ds-density, 1));
+          gap: var(--ds-space-2);
           flex: 1;
           color: var(--ds-text);
         }
         .app-web-plan-list li {
           display: flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 14px;
+          align-items: flex-start;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-sm);
           color: var(--ds-text);
+          min-width: 0;
         }
         .app-web-check {
           color: var(--ds-accent);
           flex-shrink: 0;
+          margin-top: 2px;
+        }
+        .app-web-pricing-feedback {
+          max-width: 760px;
+          margin: var(--ds-space-5) auto 0;
         }
         .app-web-plan-summary {
           align-items: center;
           justify-content: space-between;
           flex-wrap: wrap;
+          gap: var(--ds-space-3);
           border-color: var(--ds-accent);
           background: color-mix(in srgb, var(--ds-accent) 7%, var(--ds-surface));
+        }
+        .app-web-plan-summary-price {
+          font-family: var(--ds-font-mono);
+          font-weight: 600;
+          font-variant-numeric: tabular-nums;
         }
         .app-web-plan-summary-actions {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
         }
         .app-web-waitlist-card {
-          padding: calc(32px * var(--ds-density, 1));
+          padding: clamp(16px, 3cqi, var(--ds-space-8));
           max-width: 780px;
           margin: 0 auto;
         }
         .app-web-form-row {
           display: grid;
-          grid-template-columns: 1.3fr 1fr auto;
-          gap: calc(12px * var(--ds-density, 1));
-          margin-top: calc(20px * var(--ds-density, 1));
+          grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+          gap: var(--ds-space-3);
+          margin-top: var(--ds-space-5);
           align-items: center;
+        }
+        .app-web-form-row > * {
+          min-width: 0;
         }
         .app-web-form-extras {
           display: flex;
           flex-direction: column;
-          gap: calc(14px * var(--ds-density, 1));
-          margin-top: calc(16px * var(--ds-density, 1));
-          padding-top: calc(16px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          margin-top: var(--ds-space-4);
+          padding-top: var(--ds-space-4);
           border-top: var(--ds-border-width) solid var(--ds-border);
         }
         .app-web-radio-group {
           display: flex;
           align-items: center;
-          gap: 14px;
+          gap: var(--ds-space-2) var(--ds-space-4);
           flex-wrap: wrap;
         }
         .app-web-radio-label {
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
           color: var(--ds-text-muted);
           text-transform: var(--ds-label-transform);
@@ -664,8 +816,9 @@ export default {
         .app-web-choice {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
-          font-size: 13.5px;
+          gap: var(--ds-space-2);
+          min-height: 32px;
+          font-size: var(--ds-text-sm);
           color: var(--ds-text-secondary);
           cursor: pointer;
           user-select: none;
@@ -673,24 +826,36 @@ export default {
         .app-web-choice:hover {
           color: var(--ds-text);
         }
+        .app-web-form-feedback {
+          margin-top: var(--ds-space-3);
+        }
         .app-web-footer {
           border-top: var(--ds-border-width) solid var(--ds-border);
           background: var(--ds-bg-subtle);
-          padding: calc(48px * var(--ds-density, 1)) 0 calc(36px * var(--ds-density, 1));
+          padding: var(--ds-section-gap) 0 var(--ds-space-8);
         }
         .app-web-footer-grid {
           display: grid;
-          grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr));
-          gap: calc(28px * var(--ds-density, 1));
-          margin-bottom: calc(28px * var(--ds-density, 1));
+          grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
+          gap: var(--ds-space-6);
+          margin-bottom: var(--ds-space-6);
+        }
+        .app-web-footer-grid > * {
+          min-width: 0;
+        }
+        .app-web-footer-desc {
+          margin: 0;
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-muted);
+          max-width: 260px;
         }
         .app-web-footer-title {
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           font-weight: 700;
           text-transform: var(--ds-label-transform);
           letter-spacing: var(--ds-label-tracking);
           color: var(--ds-text);
-          margin: 0 0 12px;
+          margin: 0 0 var(--ds-space-3);
         }
         .app-web-footer-list {
           list-style: none;
@@ -698,45 +863,152 @@ export default {
           margin: 0;
           display: flex;
           flex-direction: column;
-          gap: 8px;
-          font-size: 13px;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-sm);
           color: var(--ds-text-muted);
         }
         .app-web-footer-apps {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
-          padding: 16px 0;
+          padding: var(--ds-space-4) 0;
           border-top: var(--ds-border-width) solid var(--ds-border);
+        }
+        .app-web-footer-apps-label {
+          font-size: var(--ds-text-xs);
+          font-weight: 600;
+          color: var(--ds-text-muted);
+          text-transform: var(--ds-label-transform);
+          letter-spacing: var(--ds-label-tracking);
         }
         .app-web-footer-app-links {
           display: flex;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-1);
           flex-wrap: wrap;
         }
         .app-web-footer-bottom {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 16px;
+          gap: var(--ds-space-3) var(--ds-space-4);
           flex-wrap: wrap;
-          padding-top: 18px;
+          padding-top: var(--ds-space-4);
           border-top: var(--ds-border-width) solid var(--ds-border);
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           color: var(--ds-text-muted);
         }
-        @media (max-width: 900px) {
-          .app-web-hero-grid { grid-template-columns: 1fr; }
-          .app-web-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .app-web-form-row { grid-template-columns: 1fr; }
-          .app-web-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .app-web-footer-bottom-actions {
+          display: flex;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
         }
-        @media (max-width: 560px) {
-          .app-web-metrics-grid { grid-template-columns: 1fr; }
-          .app-web-links { display: none; }
+
+        @container ds-stage (max-width: 1020px) {
+          .app-web-links {
+            gap: var(--ds-space-3);
+          }
+          .app-web-hero-grid {
+            gap: var(--ds-space-6);
+          }
+          .app-web-metrics-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @container ds-stage (max-width: 840px) {
+          .app-web-brand-badge {
+            max-width: 170px;
+          }
+          .app-web-links {
+            order: 3;
+            flex-basis: 100%;
+            gap: var(--ds-space-4);
+            padding-top: var(--ds-space-2);
+            border-top: var(--ds-border-width) solid var(--ds-border);
+          }
+          .app-web-hero-grid {
+            grid-template-columns: 1fr;
+          }
+          .app-web-testimonials-grid > :nth-child(3),
+          .app-web-pricing-grid > :nth-child(3) {
+            grid-column: 1 / -1;
+          }
+          .app-web-form-row {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .app-web-form-row > button[type="submit"] {
+            grid-column: 1 / -1;
+            width: 100%;
+          }
+          .app-web-footer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .app-web-footer-brand {
+            grid-column: 1 / -1;
+          }
+        }
+
+        @container ds-stage (max-width: 560px) {
+          .app-web-nav-inner {
+            padding-block: var(--ds-space-2);
+            gap: var(--ds-space-2);
+          }
+          .app-web-brand-badge {
+            display: none;
+          }
+          .app-web-links {
+            gap: var(--ds-space-3);
+            justify-content: space-between;
+          }
+          .app-web-hero-wrap {
+            padding-top: var(--ds-space-4);
+          }
+          .app-web-hero {
+            padding: var(--ds-space-5) var(--ds-space-4);
+          }
+          .app-web-hero-actions > .ds-btn {
+            flex: 1 1 160px;
+            justify-content: center;
+          }
+          .app-web-env-btn {
+            min-height: 34px;
+          }
+          .app-web-mini-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .app-web-mini-stats > :nth-child(3) {
+            grid-column: 1 / -1;
+          }
+          .app-web-metrics {
+            padding: var(--ds-space-4) 0 var(--ds-space-6);
+          }
+          .app-web-metrics-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .app-web-testimonials-grid > :nth-child(3),
+          .app-web-pricing-grid > :nth-child(3) {
+            grid-column: auto;
+          }
+          .app-web-segmented {
+            width: 100%;
+          }
+          .app-web-seg-btn {
+            flex: 1 1 auto;
+            justify-content: center;
+          }
+          .app-web-form-row {
+            grid-template-columns: 1fr;
+          }
+          .app-web-form-row > button[type="submit"] {
+            grid-column: auto;
+          }
+          .app-web-footer-bottom {
+            flex-direction: column;
+            align-items: flex-start;
+          }
         }
       </style>
     `;
@@ -745,9 +1017,9 @@ export default {
       const env = ENVIRONMENTS[activeEnv] || ENVIRONMENTS.production;
       return `
         <div class="app-web-preview-head">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="app-web-preview-status">
             <span class="ds-badge ds-badge-success">● All Systems Operational</span>
-            <span style="font-size:12px;color:var(--ds-text-muted);font-family:var(--ds-font-mono);">${esc(env.region)}</span>
+            <span class="app-web-preview-region">${esc(env.region)}</span>
           </div>
           <div class="app-web-env-tabs" role="tablist" aria-label="Environment preview">
             ${Object.entries(ENVIRONMENTS)
@@ -802,19 +1074,19 @@ export default {
 
         return `
           <div class="${cardClass} app-web-plan-card ${isSelected ? 'is-selected' : ''}">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div class="app-web-plan-head">
               <h3 class="ds-h3" style="margin:0;">${esc(plan.name)}</h3>
-              <div style="display:flex;align-items:center;gap:6px;">
+              <div class="app-web-plan-badges">
                 ${isSelected ? `<span class="ds-badge ds-badge-success">✓ Selected</span>` : ''}
                 ${plan.badge ? `<span class="ds-badge ds-badge-accent">${esc(plan.badge)}</span>` : ''}
               </div>
             </div>
-            <p style="margin:0;font-size:14px;color:var(--ds-text-muted);">${esc(plan.tagline)}</p>
+            <p class="app-web-plan-tagline">${esc(plan.tagline)}</p>
             <div class="app-web-plan-price">
               <span class="app-web-price-num">$${price}</span>
-              <span style="font-size:13px;color:var(--ds-text-muted);">/ seat / mo</span>
+              <span class="app-web-price-unit">/ seat / mo</span>
             </div>
-            <div style="font-size:12px;color:var(--ds-text-muted);margin-top:-10px;">
+            <div class="app-web-plan-billing">
               ${price === 0 ? 'Free forever, no credit card' : billing === 'annual' ? 'Billed annually (20% saved)' : 'Billed monthly, cancel anytime'}
             </div>
             <ul class="app-web-plan-list">
@@ -852,7 +1124,7 @@ export default {
         <div class="ds-alert app-web-plan-summary" role="status">
           <div>
             <strong>${esc(plan.name)} plan selected</strong> —
-            <span style="font-family:var(--ds-font-mono);font-weight:600;">$${price}/seat/mo</span>
+            <span class="app-web-plan-summary-price">$${price}/seat/mo</span>
             (${esc(billing)} billing).
             ${
               checkoutInitiated
@@ -880,7 +1152,7 @@ export default {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
               </span>
               <span>Acme Cloud</span>
-              <span class="ds-badge" style="font-weight:500;">styled like ${esc(theme.name)}</span>
+              <span class="ds-badge app-web-brand-badge">styled like ${esc(theme.name)}</span>
             </a>
 
             <nav class="app-web-links" aria-label="Primary navigation">
@@ -946,9 +1218,9 @@ export default {
         <section id="web-features" class="app-web-section">
           <div class="app-web-container">
             <div class="app-web-section-head">
-              <span class="ds-badge" style="margin-bottom:10px;">Platform Capabilities</span>
-              <h2 class="ds-h2" style="margin:0 0 10px;">Everything your infrastructure needs, nothing it doesn't.</h2>
-              <p style="margin:0;color:var(--ds-text-secondary);">
+              <span class="ds-badge app-web-section-badge">Platform Capabilities</span>
+              <h2 class="ds-h2 app-web-section-title">Everything your infrastructure needs, nothing it doesn't.</h2>
+              <p class="app-web-section-sub">
                 Designed as a cohesive stack so developers spend time shipping product instead of stitching pipelines together.
               </p>
             </div>
@@ -962,7 +1234,7 @@ export default {
                     <span class="ds-badge">${esc(f.tag)}</span>
                   </div>
                   <h3 class="ds-h3" style="margin:0;">${esc(f.title)}</h3>
-                  <p style="margin:0;font-size:14px;color:var(--ds-text-secondary);">${esc(f.desc)}</p>
+                  <p class="app-web-feature-desc">${esc(f.desc)}</p>
                 </article>`
               ).join('')}
             </div>
@@ -972,14 +1244,14 @@ export default {
         <section id="web-testimonials" class="app-web-section app-web-testimonials-sec">
           <div class="app-web-container">
             <div class="app-web-section-head">
-              <span class="ds-badge ds-badge-accent" style="margin-bottom:10px;">Customer Stories</span>
-              <h2 class="ds-h2" style="margin:0 0 10px;">Trusted by teams shipping at global scale.</h2>
-              <p style="margin:0;color:var(--ds-text-secondary);">
+              <span class="ds-badge ds-badge-accent app-web-section-badge">Customer Stories</span>
+              <h2 class="ds-h2 app-web-section-title">Trusted by teams shipping at global scale.</h2>
+              <p class="app-web-section-sub">
                 From lean product studios to high-throughput commerce platforms, engineers rely on Acme Cloud when milliseconds matter.
               </p>
             </div>
 
-            <div class="ds-grid-3">
+            <div class="ds-grid-3 app-web-testimonials-grid">
               ${TESTIMONIALS.map(
                 (t) => `
                 <article class="ds-card app-web-quote-card">
@@ -990,9 +1262,9 @@ export default {
                   <p class="app-web-quote-text">“${esc(t.quote)}”</p>
                   <div class="app-web-quote-author">
                     <div class="ds-avatar" aria-hidden="true">${esc(t.initials)}</div>
-                    <div>
-                      <div style="font-size:13.5px;font-weight:600;color:var(--ds-text);">${esc(t.author)}</div>
-                      <div style="font-size:12px;color:var(--ds-text-muted);">${esc(t.role)}</div>
+                    <div class="app-web-quote-meta">
+                      <div class="app-web-quote-name">${esc(t.author)}</div>
+                      <div class="app-web-quote-role">${esc(t.role)}</div>
                     </div>
                   </div>
                 </article>`
@@ -1004,9 +1276,9 @@ export default {
         <section id="web-pricing" class="app-web-section">
           <div class="app-web-container">
             <div class="app-web-section-head is-centered">
-              <span class="ds-badge ds-badge-accent" style="margin-bottom:10px;">Transparent Pricing</span>
-              <h2 class="ds-h2" style="margin:0 0 10px;">Start free, scale predictably.</h2>
-              <p style="margin:0;color:var(--ds-text-secondary);">
+              <span class="ds-badge ds-badge-accent app-web-section-badge">Transparent Pricing</span>
+              <h2 class="ds-h2 app-web-section-title">Start free, scale predictably.</h2>
+              <p class="app-web-section-sub">
                 Switch between monthly flexibility or annual savings at any time.
               </p>
             </div>
@@ -1022,20 +1294,20 @@ export default {
               </div>
             </div>
 
-            <div class="ds-grid-3" data-pricing-grid>
+            <div class="ds-grid-3 app-web-pricing-grid" data-pricing-grid>
               ${renderPricingCards()}
             </div>
 
-            <div data-pricing-feedback style="max-width:760px;margin:20px auto 0;" hidden></div>
+            <div data-pricing-feedback class="app-web-pricing-feedback" hidden></div>
           </div>
         </section>
 
         <section id="web-waitlist" class="app-web-section">
           <div class="app-web-container">
             <div class="ds-card app-web-waitlist-card">
-              <span class="ds-badge ds-badge-accent" style="margin-bottom:10px;">Early Access &amp; Trial</span>
-              <h2 class="ds-h2" style="margin:0 0 8px;">Provision your Acme Cloud workspace in 30 seconds.</h2>
-              <p style="margin:0;color:var(--ds-text-secondary);">
+              <span class="ds-badge ds-badge-accent app-web-section-badge">Early Access &amp; Trial</span>
+              <h2 class="ds-h2 app-web-section-title">Provision your Acme Cloud workspace in 30 seconds.</h2>
+              <p class="app-web-section-sub">
                 Join 2.4M+ developers receiving release notes, architecture deep-dives, and instant sandbox access.
               </p>
 
@@ -1086,7 +1358,7 @@ export default {
                   </label>
                 </div>
 
-                <div data-form-feedback style="margin-top:14px;" hidden></div>
+                <div data-form-feedback class="app-web-form-feedback" hidden></div>
               </form>
             </div>
           </div>
@@ -1095,14 +1367,14 @@ export default {
         <footer class="app-web-footer">
           <div class="app-web-container">
             <div class="app-web-footer-grid">
-              <div>
-                <div class="app-web-brand" style="margin-bottom:10px;">
+              <div class="app-web-footer-brand">
+                <div class="app-web-brand" style="margin-bottom:var(--ds-space-2);">
                   <span class="app-web-logo" aria-hidden="true">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                   </span>
                   <span>Acme Cloud</span>
                 </div>
-                <p style="margin:0;font-size:13px;color:var(--ds-text-muted);max-width:240px;">
+                <p class="app-web-footer-desc">
                   Cloud primitives rendered live in the ${esc(theme.name)} design language.
                 </p>
               </div>
@@ -1145,7 +1417,7 @@ export default {
             </div>
 
             <div class="app-web-footer-apps">
-              <span style="font-size:12px;font-weight:600;color:var(--ds-text-muted);text-transform:var(--ds-label-transform);letter-spacing:var(--ds-label-tracking);">
+              <span class="app-web-footer-apps-label">
                 Preview ${esc(theme.name)} in other apps:
               </span>
               <div class="app-web-footer-app-links">
@@ -1158,7 +1430,7 @@ export default {
 
             <div class="app-web-footer-bottom">
               <span>© 2026 Acme Cloud, Inc. All rights reserved.</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <div class="app-web-footer-bottom-actions">
                 <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-switch-app="blog">Read the Blog →</button>
                 <button type="button" class="ds-btn ds-btn-secondary ds-btn-sm" data-switch-app="spec">Open Spec &amp; CSS</button>
               </div>
