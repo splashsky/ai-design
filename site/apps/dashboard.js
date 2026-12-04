@@ -273,7 +273,10 @@ export default {
     container.innerHTML = `
       <style>
         .app-dash-stage {
-          padding: calc(20px * var(--ds-density, 1));
+          padding: var(--ds-stage-pad-y) var(--ds-stage-pad-x);
+          width: 100%;
+          max-width: 100%;
+          min-width: 0;
         }
         .app-dash-shell {
           position: relative;
@@ -286,34 +289,50 @@ export default {
           box-shadow: var(--ds-shadow-lg);
           overflow: hidden;
           font-family: var(--ds-font-sans);
-          font-size: var(--ds-body-size, 15px);
+          font-size: var(--ds-text-base);
           min-height: 640px;
-        }
-        @media (max-width: 860px) {
-          .app-dash-shell {
-            grid-template-columns: 1fr;
-          }
+          min-width: 0;
+          width: 100%;
+          max-width: 100%;
         }
         .app-dash-rail {
           border-right: var(--ds-border-width, 1px) solid var(--ds-border);
-          padding: calc(16px * var(--ds-density, 1)) calc(12px * var(--ds-density, 1));
+          padding: var(--ds-space-4) var(--ds-space-3);
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          gap: calc(16px * var(--ds-density, 1));
+          gap: var(--ds-space-4);
+          min-width: 0;
         }
-        @media (max-width: 860px) {
-          .app-dash-rail {
-            border-right: none;
-            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
-          }
+        .app-dash-rail-top {
+          min-width: 0;
         }
         .app-dash-brand {
           display: flex;
           align-items: center;
-          gap: 10px;
-          padding: 4px 6px 10px;
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-1) var(--ds-space-1) var(--ds-space-3);
           border-bottom: 1px solid var(--ds-border);
+          min-width: 0;
+        }
+        .app-dash-brand-meta {
+          min-width: 0;
+          flex: 1;
+        }
+        .app-dash-brand-name {
+          font-weight: 700;
+          font-size: var(--ds-text-sm);
+          line-height: 1.25;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .app-dash-brand-sub {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
         .app-dash-logo {
           width: 30px;
@@ -325,14 +344,15 @@ export default {
           align-items: center;
           justify-content: center;
           font-weight: 800;
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           flex-shrink: 0;
         }
         .app-dash-rail-nav {
           display: flex;
           flex-direction: column;
-          gap: 4px;
-          margin-top: 10px;
+          gap: var(--ds-space-1);
+          margin-top: var(--ds-space-3);
+          min-width: 0;
         }
         .app-dash-rail-item {
           appearance: none;
@@ -342,16 +362,31 @@ export default {
           background: transparent;
           color: var(--ds-text-secondary);
           font-family: var(--ds-font-sans);
-          font-size: 13.5px;
+          font-size: var(--ds-text-sm);
           font-weight: 500;
-          padding: 8px 10px;
+          padding: var(--ds-space-2) var(--ds-space-3);
           border-radius: var(--ds-radius-md);
           cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          min-width: 0;
           transition: background 120ms ease, color 120ms ease;
+        }
+        .app-dash-rail-item-label {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ds-space-2);
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .app-dash-rail-badge {
+          font-size: var(--ds-text-2xs);
+          font-variant-numeric: tabular-nums;
+          flex-shrink: 0;
         }
         .app-dash-rail-item:hover {
           background: var(--ds-surface-hover);
@@ -364,12 +399,26 @@ export default {
           border-color: color-mix(in srgb, var(--ds-accent) 28%, transparent);
         }
         .app-dash-rail-foot {
-          padding: 10px;
+          padding: var(--ds-space-3);
           border-radius: var(--ds-radius-md);
           background: var(--ds-surface-hover);
           color: var(--ds-text);
           border: 1px solid var(--ds-border);
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
+          min-width: 0;
+        }
+        .app-dash-rail-foot-title {
+          font-weight: 600;
+          margin-bottom: var(--ds-space-1);
+        }
+        .app-dash-rail-foot-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--ds-space-2);
+          color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
+          flex-wrap: wrap;
         }
         .app-dash-main {
           display: flex;
@@ -381,29 +430,31 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: calc(12px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
-          padding: calc(12px * var(--ds-density, 1)) calc(20px * var(--ds-density, 1));
+          padding: var(--ds-space-3) var(--ds-space-5);
           background: var(--ds-surface);
           border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          min-width: 0;
         }
         .app-dash-topbar-left {
           display: flex;
           align-items: center;
-          gap: 10px;
-          flex: 1;
-          min-width: 200px;
+          gap: var(--ds-space-2);
+          flex: 1 1 200px;
+          min-width: 0;
         }
         .app-dash-search {
-          width: 280px;
+          width: min(300px, 100%);
           max-width: 100%;
-          padding: 7px 11px;
-          font-size: 13px;
+          padding: var(--ds-space-2) var(--ds-space-3);
+          font-size: var(--ds-text-sm);
         }
         .app-dash-topbar-right {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
+          flex-shrink: 0;
         }
         .app-dash-bell {
           position: relative;
@@ -418,7 +469,8 @@ export default {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-size: 15px;
+          font-size: var(--ds-text-base);
+          flex-shrink: 0;
         }
         .app-dash-bell:hover {
           background: var(--ds-surface-hover);
@@ -427,75 +479,96 @@ export default {
           position: absolute;
           top: -4px;
           right: -4px;
-          min-width: 17px;
-          height: 17px;
-          padding: 0 4px;
+          min-width: 18px;
+          height: 18px;
+          padding: 0 var(--ds-space-1);
           border-radius: var(--ds-radius-pill);
           background: var(--ds-danger);
           color: var(--ds-text-on-accent);
-          font-size: 10px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
+          font-variant-numeric: tabular-nums;
           display: inline-flex;
           align-items: center;
           justify-content: center;
         }
         .app-dash-content {
-          padding: calc(18px * var(--ds-density, 1)) calc(20px * var(--ds-density, 1)) calc(24px * var(--ds-density, 1));
+          padding: var(--ds-panel-pad) var(--ds-space-5) var(--ds-space-6);
           display: flex;
           flex-direction: column;
-          gap: calc(16px * var(--ds-density, 1));
+          gap: var(--ds-space-4);
+          min-width: 0;
         }
         .app-dash-view-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
+          min-width: 0;
+        }
+        .app-dash-view-head > div {
+          min-width: 0;
         }
         .app-dash-view-title {
           font-family: var(--ds-font-display);
-          font-size: 18px;
+          font-size: var(--ds-text-lg);
           font-weight: var(--ds-heading-weight, 700);
           letter-spacing: var(--ds-heading-tracking, -0.02em);
           color: var(--ds-text);
+          line-height: 1.2;
+          overflow-wrap: break-word;
+        }
+        .app-dash-view-sub {
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-muted);
+          margin-top: 2px;
+          font-variant-numeric: tabular-nums;
         }
         .app-dash-kpi-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: calc(12px * var(--ds-density, 1));
-        }
-        @media (max-width: 1020px) {
-          .app-dash-kpi-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-        }
-        @media (max-width: 520px) {
-          .app-dash-kpi-grid {
-            grid-template-columns: 1fr;
-          }
+          gap: var(--ds-grid-gap);
         }
         .app-dash-kpi {
           display: flex;
           flex-direction: column;
-          gap: calc(8px * var(--ds-density, 1));
+          gap: var(--ds-space-2);
+          padding: var(--ds-card-pad);
+          min-width: 0;
         }
         .app-dash-kpi-top {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
-          font-size: 12px;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
           font-weight: 600;
+          min-width: 0;
+        }
+        .app-dash-kpi-label {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .app-dash-kpi-top .ds-badge {
+          flex-shrink: 0;
+          font-variant-numeric: tabular-nums;
         }
         .app-dash-kpi-val {
           font-family: var(--ds-font-display);
-          font-size: 26px;
+          font-size: clamp(1.25rem, 2.2cqi, 1.7rem);
           font-weight: var(--ds-heading-weight, 700);
           letter-spacing: var(--ds-heading-tracking, -0.02em);
-          line-height: 1.1;
+          line-height: 1.15;
           color: var(--ds-text);
           font-variant-numeric: tabular-nums;
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
         .app-dash-spark {
           display: grid;
@@ -523,36 +596,39 @@ export default {
           opacity: 1;
         }
         .app-dash-create {
-          padding: 14px 16px;
+          padding: var(--ds-panel-pad);
           display: grid;
           grid-template-columns: minmax(180px, 2fr) auto auto auto auto;
-          gap: 10px;
+          gap: var(--ds-space-2);
           align-items: center;
           border-color: var(--ds-accent);
-        }
-        @media (max-width: 760px) {
-          .app-dash-create {
-            grid-template-columns: 1fr;
-          }
         }
         .app-dash-table-card {
           padding: 0;
           overflow: hidden;
+          min-width: 0;
         }
         .app-dash-table-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
-          padding: 12px 16px;
+          padding: var(--ds-space-3) var(--ds-space-4);
           border-bottom: 1px solid var(--ds-border);
+          min-width: 0;
+        }
+        .app-dash-table-hint {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
         }
         .app-dash-tabs {
           display: inline-flex;
           align-items: center;
-          gap: 4px;
+          gap: var(--ds-space-1);
           flex-wrap: wrap;
+          min-width: 0;
+          max-width: 100%;
         }
         .app-dash-tab {
           appearance: none;
@@ -560,11 +636,17 @@ export default {
           background: transparent;
           color: var(--ds-text-muted);
           font-family: var(--ds-font-sans);
-          font-size: 12.5px;
+          font-size: var(--ds-text-sm);
           font-weight: 600;
-          padding: 5px 10px;
+          padding: var(--ds-space-1) var(--ds-space-3);
           border-radius: var(--ds-radius-sm);
           cursor: pointer;
+          white-space: nowrap;
+        }
+        .app-dash-tab-count {
+          opacity: 0.72;
+          margin-left: 3px;
+          font-variant-numeric: tabular-nums;
         }
         .app-dash-tab:hover {
           background: var(--ds-surface-hover);
@@ -578,29 +660,43 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
-          padding: 10px 16px;
+          padding: var(--ds-space-2) var(--ds-space-4);
           background: var(--ds-accent-soft);
           border-bottom: 1px solid color-mix(in srgb, var(--ds-accent) 30%, transparent);
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-text);
         }
         .app-dash-bulk-actions {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
+        }
+        .app-dash-btn-sm {
+          min-height: 30px;
+          height: auto;
+          padding: var(--ds-space-1) var(--ds-space-3);
+          font-size: var(--ds-text-xs);
+        }
+        .app-dash-table-wrap {
+          width: 100%;
+          max-width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
         }
         .app-dash-table {
           width: 100%;
+          min-width: 640px;
           border-collapse: collapse;
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
         }
         .app-dash-table th {
           text-align: left;
-          padding: 9px 12px;
-          font-size: 11.5px;
+          padding: var(--ds-space-2) var(--ds-space-3);
+          font-size: var(--ds-text-xs);
           text-transform: uppercase;
           letter-spacing: var(--ds-label-tracking, 0.04em);
           color: var(--ds-text-muted);
@@ -620,13 +716,13 @@ export default {
           padding: 0;
           display: inline-flex;
           align-items: center;
-          gap: 4px;
+          gap: var(--ds-space-1);
         }
         .app-dash-sort-btn:hover {
           color: var(--ds-text);
         }
         .app-dash-sort-arrow {
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           opacity: 0.45;
         }
         .app-dash-sort-btn.is-sorted {
@@ -636,7 +732,7 @@ export default {
           opacity: 1;
         }
         .app-dash-table td {
-          padding: 10px 12px;
+          padding: var(--ds-space-3);
           border-bottom: 1px solid var(--ds-border);
           vertical-align: middle;
         }
@@ -650,11 +746,49 @@ export default {
         .app-dash-table tbody tr.is-selected-row {
           background: color-mix(in srgb, var(--ds-accent-soft) 65%, transparent);
         }
+        .app-dash-id-cell {
+          font-weight: 600;
+          white-space: nowrap;
+          font-variant-numeric: tabular-nums;
+        }
+        .app-dash-issue-title {
+          font-weight: 600;
+          color: var(--ds-text);
+          line-height: 1.35;
+        }
+        .app-dash-tag-badge {
+          margin-top: var(--ds-space-1);
+          font-size: var(--ds-text-2xs);
+        }
+        .app-dash-assignee-cell {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ds-space-2);
+          white-space: nowrap;
+        }
+        .app-dash-assignee-name {
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-secondary);
+        }
+        .app-dash-updated-cell {
+          text-align: right;
+          color: var(--ds-text-muted);
+          white-space: nowrap;
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
+        }
+        .app-dash-empty-cell {
+          text-align: center;
+          padding: var(--ds-space-6);
+          color: var(--ds-text-muted);
+          font-size: var(--ds-text-sm);
+        }
         .app-dash-status-btn {
           appearance: none;
           border: none;
           cursor: pointer;
           font-family: inherit;
+          white-space: nowrap;
           transition: transform 100ms ease, filter 120ms ease;
         }
         .app-dash-status-btn:hover {
@@ -671,40 +805,52 @@ export default {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
           flex-shrink: 0;
+        }
+        .app-dash-avatar--lg {
+          width: 36px;
+          height: 36px;
+          font-size: var(--ds-text-sm);
+        }
+        .app-dash-avatar--sm {
+          width: 22px;
+          height: 22px;
+          font-size: var(--ds-text-2xs);
         }
         .app-dash-bottom-grid {
           display: grid;
           grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-          gap: calc(14px * var(--ds-density, 1));
-        }
-        @media (max-width: 780px) {
-          .app-dash-bottom-grid {
-            grid-template-columns: 1fr;
-          }
+          gap: var(--ds-grid-gap);
         }
         .app-dash-panel {
           display: flex;
           flex-direction: column;
-          gap: calc(14px * var(--ds-density, 1));
+          gap: var(--ds-space-3);
+          padding: var(--ds-card-pad);
+          min-width: 0;
         }
         .app-dash-panel-title {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
           font-weight: 700;
-          font-size: 14px;
+          font-size: var(--ds-text-base);
+          min-width: 0;
+        }
+        .app-dash-panel-title .ds-badge {
+          font-variant-numeric: tabular-nums;
         }
         .app-dash-chart {
           display: grid;
           align-items: end;
-          gap: 10px;
-          height: 155px;
-          padding-top: 26px;
+          gap: var(--ds-space-2);
+          height: 160px;
+          padding-top: var(--ds-space-6);
+          min-width: 0;
         }
         .app-dash-chart--tall {
           height: 210px;
@@ -713,10 +859,17 @@ export default {
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-2);
           height: 100%;
           justify-content: flex-end;
           position: relative;
+          min-width: 0;
+        }
+        .app-dash-bar-label {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
         }
         .app-dash-bar-track {
           width: 100%;
@@ -746,9 +899,10 @@ export default {
           transform: translateX(-50%);
           background: var(--ds-text);
           color: var(--ds-text-inverse);
-          font-size: 11px;
+          font-size: var(--ds-text-2xs);
           font-weight: 600;
-          padding: 2px 6px;
+          font-variant-numeric: tabular-nums;
+          padding: 2px var(--ds-space-2);
           border-radius: var(--ds-radius-sm);
           white-space: nowrap;
           opacity: 0;
@@ -762,30 +916,48 @@ export default {
         .app-dash-deploy-list {
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
         .app-dash-deploy-item {
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
         .app-dash-deploy-card {
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-card-pad);
+          min-width: 0;
         }
         .app-dash-deploy-row {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
+          min-width: 0;
+        }
+        .app-dash-deploy-env {
+          font-size: var(--ds-text-base);
+        }
+        .app-dash-deploy-meta {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
+        }
+        .app-dash-meta-mono {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
         }
         .app-dash-deploy-actions {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
         }
         .app-dash-dot {
@@ -794,6 +966,7 @@ export default {
           border-radius: var(--ds-radius-pill);
           display: inline-block;
           margin-right: 6px;
+          flex-shrink: 0;
         }
         .app-dash-progress {
           height: 6px;
@@ -808,31 +981,72 @@ export default {
         }
         .app-dash-team-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-          gap: calc(12px * var(--ds-density, 1));
+          grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+          gap: var(--ds-grid-gap);
         }
         .app-dash-member-card {
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-card-pad);
+          min-width: 0;
         }
         .app-dash-member-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: var(--ds-space-2);
+          min-width: 0;
+        }
+        .app-dash-member-id {
+          display: flex;
+          align-items: center;
+          gap: var(--ds-space-3);
+          min-width: 0;
+          flex: 1;
+        }
+        .app-dash-member-name {
+          font-weight: 700;
+          font-size: var(--ds-text-base);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .app-dash-member-role {
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-muted);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .app-dash-member-focus {
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-secondary);
+        }
+        .app-dash-member-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+          font-size: var(--ds-text-xs);
+          font-variant-numeric: tabular-nums;
+          color: var(--ds-text-muted);
+          padding-top: var(--ds-space-2);
+          border-top: 1px solid var(--ds-border);
         }
         .app-dash-notice {
-          padding: 10px 14px;
+          padding: var(--ds-space-3) var(--ds-space-4);
           border-radius: var(--ds-radius-md);
           background: var(--ds-accent-soft);
           border: 1px solid color-mix(in srgb, var(--ds-accent) 30%, transparent);
           color: var(--ds-text);
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: var(--ds-space-3);
+          flex-wrap: wrap;
         }
 
         /* Slide-over Issue Detail Drawer */
@@ -845,7 +1059,8 @@ export default {
           justify-content: flex-end;
         }
         .app-dash-drawer {
-          width: min(460px, 100%);
+          width: min(420px, 100%);
+          max-width: 100%;
           height: 100%;
           background: var(--ds-surface-elevated, var(--ds-surface));
           color: var(--ds-text);
@@ -864,25 +1079,26 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
-          padding: 14px 18px;
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-3) var(--ds-space-4);
           border-bottom: 1px solid var(--ds-border);
           background: var(--ds-surface);
         }
         .app-dash-drawer-close {
           appearance: none;
-          width: 30px;
-          height: 30px;
+          width: 32px;
+          height: 32px;
           border-radius: var(--ds-radius-sm);
           border: 1px solid var(--ds-border);
           background: var(--ds-surface);
           color: var(--ds-text);
-          font-size: 18px;
+          font-size: var(--ds-text-md);
           line-height: 1;
           cursor: pointer;
           display: inline-flex;
           align-items: center;
           justify-content: center;
+          flex-shrink: 0;
         }
         .app-dash-drawer-close:hover {
           background: var(--ds-surface-hover);
@@ -890,31 +1106,73 @@ export default {
         .app-dash-drawer-body {
           flex: 1;
           overflow-y: auto;
-          padding: 16px 18px 22px;
+          padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-5);
           display: flex;
           flex-direction: column;
-          gap: 16px;
+          gap: var(--ds-space-4);
+          min-width: 0;
+        }
+        .app-dash-drawer-meta-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: var(--ds-space-3);
+          align-items: end;
+        }
+        .app-dash-drawer-assignee {
+          display: flex;
+          align-items: center;
+          gap: var(--ds-space-2);
+          min-height: 38px;
+          min-width: 0;
+        }
+        .app-dash-drawer-assignee-name {
+          font-size: var(--ds-text-sm);
+          font-weight: 600;
+          line-height: 1.2;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .app-dash-drawer-assignee-sub {
+          font-size: var(--ds-text-2xs);
+          color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
+        }
+        .app-dash-drawer-status-group {
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .app-dash-drawer-status-group > button {
+          font-size: var(--ds-text-xs);
+          padding: var(--ds-space-2) var(--ds-space-1);
+        }
+        .app-dash-drawer-desc {
+          margin: 0;
+          font-size: var(--ds-text-sm);
+          line-height: 1.55;
+          color: var(--ds-text-secondary);
         }
         .app-dash-field-label {
           display: block;
-          font-size: 11.5px;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: var(--ds-label-tracking, 0.04em);
           color: var(--ds-text-muted);
-          margin-bottom: 6px;
+          margin-bottom: var(--ds-space-2);
         }
         .app-dash-subtask-list {
           display: flex;
           flex-direction: column;
-          gap: 8px;
-          margin-top: 8px;
+          gap: var(--ds-space-2);
+          margin-top: var(--ds-space-2);
         }
         .app-dash-subtask-item {
           display: flex;
           align-items: center;
-          gap: 8px;
-          font-size: 13px;
+          gap: var(--ds-space-2);
+          font-size: var(--ds-text-sm);
           cursor: pointer;
         }
         .app-dash-subtask-item.is-done {
@@ -924,34 +1182,185 @@ export default {
         .app-dash-comment-list {
           display: flex;
           flex-direction: column;
-          gap: 10px;
-          margin-bottom: 10px;
+          gap: var(--ds-space-2);
+          margin-bottom: var(--ds-space-3);
         }
         .app-dash-comment {
-          padding: 10px 12px;
+          padding: var(--ds-space-3);
           border-radius: var(--ds-radius-md);
           background: var(--ds-bg-subtle, var(--ds-surface-inset));
           border: 1px solid var(--ds-border);
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
+        }
+        .app-dash-comment-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--ds-space-2);
+          margin-bottom: var(--ds-space-1);
+        }
+        .app-dash-comment-author {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ds-space-2);
+          font-weight: 600;
+          font-size: var(--ds-text-sm);
+        }
+        .app-dash-comment-time {
+          font-size: var(--ds-text-2xs);
+          color: var(--ds-text-muted);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .app-dash-empty-note {
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-muted);
+        }
+        .app-dash-comment-input {
+          width: 100%;
+          font-size: var(--ds-text-sm);
+        }
+
+        /* Container-Responsive Breakpoints */
+        @container ds-stage (max-width: 1020px) {
+          .app-dash-shell {
+            grid-template-columns: 192px minmax(0, 1fr);
+          }
+          .app-dash-kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .app-dash-create {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .app-dash-create > [data-new-title] {
+            grid-column: 1 / -1;
+          }
+        }
+
+        @container ds-stage (max-width: 840px) {
+          .app-dash-shell {
+            grid-template-columns: 1fr;
+            min-height: 0;
+          }
+          .app-dash-rail {
+            border-right: none;
+            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+            padding: var(--ds-space-3) var(--ds-space-4);
+            gap: var(--ds-space-2);
+          }
+          .app-dash-brand {
+            border-bottom: none;
+            padding: 0;
+          }
+          .app-dash-rail-nav {
+            flex-direction: row;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            margin-top: var(--ds-space-2);
+            padding-bottom: 2px;
+            gap: var(--ds-space-1);
+          }
+          .app-dash-rail-item {
+            width: auto;
+            flex: 0 0 auto;
+            white-space: nowrap;
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .app-dash-rail-foot {
+            display: none;
+          }
+          .app-dash-topbar {
+            padding: var(--ds-space-3) var(--ds-space-4);
+          }
+          .app-dash-search {
+            width: 100%;
+          }
+          .app-dash-content {
+            padding: var(--ds-space-4);
+          }
+          .app-dash-kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .app-dash-bottom-grid {
+            grid-template-columns: 1fr;
+          }
+          .app-dash-create {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        @container ds-stage (max-width: 560px) {
+          .app-dash-stage {
+            padding: var(--ds-space-2);
+          }
+          .app-dash-shell {
+            border-radius: var(--ds-radius-md);
+          }
+          .app-dash-rail {
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .app-dash-topbar {
+            padding: var(--ds-space-2) var(--ds-space-3);
+            gap: var(--ds-space-2);
+          }
+          .app-dash-topbar-left {
+            flex: 1 1 100%;
+          }
+          .app-dash-topbar-right {
+            width: 100%;
+            justify-content: space-between;
+          }
+          .app-dash-content {
+            padding: var(--ds-space-3);
+            gap: var(--ds-space-3);
+          }
+          .app-dash-kpi-grid {
+            grid-template-columns: 1fr;
+          }
+          .app-dash-table-head {
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .app-dash-table-hint {
+            display: none;
+          }
+          .app-dash-tabs {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2px;
+          }
+          .app-dash-tab {
+            flex: 0 0 auto;
+          }
+          .app-dash-chart {
+            gap: var(--ds-space-1);
+          }
+          .app-dash-drawer-meta-grid {
+            grid-template-columns: 1fr;
+          }
+          .app-dash-drawer-status-group {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
         }
       </style>
 
       <div class="app-dash-stage">
         <div class="app-dash-shell">
           <aside class="ds-sidebar app-dash-rail">
-            <div>
+            <div class="app-dash-rail-top">
               <div class="app-dash-brand">
                 <span class="app-dash-logo">${esc((themeName[0] || 'D').toUpperCase())}</span>
-                <div style="min-width:0;">
-                  <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(themeName)}</div>
-                  <div style="font-size:11.5px;color:var(--ds-text-muted);">Ops Workspace</div>
+                <div class="app-dash-brand-meta">
+                  <div class="app-dash-brand-name">${esc(themeName)}</div>
+                  <div class="app-dash-brand-sub">Ops Workspace</div>
                 </div>
               </div>
               <nav class="app-dash-rail-nav" data-rail-nav aria-label="Workspace sections"></nav>
             </div>
             <div class="app-dash-rail-foot">
-              <div style="font-weight:600;margin-bottom:4px;">Cluster Health</div>
-              <div style="display:flex;align-items:center;justify-content:space-between;color:var(--ds-text-muted);">
+              <div class="app-dash-rail-foot-title">Cluster Health</div>
+              <div class="app-dash-rail-foot-row">
                 <span><span class="app-dash-dot" style="background:var(--ds-success);"></span>99.98% uptime</span>
                 <span class="ds-mono">${esc(themeSlug)}</span>
               </div>
@@ -1020,9 +1429,9 @@ export default {
       const onlineCount = teamMembers.filter((m) => m.online).length;
       railNavEl.innerHTML = RAIL_ITEMS.map((item) => `
         <button type="button" class="ds-sidebar-item app-dash-rail-item ${activeRail === item.id ? 'is-active' : ''}" data-rail="${item.id}">
-          <span><span style="margin-right:8px;" aria-hidden="true">${item.icon}</span>${esc(item.label)}</span>
-          ${item.id === 'issues' ? `<span class="ds-badge ds-badge-accent" style="font-size:11px;">${openCount}</span>` : ''}
-          ${item.id === 'team' ? `<span class="ds-badge ds-badge-success" style="font-size:11px;">${onlineCount}</span>` : ''}
+          <span class="app-dash-rail-item-label"><span aria-hidden="true">${item.icon}</span>${esc(item.label)}</span>
+          ${item.id === 'issues' ? `<span class="ds-badge ds-badge-accent app-dash-rail-badge">${openCount}</span>` : ''}
+          ${item.id === 'team' ? `<span class="ds-badge ds-badge-success app-dash-rail-badge">${onlineCount}</span>` : ''}
         </button>
       `).join('');
     }
@@ -1079,26 +1488,26 @@ export default {
                 const count = tab === 'All' ? issues.length : issues.filter((i) => i.status === tab).length;
                 return `
                   <button type="button" class="ds-tab app-dash-tab ${activeTab === tab ? 'is-active' : ''}" data-status-tab="${esc(tab)}" role="tab" aria-selected="${activeTab === tab}">
-                    ${esc(tab)} <span style="opacity:0.7;margin-left:3px;">(${count})</span>
+                    ${esc(tab)} <span class="app-dash-tab-count">(${count})</span>
                   </button>
                 `;
               }).join('')}
             </div>
-            <span style="font-size:12px;color:var(--ds-text-muted);">Click any row for details • click status pill to cycle</span>
+            <span class="app-dash-table-hint">Click any row for details • click status pill to cycle</span>
           </div>
 
           ${selectedIds.size > 0 ? `
             <div class="app-dash-bulk-bar" role="region" aria-label="Bulk selection actions">
               <span><strong>${selectedIds.size} selected</strong></span>
               <div class="app-dash-bulk-actions">
-                <button type="button" class="ds-btn ds-btn-primary" style="height:30px;padding:0 10px;font-size:12px;" data-bulk-action="done">✓ Mark Done</button>
-                <button type="button" class="ds-btn ds-btn-secondary" style="height:30px;padding:0 10px;font-size:12px;" data-bulk-action="archive">Archive</button>
-                <button type="button" class="ds-btn ds-btn-ghost" style="height:30px;padding:0 10px;font-size:12px;" data-bulk-action="clear">Clear</button>
+                <button type="button" class="ds-btn ds-btn-primary app-dash-btn-sm" data-bulk-action="done">✓ Mark Done</button>
+                <button type="button" class="ds-btn ds-btn-secondary app-dash-btn-sm" data-bulk-action="archive">Archive</button>
+                <button type="button" class="ds-btn ds-btn-ghost app-dash-btn-sm" data-bulk-action="clear">Clear</button>
               </div>
             </div>
           ` : ''}
 
-          <div style="overflow-x:auto;">
+          <div class="ds-table-wrap app-dash-table-wrap">
             <table class="ds-table app-dash-table">
               <thead>
                 <tr>
@@ -1122,16 +1531,16 @@ export default {
                       <td data-checkbox-cell>
                         <input type="checkbox" class="ds-checkbox" data-select-id="${esc(item.id)}" aria-label="Select ${esc(item.id)}" ${isChecked ? 'checked' : ''} />
                       </td>
-                      <td class="ds-mono" style="font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;">${esc(item.id)}</td>
+                      <td class="ds-mono app-dash-id-cell">${esc(item.id)}</td>
                       <td>
-                        <div style="font-weight:600;color:var(--ds-text);">${esc(item.title)}</div>
-                        <span class="ds-badge" style="margin-top:4px;font-size:11px;">${esc(item.tag)}</span>
+                        <div class="app-dash-issue-title">${esc(item.title)}</div>
+                        <span class="ds-badge app-dash-tag-badge">${esc(item.tag)}</span>
                       </td>
                       <td><span class="${priorityBadgeClass(item.priority)}">${esc(item.priority)}</span></td>
                       <td>
-                        <div style="display:inline-flex;align-items:center;gap:7px;">
+                        <div class="app-dash-assignee-cell">
                           <span class="ds-avatar app-dash-avatar" title="${esc(item.assigneeName)}">${esc(item.assignee)}</span>
-                          <span style="font-size:12.5px;color:var(--ds-text-secondary);">${esc(item.assigneeName)}</span>
+                          <span class="app-dash-assignee-name">${esc(item.assigneeName)}</span>
                         </div>
                       </td>
                       <td>
@@ -1144,12 +1553,12 @@ export default {
                           ${esc(item.status)}
                         </button>
                       </td>
-                      <td style="text-align:right;color:var(--ds-text-muted);white-space:nowrap;font-size:12px;">${esc(item.updated)}</td>
+                      <td class="app-dash-updated-cell">${esc(item.updated)}</td>
                     </tr>
                   `;
                 }).join('') : `
                   <tr>
-                    <td colspan="7" style="text-align:center;padding:24px;color:var(--ds-text-muted);">
+                    <td colspan="7" class="app-dash-empty-cell">
                       No issues match your current filter.
                     </td>
                   </tr>
@@ -1180,7 +1589,7 @@ export default {
           ${kpis.map((k) => `
             <div class="ds-card app-dash-kpi">
               <div class="app-dash-kpi-top">
-                <span>${esc(k.label)}</span>
+                <span class="app-dash-kpi-label">${esc(k.label)}</span>
                 <span class="${k.badgeCls}">${esc(k.badge)}</span>
               </div>
               <div class="app-dash-kpi-val">${esc(k.value)}</div>
@@ -1198,7 +1607,7 @@ export default {
               <span>Weekly Throughput</span>
               <span class="ds-badge ds-badge-accent">${weekly.total} completed</span>
             </div>
-            <div class="app-dash-chart" style="grid-template-columns:repeat(${weekly.bars.length}, 1fr);" role="img" aria-label="Weekly issue throughput bar chart">
+            <div class="app-dash-chart" style="grid-template-columns:repeat(${weekly.bars.length}, minmax(0, 1fr));" role="img" aria-label="Weekly issue throughput bar chart">
               ${weekly.bars.map((d) => `
                 <div class="app-dash-bar-col">
                   <div class="app-dash-bar-track">
@@ -1206,7 +1615,7 @@ export default {
                       <span class="app-dash-bar-tip">${esc(d.label)}: ${d.count}</span>
                     </div>
                   </div>
-                  <span style="font-size:11.5px;color:var(--ds-text-muted);">${esc(d.label)}</span>
+                  <span class="app-dash-bar-label">${esc(d.label)}</span>
                 </div>
               `).join('')}
             </div>
@@ -1224,7 +1633,7 @@ export default {
                   <div class="app-dash-deploy-item">
                     <div class="app-dash-deploy-row">
                       <span><span class="app-dash-dot" style="background:var(${colorVar});"></span><strong>${esc(dep.env)}</strong></span>
-                      <span class="ds-mono" style="font-size:11.5px;color:var(--ds-text-muted);">${esc(dep.commit)} • ${esc(dep.time)}</span>
+                      <span class="ds-mono app-dash-meta-mono">${esc(dep.commit)} • ${esc(dep.time)}</span>
                     </div>
                     <div class="ds-progress app-dash-progress">
                       <div class="app-dash-progress-fill" style="width:${dep.progress}%;background:var(${colorVar});"></div>
@@ -1245,7 +1654,7 @@ export default {
         <div class="app-dash-view-head">
           <div>
             <div class="app-dash-view-title">Issue Tracker</div>
-            <div style="font-size:13px;color:var(--ds-text-muted);">${openCount} open • ${doneCount} completed across ${issues.length} total issues</div>
+            <div class="app-dash-view-sub">${openCount} open • ${doneCount} completed across ${issues.length} total issues</div>
           </div>
           <span class="ds-badge ds-badge-accent">Sorted by ${esc(sortCol.toUpperCase())} (${sortDir})</span>
         </div>
@@ -1259,7 +1668,7 @@ export default {
         <div class="app-dash-view-head">
           <div>
             <div class="app-dash-view-title">Deployment Pipelines</div>
-            <div style="font-size:13px;color:var(--ds-text-muted);">Manage multi-region edge rollouts, canary promotion, and instant rollbacks</div>
+            <div class="app-dash-view-sub">Manage multi-region edge rollouts, canary promotion, and instant rollbacks</div>
           </div>
           <div class="app-dash-deploy-actions">
             <button type="button" class="ds-btn ds-btn-primary" data-promote-canary>▲ Promote Canary</button>
@@ -1270,7 +1679,7 @@ export default {
         ${deployNotice ? `
           <div class="app-dash-notice">
             <span>${esc(deployNotice)}</span>
-            <button type="button" class="ds-btn ds-btn-ghost" style="height:26px;padding:0 8px;font-size:12px;" data-dismiss-notice>Dismiss</button>
+            <button type="button" class="ds-btn ds-btn-ghost app-dash-btn-sm" data-dismiss-notice>Dismiss</button>
           </div>
         ` : ''}
 
@@ -1283,19 +1692,19 @@ export default {
                 <div class="app-dash-deploy-row">
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                     <span class="app-dash-dot" style="background:var(${colorVar});margin-right:0;"></span>
-                    <strong style="font-size:14.5px;">${esc(dep.env)}</strong>
+                    <strong class="app-dash-deploy-env">${esc(dep.env)}</strong>
                     <span class="ds-badge ${badgeCls}">${esc(dep.status)}</span>
                   </div>
-                  <span class="ds-mono" style="font-size:12px;color:var(--ds-text-muted);">commit ${esc(dep.commit)} • traffic ${esc(dep.traffic)} • ${esc(dep.time)}</span>
+                  <span class="ds-mono app-dash-meta-mono">commit ${esc(dep.commit)} • traffic ${esc(dep.traffic)} • ${esc(dep.time)}</span>
                 </div>
                 <div class="ds-progress app-dash-progress">
                   <div class="app-dash-progress-fill" style="width:${dep.progress}%;background:var(${colorVar});"></div>
                 </div>
-                <div class="app-dash-deploy-row" style="font-size:12px;color:var(--ds-text-muted);">
+                <div class="app-dash-deploy-row app-dash-deploy-meta">
                   <span>Rollout progress: <strong style="color:var(--ds-text);">${dep.progress}%</strong></span>
                   <div class="app-dash-deploy-actions">
-                    <button type="button" class="ds-btn ds-btn-secondary" style="height:28px;padding:0 10px;font-size:12px;" data-dep-promote="${esc(dep.id)}">Promote</button>
-                    <button type="button" class="ds-btn ds-btn-ghost" style="height:28px;padding:0 10px;font-size:12px;" data-dep-rollback="${esc(dep.id)}">Rollback to ${esc(dep.prevCommit)}</button>
+                    <button type="button" class="ds-btn ds-btn-secondary app-dash-btn-sm" data-dep-promote="${esc(dep.id)}">Promote</button>
+                    <button type="button" class="ds-btn ds-btn-ghost app-dash-btn-sm" data-dep-rollback="${esc(dep.id)}">Rollback to ${esc(dep.prevCommit)}</button>
                   </div>
                 </div>
               </div>
@@ -1317,7 +1726,7 @@ export default {
         <div class="app-dash-view-head">
           <div>
             <div class="app-dash-view-title">Throughput &amp; Velocity Analytics</div>
-            <div style="font-size:13px;color:var(--ds-text-muted);">Live operational metrics for ${esc(themeName)} workspace</div>
+            <div class="app-dash-view-sub">Live operational metrics for ${esc(themeName)} workspace</div>
           </div>
           <div class="ds-segmented" role="group" aria-label="Analytics timeframe">
             ${['7D', '30D', '90D'].map((rng) => `
@@ -1328,19 +1737,19 @@ export default {
 
         <div class="ds-grid-4 app-dash-kpi-grid">
           <div class="ds-card app-dash-kpi">
-            <div class="app-dash-kpi-top"><span>Completed (${analyticsRange})</span><span class="ds-badge ds-badge-success">+14%</span></div>
+            <div class="app-dash-kpi-top"><span class="app-dash-kpi-label">Completed (${analyticsRange})</span><span class="ds-badge ds-badge-success">+14%</span></div>
             <div class="app-dash-kpi-val">${data.total}</div>
           </div>
           <div class="ds-card app-dash-kpi">
-            <div class="app-dash-kpi-top"><span>Avg Velocity</span><span class="ds-badge ds-badge-accent">Steady</span></div>
+            <div class="app-dash-kpi-top"><span class="app-dash-kpi-label">Avg Velocity</span><span class="ds-badge ds-badge-accent">Steady</span></div>
             <div class="app-dash-kpi-val">${esc(data.avgDaily)}</div>
           </div>
           <div class="ds-card app-dash-kpi">
-            <div class="app-dash-kpi-top"><span>Median Cycle Time</span><span class="ds-badge ds-badge-success">-8%</span></div>
+            <div class="app-dash-kpi-top"><span class="app-dash-kpi-label">Median Cycle Time</span><span class="ds-badge ds-badge-success">-8%</span></div>
             <div class="app-dash-kpi-val">${esc(data.cycleTime)}</div>
           </div>
           <div class="ds-card app-dash-kpi">
-            <div class="app-dash-kpi-top"><span>SLA Adherence</span><span class="ds-badge ds-badge-success">Target 99%</span></div>
+            <div class="app-dash-kpi-top"><span class="app-dash-kpi-label">SLA Adherence</span><span class="ds-badge ds-badge-success">Target 99%</span></div>
             <div class="app-dash-kpi-val">${esc(data.sla)}</div>
           </div>
         </div>
@@ -1351,7 +1760,7 @@ export default {
               <span>Issue Throughput (${analyticsRange})</span>
               <span class="ds-badge ds-badge-accent">${data.total} resolved</span>
             </div>
-            <div class="app-dash-chart app-dash-chart--tall" style="grid-template-columns:repeat(${data.bars.length}, 1fr);" role="img" aria-label="Throughput chart for ${analyticsRange}">
+            <div class="app-dash-chart app-dash-chart--tall" style="grid-template-columns:repeat(${data.bars.length}, minmax(0, 1fr));" role="img" aria-label="Throughput chart for ${analyticsRange}">
               ${data.bars.map((d) => `
                 <div class="app-dash-bar-col">
                   <div class="app-dash-bar-track">
@@ -1359,7 +1768,7 @@ export default {
                       <span class="app-dash-bar-tip">${esc(d.label)}: ${d.count}</span>
                     </div>
                   </div>
-                  <span style="font-size:12px;color:var(--ds-text-muted);">${esc(d.label)}</span>
+                  <span class="app-dash-bar-label">${esc(d.label)}</span>
                 </div>
               `).join('')}
             </div>
@@ -1377,7 +1786,7 @@ export default {
                   <div class="app-dash-deploy-item">
                     <div class="app-dash-deploy-row">
                       <strong>${esc(t.tag)}</strong>
-                      <span class="ds-mono" style="font-size:12px;color:var(--ds-text-muted);">${t.count} issue${t.count === 1 ? '' : 's'}</span>
+                      <span class="ds-mono app-dash-meta-mono">${t.count} issue${t.count === 1 ? '' : 's'}</span>
                     </div>
                     <div class="ds-progress app-dash-progress">
                       <div class="app-dash-progress-fill" style="width:${pct}%;background:var(--ds-accent);"></div>
@@ -1397,7 +1806,7 @@ export default {
         <div class="app-dash-view-head">
           <div>
             <div class="app-dash-view-title">Team Roster</div>
-            <div style="font-size:13px;color:var(--ds-text-muted);">${onlineCount} of ${teamMembers.length} members currently online • toggle presence live</div>
+            <div class="app-dash-view-sub">${onlineCount} of ${teamMembers.length} members currently online • toggle presence live</div>
           </div>
           <span class="ds-badge ds-badge-success">${onlineCount} Online</span>
         </div>
@@ -1408,11 +1817,11 @@ export default {
             return `
               <div class="ds-card app-dash-member-card">
                 <div class="app-dash-member-head">
-                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                    <span class="ds-avatar app-dash-avatar" style="width:36px;height:36px;font-size:13px;">${esc(m.initials)}</span>
+                  <div class="app-dash-member-id">
+                    <span class="ds-avatar app-dash-avatar app-dash-avatar--lg">${esc(m.initials)}</span>
                     <div style="min-width:0;">
-                      <div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.name)}</div>
-                      <div style="font-size:12px;color:var(--ds-text-muted);">${esc(m.role)}</div>
+                      <div class="app-dash-member-name">${esc(m.name)}</div>
+                      <div class="app-dash-member-role">${esc(m.role)}</div>
                     </div>
                   </div>
                   <button
@@ -1424,8 +1833,8 @@ export default {
                     title="Toggle ${esc(m.name)} online status"
                   ></button>
                 </div>
-                <div style="font-size:12.5px;color:var(--ds-text-secondary);">${esc(m.focus)}</div>
-                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ds-text-muted);padding-top:6px;border-top:1px solid var(--ds-border);">
+                <div class="app-dash-member-focus">${esc(m.focus)}</div>
+                <div class="app-dash-member-foot">
                   <span>
                     <span class="app-dash-dot" style="background:var(${m.online ? '--ds-success' : '--ds-text-muted'});"></span>
                     ${m.online ? 'Online' : 'Offline'} • ${esc(m.tz)}
@@ -1486,8 +1895,8 @@ export default {
         <div class="app-dash-drawer-backdrop" data-drawer-backdrop>
           <aside class="app-dash-drawer" role="dialog" aria-modal="true" aria-label="Issue ${esc(issue.id)} details">
             <div class="app-dash-drawer-head">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="ds-mono" style="font-weight:700;color:var(--ds-accent);">${esc(issue.id)}</span>
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <span class="ds-mono app-dash-id-cell" style="font-weight:700;color:var(--ds-accent);">${esc(issue.id)}</span>
                 <span class="ds-badge">${esc(issue.tag)}</span>
               </div>
               <button type="button" class="app-dash-drawer-close" data-close-drawer aria-label="Close detail drawer" title="Close (Esc)">×</button>
@@ -1499,7 +1908,7 @@ export default {
                 <input id="dash-drawer-title-input" type="text" class="ds-input" data-drawer-title value="${esc(issue.title)}" style="width:100%;" />
               </div>
 
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;">
+              <div class="app-dash-drawer-meta-grid">
                 <div>
                   <label class="app-dash-field-label" for="dash-drawer-priority">Priority</label>
                   <select id="dash-drawer-priority" class="ds-select" data-drawer-priority style="width:100%;">
@@ -1508,11 +1917,11 @@ export default {
                 </div>
                 <div>
                   <span class="app-dash-field-label">Assignee</span>
-                  <div style="display:flex;align-items:center;gap:8px;height:38px;">
+                  <div class="app-dash-drawer-assignee">
                     <span class="ds-avatar app-dash-avatar">${esc(issue.assignee)}</span>
                     <div style="min-width:0;">
-                      <div style="font-size:13px;font-weight:600;line-height:1.2;">${esc(issue.assigneeName)}</div>
-                      <div style="font-size:11px;color:var(--ds-text-muted);">Updated ${esc(issue.updated)}</div>
+                      <div class="app-dash-drawer-assignee-name">${esc(issue.assigneeName)}</div>
+                      <div class="app-dash-drawer-assignee-sub">Updated ${esc(issue.updated)}</div>
                     </div>
                   </div>
                 </div>
@@ -1520,9 +1929,9 @@ export default {
 
               <div>
                 <span class="app-dash-field-label">Status</span>
-                <div class="ds-segmented" style="width:100%;display:grid;grid-template-columns:repeat(4, 1fr);" role="group" aria-label="Issue status">
+                <div class="ds-segmented app-dash-drawer-status-group" role="group" aria-label="Issue status">
                   ${STATUS_OPTIONS.map((st) => `
-                    <button type="button" class="${issue.status === st ? 'is-active' : ''}" data-drawer-status="${esc(st)}" style="font-size:11.5px;padding:6px 4px;">
+                    <button type="button" class="${issue.status === st ? 'is-active' : ''}" data-drawer-status="${esc(st)}">
                       ${esc(st)}
                     </button>
                   `).join('')}
@@ -1531,13 +1940,13 @@ export default {
 
               <div>
                 <span class="app-dash-field-label">Description</span>
-                <p style="margin:0;font-size:13.5px;line-height:1.55;color:var(--ds-text-secondary);">${esc(issue.description || 'No description provided.')}</p>
+                <p class="app-dash-drawer-desc">${esc(issue.description || 'No description provided.')}</p>
               </div>
 
               <div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
                   <span class="app-dash-field-label" style="margin:0;">Checklist Sub-tasks</span>
-                  <span class="ds-mono" style="font-size:11.5px;color:var(--ds-text-muted);">${doneSub}/${totalSub} (${pctSub}%)</span>
+                  <span class="ds-mono app-dash-meta-mono">${doneSub}/${totalSub} (${pctSub}%)</span>
                 </div>
                 <div class="ds-progress" aria-label="Sub-task completion ${pctSub}%">
                   <span style="width:${pctSub}%;"></span>
@@ -1557,21 +1966,21 @@ export default {
                 <div class="app-dash-comment-list">
                   ${issue.comments.length ? issue.comments.map((c) => `
                     <div class="app-dash-comment">
-                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-                        <span style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;">
-                          <span class="ds-avatar app-dash-avatar" style="width:20px;height:20px;font-size:9.5px;">${esc(c.initials)}</span>
+                      <div class="app-dash-comment-head">
+                        <span class="app-dash-comment-author">
+                          <span class="ds-avatar app-dash-avatar app-dash-avatar--sm">${esc(c.initials)}</span>
                           ${esc(c.author)}
                         </span>
-                        <span style="font-size:11px;color:var(--ds-text-muted);">${esc(c.time)}</span>
+                        <span class="app-dash-comment-time">${esc(c.time)}</span>
                       </div>
                       <div style="color:var(--ds-text-secondary);line-height:1.45;">${esc(c.text)}</div>
                     </div>
-                  `).join('') : `<div style="font-size:12.5px;color:var(--ds-text-muted);">No comments yet. Add a note below.</div>`}
+                  `).join('') : `<div class="app-dash-empty-note">No comments yet. Add a note below.</div>`}
                 </div>
                 <form data-comment-form style="display:flex;flex-direction:column;gap:8px;">
-                  <textarea class="ds-textarea" data-comment-input rows="2" placeholder="Write a comment or update..." style="width:100%;font-size:13px;"></textarea>
+                  <textarea class="ds-textarea app-dash-comment-input" data-comment-input rows="2" placeholder="Write a comment or update..."></textarea>
                   <div style="display:flex;justify-content:flex-end;">
-                    <button type="submit" class="ds-btn ds-btn-primary" style="height:32px;padding:0 12px;font-size:12.5px;">Post Comment</button>
+                    <button type="submit" class="ds-btn ds-btn-primary app-dash-btn-sm">Post Comment</button>
                   </div>
                 </form>
               </div>
