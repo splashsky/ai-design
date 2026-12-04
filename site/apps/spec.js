@@ -171,82 +171,137 @@ export default {
           background: var(--ds-bg);
           color: var(--ds-text);
           font-family: var(--ds-font-sans);
-          font-size: var(--ds-body-size);
+          font-size: var(--ds-text-base);
           line-height: var(--ds-body-line-height);
           min-height: 100%;
-          padding-bottom: 56px;
+          padding-bottom: var(--ds-space-12);
+          overflow-x: clip;
         }
         .app-spec * { box-sizing: border-box; }
         .app-spec-wrap {
-          max-width: 1120px;
+          width: 100%;
+          max-width: 1140px;
           margin: 0 auto;
-          padding: 0 24px;
+          padding-inline: var(--ds-stage-pad-x);
         }
         .app-spec-banner {
-          padding: 32px 0 24px;
+          padding-block: var(--ds-stage-pad-y);
           border-bottom: var(--ds-border-width) solid var(--ds-border);
           background: var(--ds-bg-subtle);
         }
         .app-spec-banner-card {
-          padding: 26px;
+          padding: var(--ds-card-pad);
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 24px;
+          gap: var(--ds-grid-gap);
           flex-wrap: wrap;
+        }
+        .app-spec-banner-copy {
+          flex: 1 1 320px;
+          min-width: 0;
+          max-width: 620px;
+        }
+        .app-spec-banner-badges {
+          display: flex;
+          align-items: center;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+          margin-bottom: var(--ds-space-3);
+        }
+        .app-spec-banner-title {
+          margin: 0 0 var(--ds-space-2);
+          overflow-wrap: break-word;
+        }
+        .app-spec-banner-sub {
+          margin: 0;
+          font-size: var(--ds-text-base);
+          color: var(--ds-text-secondary);
+          overflow-wrap: break-word;
         }
         .app-spec-banner-actions {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
         }
         .app-spec-section {
-          padding: 36px 0 0;
+          padding-top: var(--ds-section-gap);
         }
         .app-spec-sec-head {
           display: flex;
           align-items: baseline;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
-          margin-bottom: 16px;
+          margin-bottom: var(--ds-space-4);
+        }
+        .app-spec-sec-head > div {
+          min-width: 0;
+        }
+        .app-spec-sec-title {
+          margin: 0;
+        }
+        .app-spec-sec-sub {
+          margin: var(--ds-space-1) 0 0;
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-muted);
+          overflow-wrap: break-word;
+        }
+        .app-spec-raw-meta {
+          font-variant-numeric: tabular-nums;
         }
         .app-spec-contrast-strip {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 12px;
-          margin-bottom: 16px;
+          gap: var(--ds-space-3);
+          margin-bottom: var(--ds-space-4);
         }
         .app-spec-contrast-card {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
-          padding: 12px 14px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-panel-pad);
+          min-width: 0;
         }
         .app-spec-contrast-left {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-3);
           min-width: 0;
         }
+        .app-spec-contrast-info {
+          min-width: 0;
+        }
+        .app-spec-contrast-label {
+          font-size: var(--ds-text-sm);
+          font-weight: 600;
+          color: var(--ds-text);
+          overflow-wrap: break-word;
+        }
+        .app-spec-contrast-ratio {
+          font-size: var(--ds-text-xs);
+          font-family: var(--ds-font-mono);
+          font-variant-numeric: tabular-nums;
+          color: var(--ds-text-muted);
+        }
         .app-spec-contrast-chip {
-          width: 34px;
-          height: 34px;
+          width: 36px;
+          height: 36px;
           border-radius: var(--ds-radius-sm);
           border: var(--ds-border-width) solid var(--ds-border);
           display: inline-flex;
           align-items: center;
           justify-content: center;
           font-weight: 700;
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           flex-shrink: 0;
         }
         .app-spec-swatch-grid {
           display: grid;
           grid-template-columns: repeat(5, minmax(0, 1fr));
-          gap: 12px;
+          gap: var(--ds-space-3);
         }
         .app-spec-swatch {
           padding: 0;
@@ -254,6 +309,7 @@ export default {
           text-align: left;
           cursor: pointer;
           width: 100%;
+          min-width: 0;
           font: inherit;
           color: var(--ds-text);
           display: flex;
@@ -265,91 +321,114 @@ export default {
           border-color: var(--ds-accent);
         }
         .app-spec-swatch-color {
-          height: 62px;
+          height: calc(58px * var(--ds-density, 1));
+          min-height: 48px;
           width: 100%;
           border-bottom: var(--ds-border-width) solid var(--ds-border);
           position: relative;
         }
         .app-spec-swatch-copied {
           position: absolute;
-          right: 8px;
-          top: 8px;
-          font-size: 11px;
+          right: var(--ds-space-2);
+          top: var(--ds-space-2);
+          font-size: var(--ds-text-2xs);
           font-weight: 700;
-          padding: 2px 7px;
+          padding: 2px var(--ds-space-2);
           border-radius: var(--ds-radius-pill);
           background: var(--ds-surface);
           color: var(--ds-text);
           border: var(--ds-border-width) solid var(--ds-border);
         }
         .app-spec-swatch-meta {
-          padding: 10px 12px;
+          padding: var(--ds-space-3);
           display: flex;
           flex-direction: column;
-          gap: 2px;
+          gap: var(--ds-space-1);
+          min-width: 0;
         }
         .app-spec-token-name {
           font-family: var(--ds-font-mono);
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
           color: var(--ds-text);
-          word-break: break-all;
+          overflow-wrap: anywhere;
+          line-height: 1.3;
         }
         .app-spec-token-val {
           font-family: var(--ds-font-mono);
-          font-size: 11px;
+          font-variant-numeric: tabular-nums;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
+          overflow-wrap: break-word;
+          line-height: 1.35;
+        }
+        .app-spec-token-role {
+          font-size: var(--ds-text-2xs);
+          color: var(--ds-text-secondary);
+          overflow-wrap: break-word;
         }
         .app-spec-shape-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 18px;
+          gap: var(--ds-grid-gap);
         }
         .app-spec-radius-row {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 12px;
+          gap: var(--ds-space-3);
         }
         .app-spec-radius-item {
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           text-align: center;
+          min-width: 0;
         }
         .app-spec-radius-box {
-          width: 60px;
-          height: 60px;
+          width: 56px;
+          height: 56px;
           background: var(--ds-accent-soft);
           border: 2px solid var(--ds-accent);
+        }
+        .app-spec-radius-label {
+          font-size: var(--ds-text-xs);
+          font-weight: 600;
+          color: var(--ds-text);
         }
         .app-spec-shadow-row {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 14px;
+          gap: var(--ds-space-3);
         }
         .app-spec-shadow-box {
-          padding: 16px 12px;
+          padding: var(--ds-panel-pad);
           border-radius: var(--ds-radius-md);
           background: var(--ds-surface-elevated);
           border: var(--ds-border-width) solid var(--ds-border);
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: var(--ds-space-1);
           min-height: 92px;
+          min-width: 0;
           justify-content: center;
+        }
+        .app-spec-shadow-label {
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text);
         }
         .app-spec-type-list {
           display: flex;
           flex-direction: column;
           overflow: hidden;
+          padding: 0;
         }
         .app-spec-type-row {
           display: grid;
-          grid-template-columns: 180px minmax(0, 1fr);
-          gap: 20px;
+          grid-template-columns: 200px minmax(0, 1fr);
+          gap: var(--ds-space-5);
           align-items: center;
-          padding: 16px 20px;
+          padding: var(--ds-card-pad);
           border-bottom: var(--ds-border-width) solid var(--ds-border);
         }
         .app-spec-type-row:last-child {
@@ -358,24 +437,40 @@ export default {
         .app-spec-type-meta {
           display: flex;
           flex-direction: column;
-          gap: 3px;
+          gap: var(--ds-space-1);
+          min-width: 0;
+          padding-right: var(--ds-space-3);
+          border-right: var(--ds-border-width) solid var(--ds-border);
+        }
+        .app-spec-type-label {
+          font-size: var(--ds-text-sm);
+          font-weight: 600;
+          color: var(--ds-text);
         }
         .app-spec-type-info {
           font-family: var(--ds-font-mono);
-          font-size: 11px;
+          font-variant-numeric: tabular-nums;
+          font-size: var(--ds-text-2xs);
           color: var(--ds-text-muted);
+          overflow-wrap: break-word;
+          line-height: 1.4;
+        }
+        .app-spec-type-preview {
+          margin: 0;
+          min-width: 0;
+          overflow-wrap: break-word;
         }
         .app-spec-sample-body {
           font-family: var(--ds-font-sans);
-          font-size: var(--ds-body-size);
+          font-size: var(--ds-text-base);
           line-height: var(--ds-body-line-height);
         }
         .app-spec-sample-muted {
-          font-size: 13px;
+          font-size: var(--ds-text-sm);
           color: var(--ds-text-muted);
         }
         .app-spec-sample-label {
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           font-weight: 700;
           text-transform: var(--ds-label-transform);
           letter-spacing: var(--ds-label-tracking);
@@ -383,50 +478,76 @@ export default {
         }
         .app-spec-sample-mono {
           font-family: var(--ds-font-mono);
-          font-size: 13px;
+          font-variant-numeric: tabular-nums;
+          font-size: var(--ds-text-sm);
           background: var(--ds-surface-inset);
-          padding: 6px 10px;
+          padding: var(--ds-space-2) var(--ds-space-3);
           border-radius: var(--ds-radius-sm);
           display: inline-block;
+          max-width: 100%;
+          overflow-wrap: anywhere;
         }
         .app-spec-gallery-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 18px;
+          gap: var(--ds-grid-gap);
         }
         .app-spec-panel {
-          padding: 22px;
+          padding: var(--ds-card-pad);
           display: flex;
           flex-direction: column;
-          gap: 14px;
+          gap: var(--ds-space-4);
+          min-width: 0;
         }
         .app-spec-panel-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
+        }
+        .app-spec-panel-actions {
+          display: flex;
+          align-items: center;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+        }
+        .app-spec-mono-badge {
+          font-family: var(--ds-font-mono);
+          font-variant-numeric: tabular-nums;
+        }
+        .app-spec-reset-btn {
+          min-height: 28px;
+          padding: 0 var(--ds-space-2);
+          font-size: var(--ds-text-xs);
+        }
+        .app-spec-subhead {
+          margin: var(--ds-space-2) 0 0;
         }
         .app-spec-row {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
         }
         .app-spec-form-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 12px;
+          gap: var(--ds-space-3);
         }
         .app-spec-field {
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: var(--ds-space-2);
+          min-width: 0;
         }
         .app-spec-field-label {
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
           color: var(--ds-text-secondary);
+        }
+        .app-spec-textarea {
+          min-height: 68px;
         }
         .app-spec-focused-demo {
           box-shadow: var(--ds-focus-ring);
@@ -435,30 +556,35 @@ export default {
         .app-spec-control-block {
           display: flex;
           flex-direction: column;
-          gap: 10px;
-          padding: 12px 14px;
+          gap: var(--ds-space-3);
+          padding: var(--ds-panel-pad);
           border-radius: var(--ds-radius-md);
           border: var(--ds-border-width) solid var(--ds-border);
           background: var(--ds-bg-subtle);
+          min-width: 0;
         }
         .app-spec-control-head {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          flex-wrap: wrap;
+        }
+        .app-spec-control-block .ds-segmented {
+          max-width: 100%;
           flex-wrap: wrap;
         }
         .app-spec-check-row {
           display: flex;
           align-items: center;
-          gap: 16px;
+          gap: var(--ds-space-4);
           flex-wrap: wrap;
-          font-size: 13.5px;
+          font-size: var(--ds-text-sm);
         }
         .app-spec-check-label {
           display: inline-flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           cursor: pointer;
           color: var(--ds-text-secondary);
           user-select: none;
@@ -467,19 +593,71 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
+        }
+        .app-spec-toggle-item {
+          display: flex;
+          align-items: center;
+          gap: var(--ds-space-2);
+        }
+        .app-spec-toggle-label {
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-secondary);
+        }
+        .app-spec-tabs {
+          max-width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+        .app-spec-tab-body {
+          margin: var(--ds-space-2) 0 0;
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-secondary);
+          overflow-wrap: break-word;
         }
         .app-spec-alerts {
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: var(--ds-space-2);
+        }
+        .app-spec-alert-info { border-left: 3px solid var(--ds-info); }
+        .app-spec-alert-success { border-left: 3px solid var(--ds-success); }
+        .app-spec-alert-warning { border-left: 3px solid var(--ds-warning); }
+        .app-spec-alert-danger { border-left: 3px solid var(--ds-danger); }
+        .app-spec-surface-card {
+          padding: var(--ds-card-pad);
+          min-width: 0;
+        }
+        .app-spec-surface-badge {
+          margin-bottom: var(--ds-space-3);
+        }
+        .app-spec-surface-title {
+          margin: 0 0 var(--ds-space-2);
+        }
+        .app-spec-surface-desc {
+          margin: 0;
+          font-size: var(--ds-text-sm);
+          color: var(--ds-text-secondary);
+          overflow-wrap: break-word;
+        }
+        .app-spec-table-card {
+          padding: 0;
+          overflow: hidden;
+        }
+        .app-spec-table-card .ds-table {
+          min-width: 520px;
+        }
+        .app-spec-table-num {
+          font-family: var(--ds-font-mono);
+          font-variant-numeric: tabular-nums;
         }
         .app-spec-raw-box {
           margin: 0;
           max-height: 360px;
+          max-width: 100%;
           overflow: auto;
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           line-height: 1.55;
         }
         @keyframes app-spec-spin {
@@ -494,18 +672,77 @@ export default {
           display: inline-block;
           animation: app-spec-spin 650ms linear infinite;
         }
-        @media (max-width: 960px) {
-          .app-spec-swatch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-          .app-spec-contrast-strip { grid-template-columns: 1fr; }
-          .app-spec-shape-grid { grid-template-columns: 1fr; }
-          .app-spec-gallery-grid { grid-template-columns: 1fr; }
+
+        @container ds-stage (max-width: 1020px) {
+          .app-spec-swatch-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
+          .app-spec-type-row {
+            grid-template-columns: 170px minmax(0, 1fr);
+            gap: var(--ds-space-4);
+          }
         }
-        @media (max-width: 600px) {
-          .app-spec-swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .app-spec-radius-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .app-spec-shadow-row { grid-template-columns: 1fr; }
-          .app-spec-type-row { grid-template-columns: 1fr; gap: 8px; }
-          .app-spec-form-grid { grid-template-columns: 1fr; }
+
+        @container ds-stage (max-width: 840px) {
+          .app-spec-swatch-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+          .app-spec-contrast-strip {
+            grid-template-columns: 1fr;
+          }
+          .app-spec-shape-grid {
+            grid-template-columns: 1fr;
+          }
+          .app-spec-gallery-grid {
+            grid-template-columns: 1fr;
+          }
+          .app-spec-type-row {
+            grid-template-columns: 150px minmax(0, 1fr);
+            gap: var(--ds-space-4);
+          }
+        }
+
+        @container ds-stage (max-width: 560px) {
+          .app-spec-banner-actions {
+            width: 100%;
+          }
+          .app-spec-banner-actions .ds-btn {
+            flex: 1 1 auto;
+          }
+          .app-spec-swatch-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--ds-space-2);
+          }
+          .app-spec-swatch-meta {
+            padding: var(--ds-space-2);
+          }
+          .app-spec-radius-row {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .app-spec-shadow-row {
+            grid-template-columns: 1fr;
+          }
+          .app-spec-type-row {
+            grid-template-columns: 1fr;
+            gap: var(--ds-space-2);
+            padding: var(--ds-panel-pad);
+          }
+          .app-spec-type-meta {
+            padding-right: 0;
+            padding-bottom: var(--ds-space-2);
+            border-right: none;
+            border-bottom: var(--ds-border-width) solid var(--ds-border);
+          }
+          .app-spec-form-grid {
+            grid-template-columns: 1fr;
+          }
+          .app-spec-toggle-row {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          .app-spec-contrast-card {
+            flex-wrap: wrap;
+          }
         }
       </style>
     `;
@@ -516,13 +753,13 @@ export default {
         <header class="app-spec-banner">
           <div class="app-spec-wrap">
             <div class="ds-card ds-card-featured app-spec-banner-card">
-              <div style="max-width:600px;">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <div class="app-spec-banner-copy">
+                <div class="app-spec-banner-badges">
                   ${theme.category ? `<span class="ds-badge">${esc(theme.category)}</span>` : ''}
                   <span class="ds-badge ds-badge-accent">${esc(theme.mode || 'light')} mode</span>
                 </div>
-                <h1 class="ds-h1" style="margin:0 0 8px;">${esc(theme.name)} Design System</h1>
-                <p style="margin:0;color:var(--ds-text-secondary);">
+                <h1 class="ds-h1 app-spec-banner-title">${esc(theme.name)} Design System</h1>
+                <p class="app-spec-banner-sub">
                   ${esc(theme.tagline || 'Live computed tokens, typography scale, and semantic component specimen.')}
                 </p>
               </div>
@@ -539,12 +776,12 @@ export default {
           <section class="app-spec-section">
             <div class="app-spec-sec-head">
               <div>
-                <h2 class="ds-h2" style="margin:0;">Computed Color Palette &amp; WCAG Contrast</h2>
-                <p style="margin:4px 0 0;font-size:13px;color:var(--ds-text-muted);">
+                <h2 class="ds-h2 app-spec-sec-title">Computed Color Palette &amp; WCAG Contrast</h2>
+                <p class="app-spec-sec-sub">
                   Live values read from <code>.ds-stage</code> via <code>getComputedStyle</code>. Click any swatch to copy.
                 </p>
               </div>
-              <span class="ds-badge">${COLOR_TOKENS.length} Semantic Tokens</span>
+              <span class="ds-badge app-spec-mono-badge">${COLOR_TOKENS.length} Semantic Tokens</span>
             </div>
 
             <div class="app-spec-contrast-strip" aria-label="Live WCAG contrast ratios">
@@ -553,9 +790,9 @@ export default {
                 <div class="ds-card app-spec-contrast-card" data-contrast-card="${esc(pair.key)}">
                   <div class="app-spec-contrast-left">
                     <span class="app-spec-contrast-chip" style="background:var(${esc(pair.bg)});color:var(${esc(pair.fg)});">Aa</span>
-                    <div style="min-width:0;">
-                      <div style="font-size:12.5px;font-weight:600;color:var(--ds-text);">${esc(pair.label)}</div>
-                      <div style="font-size:11px;font-family:var(--ds-font-mono);color:var(--ds-text-muted);" data-contrast-ratio="${esc(pair.key)}">measuring…</div>
+                    <div class="app-spec-contrast-info">
+                      <div class="app-spec-contrast-label">${esc(pair.label)}</div>
+                      <div class="app-spec-contrast-ratio" data-contrast-ratio="${esc(pair.key)}">measuring…</div>
                     </div>
                   </div>
                   <span class="ds-badge" data-contrast-grade="${esc(pair.key)}">—</span>
@@ -573,7 +810,7 @@ export default {
                   <div class="app-spec-swatch-meta">
                     <span class="app-spec-token-name">${esc(item.token)}</span>
                     <span class="app-spec-token-val" data-token-val="${esc(item.token)}">computing…</span>
-                    <span style="font-size:11px;color:var(--ds-text-muted);">${esc(item.role)}</span>
+                    <span class="app-spec-token-role">${esc(item.role)}</span>
                   </div>
                 </button>`
               ).join('')}
@@ -583,8 +820,8 @@ export default {
           <section class="app-spec-section">
             <div class="app-spec-sec-head">
               <div>
-                <h2 class="ds-h2" style="margin:0;">Elevation &amp; Radius Specimen</h2>
-                <p style="margin:4px 0 0;font-size:13px;color:var(--ds-text-muted);">
+                <h2 class="ds-h2 app-spec-sec-title">Elevation &amp; Radius Specimen</h2>
+                <p class="app-spec-sec-sub">
                   Resolved corner radii and shadow layers defining the brand's spatial feel.
                 </p>
               </div>
@@ -593,15 +830,15 @@ export default {
             <div class="app-spec-shape-grid">
               <div class="ds-card app-spec-panel">
                 <div class="app-spec-panel-head">
-                  <h3 class="ds-h3" style="margin:0;">Corner Radii</h3>
-                  <span class="ds-badge">4 Tokens</span>
+                  <h3 class="ds-h3 app-spec-sec-title">Corner Radii</h3>
+                  <span class="ds-badge app-spec-mono-badge">4 Tokens</span>
                 </div>
                 <div class="app-spec-radius-row">
                   ${RADIUS_TOKENS.map(
                     (r) => `
                     <div class="app-spec-radius-item">
                       <div class="app-spec-radius-box" style="border-radius:var(${esc(r.token)});" data-radius-box="${esc(r.token)}"></div>
-                      <div style="font-size:12px;font-weight:600;color:var(--ds-text);">${esc(r.label)}</div>
+                      <div class="app-spec-radius-label">${esc(r.label)}</div>
                       <div class="app-spec-token-val" data-radius-val="${esc(r.token)}">…</div>
                     </div>`
                   ).join('')}
@@ -610,15 +847,15 @@ export default {
 
               <div class="ds-card app-spec-panel">
                 <div class="app-spec-panel-head">
-                  <h3 class="ds-h3" style="margin:0;">Elevation Shadows</h3>
-                  <span class="ds-badge">3 Layers</span>
+                  <h3 class="ds-h3 app-spec-sec-title">Elevation Shadows</h3>
+                  <span class="ds-badge app-spec-mono-badge">3 Layers</span>
                 </div>
                 <div class="app-spec-shadow-row">
                   ${SHADOW_TOKENS.map(
                     (s) => `
                     <div class="app-spec-shadow-box" style="box-shadow:var(${esc(s.token)});" data-shadow-box="${esc(s.token)}">
-                      <strong style="font-size:12.5px;color:var(--ds-text);">${esc(s.label)}</strong>
-                      <span class="app-spec-token-val" style="word-break:break-word;" data-shadow-val="${esc(s.token)}">…</span>
+                      <strong class="app-spec-shadow-label">${esc(s.label)}</strong>
+                      <span class="app-spec-token-val" data-shadow-val="${esc(s.token)}">…</span>
                     </div>`
                   ).join('')}
                 </div>
@@ -629,8 +866,8 @@ export default {
           <section class="app-spec-section">
             <div class="app-spec-sec-head">
               <div>
-                <h2 class="ds-h2" style="margin:0;">Typography Scale Specimen</h2>
-                <p style="margin:4px 0 0;font-size:13px;color:var(--ds-text-muted);">
+                <h2 class="ds-h2 app-spec-sec-title">Typography Scale Specimen</h2>
+                <p class="app-spec-sec-sub">
                   Resolved computed <code>font-family</code> and <code>font-size</code> for every hierarchy level.
                 </p>
               </div>
@@ -641,10 +878,10 @@ export default {
                 (spec) => `
                 <div class="app-spec-type-row">
                   <div class="app-spec-type-meta">
-                    <strong style="font-size:13px;">${esc(spec.label)}</strong>
+                    <strong class="app-spec-type-label">${esc(spec.label)}</strong>
                     <span class="app-spec-type-info" data-type-meta="${esc(spec.key)}">measuring…</span>
                   </div>
-                  <${spec.tag} class="${esc(spec.cls)}" style="margin:0;" data-type-sample="${esc(spec.key)}">${esc(spec.sample)}</${spec.tag}>
+                  <${spec.tag} class="${esc(spec.cls)} app-spec-type-preview" data-type-sample="${esc(spec.key)}">${esc(spec.sample)}</${spec.tag}>
                 </div>`
               ).join('')}
             </div>
@@ -653,8 +890,8 @@ export default {
           <section class="app-spec-section">
             <div class="app-spec-sec-head">
               <div>
-                <h2 class="ds-h2" style="margin:0;">Interactive Component Gallery</h2>
-                <p style="margin:4px 0 0;font-size:13px;color:var(--ds-text-muted);">
+                <h2 class="ds-h2 app-spec-sec-title">Interactive Component Gallery</h2>
+                <p class="app-spec-sec-sub">
                   Every control below is interactive and styled purely through <code>.ds-*</code> contract classes.
                 </p>
               </div>
@@ -663,10 +900,10 @@ export default {
             <div class="app-spec-gallery-grid">
               <div class="ds-card app-spec-panel">
                 <div class="app-spec-panel-head">
-                  <h3 class="ds-h3" style="margin:0;">Button State Matrix</h3>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <span class="ds-badge ds-badge-accent" data-btn-clicks style="font-family:var(--ds-font-mono);">Clicks: 0</span>
-                    <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm" data-reset-clicks style="min-height:24px;padding:0 8px;font-size:11px;">Reset</button>
+                  <h3 class="ds-h3 app-spec-sec-title">Button State Matrix</h3>
+                  <div class="app-spec-panel-actions">
+                    <span class="ds-badge ds-badge-accent app-spec-mono-badge" data-btn-clicks>Clicks: 0</span>
+                    <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm app-spec-reset-btn" data-reset-clicks>Reset</button>
                   </div>
                 </div>
                 <div class="app-spec-row">
@@ -681,7 +918,7 @@ export default {
                   <button type="button" class="ds-btn ds-btn-primary" data-loading-demo>Loading State</button>
                 </div>
 
-                <h3 class="ds-h3" style="margin:8px 0 0;">Badges &amp; Pills</h3>
+                <h3 class="ds-h3 app-spec-subhead">Badges &amp; Pills</h3>
                 <div class="app-spec-row">
                   <span class="ds-badge">Default</span>
                   <span class="ds-badge ds-badge-accent">Accent</span>
@@ -690,7 +927,7 @@ export default {
                   <span class="ds-badge ds-badge-danger">Danger</span>
                 </div>
 
-                <div class="app-spec-control-block" style="margin-top:4px;">
+                <div class="app-spec-control-block">
                   <div class="app-spec-control-head">
                     <span class="app-spec-field-label">Segmented Control</span>
                     <span class="ds-badge" data-seg-val>${esc(activeSegmented)}</span>
@@ -705,7 +942,7 @@ export default {
 
               <div class="ds-card app-spec-panel">
                 <div class="app-spec-panel-head">
-                  <h3 class="ds-h3" style="margin:0;">Live Form Controls Sandbox</h3>
+                  <h3 class="ds-h3 app-spec-sec-title">Live Form Controls Sandbox</h3>
                   <span class="ds-badge">Interactive</span>
                 </div>
 
@@ -726,13 +963,13 @@ export default {
 
                 <label class="app-spec-field">
                   <span class="app-spec-field-label">Textarea</span>
-                  <textarea class="ds-textarea" rows="2" placeholder="Write release notes or token annotations..." style="min-height:68px;"></textarea>
+                  <textarea class="ds-textarea app-spec-textarea" rows="2" placeholder="Write release notes or token annotations..."></textarea>
                 </label>
 
                 <div class="app-spec-control-block">
                   <div class="app-spec-control-head">
                     <span class="app-spec-field-label">Checkboxes</span>
-                    <span class="ds-badge ds-badge-accent" data-check-count style="font-family:var(--ds-font-mono);">2 / 3 selected</span>
+                    <span class="ds-badge ds-badge-accent app-spec-mono-badge" data-check-count>2 / 3 selected</span>
                   </div>
                   <div class="app-spec-check-row">
                     <label class="app-spec-check-label">
@@ -773,14 +1010,14 @@ export default {
 
                 <div class="app-spec-control-block">
                   <div class="app-spec-toggle-row">
-                    <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="app-spec-toggle-item">
                       <button type="button" role="switch" class="ds-toggle is-on" aria-checked="true" aria-label="Auto-sync theme" data-demo-toggle="sync"></button>
-                      <span style="font-size:13.5px;color:var(--ds-text-secondary);">Auto-sync theme</span>
+                      <span class="app-spec-toggle-label">Auto-sync theme</span>
                       <span class="ds-badge ds-badge-success" data-toggle-status="sync">On</span>
                     </div>
-                    <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="app-spec-toggle-item">
                       <button type="button" role="switch" class="ds-toggle" aria-checked="false" aria-label="High contrast" data-demo-toggle="contrast"></button>
-                      <span style="font-size:13.5px;color:var(--ds-text-secondary);">High contrast</span>
+                      <span class="app-spec-toggle-label">High contrast</span>
                       <span class="ds-badge" data-toggle-status="contrast">Off</span>
                     </div>
                   </div>
@@ -789,32 +1026,32 @@ export default {
                 <label class="app-spec-field">
                   <div class="app-spec-control-head">
                     <span class="app-spec-field-label">Range Slider</span>
-                    <span class="ds-badge ds-badge-accent" style="font-family:var(--ds-font-mono);"><span data-range-val>100</span>%</span>
+                    <span class="ds-badge ds-badge-accent app-spec-mono-badge"><span data-range-val>100</span>%</span>
                   </div>
                   <input type="range" class="ds-slider" min="75" max="125" value="100" data-range-input />
                 </label>
               </div>
 
               <div class="ds-card app-spec-panel">
-                <h3 class="ds-h3" style="margin:0;">Interactive Tabs</h3>
-                <div class="ds-tabs" role="tablist" aria-label="Specimen tabs">
+                <h3 class="ds-h3 app-spec-sec-title">Interactive Tabs</h3>
+                <div class="ds-tabs app-spec-tabs" role="tablist" aria-label="Specimen tabs">
                   <button type="button" class="ds-tab is-active" data-spec-tab="overview" role="tab" aria-selected="true">Overview</button>
                   <button type="button" class="ds-tab" data-spec-tab="tokens" role="tab" aria-selected="false">Tokens</button>
                   <button type="button" class="ds-tab" data-spec-tab="accessibility" role="tab" aria-selected="false">Accessibility</button>
                 </div>
                 <div class="ds-well" data-spec-tab-panel>
                   <strong>${esc(TAB_PANELS.overview.title)}</strong>
-                  <p style="margin:6px 0 0;font-size:14px;color:var(--ds-text-secondary);">${esc(TAB_PANELS.overview.body)}</p>
+                  <p class="app-spec-tab-body">${esc(TAB_PANELS.overview.body)}</p>
                 </div>
               </div>
 
               <div class="ds-card app-spec-panel">
-                <h3 class="ds-h3" style="margin:0;">Alerts &amp; Feedback</h3>
+                <h3 class="ds-h3 app-spec-sec-title">Alerts &amp; Feedback</h3>
                 <div class="app-spec-alerts">
-                  <div class="ds-alert" style="border-left:3px solid var(--ds-info);"><strong>Info:</strong> Theme variables inherit from <code>.ds-stage</code>.</div>
-                  <div class="ds-alert" style="border-left:3px solid var(--ds-success);"><strong>Success:</strong> All 15 semantic color tokens resolved.</div>
-                  <div class="ds-alert" style="border-left:3px solid var(--ds-warning);"><strong>Warning:</strong> Custom overrides should stay scoped to <code>.ds-stage</code>.</div>
-                  <div class="ds-alert" style="border-left:3px solid var(--ds-danger);"><strong>Danger:</strong> Never hardcode hex values inside showcase apps.</div>
+                  <div class="ds-alert app-spec-alert-info"><strong>Info:</strong> Theme variables inherit from <code>.ds-stage</code>.</div>
+                  <div class="ds-alert app-spec-alert-success"><strong>Success:</strong> All 15 semantic color tokens resolved.</div>
+                  <div class="ds-alert app-spec-alert-warning"><strong>Warning:</strong> Custom overrides should stay scoped to <code>.ds-stage</code>.</div>
+                  <div class="ds-alert app-spec-alert-danger"><strong>Danger:</strong> Never hardcode hex values inside showcase apps.</div>
                 </div>
               </div>
             </div>
@@ -822,76 +1059,78 @@ export default {
 
           <section class="app-spec-section">
             <div class="app-spec-sec-head">
-              <h2 class="ds-h2" style="margin:0;">Cards &amp; Surface Hierarchy</h2>
+              <h2 class="ds-h2 app-spec-sec-title">Cards &amp; Surface Hierarchy</h2>
             </div>
             <div class="ds-grid-3">
-              <div class="ds-card" style="padding:20px;">
-                <span class="ds-badge" style="margin-bottom:10px;">.ds-card</span>
-                <h3 class="ds-h3" style="margin:0 0 6px;">Standard Surface</h3>
-                <p style="margin:0;font-size:14px;color:var(--ds-text-secondary);">Default container using <code>--ds-surface</code>, standard border width, and subtle elevation.</p>
+              <div class="ds-card app-spec-surface-card">
+                <span class="ds-badge app-spec-surface-badge">.ds-card</span>
+                <h3 class="ds-h3 app-spec-surface-title">Standard Surface</h3>
+                <p class="app-spec-surface-desc">Default container using <code>--ds-surface</code>, standard border width, and subtle elevation.</p>
               </div>
-              <div class="ds-card ds-card-featured" style="padding:20px;">
-                <span class="ds-badge ds-badge-accent" style="margin-bottom:10px;">.ds-card-featured</span>
-                <h3 class="ds-h3" style="margin:0 0 6px;">Featured Elevation</h3>
-                <p style="margin:0;font-size:14px;color:var(--ds-text-secondary);">Highlighted tier for primary CTAs, pricing plans, and focal preview panels.</p>
+              <div class="ds-card ds-card-featured app-spec-surface-card">
+                <span class="ds-badge ds-badge-accent app-spec-surface-badge">.ds-card-featured</span>
+                <h3 class="ds-h3 app-spec-surface-title">Featured Elevation</h3>
+                <p class="app-spec-surface-desc">Highlighted tier for primary CTAs, pricing plans, and focal preview panels.</p>
               </div>
-              <div class="ds-well" style="padding:20px;">
-                <span class="ds-badge" style="margin-bottom:10px;">.ds-well</span>
-                <h3 class="ds-h3" style="margin:0 0 6px;">Inset Well</h3>
-                <p style="margin:0;font-size:14px;color:var(--ds-text-secondary);">Recessed callout region using <code>--ds-surface-inset</code> for notes and secondary metadata.</p>
+              <div class="ds-well app-spec-surface-card">
+                <span class="ds-badge app-spec-surface-badge">.ds-well</span>
+                <h3 class="ds-h3 app-spec-surface-title">Inset Well</h3>
+                <p class="app-spec-surface-desc">Recessed callout region using <code>--ds-surface-inset</code> for notes and secondary metadata.</p>
               </div>
             </div>
           </section>
 
           <section class="app-spec-section">
             <div class="app-spec-sec-head">
-              <h2 class="ds-h2" style="margin:0;">Design System Metrics Table</h2>
+              <h2 class="ds-h2 app-spec-sec-title">Design System Metrics Table</h2>
             </div>
-            <div class="ds-card" style="overflow-x:auto;">
-              <table class="ds-table">
-                <thead>
-                  <tr>
-                    <th>Token Group</th>
-                    <th>Variables</th>
-                    <th>Contract Target</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Surface &amp; Canvas</td>
-                    <td>6</td>
-                    <td>Layered elevation separation</td>
-                    <td><span class="ds-badge ds-badge-success">Verified</span></td>
-                  </tr>
-                  <tr>
-                    <td>Text Hierarchy</td>
-                    <td>5</td>
-                    <td>WCAG AA ≥ 4.5:1 contrast</td>
-                    <td><span class="ds-badge ds-badge-success">Verified</span></td>
-                  </tr>
-                  <tr>
-                    <td>Brand &amp; Semantic Accents</td>
-                    <td>9</td>
-                    <td>Accessible hover &amp; focus states</td>
-                    <td><span class="ds-badge ds-badge-accent">Active</span></td>
-                  </tr>
-                  <tr>
-                    <td>Typography &amp; Radii</td>
-                    <td>15</td>
-                    <td>Responsive scale &amp; shape language</td>
-                    <td><span class="ds-badge ds-badge-success">Verified</span></td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="ds-card app-spec-table-card">
+              <div class="ds-table-wrap">
+                <table class="ds-table">
+                  <thead>
+                    <tr>
+                      <th>Token Group</th>
+                      <th>Variables</th>
+                      <th>Contract Target</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Surface &amp; Canvas</td>
+                      <td class="app-spec-table-num">6</td>
+                      <td>Layered elevation separation</td>
+                      <td><span class="ds-badge ds-badge-success">Verified</span></td>
+                    </tr>
+                    <tr>
+                      <td>Text Hierarchy</td>
+                      <td class="app-spec-table-num">5</td>
+                      <td>WCAG AA ≥ 4.5:1 contrast</td>
+                      <td><span class="ds-badge ds-badge-success">Verified</span></td>
+                    </tr>
+                    <tr>
+                      <td>Brand &amp; Semantic Accents</td>
+                      <td class="app-spec-table-num">9</td>
+                      <td>Accessible hover &amp; focus states</td>
+                      <td><span class="ds-badge ds-badge-accent">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>Typography &amp; Radii</td>
+                      <td class="app-spec-table-num">15</td>
+                      <td>Responsive scale &amp; shape language</td>
+                      <td><span class="ds-badge ds-badge-success">Verified</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </section>
 
           <section class="app-spec-section">
             <div class="app-spec-sec-head">
               <div>
-                <h2 class="ds-h2" style="margin:0;">Raw <code>design.css</code></h2>
-                <p style="margin:4px 0 0;font-size:13px;color:var(--ds-text-muted);">
+                <h2 class="ds-h2 app-spec-sec-title">Raw <code>design.css</code></h2>
+                <p class="app-spec-sec-sub app-spec-raw-meta">
                   ${cssLines} lines • ${cssKb} KB
                 </p>
               </div>
@@ -1125,7 +1364,7 @@ export default {
           if (panel) {
             panel.innerHTML = `
               <strong>${esc(data.title)}</strong>
-              <p style="margin:6px 0 0;font-size:14px;color:var(--ds-text-secondary);">${esc(data.body)}</p>
+              <p class="app-spec-tab-body">${esc(data.body)}</p>
             `;
           }
         }
