@@ -173,63 +173,76 @@ export default {
     container.innerHTML = `
       <style>
         .app-term-wrap {
-          padding: calc(20px * var(--ds-density, 1));
+          flex: 1;
           display: flex;
           flex-direction: column;
-          gap: calc(14px * var(--ds-density, 1));
+          min-width: 0;
+          min-height: 0;
+          padding: var(--ds-stage-pad-y) var(--ds-stage-pad-x);
+          gap: var(--ds-space-3);
           color: var(--ds-text);
           font-family: var(--ds-font-sans);
         }
         .app-term-shell {
+          flex: 1;
           display: flex;
           flex-direction: column;
+          min-width: 0;
           background: var(--ds-term-bg);
           color: var(--ds-term-text);
           border: var(--ds-border-width, 1px) solid var(--ds-term-border);
           border-radius: var(--ds-radius-lg);
           box-shadow: var(--ds-shadow-lg);
           overflow: hidden;
-          min-height: 580px;
-          --app-term-size: 13px;
+          min-height: clamp(460px, 68vh, 620px);
+          --app-term-size: var(--ds-text-sm);
         }
         .app-term-bar {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-2) var(--ds-space-3);
           flex-wrap: wrap;
-          padding: 10px 14px;
+          padding: var(--ds-space-2) var(--ds-space-3);
           background: var(--ds-term-header);
           border-bottom: 1px solid var(--ds-term-border);
           font-family: var(--ds-font-mono);
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
+          min-width: 0;
         }
         .app-term-bar-left {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: var(--ds-space-3);
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-term-dots {
           display: inline-flex;
           align-items: center;
           gap: 7px;
-          padding-right: 4px;
+          padding-right: var(--ds-space-1);
+          flex-shrink: 0;
         }
-        .app-term-dot {
+        .app-term-dots .app-term-dot {
           width: 11px;
           height: 11px;
           border-radius: var(--ds-radius-pill);
           display: inline-block;
+          flex-shrink: 0;
         }
-        .app-term-dot--close { background: var(--ds-term-error); }
-        .app-term-dot--min { background: var(--ds-term-string); }
-        .app-term-dot--max { background: var(--ds-term-prompt); }
+        .app-term-dots .app-term-dot--close { background: var(--ds-term-error); }
+        .app-term-dots .app-term-dot--min { background: var(--ds-term-string); }
+        .app-term-dots .app-term-dot--max { background: var(--ds-term-prompt); }
         .app-term-tabs {
           display: inline-flex;
           align-items: center;
-          gap: 4px;
+          gap: var(--ds-space-1);
           flex-wrap: wrap;
+          min-width: 0;
+        }
+        .app-term-tabs::-webkit-scrollbar {
+          display: none;
         }
         .app-term-tab {
           appearance: none;
@@ -237,13 +250,16 @@ export default {
           background: transparent;
           color: var(--ds-term-muted);
           font-family: var(--ds-font-mono);
-          font-size: 12px;
-          padding: 5px 10px;
+          font-size: var(--ds-text-xs);
+          line-height: 1.3;
+          padding: calc(5px * var(--ds-density, 1)) var(--ds-space-3);
           border-radius: var(--ds-radius-sm);
           cursor: pointer;
           display: inline-flex;
           align-items: center;
-          gap: 6px;
+          gap: var(--ds-space-1);
+          white-space: nowrap;
+          flex-shrink: 0;
           transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
         }
         .app-term-tab:hover {
@@ -260,6 +276,7 @@ export default {
           height: 6px;
           border-radius: var(--ds-radius-pill);
           background: var(--ds-term-muted);
+          flex-shrink: 0;
         }
         .app-term-tab.is-active .app-term-tab-dot {
           background: var(--ds-term-prompt);
@@ -267,8 +284,15 @@ export default {
         .app-term-bar-right {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
+          flex-shrink: 0;
+        }
+        .app-term-theme-badge {
+          max-width: 150px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
         .app-term-copy-btn {
           appearance: none;
@@ -276,13 +300,15 @@ export default {
           background: var(--ds-term-bg);
           color: var(--ds-term-text);
           font-family: var(--ds-font-mono);
-          font-size: 11.5px;
-          padding: 4px 9px;
+          font-size: var(--ds-text-xs);
+          line-height: 1.3;
+          padding: calc(5px * var(--ds-density, 1)) var(--ds-space-2);
           border-radius: var(--ds-radius-sm);
           cursor: pointer;
           display: inline-flex;
           align-items: center;
-          gap: 5px;
+          gap: var(--ds-space-1);
+          white-space: nowrap;
           transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
         }
         .app-term-copy-btn:hover {
@@ -301,6 +327,7 @@ export default {
           border-radius: var(--ds-radius-sm);
           overflow: hidden;
           background: var(--ds-term-bg);
+          flex-shrink: 0;
         }
         .app-term-size-btn {
           appearance: none;
@@ -308,9 +335,10 @@ export default {
           background: transparent;
           color: var(--ds-term-text);
           font-family: var(--ds-font-mono);
-          font-size: 12px;
+          font-size: var(--ds-text-xs);
           font-weight: 600;
-          padding: 4px 8px;
+          padding: calc(4px * var(--ds-density, 1)) var(--ds-space-2);
+          min-width: 26px;
           cursor: pointer;
         }
         .app-term-size-btn:hover {
@@ -318,46 +346,60 @@ export default {
           color: var(--ds-term-accent);
         }
         .app-term-size-val {
-          padding: 0 6px;
-          font-size: 11px;
+          padding: 0 var(--ds-space-2);
+          font-size: var(--ds-text-2xs);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-term-muted);
           border-left: 1px solid var(--ds-term-border);
           border-right: 1px solid var(--ds-term-border);
+          white-space: nowrap;
         }
         .app-term-body {
           flex: 1;
-          padding: 18px 20px;
+          min-width: 0;
+          padding: var(--ds-panel-pad) clamp(12px, 2cqi, var(--ds-space-5));
           font-family: var(--ds-font-mono);
           font-size: var(--app-term-size);
           line-height: 1.62;
           overflow-y: auto;
+          overflow-x: hidden;
           scroll-behavior: smooth;
-          max-height: 520px;
-          min-height: 440px;
+          max-height: 540px;
+          min-height: 380px;
           background: var(--ds-term-bg);
           color: var(--ds-term-text);
         }
         .app-term-output {
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: var(--ds-space-3);
+          min-width: 0;
         }
         .app-term-block {
           white-space: pre-wrap;
+          overflow-wrap: anywhere;
           word-break: break-word;
+          min-width: 0;
+          max-width: 100%;
+        }
+        .app-term-pre {
+          margin: var(--ds-space-1) 0 0;
+          padding: 0;
+          font-family: var(--ds-font-mono);
+          font-size: inherit;
+          line-height: 1.55;
+          white-space: pre;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          max-width: 100%;
         }
         .app-term-neofetch {
           display: grid;
           grid-template-columns: auto minmax(0, 1fr);
-          gap: 18px;
+          gap: var(--ds-space-4);
           align-items: start;
-          padding: 6px 0 10px;
-        }
-        @media (max-width: 640px) {
-          .app-term-neofetch {
-            grid-template-columns: 1fr;
-            gap: 10px;
-          }
+          padding: var(--ds-space-1) 0 var(--ds-space-2);
+          min-width: 0;
         }
         .app-term-ascii {
           margin: 0;
@@ -365,12 +407,15 @@ export default {
           line-height: 1.3;
           font-family: var(--ds-font-mono);
           font-size: inherit;
+          overflow-x: auto;
+          max-width: 100%;
         }
         .app-term-meta {
           display: flex;
           flex-direction: column;
           gap: 2px;
           min-width: 0;
+          overflow-wrap: anywhere;
         }
         .app-term-kv-k {
           color: var(--ds-term-keyword);
@@ -382,8 +427,8 @@ export default {
         .app-term-swatches {
           display: inline-flex;
           align-items: center;
-          gap: 4px;
-          margin-top: 8px;
+          gap: var(--ds-space-1);
+          margin-top: var(--ds-space-2);
           flex-wrap: wrap;
         }
         .app-term-swatch {
@@ -392,6 +437,7 @@ export default {
           border-radius: 3px;
           border: 1px solid var(--ds-term-border);
           display: inline-block;
+          flex-shrink: 0;
         }
         .app-term-c-prompt { color: var(--ds-term-prompt); font-weight: 600; }
         .app-term-c-cmd { color: var(--ds-term-cmd); font-weight: 600; }
@@ -404,10 +450,12 @@ export default {
         .app-term-prompt-row {
           display: flex;
           align-items: center;
-          gap: 8px;
-          margin-top: 12px;
-          padding-top: 8px;
+          flex-wrap: wrap;
+          gap: var(--ds-space-1) var(--ds-space-2);
+          margin-top: var(--ds-space-3);
+          padding-top: var(--ds-space-2);
           border-top: 1px dashed color-mix(in srgb, var(--ds-term-border) 70%, transparent);
+          min-width: 0;
         }
         .app-term-prompt-label {
           display: inline-flex;
@@ -415,9 +463,12 @@ export default {
           gap: 6px;
           flex-shrink: 0;
           white-space: nowrap;
+          max-width: 100%;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
         .app-term-input {
-          flex: 1;
+          flex: 1 1 160px;
           min-width: 120px;
           background: transparent !important;
           border: none !important;
@@ -435,32 +486,37 @@ export default {
           opacity: 0.7;
         }
         .app-term-hint {
-          margin-top: 4px;
-          font-size: 11px;
+          margin-top: var(--ds-space-1);
+          font-size: var(--ds-text-2xs);
+          line-height: 1.45;
           color: var(--ds-term-muted);
         }
         .app-term-palette-list {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-          gap: 6px 14px;
-          margin-top: 4px;
+          gap: var(--ds-space-2) var(--ds-space-3);
+          margin-top: var(--ds-space-1);
         }
         .app-term-palette-item {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
+          min-width: 0;
+          font-variant-numeric: tabular-nums;
+          overflow-wrap: anywhere;
         }
         .app-term-apps-list {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-          gap: 6px 14px;
-          margin-top: 6px;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: var(--ds-space-2) var(--ds-space-3);
+          margin-top: var(--ds-space-2);
         }
         .app-term-apps-row {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           min-width: 0;
+          overflow-wrap: anywhere;
         }
         .app-term-chip-link {
           appearance: none;
@@ -469,8 +525,8 @@ export default {
           border: 1px solid color-mix(in srgb, var(--ds-term-accent) 35%, transparent);
           border-radius: var(--ds-radius-sm);
           font-family: var(--ds-font-mono);
-          font-size: 12px;
-          padding: 2px 8px;
+          font-size: var(--ds-text-xs);
+          padding: 3px var(--ds-space-2);
           cursor: pointer;
           margin: 2px 4px 2px 0;
           flex-shrink: 0;
@@ -484,37 +540,52 @@ export default {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
-          margin-bottom: 12px;
-          padding-bottom: 10px;
+          margin-bottom: var(--ds-space-3);
+          padding-bottom: var(--ds-space-2);
           border-bottom: 1px solid var(--ds-term-border);
         }
         .app-term-log-filters {
           display: inline-flex;
-          gap: 6px;
+          gap: var(--ds-space-1);
           flex-wrap: wrap;
         }
         .app-term-log-line {
           display: grid;
           grid-template-columns: 98px 52px minmax(0, 1fr);
-          gap: 10px;
-          padding: 3px 0;
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-1) 0;
           border-bottom: 1px solid color-mix(in srgb, var(--ds-term-border) 35%, transparent);
+          align-items: baseline;
+        }
+        .app-term-log-ts {
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .app-term-log-lvl {
+          font-variant-numeric: tabular-nums;
+          font-weight: 600;
+          white-space: nowrap;
+        }
+        .app-term-log-msg {
+          min-width: 0;
+          overflow-wrap: anywhere;
         }
         .app-term-tokens-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-          gap: 10px;
+          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+          gap: var(--ds-space-2);
         }
         .app-term-token-card {
           display: flex;
           align-items: center;
-          gap: 10px;
-          padding: 8px 10px;
+          gap: var(--ds-space-2);
+          padding: var(--ds-space-2) var(--ds-space-3);
           border-radius: var(--ds-radius-sm);
           border: 1px solid var(--ds-term-border);
           background: var(--ds-term-header);
+          min-width: 0;
         }
         .app-term-token-swatch {
           width: 24px;
@@ -523,35 +594,53 @@ export default {
           border: 1px solid var(--ds-term-border);
           flex-shrink: 0;
         }
+        .app-term-token-info {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+        .app-term-token-name {
+          font-size: var(--ds-text-xs);
+        }
+        .app-term-token-val {
+          font-size: var(--ds-text-2xs);
+          font-variant-numeric: tabular-nums;
+        }
         .app-term-status {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
+          gap: var(--ds-space-2) var(--ds-space-3);
           flex-wrap: wrap;
-          padding: 8px 14px;
+          padding: var(--ds-space-2) var(--ds-space-3);
           background: var(--ds-term-header);
           border-top: 1px solid var(--ds-term-border);
           font-family: var(--ds-font-mono);
-          font-size: 11.5px;
+          font-size: var(--ds-text-2xs);
+          font-variant-numeric: tabular-nums;
           color: var(--ds-term-muted);
+          min-width: 0;
         }
         .app-term-status-left,
         .app-term-status-right {
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: var(--ds-space-2);
           flex-wrap: wrap;
+          min-width: 0;
         }
         .app-term-status-pill {
           display: inline-flex;
           align-items: center;
           gap: 5px;
-          padding: 2px 8px;
+          padding: 2px var(--ds-space-2);
           border-radius: var(--ds-radius-sm);
           background: var(--ds-term-bg);
           border: 1px solid var(--ds-term-border);
           color: var(--ds-term-text);
+          white-space: nowrap;
+          max-width: 100%;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
         .app-term-quick-cmd {
           appearance: none;
@@ -559,10 +648,12 @@ export default {
           background: var(--ds-term-bg);
           color: var(--ds-term-accent);
           font-family: var(--ds-font-mono);
-          font-size: 11px;
-          padding: 3px 8px;
+          font-size: var(--ds-text-2xs);
+          line-height: 1.25;
+          padding: calc(4px * var(--ds-density, 1)) var(--ds-space-2);
           border-radius: var(--ds-radius-pill);
           cursor: pointer;
+          white-space: nowrap;
           transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
         }
         .app-term-quick-cmd:hover {
@@ -570,13 +661,148 @@ export default {
           background: color-mix(in srgb, var(--ds-term-accent) 18%, transparent);
           color: var(--ds-term-cmd);
         }
+
+        /* Container-responsive tiers (Desktop -> Narrow Desktop -> Tablet -> Mobile) */
+        @container ds-stage (max-width: 1020px) {
+          .app-term-tokens-grid {
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+          }
+          .app-term-apps-list {
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+          }
+        }
+
+        @container ds-stage (max-width: 840px) {
+          .app-term-shell {
+            min-height: 480px;
+          }
+          .app-term-bar-left {
+            flex: 1 1 auto;
+            gap: var(--ds-space-2);
+          }
+          .app-term-tabs {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            max-width: 100%;
+          }
+          .app-term-body {
+            min-height: 360px;
+            max-height: 520px;
+            padding: var(--ds-space-3) var(--ds-space-4);
+          }
+          .app-term-neofetch {
+            gap: var(--ds-space-3);
+          }
+          .app-term-palette-list {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+          }
+          .app-term-apps-list {
+            grid-template-columns: 1fr;
+          }
+          .app-term-tokens-grid {
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+          }
+        }
+
+        @container ds-stage (max-width: 560px) {
+          .app-term-shell {
+            min-height: 440px;
+            border-radius: var(--ds-radius-md);
+            --app-term-size: clamp(11.5px, 3cqi, 12.5px);
+          }
+          .app-term-bar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--ds-space-2);
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .app-term-bar-left {
+            width: 100%;
+            flex-wrap: nowrap;
+            gap: var(--ds-space-2);
+          }
+          .app-term-tabs {
+            flex: 1;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+          }
+          .app-term-tab {
+            padding: 6px 10px;
+            min-height: 32px;
+          }
+          .app-term-bar-right {
+            width: 100%;
+            justify-content: space-between;
+            gap: var(--ds-space-2);
+          }
+          .app-term-theme-badge {
+            display: none;
+          }
+          .app-term-copy-btn {
+            min-height: 32px;
+            padding: 5px 10px;
+          }
+          .app-term-size-btn {
+            min-height: 30px;
+            min-width: 30px;
+          }
+          .app-term-body {
+            padding: var(--ds-space-3);
+            min-height: 300px;
+            max-height: 460px;
+          }
+          .app-term-neofetch {
+            grid-template-columns: 1fr;
+            gap: var(--ds-space-2);
+          }
+          .app-term-input {
+            min-width: 100%;
+            padding: 4px 0;
+          }
+          .app-term-log-line {
+            grid-template-columns: auto auto;
+            gap: 2px var(--ds-space-2);
+            justify-content: start;
+          }
+          .app-term-log-msg {
+            grid-column: 1 / -1;
+          }
+          .app-term-palette-list,
+          .app-term-tokens-grid {
+            grid-template-columns: 1fr;
+          }
+          .app-term-chip-link {
+            min-height: 28px;
+            padding: 4px 10px;
+          }
+          .app-term-status {
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--ds-space-2);
+            padding: var(--ds-space-2) var(--ds-space-3);
+          }
+          .app-term-status-secondary {
+            display: none;
+          }
+          .app-term-status-right {
+            gap: 6px;
+          }
+          .app-term-quick-cmd {
+            min-height: 30px;
+            padding: 5px 10px;
+          }
+        }
       </style>
 
       <div class="app-term-wrap">
         <div class="ds-terminal app-term-shell" data-term-shell>
           <div class="ds-terminal-bar app-term-bar">
             <div class="app-term-bar-left">
-              <div class="app-term-dots" aria-hidden="true">
+              <div class="ds-terminal-dots app-term-dots" aria-hidden="true">
                 <span class="app-term-dot app-term-dot--close"></span>
                 <span class="app-term-dot app-term-dot--min"></span>
                 <span class="app-term-dot app-term-dot--max"></span>
@@ -597,7 +823,7 @@ export default {
               <button type="button" class="app-term-copy-btn" data-copy-output title="Copy last command output">
                 ⧉ Copy Last Output
               </button>
-              <span class="ds-badge ds-badge-accent">${esc(name)}</span>
+              <span class="ds-badge ds-badge-accent app-term-theme-badge">${esc(name)}</span>
               <div class="app-term-size-ctrl" aria-label="Terminal font size">
                 <button type="button" class="app-term-size-btn" data-font-dec title="Decrease font size">−</button>
                 <span class="app-term-size-val" data-font-val>13px</span>
@@ -638,11 +864,11 @@ export default {
             <div class="app-term-status-left">
               <span class="app-term-status-pill"><span class="app-term-c-prompt">⎇</span> main</span>
               <span class="app-term-status-pill"><span class="app-term-c-accent">theme:</span> ${esc(slug)}</span>
-              <span>UTF-8</span>
-              <span>LF</span>
+              <span class="app-term-status-secondary">UTF-8</span>
+              <span class="app-term-status-secondary">LF</span>
             </div>
             <div class="app-term-status-right">
-              <span class="app-term-c-muted">Quick run:</span>
+              <span class="app-term-c-muted app-term-status-secondary">Quick run:</span>
               <button type="button" class="app-term-quick-cmd" data-quick="apps">apps</button>
               <button type="button" class="app-term-quick-cmd" data-quick="demo">demo</button>
               <button type="button" class="app-term-quick-cmd" data-quick="tree">tree</button>
@@ -1036,8 +1262,8 @@ export default {
             }).join('\n');
             const totalLines = cssText.split('\n').length;
             appendHtml(
-              `<span class="app-term-c-accent">── design-md/${esc(slug)}/design.css (first ${lines.length} of ${totalLines} lines) ──</span>\n` +
-              formatted
+              `<span class="app-term-c-accent">── design-md/${esc(slug)}/design.css (first ${lines.length} of ${totalLines} lines) ──</span>` +
+              `<pre class="app-term-pre">${formatted}</pre>`
             );
           } else {
             appendHtml(`<span class="app-term-c-error">cat: ${esc(args[0])}:</span> try <span class="app-term-c-cmd">cat design.css</span>`);
@@ -1116,9 +1342,9 @@ export default {
       };
       const rows = visible.map((l) => (
         `<div class="app-term-log-line">` +
-        `<span class="app-term-c-muted">${esc(l.ts)}</span>` +
-        `<span class="${levelClass[l.level] || ''}">${esc(l.level.toUpperCase())}</span>` +
-        `<span>${esc(l.msg)}</span>` +
+        `<span class="app-term-c-muted app-term-log-ts">${esc(l.ts)}</span>` +
+        `<span class="app-term-log-lvl ${levelClass[l.level] || ''}">${esc(l.level.toUpperCase())}</span>` +
+        `<span class="app-term-log-msg">${esc(l.msg)}</span>` +
         `</div>`
       )).join('');
 
@@ -1143,9 +1369,9 @@ export default {
         return `
           <div class="app-term-token-card">
             <span class="app-term-token-swatch" style="background: var(${tok});"></span>
-            <div style="min-width:0;">
-              <div class="app-term-c-keyword" style="font-size:12px;">${esc(tok)}</div>
-              <div class="app-term-c-string" style="font-size:11px;">${esc(hex)}</div>
+            <div class="app-term-token-info">
+              <div class="app-term-c-keyword app-term-token-name">${esc(tok)}</div>
+              <div class="app-term-c-string app-term-token-val">${esc(hex)}</div>
             </div>
           </div>
         `;
