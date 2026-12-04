@@ -779,8 +779,12 @@ html,
 
 .shell-stage-frame > #ds-stage {
   flex: 1;
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  min-width: 0;
   min-height: 100%;
+  overflow-x: clip;
 }
 
 /* ---------- Right Inspector Drawer ---------- */
@@ -1182,6 +1186,9 @@ html,
   .shell-brand-name {
     display: none;
   }
+}
+
+@media (max-width: 960px) {
   .shell-viewport-toggle {
     display: none;
   }
