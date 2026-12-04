@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Miro Design System — design.css
+   Collaborative whiteboard workspace: crisp white canvas, subtle dot-grid
+   board atmosphere, signature Miro Yellow (#FFD02F) chips, and bold black
+   (#111111) pill CTAs.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --miro-yellow: #FFD02F;
+  --miro-yellow-hover: #F2BE0F;
+  --miro-black: #111111;
+  --miro-white: #FFFFFF;
+  --miro-surface: #F7F7F7;
+  --miro-ink: #1F2937;
+  --miro-muted: #5B6472;
+  --miro-border: #E5E7EB;
+  --miro-blue-soft: #EAF1FF;
+  --miro-blue: #4262FF;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F7F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #F3F4F6;
+
+  /* Text Hierarchy */
+  --ds-text: #111111;
+  --ds-text-secondary: #1F2937;
+  --ds-text-muted: #5B6472;
+  --ds-text-on-accent: #111111; /* High-contrast black ink on #FFD02F yellow */
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #FFD02F;
+  --ds-accent-hover: #F2BE0F;
+  --ds-accent-soft: #FFF6CC;
+  --ds-accent-secondary: #4262FF;
+  --ds-accent-gradient: #FFD02F;
+
+  /* Status Colors */
+  --ds-success: #16A34A;
+  --ds-warning: #D97706;
+  --ds-danger: #DC2626;
+  --ds-info: #4262FF;
+
+  /* Borders & Focus */
+  --ds-border: #E5E7EB;
+  --ds-border-strong: #111111;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(66, 98, 255, 0.28);
+
+  /* Typography */
+  --ds-font-display: "Roobert", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Roobert", "Inter", system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.025em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 16px;
+  --ds-radius-lg: 24px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 12px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(17, 17, 17, 0.05);
+  --ds-shadow-md: 0 12px 24px rgba(17, 17, 17, 0.06);
+  --ds-shadow-lg: 0 20px 44px rgba(17, 17, 17, 0.1);
+
+  /* Density & Control Feel */
+  --ds-density: 1.04;
+  --ds-btn-height: 46px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #111111;
+  --ds-term-header: #1C1C1C;
+  --ds-term-text: #F7F7F7;
+  --ds-term-muted: #9CA3AF;
+  --ds-term-border: #2E2E2E;
+  --ds-term-prompt: #FFD02F;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FFD02F;
+  --ds-term-string: #4ADE80;
+  --ds-term-keyword: #818CF8;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Scoped Brand Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--miro-border);
+}
+
+.ds-stage .ds-hero {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#D8D7E0 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid #E1E0E7;
+  border-radius: 24px;
+  box-shadow: 0 12px 24px rgba(5, 0, 56, 0.05);
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid #E1E0E7;
+  border-radius: 24px;
+  box-shadow: 0 12px 24px rgba(5, 0, 56, 0.05);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.ds-stage .ds-card-featured {
+  border: 2px solid #050038;
+  box-shadow: 0 12px 28px rgba(255, 208, 47, 0.25);
+}
+
+.ds-stage .ds-btn-primary {
+  background: #050038;
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(5, 0, 56, 0.18);
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--miro-blue);
+  box-shadow: 0 6px 18px rgba(66, 98, 255, 0.3);
+  transform: translateY(-1.5px);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #314EE0;
+  box-shadow: 0 2px 6px rgba(66, 98, 255, 0.22);
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #050038;
+  border: 1px solid #E1E0E7;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F6F6FA;
+  border-color: #C7C5D4;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #ECEBF2;
+  border-color: #A6A3B8;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--miro-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #050038;
+  border-bottom: 2px solid var(--miro-blue);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle.is-checked,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: var(--miro-blue);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--miro-yellow);
+  color: #050038;
+  border-radius: 9999px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Roobert", 'Bricolage Grotesque', 'Space Grotesk', sans-serif;
+  --ds-font-sans: "Roobert", 'Inter', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 10px;
+  --ds-hero-radius: 24px;
+}
+
+.ds-stage .ds-card:hover {
+  transform: translateY(-2px);
+  border-color: #C7C5D4;
+}
+
+.ds-stage .ds-segmented {
+  border-width: 1.5px;
+}

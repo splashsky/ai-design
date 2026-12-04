@@ -1,0 +1,248 @@
+/* ==========================================================================
+   Microsoft Design System — design.css
+   Fluent-driven clarity: bright white and soft gray surfaces, authoritative
+   Microsoft Blue (#0067B8), modular 20px promo tiles, and subtle acrylic depth.
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --ms-white: #FFFFFF;
+  --ms-gray-050: #F5F5F5;
+  --ms-gray-100: #F2F2F2;
+  --ms-surface: #FAFAFA;
+  --ms-ink: #1A1A1A;
+  --ms-muted: #616161;
+  --ms-blue: #0067B8;
+  --ms-blue-bright: #0078D4;
+  --ms-teal: #00B7C3;
+  --ms-green: #107C10;
+  --ms-violet: #8661C5;
+  --ms-border: #D1D1D1;
+  --ms-focus: rgba(0, 120, 212, 0.18);
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5F5F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FAFAFA;
+  --ds-surface-hover: #F2F2F2;
+  --ds-surface-inset: #F2F2F2;
+
+  /* Text Hierarchy */
+  --ds-text: #1A1A1A;
+  --ds-text-secondary: #3B3B3B;
+  --ds-text-muted: #616161;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0067B8;
+  --ds-accent-hover: #0078D4;
+  --ds-accent-soft: rgba(0, 103, 184, 0.1);
+  --ds-accent-secondary: #8661C5;
+  --ds-accent-gradient: linear-gradient(135deg, #0067B8 0%, #00B7C3 55%, #8661C5 100%);
+
+  /* Status Colors */
+  --ds-success: #107C10;
+  --ds-warning: #C19C00;
+  --ds-danger: #D13438;
+  --ds-info: #0067B8;
+
+  /* Borders & Focus */
+  --ds-border: #D1D1D1;
+  --ds-border-strong: #8A8886;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 4px rgba(0, 120, 212, 0.22);
+
+  /* Typography */
+  --ds-font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "Cascadia Code", "SF Mono", Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language (Authentic Fluent UI 4px controls) */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --ds-shadow-md: 0 10px 24px rgba(0, 0, 0, 0.06);
+  --ds-shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.09);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0C0C0C;
+  --ds-term-header: #1F1F1F;
+  --ds-term-text: #F2F2F2;
+  --ds-term-muted: #A19F9D;
+  --ds-term-border: #3B3A39;
+  --ds-term-prompt: #16C60C;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #3B78FF;
+  --ds-term-string: #00B7C3;
+  --ds-term-keyword: #B4A0FF;
+  --ds-term-error: #F1707A;
+}
+
+/* ==========================================================================
+   Scoped Brand Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.ds-stage .ds-hero {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(134, 97, 197, 0.14), transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(0, 183, 195, 0.12), transparent 45%),
+    var(--ms-gray-050);
+  border: 1px solid #E1E1E1;
+  border-radius: 12px;
+}
+
+.ds-stage .ds-card {
+  background: var(--ms-white);
+  border: 1px solid #E1E1E1;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-card-featured {
+  border-color: var(--ms-blue);
+  box-shadow: 0 10px 26px rgba(0, 103, 184, 0.11);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ms-blue);
+  color: #FFFFFF;
+  border: 1px solid var(--ms-blue);
+  border-bottom-color: #004E8C;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #005A9E;
+  border-color: #005A9E;
+  border-bottom-color: #004578;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #004E8C;
+  border-color: #004E8C;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--ms-ink);
+  border: 1px solid #D1D1D1;
+  border-bottom-color: #B3B3B3;
+  border-radius: 4px;
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F5F5F5;
+  border-color: #C7C7C7;
+  border-bottom-color: #A6A6A6;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EDEDED;
+  border-color: #BDBDBD;
+  color: #424242;
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid #D1D1D1;
+  border-bottom-color: #8A8886;
+  border-radius: 4px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #D1D1D1;
+  border-bottom-color: var(--ms-blue);
+  box-shadow: inset 0 -1px 0 var(--ms-blue), 0 0 0 3px var(--ms-focus);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--ms-blue);
+  border-bottom: 2px solid var(--ms-blue);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle.is-checked,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: var(--ms-blue);
+}
+
+.ds-stage .ds-badge-accent {
+  background: #EBF5FC;
+  color: var(--ms-blue);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Segoe UI Variable Display", 'Inter Tight', sans-serif;
+  --ds-font-sans: "Segoe UI Variable", 'DM Sans', sans-serif;
+  --ds-font-mono: "Cascadia Code", 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

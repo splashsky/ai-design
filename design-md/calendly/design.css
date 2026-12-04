@@ -1,0 +1,218 @@
+/**
+ * Calendly Design System
+ * Calm blue scheduling UI — clean white booking cards, pill CTAs,
+ * unmistakable time-slot selection, and low-friction confirmation flows.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --calendly-blue: #006BFF;
+  --calendly-blue-dark: #004EBA;
+  --calendly-blue-soft: #EAF2FF;
+  --ink-strong: #0B1320;
+  --ink-default: #334155;
+  --ink-muted: #64748B;
+  --surface-page: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --border-default: #E2E8F0;
+  --success: #16A34A;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F8FAFC;
+  --ds-bg-subtle: #F1F5F9;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EAF2FF;
+  --ds-surface-inset: #F1F5F9;
+
+  /* Text Hierarchy (WCAG AA verified on #F8FAFC & #FFFFFF) */
+  --ds-text: #0B1320;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #55657B;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #006BFF;
+  --ds-accent-hover: #004EBA;
+  --ds-accent-soft: #EAF2FF;
+  --ds-accent-secondary: #004EBA;
+  --ds-accent-gradient: linear-gradient(135deg, #006BFF 0%, #004EBA 100%);
+
+  /* Status Colors */
+  --ds-success: #16A34A;
+  --ds-warning: #D97706;
+  --ds-danger: #DC2626;
+  --ds-info: #006BFF;
+
+  /* Borders & Focus */
+  --ds-border: #E2E8F0;
+  --ds-border-strong: #CBD5E1;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 107, 255, 0.22);
+
+  /* Typography */
+  --ds-font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ds-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 18px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 10px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 6px rgba(11, 19, 32, 0.05);
+  --ds-shadow-md: 0 8px 22px rgba(11, 19, 32, 0.08);
+  --ds-shadow-lg: 0 22px 54px rgba(11, 19, 32, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 1.05;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0B1320;
+  --ds-term-header: #152238;
+  --ds-term-text: #F8FAFC;
+  --ds-term-muted: #94A3B8;
+  --ds-term-border: #1E293B;
+  --ds-term-prompt: #38BDF8;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #4ADE80;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #F87171;
+}
+
+/* Calendly Scoped Component Overrides */
+.ds-stage {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background: var(--ds-surface);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-md);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-accent);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border: 1px solid var(--ds-accent);
+  border-radius: var(--ds-radius-pill);
+  min-height: 44px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 107, 255, 0.18);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+  box-shadow: 0 4px 12px rgba(0, 107, 255, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #003E96;
+  border-color: #003E96;
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-pill);
+  min-height: 44px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(11, 19, 32, 0.04);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--ds-accent-soft);
+  border-color: rgba(0, 107, 255, 0.45);
+  color: var(--ds-accent-hover);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #DCEBFF;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-hover);
+  border-radius: var(--ds-radius-pill);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--ds-accent);
+  background: var(--ds-accent-soft);
+  border-radius: var(--ds-radius-md);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Manrope', sans-serif;
+  --ds-font-sans: 'DM Sans', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 18px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Netlify — Modern Web Platform Design System
+   Bright cyan-teal (#00C7B7), slate obsidian (#0F172A), crisp white cards
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --netlify-teal: #00C7B7;
+  --netlify-teal-deep: #00A89A;
+  --netlify-black: #0F172A;
+  --netlify-white: #FFFFFF;
+  --netlify-surface: #F5FBFA;
+  --netlify-ink: #111827;
+  --netlify-muted: #64748B;
+  --netlify-border: #DCEEEB;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5FBFA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #ECF8F6;
+  --ds-surface-inset: #E6F4F2;
+
+  /* Text Hierarchy */
+  --ds-text: #111827;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #556478;
+  --ds-text-on-accent: #0F172A;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #00C7B7;
+  --ds-accent-hover: #00B0A2;
+  --ds-accent-soft: rgba(0, 199, 183, 0.14);
+  --ds-accent-secondary: #0F172A;
+  --ds-accent-gradient: linear-gradient(135deg, #00C7B7 0%, #0EA5E9 100%);
+
+  /* Status Colors */
+  --ds-success: #0D9488;
+  --ds-warning: #D97706;
+  --ds-danger: #DC2626;
+  --ds-info: #0284C7;
+
+  /* Borders & Focus */
+  --ds-border: #DCEEEB;
+  --ds-border-strong: #99DAD4;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 199, 183, 0.35);
+
+  /* Typography */
+  --ds-font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Inter', system-ui, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.025em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 22px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 12px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 12px rgba(17, 24, 39, 0.05);
+  --ds-shadow-md: 0 12px 24px rgba(17, 24, 39, 0.07);
+  --ds-shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 46px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Netlify Deploy CLI) */
+  --ds-term-bg: #0F172A;
+  --ds-term-header: #1E293B;
+  --ds-term-text: #F1F5F9;
+  --ds-term-muted: #94A3B8;
+  --ds-term-border: #334155;
+  --ds-term-prompt: #00C7B7;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #38BDF8;
+  --ds-term-string: #5EEAD4;
+  --ds-term-keyword: #A78BFA;
+  --ds-term-error: #F87171;
+}
+
+/* --------------------------------------------------------------------------
+   Scoped Component Overrides (.ds-stage)
+   -------------------------------------------------------------------------- */
+
+.ds-stage .ds-nav {
+  background: var(--netlify-white);
+  border-bottom: 1px solid var(--netlify-border);
+}
+
+.ds-stage .ds-hero {
+  background: var(--netlify-black);
+  color: var(--netlify-white);
+  border-radius: 22px;
+  border: 1px solid #1E293B;
+}
+
+.ds-stage .ds-hero p,
+.ds-stage .ds-hero .ds-text-muted {
+  color: #CBD5E1;
+}
+
+.ds-stage .ds-card {
+  background: var(--netlify-white);
+  border: 1px solid var(--netlify-border);
+  border-radius: 22px;
+  box-shadow: var(--ds-shadow-md);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--netlify-black);
+  color: var(--netlify-white);
+  border: 1px solid var(--netlify-teal);
+  border-radius: 22px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-card-featured p,
+.ds-stage .ds-card-featured .ds-text-muted {
+  color: #94A3B8;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--netlify-teal);
+  color: var(--netlify-black);
+  border: none;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: background 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #00D9C8;
+  color: var(--netlify-black);
+  box-shadow: 0 4px 16px rgba(0, 199, 183, 0.30);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: var(--netlify-teal-deep);
+  color: var(--netlify-black);
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--netlify-white);
+  color: var(--netlify-ink);
+  border: 1px solid var(--netlify-border);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--netlify-surface);
+  border-color: var(--netlify-teal);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E6F4F2;
+  border-color: var(--netlify-teal-deep);
+  transform: scale(0.985);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--netlify-teal);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--netlify-teal);
+}
+
+.ds-stage .ds-badge-accent {
+  background: #E0F8F5;
+  color: #0F5E58;
+  border: 1px solid #99E3DC;
+  font-weight: 600;
+}
+
+.ds-stage .ds-code {
+  background: var(--netlify-black);
+  color: #5EEAD4;
+  border: 1px solid #1E293B;
+  border-radius: 12px;
+  font-family: var(--ds-font-mono);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #0F5E58;
+  border-bottom: 2px solid var(--netlify-teal);
+  font-weight: 700;
+}
+
+.ds-stage .ds-sidebar {
+  background: var(--netlify-surface);
+  border-right: 1px solid var(--netlify-border);
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: #DDF7F4;
+  color: #0F5E58;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Space Grotesk', sans-serif;
+  --ds-font-sans: 'Inter', system-ui, sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 22px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #111827;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #556478;
+  --ds-border: #DCEEEB;
+  --ds-border-strong: #99DAD4;
+  --ds-bg-subtle: #F5FBFA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #ECF8F6;
+  --ds-surface-inset: #E6F4F2;
+  color: #111827;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #111827;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #334155;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #556478;
+}
+
+.ds-stage .ds-card-featured {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-bg-subtle: rgba(255, 255, 255, 0.08);
+  --ds-surface: rgba(255, 255, 255, 0.12);
+  --ds-surface-hover: rgba(255, 255, 255, 0.16);
+  --ds-surface-inset: rgba(255, 255, 255, 0.08);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-h3,
+.ds-stage .ds-card-featured .ds-h2,
+.ds-stage .ds-card-featured .ds-h1 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-body,
+.ds-stage .ds-card-featured .ds-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-card-featured .ds-muted,
+.ds-stage .ds-card-featured .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-card-featured .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

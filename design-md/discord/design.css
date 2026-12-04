@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Discord Design System — design.css
+   Gaming & community chat platform: layered dark slate surfaces (#313338 ->
+   #2B2D31 -> #1E1F22), signature Blurple (#5865F2), cyan links, and
+   presence-first communication chrome.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* ------------------------------------------------------------------------
+     Brand Native Tokens (Discord)
+     ------------------------------------------------------------------------ */
+  --background-primary: #313338;
+  --background-secondary: #2B2D31;
+  --background-secondary-alt: #232428;
+  --background-tertiary: #1E1F22;
+  --background-floating: #111214;
+  --background-modifier-hover: rgba(79, 84, 92, 0.16);
+  --background-modifier-active: rgba(79, 84, 92, 0.24);
+  --background-modifier-selected: rgba(79, 84, 92, 0.32);
+
+  --brand-500: #5865F2;
+  --brand-560: #4752C4;
+  --brand-600: #3C45A5;
+  --brand-260: #A5B3F0;
+
+  --text-normal: #DBDEE1;
+  --text-muted: #949BA4;
+  --text-link: #00A8FC;
+  --header-primary: #F2F3F5;
+  --header-secondary: #B5BAC1;
+
+  --green-360: #23A55A;
+  --yellow-300: #F0B232;
+  --red-400: #F23F43;
+  --blue-345: #00A8FC;
+  --status-online: #23A55A;
+  --status-idle: #F0B232;
+  --status-dnd: #F23F43;
+  --status-offline: #80848E;
+  --status-streaming: #593695;
+
+  /* ------------------------------------------------------------------------
+     Standardized --ds-* Theme Contract
+     ------------------------------------------------------------------------ */
+  --ds-mode: dark;
+
+  /* Surfaces */
+  --ds-bg: #313338;
+  --ds-bg-subtle: #2B2D31;
+  --ds-surface: #2B2D31;
+  --ds-surface-elevated: #232428;
+  --ds-surface-hover: #35373C;
+  --ds-surface-inset: #1E1F22;
+
+  /* Text Hierarchy */
+  --ds-text: #F2F3F5;
+  --ds-text-secondary: #DBDEE1;
+  --ds-text-muted: #949BA4;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #111214;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #5865F2;
+  --ds-accent-hover: #4752C4;
+  --ds-accent-soft: rgba(88, 101, 242, 0.24);
+  --ds-accent-secondary: #00A8FC;
+  --ds-accent-gradient: linear-gradient(135deg, #5865F2 0%, #4752C4 100%);
+
+  /* Status Colors */
+  --ds-success: #23A55A;
+  --ds-warning: #F0B232;
+  --ds-danger: #F23F43;
+  --ds-info: #00A8FC;
+
+  /* Borders & Focus */
+  --ds-border: #3F4147;
+  --ds-border-strong: #4E5058;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(88, 101, 242, 0.4);
+
+  /* Typography */
+  --ds-font-display: 'Poppins', 'gg sans', 'Noto Sans', sans-serif;
+  --ds-font-sans: 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'Consolas', 'Monaco', 'Andale Mono', monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.01em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.45;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 3px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.2);
+  --ds-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.2);
+  --ds-shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.28);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 38px;
+  --ds-btn-weight: 500;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1E1F22;
+  --ds-term-header: #111214;
+  --ds-term-text: #DBDEE1;
+  --ds-term-muted: #949BA4;
+  --ds-term-border: #3F4147;
+  --ds-term-prompt: #23A55A;
+  --ds-term-cmd: #F2F3F5;
+  --ds-term-accent: #5865F2;
+  --ds-term-string: #F0B232;
+  --ds-term-keyword: #00A8FC;
+  --ds-term-error: #F23F43;
+}
+
+/* ==========================================================================
+   Scoped Showcase Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: var(--background-primary);
+  border-bottom: 1px solid #1E1F22;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.ds-stage .ds-card {
+  background-color: var(--background-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  transition: background-color 150ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  background-color: #35373C;
+}
+
+/* Signature Discord Rich Embed Card */
+.ds-stage .ds-card-featured {
+  background-color: var(--background-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 4px solid var(--brand-500);
+  border-radius: 4px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--brand-500);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 3px;
+  font-weight: 500;
+  transition: background-color 170ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: var(--brand-560);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: var(--brand-600);
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+/* Signature Discord Gray Secondary Button */
+.ds-stage .ds-btn-secondary {
+  background-color: #4E5058;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 3px;
+  font-weight: 500;
+  transition: background-color 170ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: #6D6F78;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #5C5E66;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-danger {
+  background-color: var(--red-400);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 3px;
+  transition: background-color 170ms ease;
+}
+
+.ds-stage .ds-btn-danger:hover {
+  background-color: #DA373C;
+}
+
+.ds-stage .ds-btn-danger:active {
+  background-color: #A12828;
+}
+
+/* Recessed Tertiary Input Well */
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background-color: var(--background-tertiary);
+  color: var(--text-normal);
+  border: none;
+  border-radius: 3px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.45);
+}
+
+.ds-stage .ds-blockquote {
+  background-color: var(--background-secondary);
+  border-left: 4px solid var(--brand-500);
+  border-radius: 4px;
+}
+
+.ds-stage .ds-toggle.is-on {
+  background-color: var(--green-360);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: rgba(88, 101, 242, 0.3);
+  color: #C9D1FA;
+  border: 1px solid var(--brand-500);
+  border-radius: 8px;
+}
+
+.ds-stage .ds-badge-success {
+  background-color: rgba(35, 165, 90, 0.2);
+  color: #4ADE80;
+}
+
+/* Channel List Sidebar */
+.ds-stage .ds-sidebar {
+  background-color: var(--background-secondary);
+  border-right: 1px solid var(--background-tertiary);
+}
+
+.ds-stage .ds-sidebar-item {
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.ds-stage .ds-sidebar-item:hover {
+  background-color: var(--background-modifier-selected);
+  color: var(--text-normal);
+}
+
+.ds-stage .ds-tab.is-active {
+  background-color: rgba(79, 84, 92, 0.48);
+  color: var(--header-primary);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Poppins', 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  --ds-font-sans: 'gg sans', 'DM Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 6px;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

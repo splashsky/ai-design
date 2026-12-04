@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Expedia Design System — design.css
+   High-trust travel booking marketplace: royal blue anchors, airy blue-tinted
+   canvas, rounded 20px search modules, and clear pill CTAs.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --expedia-blue: #1668E3;
+  --expedia-blue-deep: #003E9A;
+  --expedia-white: #FFFFFF;
+  --expedia-surface: #F5F8FF;
+  --expedia-ink: #1F2937;
+  --expedia-muted: #6B7280;
+  --expedia-border: #DCE5F5;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F5F8FF;
+  --ds-bg-subtle: #EBF1FD;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F0F5FF;
+  --ds-surface-inset: #E8EFFC;
+
+  /* Text Hierarchy */
+  --ds-text: #1F2937;
+  --ds-text-secondary: #374151;
+  --ds-text-muted: #6B7280;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #1668E3;
+  --ds-accent-hover: #003E9A;
+  --ds-accent-soft: rgba(22, 104, 227, 0.12);
+  --ds-accent-secondary: #003E9A;
+  --ds-accent-gradient: linear-gradient(135deg, #1668E3 0%, #003E9A 100%);
+
+  /* Status Colors */
+  --ds-success: #15803D;
+  --ds-warning: #B45309;
+  --ds-danger: #DC2626;
+  --ds-info: #1668E3;
+
+  /* Borders & Focus */
+  --ds-border: #DCE5F5;
+  --ds-border-strong: #B8C9EA;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(22, 104, 227, 0.25);
+
+  /* Typography */
+  --ds-font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 10px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 12px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(0, 62, 154, 0.06);
+  --ds-shadow-md: 0 10px 26px rgba(0, 62, 154, 0.10);
+  --ds-shadow-lg: 0 20px 44px rgba(0, 62, 154, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0A1931;
+  --ds-term-header: #11264A;
+  --ds-term-text: #F5F8FF;
+  --ds-term-muted: #93A8C7;
+  --ds-term-border: #1E3A6E;
+  --ds-term-prompt: #38BDF8;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #FDE047;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Expedia Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--expedia-border);
+}
+
+.ds-stage .ds-hero {
+  background: var(--ds-accent-gradient);
+  color: #FFFFFF;
+  border-radius: 20px;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--expedia-border);
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  transform: translateY(-2px);
+  border-color: #B8C9EA;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  border: 2px solid var(--expedia-blue);
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn {
+  border-radius: 9999px;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--expedia-blue);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+  font-weight: 700;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--expedia-blue-deep);
+  box-shadow: 0 4px 14px rgba(22, 104, 227, 0.28);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #002F78;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--expedia-ink);
+  border: 1px solid var(--expedia-border);
+  border-radius: 9999px;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F0F5FF;
+  border-color: #B8C9EA;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E2ECFD;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid var(--expedia-border);
+  border-radius: 12px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--expedia-blue);
+  box-shadow: 0 0 0 3px rgba(22, 104, 227, 0.22);
+  outline: none;
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: var(--expedia-blue);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--expedia-blue);
+  border-bottom: 2px solid var(--expedia-blue);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Rubik', sans-serif;
+  --ds-font-sans: 'DM Sans', sans-serif;
+  --ds-font-mono: 'DM Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #1F2937;
+  --ds-text-secondary: #374151;
+  --ds-text-muted: #6B7280;
+  --ds-border: #DCE5F5;
+  --ds-border-strong: #B8C9EA;
+  --ds-bg-subtle: #EBF1FD;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F0F5FF;
+  --ds-surface-inset: #E8EFFC;
+  color: #1F2937;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #1F2937;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #374151;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #6B7280;
+}
+
+.ds-stage .ds-hero .ds-card-featured {
+  --ds-text: #1F2937;
+  --ds-text-secondary: #374151;
+  --ds-text-muted: #6B7280;
+  --ds-border: #DCE5F5;
+  --ds-border-strong: #B8C9EA;
+  --ds-bg-subtle: #EBF1FD;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F0F5FF;
+  --ds-surface-inset: #E8EFFC;
+  color: #1F2937;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-h3,
+.ds-stage .ds-hero .ds-card-featured .ds-h2 {
+  color: #1F2937;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-muted,
+.ds-stage .ds-hero .ds-card-featured .ds-label {
+  color: #6B7280;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  transform: translateY(-1px) scale(1.01);
+}

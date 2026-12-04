@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Fastly Design System — design.css
+   Edge cloud & CDN platform: bold Fastly red CTAs, sharp 4px technical
+   controls, dark network-map/config blocks, and green/amber cache signals.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --fst-red: #D32F2F;
+  --fst-red-dark: #B71C1C;
+  --fst-green: #2E7D32;
+  --fst-amber: #F57C00;
+  --fst-blue: #1565C0;
+  --fst-purple: #6A1B9A;
+  --surface-card: #FFFFFF;
+  --surface-bg: #FAFAFA;
+  --surface-dark: #0D1117;
+  --text-primary: #212121;
+  --border-default: #E0E0E0;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FAFAFA;
+  --ds-bg-subtle: #F2F2F2;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #EEEEEE;
+
+  /* Text Hierarchy */
+  --ds-text: #212121;
+  --ds-text-secondary: #424242;
+  --ds-text-muted: #616161;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #D32F2F;
+  --ds-accent-hover: #B71C1C;
+  --ds-accent-soft: rgba(211, 47, 47, 0.10);
+  --ds-accent-secondary: #1565C0;
+  --ds-accent-gradient: linear-gradient(135deg, #D32F2F 0%, #B71C1C 100%);
+
+  /* Status Colors */
+  --ds-success: #2E7D32;
+  --ds-warning: #E65100;
+  --ds-danger: #D32F2F;
+  --ds-info: #1565C0;
+
+  /* Borders & Focus */
+  --ds-border: #E0E0E0;
+  --ds-border-strong: #BDBDBD;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(211, 47, 47, 0.22);
+
+  /* Typography */
+  --ds-font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'JetBrains Mono', 'Roboto Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.05em;
+
+  /* Radii & Shape Language (Technical & sharp) */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 4px rgba(33, 33, 33, 0.08);
+  --ds-shadow-md: 0 8px 24px rgba(211, 47, 47, 0.10);
+  --ds-shadow-lg: 0 20px 50px rgba(33, 33, 33, 0.18);
+
+  /* Density & Control Feel */
+  --ds-density: 0.90;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0D1117;
+  --ds-term-header: #161B22;
+  --ds-term-text: #C9D1D9;
+  --ds-term-muted: #8B949E;
+  --ds-term-border: #30363D;
+  --ds-term-prompt: #4CAF50;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FF5252;
+  --ds-term-string: #FFB74D;
+  --ds-term-keyword: #CE93D8;
+  --ds-term-error: #EF5350;
+}
+
+/* ==========================================================================
+   Fastly Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #BDBDBD;
+  box-shadow: 0 4px 14px rgba(33, 33, 33, 0.08);
+}
+
+.ds-stage .ds-card-featured {
+  border: 1px solid rgba(211, 47, 47, 0.35);
+  border-top: 3px solid var(--fst-red);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn {
+  border-radius: 4px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--fst-red);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--fst-red-dark);
+  box-shadow: 0 3px 10px rgba(211, 47, 47, 0.26);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #9A1616;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-primary);
+  border: 1px solid #E0E0E0;
+  border-radius: 4px;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F5F5F5;
+  border-color: #BDBDBD;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EAEAEA;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid #E0E0E0;
+  border-radius: 4px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--fst-red);
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.18);
+  outline: none;
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: var(--fst-red);
+}
+
+/* Dark VCL / Edge Config block */
+.ds-stage .ds-code {
+  background: var(--surface-dark);
+  color: #C9D1D9;
+  border-radius: 8px;
+  border: 1px solid #30363D;
+}
+
+/* Cache HIT / MISS operational badges */
+.ds-stage .ds-badge-success {
+  background: rgba(46, 125, 50, 0.14);
+  color: #1B5E20;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.ds-stage .ds-badge-warning {
+  background: rgba(245, 124, 0, 0.14);
+  color: #BF360C;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.ds-stage .ds-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--fst-red);
+  border-bottom: 2px solid var(--fst-red);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Inter Tight', sans-serif;
+  --ds-font-sans: 'DM Sans', sans-serif;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 6px;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

@@ -1,0 +1,423 @@
+/* ==========================================================================
+   Design AI Studio — 2008–2012 Tactile Real-Material Layer
+   Non-destructive overlay activated ONLY when #ds-stage has data-era="2010".
+   Inspired by early iPhone OS & Mac OS X Snow Leopard / Lion:
+   matte physical materials (uncoated paper tooth, fine linen weave, brushed
+   anodized aluminum chrome, debossed wells, subtle overhead lighting, etched
+   hairlines, and quiet letterpress) — zero plastic candy gloss.
+   ========================================================================== */
+
+/* ---------- Real Material Texture Primitives ---------- */
+
+.ds-stage[data-era="2010"] {
+  /* Fine uncoated paper / organic micro-grain */
+  --era-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.042'/%3E%3C/svg%3E");
+
+  /* Slightly finer tooth for cards & elevated cardstock */
+  --era-card-tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23c)' opacity='0.026'/%3E%3C/svg%3E");
+
+  /* Horizontal brushed metal grain (Snow Leopard / Lion chrome) */
+  --era-brushed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='40'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='40' filter='url(%23b)' opacity='0.038'/%3E%3C/svg%3E");
+
+  /* Subtle woven linen cross-thread (early iOS / OS X backdrop) */
+  --era-linen-light:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.014) 0px,
+      rgba(0, 0, 0, 0.014) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.010) 0px,
+      rgba(0, 0, 0, 0.010) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+
+  --era-linen-dark:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.09) 0px,
+      rgba(0, 0, 0, 0.09) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* ---------- Canvas Backdrop: Matte Paper & Subtle Linen ---------- */
+
+.ds-stage[data-era="2010"][data-design-mode="light"],
+.ds-stage[data-era="2010"][data-design-mode="light"] .ds-app,
+.ds-stage[data-era="2010"][data-design-mode="light"] .app-web,
+.ds-stage[data-era="2010"][data-design-mode="light"] .app-blog {
+  background-image:
+    var(--era-paper-grain),
+    var(--era-linen-light),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(0, 0, 0, 0.025) 100%);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"],
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-app,
+.ds-stage[data-era="2010"][data-design-mode="dark"] .app-web,
+.ds-stage[data-era="2010"][data-design-mode="dark"] .app-blog {
+  background-image:
+    var(--era-paper-grain),
+    var(--era-linen-dark),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+/* ---------- Quiet Letterpress Typography ---------- */
+
+.ds-stage[data-era="2010"][data-design-mode="light"] .ds-display,
+.ds-stage[data-era="2010"][data-design-mode="light"] .ds-h1,
+.ds-stage[data-era="2010"][data-design-mode="light"] .ds-h2,
+.ds-stage[data-era="2010"][data-design-mode="light"] .ds-h3 {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.58);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-display,
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-h1,
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-h2,
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-h3 {
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.52);
+}
+
+/* ---------- Brushed Anodized Navigation & Window Titlebars ---------- */
+
+.ds-stage[data-era="2010"] .ds-nav {
+  position: sticky;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.ds-stage[data-era="2010"] .ds-nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    var(--era-brushed),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(0, 0, 0, 0.05) 100%);
+  z-index: 0;
+}
+
+.ds-stage[data-era="2010"] .ds-nav > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ds-stage[data-era="2010"] .app-set-titlebar,
+.ds-stage[data-era="2010"] .ds-terminal-bar {
+  background-image:
+    var(--era-brushed),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.07) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Subtle tactile traffic-light controls (soft matte marble, not shiny candy) */
+.ds-stage[data-era="2010"] .app-set-dot,
+.ds-stage[data-era="2010"] .ds-terminal-dots span {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Hero: Matte Woven Surface & Soft Overhead Light ---------- */
+
+.ds-stage[data-era="2010"] .ds-hero {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.09),
+    0 10px 24px rgba(0, 0, 0, 0.07);
+}
+
+.ds-stage[data-era="2010"] .ds-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    var(--era-paper-grain),
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.09) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.055) 100%);
+  z-index: 0;
+}
+
+.ds-stage[data-era="2010"] .ds-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ds-stage[data-era="2010"] .ds-hero .ds-display,
+.ds-stage[data-era="2010"] .ds-hero .ds-h1 {
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
+}
+
+/* ---------- Cards, Panels & Windows: Heavy Matte Cardstock ---------- */
+
+.ds-stage[data-era="2010"] .ds-card,
+.ds-stage[data-era="2010"] .ds-panel {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-card,
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-panel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.38),
+    0 1px 3px rgba(0, 0, 0, 0.36),
+    0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+/* Subtle matte paper tooth overlay on cards (no glossy reflection) */
+.ds-stage[data-era="2010"] .ds-card::after,
+.ds-stage[data-era="2010"] .ds-card-featured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    var(--era-card-tooth),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.025) 100%);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-card::after,
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-card-featured::after {
+  background-image:
+    var(--era-card-tooth),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.09) 100%);
+}
+
+.ds-stage[data-era="2010"] .ds-card-featured {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.10),
+    0 2px 6px rgba(0, 0, 0, 0.11),
+    0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.ds-stage[data-era="2010"] .ds-window,
+.ds-stage[data-era="2010"] .app-dash-shell {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 1px 4px rgba(0, 0, 0, 0.14),
+    0 14px 36px rgba(0, 0, 0, 0.20);
+}
+
+/* ---------- Soft-Touch Matte Beveled Buttons (Preserves Brand 3D Shadows) ---------- */
+
+.ds-stage[data-era="2010"] .ds-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ds-stage[data-era="2010"] .ds-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    var(--era-card-tooth),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.08) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+}
+
+.ds-stage[data-era="2010"] .ds-btn-ghost::after {
+  display: none;
+}
+
+.ds-stage[data-era="2010"] .ds-btn-primary,
+.ds-stage[data-era="2010"] .ds-btn-danger {
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.16);
+}
+
+.ds-stage[data-era="2010"] .ds-btn:active::after {
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Debossed / Recessed Inputs, Wells & Segmented Controls ---------- */
+
+.ds-stage[data-era="2010"] .ds-input,
+.ds-stage[data-era="2010"] .ds-select,
+.ds-stage[data-era="2010"] .ds-textarea {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.13),
+    inset 0 1px 0 rgba(0, 0, 0, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-input,
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-select,
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-textarea {
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.48),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.ds-stage[data-era="2010"] .ds-input:focus,
+.ds-stage[data-era="2010"] .ds-select:focus,
+.ds-stage[data-era="2010"] .ds-textarea:focus {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.12),
+    var(--ds-focus-ring);
+}
+
+.ds-stage[data-era="2010"] .ds-well,
+.ds-stage[data-era="2010"] .ds-segmented,
+.ds-stage[data-era="2010"] .app-web-env-tabs,
+.ds-stage[data-era="2010"] .app-set-segmented {
+  background-image: var(--era-card-tooth);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.ds-stage[data-era="2010"] .ds-segmented > button.is-active,
+.ds-stage[data-era="2010"] .app-web-env-btn.is-active,
+.ds-stage[data-era="2010"] .app-set-seg-btn.is-active {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.04) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+/* ---------- Matte Tactile Switches, Badges & Recessed Progress Channels ---------- */
+
+.ds-stage[data-era="2010"] .ds-toggle,
+.ds-stage[data-era="2010"] .app-set-toggle {
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.ds-stage[data-era="2010"] .ds-toggle::after,
+.ds-stage[data-era="2010"] .app-set-toggle-knob {
+  background: linear-gradient(180deg, #fafbfc 0%, #e6e8ec 100%);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.ds-stage[data-era="2010"] .ds-badge {
+  position: relative;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0.04) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 1px 1px rgba(0, 0, 0, 0.07);
+}
+
+.ds-stage[data-era="2010"] .ds-progress,
+.ds-stage[data-era="2010"] .app-set-progress-track,
+.ds-stage[data-era="2010"] .app-dash-progress {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.20),
+    0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage[data-era="2010"] .ds-progress > span,
+.ds-stage[data-era="2010"] .app-set-progress-fill,
+.ds-stage[data-era="2010"] .app-dash-progress-fill,
+.ds-stage[data-era="2010"] .app-web-bar,
+.ds-stage[data-era="2010"] .app-dash-bar-fill {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.09) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+/* ---------- Source-List Sidebar, Etched Dividers, Tables & Keycaps ---------- */
+
+.ds-stage[data-era="2010"] .ds-sidebar {
+  background-image:
+    var(--era-paper-grain),
+    var(--era-linen-light);
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-sidebar {
+  background-image:
+    var(--era-paper-grain),
+    var(--era-linen-dark);
+  box-shadow: inset -2px 0 8px rgba(0, 0, 0, 0.28);
+}
+
+.ds-stage[data-era="2010"] .ds-sidebar-item.is-active {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0.06) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(0, 0, 0, 0.10);
+}
+
+.ds-stage[data-era="2010"] .ds-divider {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-divider {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.ds-stage[data-era="2010"] .ds-table th {
+  background-image:
+    var(--era-brushed),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.04) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.ds-stage[data-era="2010"] .ds-kbd {
+  background-image:
+    var(--era-card-tooth),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(0, 0, 0, 0.06) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 0 rgba(0, 0, 0, 0.20);
+}
+
+.ds-stage[data-era="2010"] .ds-blockquote {
+  background-image:
+    var(--era-paper-grain),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.025) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Terminal: Matte Anodized Shell & Fine Grain Well ---------- */
+
+.ds-stage[data-era="2010"] .ds-terminal {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 16px rgba(0, 0, 0, 0.36),
+    0 14px 40px rgba(0, 0, 0, 0.24);
+}
+
+.ds-stage[data-era="2010"] .ds-terminal-body {
+  background-image: var(--era-card-tooth);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38);
+}

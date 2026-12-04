@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Grafana Saga Design System — Nocturnal Telemetry & Operational Signal
+   Faithful translation of design-md/grafana/DESIGN.md
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
+
+:root,
+.ds-stage {
+  /* Grafana Native Tokens */
+  --grafana-orange: #F05A28;
+  --grafana-orange-dark: #D44A1A;
+  --grafana-orange-soft: #FFE8DE;
+  --dark-1: #111217;
+  --dark-2: #181B1F;
+  --dark-3: #1F242A;
+  --dark-border: #2F3840;
+  --text-light: #F4F5F8;
+  --text-muted: #B6BDC6;
+  --blue: #5794F2;
+  --green: #73BF69;
+  --yellow: #FADE2A;
+  --red: #E24D42;
+
+  /* Mode */
+  --ds-mode: dark;
+
+  /* Surfaces */
+  --ds-bg: #111217;
+  --ds-bg-subtle: #181B1F;
+  --ds-surface: #1F242A;
+  --ds-surface-elevated: #242A32;
+  --ds-surface-hover: #28303A;
+  --ds-surface-inset: #15181C;
+
+  /* Text Hierarchy */
+  --ds-text: #F4F5F8;
+  --ds-text-secondary: #D4D9E0;
+  --ds-text-muted: #B6BDC6;
+  --ds-text-on-accent: #111217;
+  --ds-text-inverse: #111217;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #F05A28;
+  --ds-accent-hover: #FF6F3D;
+  --ds-accent-soft: rgba(240, 90, 40, 0.16);
+  --ds-accent-secondary: #5794F2;
+  --ds-accent-gradient: linear-gradient(135deg, #F05A28 0%, #F59E0B 100%);
+
+  /* Status Colors (Telemetry Signals) */
+  --ds-success: #73BF69;
+  --ds-warning: #FADE2A;
+  --ds-danger: #E24D42;
+  --ds-info: #5794F2;
+
+  /* Borders & Focus */
+  --ds-border: #2F3840;
+  --ds-border-strong: #46525E;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px rgba(87, 148, 242, 0.45);
+
+  /* Typography */
+  --ds-font-display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "Roboto Mono", "SF Mono", Menlo, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 10px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+  --ds-shadow-md: 0 8px 18px rgba(0, 0, 0, 0.28);
+  --ds-shadow-lg: 0 18px 30px rgba(0, 0, 0, 0.40);
+
+  /* Density & Control Feel */
+  --ds-density: 0.85;
+  --ds-btn-height: 36px;
+  --ds-btn-weight: 500;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0B0C0E;
+  --ds-term-header: #181B1F;
+  --ds-term-text: #F4F5F8;
+  --ds-term-muted: #8E98A4;
+  --ds-term-border: #2F3840;
+  --ds-term-prompt: #F05A28;
+  --ds-term-cmd: #F4F5F8;
+  --ds-term-accent: #5794F2;
+  --ds-term-string: #73BF69;
+  --ds-term-keyword: #FADE2A;
+  --ds-term-error: #E24D42;
+}
+
+/* ==========================================================================
+   Scoped Grafana Observability Panel Overrides
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--dark-1);
+  color: var(--text-light);
+  font-family: var(--ds-font-sans);
+  font-size: 14px;
+}
+
+.ds-stage .ds-nav {
+  background-color: var(--dark-2);
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.ds-stage .ds-card {
+  background-color: var(--dark-3);
+  border: 1px solid var(--dark-border);
+  border-radius: 10px;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card-featured {
+  background-color: var(--dark-2);
+  border: 1px solid var(--grafana-orange);
+  border-top: 2px solid var(--grafana-orange);
+  border-radius: 10px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--grafana-orange);
+  border: 1px solid var(--grafana-orange);
+  color: #111217;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: #FF6F3D;
+  border-color: #FF6F3D;
+  box-shadow: 0 2px 10px rgba(240, 90, 40, 0.32);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: var(--grafana-orange-dark);
+  border-color: var(--grafana-orange-dark);
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: var(--dark-2);
+  border: 1px solid #2C3235;
+  color: var(--text-light);
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: #242A32;
+  border-color: #46525E;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #15181C;
+  border-color: #46525E;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background-color: var(--dark-2);
+  border: 1px solid var(--dark-border);
+  color: var(--text-light);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: rgba(240, 90, 40, 0.18);
+  color: #FF9470;
+  border: 1px solid rgba(240, 90, 40, 0.35);
+}
+
+.ds-stage .ds-badge-success {
+  background-color: rgba(115, 191, 105, 0.16);
+  color: #73BF69;
+}
+
+.ds-stage .ds-badge-warning {
+  background-color: rgba(250, 222, 42, 0.16);
+  color: #FADE2A;
+}
+
+.ds-stage .ds-badge-danger {
+  background-color: rgba(226, 77, 66, 0.18);
+  color: #FF7369;
+}
+
+.ds-stage .ds-table th {
+  background-color: var(--dark-2);
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--dark-border);
+  font-family: var(--ds-font-mono);
+  font-size: 12px;
+}
+
+.ds-stage .ds-stat-value,
+.ds-stage .ds-kpi-value,
+.ds-stage .ds-metric-value {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-stage .ds-tab {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.ds-stage .ds-tab:hover {
+  color: var(--text-light);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--text-light);
+  border-bottom: 2px solid var(--grafana-orange);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage .ds-toggle.is-checked {
+  background-color: var(--grafana-orange);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --ds-font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-mono: "Roboto Mono", 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 10px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--ds-border-strong);
+}

@@ -1,0 +1,337 @@
+/*
+ * IKEA Design System
+ * Democratic Scandinavian home-retail clarity with IKEA Blue (#0058A3),
+ * IKEA Yellow (#FFDA1A) accents, and bold dark pill CTAs.
+ */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --ikea-blue: #0058A3;
+  --ikea-blue-dark: #004682;
+  --ikea-yellow: #FFDA1A;
+  --ikea-white: #FFFFFF;
+  --ikea-surface: #F5F5F5;
+  --ikea-ink: #111111;
+  --ikea-muted: #666666;
+  --ikea-border: #E3E3E3;
+  --ikea-success: #12805C;
+  --ikea-warm: #FFF4D6;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5F5F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EFEFEF;
+  --ds-surface-inset: #F5F5F5;
+
+  /* Text Hierarchy */
+  --ds-text: #111111;
+  --ds-text-secondary: #333333;
+  --ds-text-muted: #595959;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0058A3;
+  --ds-accent-hover: #004682;
+  --ds-accent-soft: #E6F0FA;
+  --ds-accent-secondary: #FFDA1A;
+  --ds-accent-gradient: linear-gradient(135deg, #0058A3 0%, #0073D1 100%);
+
+  /* Status Colors */
+  --ds-success: #12805C;
+  --ds-warning: #B45309;
+  --ds-danger: #CC0008;
+  --ds-info: #0058A3;
+
+  /* Borders & Focus */
+  --ds-border: #E3E3E3;
+  --ds-border-strong: #B8B8B8;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 88, 163, 0.28);
+
+  /* Typography */
+  --ds-font-display: "Noto IKEA", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Noto IKEA", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.03em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 12px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 8px 18px rgba(17, 17, 17, 0.05);
+  --ds-shadow-md: 0 14px 26px rgba(17, 17, 17, 0.08);
+  --ds-shadow-lg: 0 20px 40px rgba(17, 17, 17, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #111820;
+  --ds-term-header: #003A6B;
+  --ds-term-text: #F5F5F5;
+  --ds-term-muted: #9CB3C9;
+  --ds-term-border: #1E3A5F;
+  --ds-term-prompt: #FFDA1A;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #86EFAC;
+  --ds-term-keyword: #FDE047;
+  --ds-term-error: #F87171;
+}
+
+/* IKEA Scoped Component Overrides */
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-top: 4px solid var(--ikea-blue);
+  border-bottom: 1px solid var(--ikea-border);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #0058A3 0%, #004682 100%);
+  color: #FFFFFF;
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-stage .ds-hero h1,
+.ds-stage .ds-hero h2,
+.ds-stage .ds-hero p {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #111111;
+  color: #FFFFFF;
+  border: 1px solid #111111;
+  border-radius: var(--ds-radius-pill);
+  font-weight: 700;
+  padding-inline: 22px;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #333333;
+  border-color: #333333;
+  transform: translateY(-1px);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #000000;
+  border-color: #000000;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #111111;
+  border: 1px solid #DFDFDF;
+  border-radius: var(--ds-radius-pill);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F5F5F5;
+  border-color: #B8B8B8;
+  color: #111111;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EAEAEA;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--ikea-blue);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--ikea-warm);
+  border: 1px solid #F2D37A;
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--ikea-yellow);
+  color: var(--ikea-ink);
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--ikea-blue);
+  border-bottom-color: var(--ikea-blue);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Noto IKEA", 'Outfit', 'Work Sans', sans-serif;
+  --ds-font-sans: "Noto IKEA", 'Work Sans', sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 16px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #111111;
+  --ds-text-secondary: #333333;
+  --ds-text-muted: #595959;
+  --ds-border: #E3E3E3;
+  --ds-border-strong: #B8B8B8;
+  --ds-bg-subtle: #F5F5F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #EFEFEF;
+  --ds-surface-inset: #F5F5F5;
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #333333;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #595959;
+}
+
+.ds-stage .ds-hero .ds-card-featured {
+  --ds-text: #111111;
+  --ds-text-secondary: #333333;
+  --ds-text-muted: #595959;
+  --ds-border: #E3E3E3;
+  --ds-border-strong: #B8B8B8;
+  --ds-bg-subtle: #F5F5F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #EFEFEF;
+  --ds-surface-inset: #F5F5F5;
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-h3,
+.ds-stage .ds-hero .ds-card-featured .ds-h2 {
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-muted,
+.ds-stage .ds-hero .ds-card-featured .ds-label {
+  color: #595959;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #333333;
+  border-color: #333333;
+  transform: translateY(-1px);
+}
+
+.ds-stage .ds-hero .ds-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(255, 255, 255, 0.90);
+  color: #000000;
+}

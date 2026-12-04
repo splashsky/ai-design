@@ -1,0 +1,368 @@
+/**
+ * Cisco Design System
+ * Global infrastructure made legible — bright network blue, deep navy dark sections,
+ * pill CTAs, modular cards, and mobile-first enterprise clarity.
+ */
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --cisco-blue: #049FD9;
+  --cisco-blue-hover: #0B5CAB;
+  --cisco-cyan: #6CCFF6;
+  --cisco-navy: #0F1F33;
+  --cisco-navy-deep: #07111F;
+  --white: #FFFFFF;
+  --gray-50: #F5F7FA;
+  --gray-100: #E6ECF2;
+  --gray-400: #6B7785;
+  --gray-700: #334155;
+  --gray-900: #16202A;
+  --success: #18A957;
+  --warning: #F5A623;
+  --error: #D93846;
+  --info: #049FD9;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5F7FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EFF5FB;
+  --ds-surface-inset: #F5F7FA;
+
+  /* Text Hierarchy (WCAG AA verified on #FFFFFF & #F5F7FA) */
+  --ds-text: #16202A;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #586472;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #027CAD;
+  --ds-accent-hover: #0B5CAB;
+  --ds-accent-soft: rgba(4, 159, 217, 0.12);
+  --ds-accent-secondary: #6CCFF6;
+  --ds-accent-gradient: linear-gradient(180deg, #0F1F33 0%, #07111F 100%);
+
+  /* Status Colors */
+  --ds-success: #138544;
+  --ds-warning: #B4690E;
+  --ds-danger: #C82333;
+  --ds-info: #027CAD;
+
+  /* Borders & Focus */
+  --ds-border: #E6ECF2;
+  --ds-border-strong: #CBD5E1;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(4, 159, 217, 0.24);
+
+  /* Typography */
+  --ds-font-display: 'CiscoSansTT', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'CiscoSansTT', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', 'Roboto Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 12px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 12px rgba(15, 31, 51, 0.05);
+  --ds-shadow-md: 0 8px 20px rgba(15, 31, 51, 0.08);
+  --ds-shadow-lg: 0 16px 40px rgba(7, 17, 31, 0.18);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #07111F;
+  --ds-term-header: #0F1F33;
+  --ds-term-text: #F5F7FA;
+  --ds-term-muted: #94A3B8;
+  --ds-term-border: #1E3654;
+  --ds-term-prompt: #6CCFF6;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #049FD9;
+  --ds-term-string: #4ADE80;
+  --ds-term-keyword: #6CCFF6;
+  --ds-term-error: #F87171;
+}
+
+/* Cisco Scoped Component Overrides */
+.ds-stage {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background: var(--ds-surface);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #0F1F33 0%, #07111F 100%);
+  color: #FFFFFF;
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-hero p,
+.ds-stage .ds-hero span {
+  color: #CBD5E1;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ds-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--ds-accent);
+  border-radius: var(--ds-radius-pill);
+  min-height: 44px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(2, 124, 173, 0.2);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+  box-shadow: 0 4px 12px rgba(11, 92, 171, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #08488A;
+  border-color: #08488A;
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible,
+.ds-stage .ds-btn-ghost:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-pill);
+  min-height: 44px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 31, 51, 0.04);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #EFF5FB;
+  border-color: var(--cisco-blue);
+  color: var(--ds-accent-hover);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #DFEEF9;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-btn-ghost {
+  color: var(--ds-accent);
+  border: 1px solid rgba(2, 124, 173, 0.45);
+  border-radius: var(--ds-radius-pill);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-ghost:hover {
+  background: rgba(4, 159, 217, 0.08);
+  border-color: var(--ds-accent);
+}
+
+.ds-stage .ds-btn-ghost:active {
+  background: rgba(4, 159, 217, 0.14);
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-md);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: linear-gradient(180deg, #0F1F33 0%, #07111F 100%);
+  color: #FFFFFF;
+  border: 1px solid #1E3654;
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-card-featured p,
+.ds-stage .ds-card-featured span {
+  color: #CBD5E1;
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--ds-accent-soft);
+  color: #075B82;
+  border-radius: var(--ds-radius-pill);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'CiscoSansTT', 'IBM Plex Sans', sans-serif;
+  --ds-font-sans: 'CiscoSansTT', 'IBM Plex Sans', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #16202A;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #586472;
+  --ds-border: #E6ECF2;
+  --ds-border-strong: #CBD5E1;
+  --ds-bg-subtle: #F5F7FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #EFF5FB;
+  --ds-surface-inset: #F5F7FA;
+  color: #16202A;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #16202A;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #334155;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #586472;
+}
+
+.ds-stage .ds-card-featured {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-bg-subtle: rgba(255, 255, 255, 0.08);
+  --ds-surface: rgba(255, 255, 255, 0.12);
+  --ds-surface-hover: rgba(255, 255, 255, 0.16);
+  --ds-surface-inset: rgba(255, 255, 255, 0.08);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-h3,
+.ds-stage .ds-card-featured .ds-h2,
+.ds-stage .ds-card-featured .ds-h1 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-body,
+.ds-stage .ds-card-featured .ds-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-card-featured .ds-muted,
+.ds-stage .ds-card-featured .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-card-featured .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

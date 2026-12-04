@@ -1,0 +1,312 @@
+/* ==========================================================================
+   DoorDash Design System — design.css
+   Food & local delivery commerce: energetic DoorDash red CTAs, clean white
+   cards, DashPass purple membership banners, and snappy micro-interactions.
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* ------------------------------------------------------------------------
+     Brand Native Tokens (DoorDash)
+     ------------------------------------------------------------------------ */
+  --color-primary: #FF3008;
+  --color-primary-dark: #C41E00;
+  --color-primary-light: #FF6B4D;
+  --color-dashpass: #5C2D91;
+  --color-dashpass-light: #7B4CB8;
+  --color-success: #00A651;
+  --color-warning: #FFBE00;
+  --color-star: #FFCC00;
+  --color-text-primary: #191919;
+  --color-text-secondary: #767676;
+  --color-text-disabled: #B8B8B8;
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F5F5F5;
+  --color-border: #E8E8E8;
+
+  /* ------------------------------------------------------------------------
+     Standardized --ds-* Theme Contract
+     ------------------------------------------------------------------------ */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5F5F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #F5F5F5;
+
+  /* Text Hierarchy */
+  --ds-text: #191919;
+  --ds-text-secondary: #494949;
+  --ds-text-muted: #6E6E6E;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #E02906;
+  --ds-accent-hover: #C41E00;
+  --ds-accent-soft: #FFF5F2;
+  --ds-accent-secondary: #5C2D91;
+  --ds-accent-gradient: linear-gradient(135deg, #5C2D91 0%, #7B4CB8 100%);
+
+  /* Status Colors */
+  --ds-success: #008541;
+  --ds-warning: #B58100;
+  --ds-danger: #C41E00;
+  --ds-info: #0066D6;
+
+  /* Borders & Focus */
+  --ds-border: #E8E8E8;
+  --ds-border-strong: #D0D0D0;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(255, 48, 8, 0.2);
+
+  /* Typography */
+  --ds-font-display: 'DD-TTNorms', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ds-font-sans: 'DD-TTNorms', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-btn: 24px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --ds-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 0.96;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #191919;
+  --ds-term-header: #262626;
+  --ds-term-text: #F5F5F5;
+  --ds-term-muted: #A3A3A3;
+  --ds-term-border: #3B3B3B;
+  --ds-term-prompt: #FF6B4D;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FFCC00;
+  --ds-term-string: #34C759;
+  --ds-term-keyword: #B894E6;
+  --ds-term-error: #FF4D30;
+}
+
+/* ==========================================================================
+   Scoped Showcase Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ds-stage .ds-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: var(--ds-shadow-md);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ds-stage .ds-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Signature DashPass Purple Gradient Banner Card */
+.ds-stage .ds-card-featured {
+  background: linear-gradient(135deg, #5C2D91 0%, #7B4CB8 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(92, 45, 145, 0.28);
+}
+
+.ds-stage .ds-card-featured p,
+.ds-stage .ds-card-featured .ds-text-muted {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--ds-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--ds-accent);
+  border-radius: 24px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  transform: scale(1.02);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #A61800;
+  border-color: #A61800;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #F5F5F5;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: #E8E8E8;
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #DCDCDC;
+  border-color: #BDBDBD;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background-color: var(--color-primary);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background-color: #F5F5F5;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: var(--color-text-primary);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  background-color: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: #FFF5F2;
+  color: #C41E00;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge-success {
+  background-color: #008541;
+  color: #FFFFFF;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-tab.is-active {
+  background-color: #FFF5F2;
+  color: #C41E00;
+  border: 2px solid var(--color-primary);
+  border-radius: 20px;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'DD-TTNorms', 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --ds-font-sans: 'DD-TTNorms', 'DM Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 16px;
+}
+
+.ds-stage .ds-card-featured {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-bg-subtle: rgba(255, 255, 255, 0.08);
+  --ds-surface: rgba(255, 255, 255, 0.12);
+  --ds-surface-hover: rgba(255, 255, 255, 0.16);
+  --ds-surface-inset: rgba(255, 255, 255, 0.08);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-h3,
+.ds-stage .ds-card-featured .ds-h2,
+.ds-stage .ds-card-featured .ds-h1 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-body,
+.ds-stage .ds-card-featured .ds-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-card-featured .ds-muted,
+.ds-stage .ds-card-featured .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-card-featured .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  transform: translateY(-1px) scale(1.01);
+}

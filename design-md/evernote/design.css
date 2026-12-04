@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Evernote Design System — design.css
+   Structured note-centric workspace: signature Evernote green (#00A82D)
+   pill CTAs, dark charcoal sidebar, crisp white writing canvas, flat panes.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --en-green: #00A82D;
+  --en-green-dark: #008F26;
+  --en-white: #FFFFFF;
+  --en-sidebar: #1A1A1A;
+  --en-ink: #333333;
+  --en-ink-muted: #737373;
+  --en-gray-50: #F8F8F8;
+  --en-border: #E6E6E6;
+  --en-sidebar-text: #CCCCCC;
+  --en-sidebar-active: #333333;
+  --en-blue: #0081C2;
+  --en-yellow: #FFD700;
+  --en-red: #E5484D;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F8F8F8;
+  --ds-bg-subtle: #F2F2F2;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F3F3F3;
+  --ds-surface-inset: #EFEFEF;
+
+  /* Text Hierarchy */
+  --ds-text: #333333;
+  --ds-text-secondary: #4D4D4D;
+  --ds-text-muted: #737373;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #00A82D;
+  --ds-accent-hover: #008F26;
+  --ds-accent-soft: rgba(0, 168, 45, 0.12);
+  --ds-accent-secondary: #0081C2;
+  --ds-accent-gradient: #00A82D;
+
+  /* Status Colors */
+  --ds-success: #00A82D;
+  --ds-warning: #B8860B;
+  --ds-danger: #E5484D;
+  --ds-info: #0081C2;
+
+  /* Borders & Focus */
+  --ds-border: #E6E6E6;
+  --ds-border-strong: #CCCCCC;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 168, 45, 0.25);
+
+  /* Typography */
+  --ds-font-display: 'Graphik', 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --ds-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --ds-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.20);
+
+  /* Density & Control Feel */
+  --ds-density: 0.96;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1A1A1A;
+  --ds-term-header: #242424;
+  --ds-term-text: #F0F0F0;
+  --ds-term-muted: #999999;
+  --ds-term-border: #333333;
+  --ds-term-prompt: #00A82D;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #4DC46D;
+  --ds-term-string: #FFD700;
+  --ds-term-keyword: #4FC3F7;
+  --ds-term-error: #E5484D;
+}
+
+/* ==========================================================================
+   Evernote Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+/* Signature dark charcoal filing-cabinet sidebar */
+.ds-stage .ds-sidebar {
+  background: var(--en-sidebar);
+  color: var(--en-sidebar-text);
+  border-right: 1px solid #2B2B2B;
+}
+
+.ds-stage .ds-sidebar-item {
+  color: var(--en-sidebar-text);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-sidebar-item:hover {
+  background: #262626;
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: var(--en-sidebar-active);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--en-border);
+  box-shadow: none;
+}
+
+/* Signature selected-note green inset outline */
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1px solid var(--en-green);
+  box-shadow: inset 0 0 0 1px var(--en-green), var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-btn {
+  border-radius: 9999px;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--en-green);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--en-green-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 168, 45, 0.25);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #007A20;
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--en-ink);
+  border: 1px solid #E2E2E2;
+  border-radius: 9999px;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F5F5F5;
+  border-color: #CCCCCC;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EAEAEA;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid #E2E2E2;
+  border-radius: 8px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--en-green);
+  box-shadow: 0 0 0 3px rgba(0, 168, 45, 0.22);
+  outline: none;
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: var(--en-green);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--en-green-dark);
+  border-bottom: 2px solid var(--en-green);
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge {
+  background: #F0F0F0;
+  color: #4D4D4D;
+  border-radius: 9999px;
+}
+
+.ds-stage .ds-badge-accent {
+  background: rgba(0, 168, 45, 0.12);
+  color: #007A20;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 12px;
+}
+
+.ds-stage .ds-sidebar {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.82);
+  --ds-text-muted: rgba(255, 255, 255, 0.65);
+  --ds-border: rgba(255, 255, 255, 0.14);
+  --ds-surface: rgba(255, 255, 255, 0.08);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-sidebar .ds-sidebar-item {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ds-stage .ds-sidebar .ds-sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-sidebar .ds-sidebar-item.is-active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

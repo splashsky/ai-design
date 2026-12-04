@@ -1,0 +1,312 @@
+/* ==========================================================================
+   NVIDIA — High-Performance AI & Compute Design System
+   Stark hardware black (#0B0B0B), charcoal (#171717), NVIDIA green (#76B900)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --nvidia-green: #76B900;
+  --nvidia-black: #0B0B0B;
+  --nvidia-charcoal: #171717;
+  --nvidia-white: #FFFFFF;
+  --nvidia-muted: #B0B3B8;
+  --nvidia-border: #2B2B2B;
+
+  /* Mode */
+  --ds-mode: dark;
+
+  /* Surfaces */
+  --ds-bg: #0B0B0B;
+  --ds-bg-subtle: #111111;
+  --ds-surface: #171717;
+  --ds-surface-elevated: #202020;
+  --ds-surface-hover: #262626;
+  --ds-surface-inset: #050505;
+
+  /* Text Hierarchy */
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: #E0E2E6;
+  --ds-text-muted: #B0B3B8;
+  --ds-text-on-accent: #0B0B0B;
+  --ds-text-inverse: #0B0B0B;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #76B900;
+  --ds-accent-hover: #89D400;
+  --ds-accent-soft: rgba(118, 185, 0, 0.16);
+  --ds-accent-secondary: #FFFFFF;
+  --ds-accent-gradient: linear-gradient(135deg, #76B900 0%, #4E7C00 100%);
+
+  /* Status Colors */
+  --ds-success: #76B900;
+  --ds-warning: #F5B82E;
+  --ds-danger: #EF4444;
+  --ds-info: #38BDF8;
+
+  /* Borders & Focus */
+  --ds-border: #2B2B2B;
+  --ds-border-strong: #454545;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(118, 185, 0, 0.38);
+
+  /* Typography */
+  --ds-font-display: 'NVIDIA Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'NVIDIA Sans', 'Inter', system-ui, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.06em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 2px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --ds-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.6);
+  --ds-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.78);
+
+  /* Density & Control Feel */
+  --ds-density: 0.96;
+  --ds-btn-height: 46px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (nvidia-smi / CUDA Compute Console) */
+  --ds-term-bg: #050505;
+  --ds-term-header: #141414;
+  --ds-term-text: #F0F2F5;
+  --ds-term-muted: #8E939A;
+  --ds-term-border: #2B2B2B;
+  --ds-term-prompt: #76B900;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #9CE022;
+  --ds-term-string: #D4F58E;
+  --ds-term-keyword: #76B900;
+  --ds-term-error: #FF5555;
+}
+
+/* --------------------------------------------------------------------------
+   Scoped Component Overrides (.ds-stage)
+   -------------------------------------------------------------------------- */
+
+.ds-stage .ds-nav {
+  background: #000000;
+  border-bottom: 1px solid var(--nvidia-border);
+}
+
+.ds-stage .ds-hero {
+  background: radial-gradient(ellipse at 85% 15%, rgba(118, 185, 0, 0.2), transparent 55%),
+              var(--nvidia-charcoal);
+  border: 1px solid var(--nvidia-border);
+  border-top: 3px solid var(--nvidia-green);
+  border-radius: 16px;
+}
+
+.ds-stage .ds-card {
+  background: var(--nvidia-charcoal);
+  color: var(--nvidia-white);
+  border: 1px solid var(--nvidia-border);
+  border-radius: 16px;
+  transition: border-color 140ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--nvidia-green);
+}
+
+.ds-stage .ds-card-featured {
+  background: linear-gradient(180deg, rgba(118, 185, 0, 0.12) 0%, #171717 100%);
+  border: 1px solid var(--nvidia-green);
+  border-radius: 16px;
+  box-shadow: 0 0 28px rgba(118, 185, 0, 0.14);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--nvidia-green);
+  color: var(--nvidia-black);
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: background 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #88D400;
+  color: var(--nvidia-black);
+  box-shadow: 0 0 18px rgba(118, 185, 0, 0.35);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #659E00;
+  color: var(--nvidia-black);
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #171717;
+  color: var(--nvidia-white);
+  border: 1px solid #363636;
+  border-radius: 4px;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #202020;
+  border-color: var(--nvidia-green);
+  color: var(--nvidia-white);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #121212;
+  border-color: #88D400;
+  transform: scale(0.985);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: var(--nvidia-black);
+  color: var(--nvidia-white);
+  border: 1px solid var(--nvidia-border);
+  border-radius: 4px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--nvidia-green);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--nvidia-green);
+}
+
+.ds-stage .ds-badge-accent {
+  background: rgba(118, 185, 0, 0.16);
+  color: #A2E62E;
+  border: 1px solid rgba(118, 185, 0, 0.4);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--nvidia-green);
+  border-bottom: 2px solid var(--nvidia-green);
+  font-weight: 700;
+}
+
+.ds-stage .ds-code {
+  background: #050505;
+  color: #A2E62E;
+  border: 1px solid var(--nvidia-border);
+  font-family: var(--ds-font-mono);
+}
+
+.ds-stage .ds-sidebar {
+  background: #0E0E0E;
+  border-right: 1px solid var(--nvidia-border);
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: rgba(118, 185, 0, 0.16);
+  color: #A2E62E;
+  border-left: 3px solid var(--nvidia-green);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'NVIDIA Sans', 'Chakra Petch', 'Space Grotesk', sans-serif;
+  --ds-font-sans: 'NVIDIA Sans', 'Inter', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 16px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ds-stage .ds-card:hover {
+  border-color: rgba(118, 185, 0, 0.65);
+}

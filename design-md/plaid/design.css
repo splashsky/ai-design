@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Plaid Design System
+   Open-finance infrastructure — dark trust-first ink (#0B1020) hero frames,
+   crisp white consent/verification panels, holographic blue-to-indigo pill
+   CTAs (#0A85FF -> #275EF1), cyan highlights (#37D7FF), and precise inputs.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --plaid-blue: #0A85FF;
+  --plaid-blue-dark: #0668D8;
+  --plaid-cyan: #37D7FF;
+  --plaid-indigo: #275EF1;
+  --ink-strong: #0B1020;
+  --ink-default: #162033;
+  --text-primary: #111827;
+  --text-secondary: #475569;
+  --surface-page: #F7FAFC;
+  --surface-card: #FFFFFF;
+  --surface-soft: #EAF5FF;
+  --border-default: #D9E5F2;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #DC2626;
+  --lavender: #A78BFA;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F7FAFC;
+  --ds-bg-subtle: #EAF5FF;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F0F7FF;
+  --ds-surface-inset: #E8F1FA;
+
+  /* Text Hierarchy */
+  --ds-text: #0B1020;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #475569;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0A85FF;
+  --ds-accent-hover: #0668D8;
+  --ds-accent-soft: #EAF5FF;
+  --ds-accent-secondary: #275EF1;
+  --ds-accent-gradient: linear-gradient(135deg, #0A85FF 0%, #275EF1 100%);
+
+  /* Status Colors */
+  --ds-success: #059669;
+  --ds-warning: #B45309;
+  --ds-danger: #DC2626;
+  --ds-info: #0A85FF;
+
+  /* Borders & Focus */
+  --ds-border: #D9E5F2;
+  --ds-border-strong: #B6CBE0;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(10, 133, 255, 0.18);
+
+  /* Typography */
+  --ds-font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.025em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 10px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 24px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 14px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 8px 18px rgba(11, 16, 32, 0.06);
+  --ds-shadow-md: 0 18px 40px rgba(11, 16, 32, 0.1);
+  --ds-shadow-lg: 0 28px 64px rgba(11, 16, 32, 0.16);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0B1020;
+  --ds-term-header: #162033;
+  --ds-term-text: #EDF4FF;
+  --ds-term-muted: #8FA3BF;
+  --ds-term-border: #24334F;
+  --ds-term-prompt: #37D7FF;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #0A85FF;
+  --ds-term-string: #34D399;
+  --ds-term-keyword: #A78BFA;
+  --ds-term-error: #F87171;
+}
+
+/* --------------------------------------------------------------------------
+   Scoped Component Overrides (.ds-stage)
+   -------------------------------------------------------------------------- */
+
+.ds-stage {
+  background: var(--surface-page);
+  color: var(--ink-strong);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.ds-stage .ds-hero {
+  background: radial-gradient(circle at 85% 20%, rgba(55, 215, 255, 0.16) 0%, transparent 45%),
+              linear-gradient(135deg, #0B1020 0%, #162033 100%);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero p,
+.ds-stage .ds-hero span {
+  color: #CBD5E1;
+}
+
+.ds-stage .ds-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 24px;
+  box-shadow: 0 12px 28px rgba(11, 16, 32, 0.06);
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--ink-strong);
+  color: #FFFFFF;
+  border: 1px solid #24334F;
+  border-radius: 28px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured p,
+.ds-stage .ds-card-featured span {
+  color: #CBD5E1;
+}
+
+.ds-stage .ds-btn-primary {
+  background: linear-gradient(135deg, #0A85FF 0%, #275EF1 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(39, 94, 241, 0.22);
+  transition: filter 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 12px 28px rgba(39, 94, 241, 0.30);
+  transform: translateY(-1px);
+}
+
+.ds-stage .ds-btn-primary:active {
+  filter: brightness(0.95);
+  box-shadow: 0 4px 12px rgba(39, 94, 241, 0.22);
+  transform: translateY(0) scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-primary);
+  border: 1px solid #DDE4EE;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 150ms ease, border-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F4F7FB;
+  border-color: #B8C7DC;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E8F0F8;
+  border-color: #9BB2D0;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  outline: none;
+  border-color: var(--plaid-blue);
+  box-shadow: 0 0 0 3px rgba(10, 133, 255, 0.14);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--surface-soft);
+  color: var(--plaid-blue-dark);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--plaid-indigo);
+  border-bottom-color: var(--plaid-blue);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Space Grotesk', 'DM Sans', sans-serif;
+  --ds-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 24px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #0B1020;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #475569;
+  --ds-border: #D9E5F2;
+  --ds-border-strong: #B6CBE0;
+  --ds-bg-subtle: #EAF5FF;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F0F7FF;
+  --ds-surface-inset: #E8F1FA;
+  color: #0B1020;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #0B1020;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #334155;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #475569;
+}
+
+.ds-stage .ds-card-featured {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-bg-subtle: rgba(255, 255, 255, 0.08);
+  --ds-surface: rgba(255, 255, 255, 0.12);
+  --ds-surface-hover: rgba(255, 255, 255, 0.16);
+  --ds-surface-inset: rgba(255, 255, 255, 0.08);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-h3,
+.ds-stage .ds-card-featured .ds-h2,
+.ds-stage .ds-card-featured .ds-h1 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-body,
+.ds-stage .ds-card-featured .ds-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-card-featured .ds-muted,
+.ds-stage .ds-card-featured .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-card-featured .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

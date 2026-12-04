@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Hoppscotch Design System — Dark API Development & Electric Teal
+   Faithful translation of design-md/hoppscotch/DESIGN.md
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Hoppscotch Native Tokens */
+  --color-primary: #00BFA5;
+  --color-primary-dark: #00897B;
+  --color-primary-dim: rgba(0, 191, 165, 0.12);
+  --color-bg-base: #171823;
+  --color-bg-sidebar: #12131D;
+  --color-bg-card: #1E1F2E;
+  --color-bg-input: #252635;
+  --color-bg-elevated: #282940;
+  --color-border: #2D2F45;
+  --color-text-primary: #E0E0F0;
+  --color-text-secondary: #7878A0;
+  --color-text-muted: #454568;
+  --color-method-get: #61AFEF;
+  --color-method-post: #98C379;
+  --color-method-put: #E5C07B;
+  --color-method-delete: #E06C75;
+  --color-method-patch: #C678DD;
+  --color-success: #00BFA5;
+  --color-error: #E06C75;
+  --color-warning: #E5C07B;
+
+  /* Mode */
+  --ds-mode: dark;
+
+  /* Surfaces */
+  --ds-bg: #171823;
+  --ds-bg-subtle: #12131D;
+  --ds-surface: #1E1F2E;
+  --ds-surface-elevated: #282940;
+  --ds-surface-hover: #252638;
+  --ds-surface-inset: #12131D;
+
+  /* Text Hierarchy */
+  --ds-text: #E0E0F0;
+  --ds-text-secondary: #B4B4D4;
+  --ds-text-muted: #8E8EB8;
+  --ds-text-on-accent: #171823;
+  --ds-text-inverse: #171823;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #00BFA5;
+  --ds-accent-hover: #1DE9B6;
+  --ds-accent-soft: rgba(0, 191, 165, 0.12);
+  --ds-accent-secondary: #61AFEF;
+  --ds-accent-gradient: linear-gradient(135deg, #00BFA5 0%, #61AFEF 100%);
+
+  /* Status Colors (HTTP Response Scale) */
+  --ds-success: #00BFA5;
+  --ds-warning: #E5C07B;
+  --ds-danger: #E06C75;
+  --ds-info: #61AFEF;
+
+  /* Borders & Focus */
+  --ds-border: #2D2F45;
+  --ds-border-strong: #434668;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px rgba(0, 191, 165, 0.35);
+
+  /* Typography */
+  --ds-font-display: "Inter", -apple-system, sans-serif;
+  --ds-font-sans: "Inter", -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.01em;
+  --ds-body-size: 13px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.04em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.50);
+  --ds-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.60);
+  --ds-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.70);
+
+  /* Density & Control Feel */
+  --ds-density: 0.85;
+  --ds-btn-height: 36px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #12131D;
+  --ds-term-header: #1E1F2E;
+  --ds-term-text: #E0E0F0;
+  --ds-term-muted: #7878A0;
+  --ds-term-border: #2D2F45;
+  --ds-term-prompt: #00BFA5;
+  --ds-term-cmd: #E0E0F0;
+  --ds-term-accent: #61AFEF;
+  --ds-term-string: #98C379;
+  --ds-term-keyword: #C678DD;
+  --ds-term-error: #E06C75;
+}
+
+/* ==========================================================================
+   Scoped Hoppscotch API Client Overrides
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+}
+
+.ds-stage .ds-nav {
+  background-color: var(--color-bg-sidebar);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-stage .ds-sidebar {
+  background-color: var(--color-bg-sidebar);
+  border-right: 1px solid var(--color-border);
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background-color: rgba(0, 191, 165, 0.12);
+  color: var(--color-primary);
+}
+
+.ds-stage .ds-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card-featured {
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-bg-base);
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: #1DE9B6;
+  border-color: #1DE9B6;
+  box-shadow: 0 0 14px rgba(0, 191, 165, 0.30);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: #FFFFFF;
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: var(--ds-surface-hover);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: var(--color-bg-base);
+  border-color: var(--ds-border-strong);
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background-color: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-family: var(--ds-font-mono);
+  border-radius: 8px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: rgba(0, 191, 165, 0.14);
+  color: #00BFA5;
+  font-family: var(--ds-font-mono);
+  font-weight: 700;
+}
+
+.ds-stage .ds-badge-success {
+  background-color: rgba(152, 195, 121, 0.14);
+  color: #98C379;
+  font-family: var(--ds-font-mono);
+}
+
+.ds-stage .ds-badge-warning {
+  background-color: rgba(229, 192, 123, 0.14);
+  color: #E5C07B;
+  font-family: var(--ds-font-mono);
+}
+
+.ds-stage .ds-badge-danger {
+  background-color: rgba(224, 108, 117, 0.14);
+  color: #E06C75;
+  font-family: var(--ds-font-mono);
+}
+
+.ds-stage .ds-tab {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.ds-stage .ds-tab:hover {
+  color: var(--color-text-primary);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage .ds-toggle.is-checked {
+  background-color: var(--color-primary);
+}
+
+.ds-stage .ds-code {
+  background-color: var(--color-bg-sidebar);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--ds-font-mono);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Space Grotesk', sans-serif;
+  --ds-font-sans: "Inter", -apple-system, sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 8px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--ds-border-strong);
+}

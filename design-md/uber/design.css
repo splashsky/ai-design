@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Uber Design System
+   Urban mobility with stark black-and-white geometric clarity, utility-first
+   forms, modest radii, and restrained functional green confirmation states.
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --uber-black: #000000;
+  --uber-white: #FFFFFF;
+  --uber-gray-050: #F6F6F6;
+  --uber-gray-200: #E2E2E2;
+  --uber-gray-700: #545454;
+  --uber-ink: #111111;
+  --uber-success: #0A7F5A;
+  --uber-success-soft: #E8F5EF;
+  --uber-warning: #A85F00;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F6F6F6;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F0F0F0;
+  --ds-surface-inset: #F6F6F6;
+
+  /* Text Hierarchy */
+  --ds-text: #000000;
+  --ds-text-secondary: #111111;
+  --ds-text-muted: #545454;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #000000;
+  --ds-accent-hover: #222222;
+  --ds-accent-soft: rgba(0, 0, 0, 0.08);
+  --ds-accent-secondary: #0A7F5A;
+  --ds-accent-gradient: #000000;
+
+  /* Status Colors */
+  --ds-success: #0A7F5A;
+  --ds-warning: #A85F00;
+  --ds-danger: #CC2929;
+  --ds-info: #276EF1;
+
+  /* Borders & Focus */
+  --ds-border: #E2E2E2;
+  --ds-border-strong: #CCCCCC;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px rgba(0, 0, 0, 0.2);
+
+  /* Typography */
+  --ds-font-display: 'Uber Move Display', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Uber Move Text', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.025em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 16px;
+  --ds-radius-btn: 10px;
+  --ds-radius-input: 10px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 8px 20px rgba(0, 0, 0, 0.08);
+  --ds-shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 48px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #000000;
+  --ds-term-header: #141414;
+  --ds-term-text: #FFFFFF;
+  --ds-term-muted: #A6A6A6;
+  --ds-term-border: #2B2B2B;
+  --ds-term-prompt: #06C167;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FFFFFF;
+  --ds-term-string: #06C167;
+  --ds-term-keyword: #99C2FF;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: var(--uber-black);
+  color: #FFFFFF;
+  border-bottom: 1px solid #1F1F1F;
+}
+
+.ds-stage .ds-hero {
+  background: var(--uber-black);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 16px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--uber-black);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #333333;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #4B4B4B;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #EEEEEE;
+  color: var(--uber-black);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #E2E2E2;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #D4D4D4;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--uber-gray-200);
+  border-radius: 16px;
+  box-shadow: none;
+  transition: border-color 0.15s ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #C4C4C4;
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 2px solid var(--uber-black);
+  border-radius: 16px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #F3F3F3;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: var(--uber-ink);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.ds-stage .ds-input:hover,
+.ds-stage .ds-select:hover,
+.ds-stage .ds-textarea:hover {
+  background: #EBEBEB;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  background: #FFFFFF;
+  border-color: var(--uber-black);
+  box-shadow: none;
+  outline: none;
+}
+
+.ds-stage .ds-badge-success {
+  background: var(--uber-success-soft);
+  color: var(--uber-success);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--uber-black);
+  border-bottom: 3px solid var(--uber-black);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Uber Move Display', 'Space Grotesk', 'DM Sans', sans-serif;
+  --ds-font-sans: 'Uber Move Text', 'Inter', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 16px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #000000;
+  --ds-text-secondary: #111111;
+  --ds-text-muted: #545454;
+  --ds-border: #E2E2E2;
+  --ds-border-strong: #CCCCCC;
+  --ds-bg-subtle: #F6F6F6;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F0F0F0;
+  --ds-surface-inset: #F6F6F6;
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #545454;
+}
+
+.ds-stage .ds-hero .ds-card-featured {
+  --ds-text: #000000;
+  --ds-text-secondary: #111111;
+  --ds-text-muted: #545454;
+  --ds-border: #E2E2E2;
+  --ds-border-strong: #CCCCCC;
+  --ds-bg-subtle: #F6F6F6;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F0F0F0;
+  --ds-surface-inset: #F6F6F6;
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-h3,
+.ds-stage .ds-hero .ds-card-featured .ds-h2 {
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-muted,
+.ds-stage .ds-hero .ds-card-featured .ds-label {
+  color: #545454;
+}
+
+.ds-stage .ds-nav {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.84);
+  --ds-text-muted: rgba(255, 255, 255, 0.68);
+  --ds-border: rgba(255, 255, 255, 0.16);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav .ds-btn-ghost {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ds-stage .ds-nav .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav .ds-badge {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.ds-stage .ds-nav .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: 8px;
+  border-bottom-color: transparent;
+}

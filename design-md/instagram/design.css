@@ -1,0 +1,232 @@
+/*
+ * Instagram Design System
+ * Content-forward gallery minimalism with hairline borders, flat surfaces,
+ * quiet system typography, and the signature purple-pink-orange gradient motif.
+ */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --ig-white: #FFFFFF;
+  --ig-black: #000000;
+  --ig-ink: #262626;
+  --ig-ink-dark: #F5F5F5;
+  --ig-border: #DBDBDB;
+  --ig-gradient: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D, #F56040, #F77737, #FCAF45, #FFDC80);
+  --ig-purple: #833AB4;
+  --ig-pink: #E1306C;
+  --ig-orange: #F77737;
+  --ig-blue: #0095F6;
+  --ig-blue-hover: #1877F2;
+  --ig-red: #ED4956;
+  --ig-muted: #737373;
+  --ig-surface-alt: #FAFAFA;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #FAFAFA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #EFEFEF;
+
+  /* Text Hierarchy */
+  --ds-text: #262626;
+  --ds-text-secondary: #404040;
+  --ds-text-muted: #737373;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0095F6;
+  --ds-accent-hover: #1877F2;
+  --ds-accent-soft: rgba(0, 149, 246, 0.12);
+  --ds-accent-secondary: #E1306C;
+  --ds-accent-gradient: linear-gradient(45deg, #833AB4 0%, #E1306C 52%, #F77737 100%);
+
+  /* Status Colors */
+  --ds-success: #16A34A;
+  --ds-warning: #F77737;
+  --ds-danger: #ED4956;
+  --ds-info: #0095F6;
+
+  /* Borders & Focus */
+  --ds-border: #DBDBDB;
+  --ds-border-strong: #B8B8B8;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 149, 246, 0.24);
+
+  /* Typography */
+  --ds-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 8px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows — Flat Hairline Aesthetic */
+  --ds-shadow-sm: none;
+  --ds-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --ds-shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.15);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 36px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #000000;
+  --ds-term-header: #121212;
+  --ds-term-text: #F5F5F5;
+  --ds-term-muted: #A8A8A8;
+  --ds-term-border: #262626;
+  --ds-term-prompt: #E1306C;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #0095F6;
+  --ds-term-string: #FCAF45;
+  --ds-term-keyword: #C084FC;
+  --ds-term-error: #ED4956;
+}
+
+/* Instagram Scoped Component Overrides */
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ig-border);
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ig-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 2px solid transparent;
+  background-image: linear-gradient(#FFFFFF, #FFFFFF), var(--ds-accent-gradient);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ig-blue);
+  color: #FFFFFF;
+  border: 1px solid var(--ig-blue);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ig-blue-hover);
+  border-color: var(--ig-blue-hover);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #0074CC;
+  border-color: #0074CC;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #EFEFEF;
+  color: var(--ig-ink);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #E2E2E2;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #D6D6D6;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #A8A8A8;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--ig-blue);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--ds-accent-gradient);
+  color: #FFFFFF;
+  border: none;
+  font-weight: 600;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--ig-ink);
+  border-bottom-color: var(--ig-ink);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --ds-font-sans: 'Inter', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 12px;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ig-blue-hover);
+  border-color: var(--ig-blue-hover);
+}

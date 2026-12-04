@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Freshdesk Design System — design.css
+   Customer support workspace: crisp white canvas, vibrant teal (#0E76A8)
+   actions, light slate sidebar, color-coded priority & status triage pills.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --color-primary: #0E76A8;
+  --color-primary-dark: #0A5A80;
+  --color-primary-light: #E6F4FA;
+  --color-accent: #25C16F;
+  --color-bg-base: #FFFFFF;
+  --color-bg-surface: #F5F7FA;
+  --color-bg-card: #FFFFFF;
+  --color-border: #E0E6ED;
+  --color-text-primary: #1A2B3C;
+  --color-text-secondary: #67788A;
+  --color-text-muted: #67788A;
+  --color-success: #25C16F;
+  --color-error: #E84040;
+  --color-warning: #F5A623;
+  --color-info: #0E76A8;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5F7FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F5F7FA;
+  --ds-surface-inset: #EEF2F6;
+
+  /* Text Hierarchy */
+  --ds-text: #1A2B3C;
+  --ds-text-secondary: #435466;
+  --ds-text-muted: #67788A;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0E76A8;
+  --ds-accent-hover: #0A5A80;
+  --ds-accent-soft: #E6F4FA;
+  --ds-accent-secondary: #25C16F;
+  --ds-accent-gradient: linear-gradient(135deg, #0E76A8 0%, #25C16F 100%);
+
+  /* Status Colors */
+  --ds-success: #1E7B4B;
+  --ds-warning: #B8860B;
+  --ds-danger: #C0392B;
+  --ds-info: #0E76A8;
+
+  /* Borders & Focus */
+  --ds-border: #E0E6ED;
+  --ds-border-strong: #C5D0DC;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(14, 118, 168, 0.18);
+
+  /* Typography */
+  --ds-font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+  --ds-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 38px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #12202E;
+  --ds-term-header: #1A2B3C;
+  --ds-term-text: #EDF2F7;
+  --ds-term-muted: #8FA3B8;
+  --ds-term-border: #2B4055;
+  --ds-term-prompt: #25C16F;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #38BDF8;
+  --ds-term-string: #F5A623;
+  --ds-term-keyword: #60A5FA;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Freshdesk Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-sidebar {
+  background: var(--color-bg-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #C5D0DC;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--color-primary-light);
+  border: 1px solid rgba(14, 118, 168, 0.35);
+  border-left: 4px solid var(--color-primary);
+}
+
+.ds-stage .ds-btn {
+  border-radius: 4px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--color-primary-dark);
+  box-shadow: 0 3px 10px rgba(14, 118, 168, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #084866;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--color-text-primary);
+  border: 1px solid #E0E6ED;
+  border-radius: 4px;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F5F7FA;
+  border-color: #C5D0DC;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E6F0F5;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid #E0E6ED;
+  border-radius: 6px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(14, 118, 168, 0.16);
+  outline: none;
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: var(--color-accent);
+}
+
+/* Threaded support message bubble aesthetic */
+.ds-stage .ds-blockquote {
+  background: var(--color-primary-light);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 8px;
+  color: var(--color-text-primary);
+}
+
+/* Support triage status & priority badges */
+.ds-stage .ds-badge-accent {
+  background: #E6F4FA;
+  color: #0E76A8;
+  border-radius: 12px;
+}
+
+.ds-stage .ds-badge-success {
+  background: #EDFAF4;
+  color: #1E7B4B;
+  border-radius: 12px;
+}
+
+.ds-stage .ds-badge-warning {
+  background: #FFF4E6;
+  color: #D4681A;
+  border-radius: 12px;
+}
+
+.ds-stage .ds-badge-danger {
+  background: #FEF0F0;
+  color: #C0392B;
+  border-radius: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.ds-stage .ds-table tbody tr:hover {
+  background: #F5F7FA;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Plus Jakarta Sans', sans-serif;
+  --ds-font-sans: 'Work Sans', sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 6px;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

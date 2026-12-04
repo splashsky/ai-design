@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Home Depot Design System — Industrial Safety Orange & Rugged Retail
+   Faithful translation of design-md/homedepot/DESIGN.md
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Home Depot Native Tokens */
+  --hd-orange: #F96302;
+  --hd-black: #111111;
+  --hd-white: #FFFFFF;
+  --hd-surface: #F7F7F7;
+  --hd-muted: #666666;
+  --hd-border: #E5E5E5;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F7F7F7;
+  --ds-bg-subtle: #EFEFEF;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #FFF4EC;
+  --ds-surface-inset: #F0F0F0;
+
+  /* Text Hierarchy */
+  --ds-text: #111111;
+  --ds-text-secondary: #333333;
+  --ds-text-muted: #595959;
+  --ds-text-on-accent: #111111;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #F96302;
+  --ds-accent-hover: #DD5600;
+  --ds-accent-soft: rgba(249, 99, 2, 0.14);
+  --ds-accent-secondary: #111111;
+  --ds-accent-gradient: #F96302;
+
+  /* Status Colors */
+  --ds-success: #15803D;
+  --ds-warning: #B45309;
+  --ds-danger: #C81E1E;
+  --ds-info: #1D4ED8;
+
+  /* Borders & Focus */
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #BDBDBD;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(249, 99, 2, 0.35);
+
+  /* Typography */
+  --ds-font-display: "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.04em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 2px;
+  --ds-radius-md: 4px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.08);
+  --ds-shadow-md: 0 6px 16px rgba(17, 17, 17, 0.10);
+  --ds-shadow-lg: 0 14px 28px rgba(17, 17, 17, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 0.88;
+  --ds-btn-height: 42px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #111111;
+  --ds-term-header: #1F1F1F;
+  --ds-term-text: #F7F7F7;
+  --ds-term-muted: #A3A3A3;
+  --ds-term-border: #333333;
+  --ds-term-prompt: #F96302;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FB923C;
+  --ds-term-string: #86EFAC;
+  --ds-term-keyword: #FDE047;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Scoped Home Depot Retail Commerce Overrides
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--hd-surface);
+  color: var(--hd-black);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: #FFFFFF;
+  border-top: 4px solid var(--hd-orange);
+  border-bottom: 1px solid var(--hd-border);
+}
+
+.ds-stage .ds-hero {
+  background-color: #FFFFFF;
+  border: 1px solid var(--hd-border);
+  border-left: 6px solid var(--hd-orange);
+  border-radius: 14px;
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: #F96302;
+  color: #111111;
+  border: 1px solid #F96302;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: #DD5600;
+  border-color: #DD5600;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(249, 99, 2, 0.30);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #C24B00;
+  border-color: #C24B00;
+  color: #FFFFFF;
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #FFFFFF;
+  color: #111111;
+  border: 1.5px solid #D4D4D4;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: #F7F7F7;
+  border-color: #111111;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.08);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #EBEBEB;
+  border-color: #111111;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #F96302;
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage .ds-toggle.is-checked {
+  background-color: #F96302;
+}
+
+.ds-stage .ds-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--hd-border);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.ds-stage .ds-card-featured {
+  background-color: #FFFFFF;
+  border: 2px solid var(--hd-orange);
+  border-radius: 14px;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: var(--hd-orange);
+  color: var(--hd-black);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ds-stage .ds-table th {
+  background-color: #111111;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Oswald', 'Barlow Condensed', sans-serif;
+  --ds-font-sans: 'Work Sans', sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 14px;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab {
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.ds-stage .ds-tab:hover {
+  color: #111111;
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}

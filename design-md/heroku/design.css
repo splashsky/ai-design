@@ -1,0 +1,409 @@
+/* ==========================================================================
+   Heroku Design System — Cloud App Platform Purple & Pipeline Clarity
+   Faithful translation of design-md/heroku/DESIGN.md
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root,
+.ds-stage {
+  /* Heroku Native Tokens */
+  --heroku-purple: #5A1BA9;
+  --heroku-purple-dark: #300B60;
+  --heroku-purple-light: #D7BFF2;
+  --salesforce-blue: #0176D3;
+  --surface-page: #F6F2FB;
+  --surface-card: #FFFFFF;
+  --border-default: #E5DDF3;
+  --success: #22C55E;
+  --warning: #F59E0B;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F6F2FB;
+  --ds-bg-subtle: #EFE7F8;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F4EEFA;
+  --ds-surface-inset: #EDE5F7;
+
+  /* Text Hierarchy */
+  --ds-text: #1F1233;
+  --ds-text-secondary: #43325C;
+  --ds-text-muted: #675780;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #5A1BA9;
+  --ds-accent-hover: #461387;
+  --ds-accent-soft: #E9DCF9;
+  --ds-accent-secondary: #0176D3;
+  --ds-accent-gradient: linear-gradient(135deg, #5A1BA9 0%, #300B60 100%);
+
+  /* Status Colors */
+  --ds-success: #15803D;
+  --ds-warning: #B45309;
+  --ds-danger: #DC2626;
+  --ds-info: #0176D3;
+
+  /* Borders & Focus */
+  --ds-border: #E5DDF3;
+  --ds-border-strong: #CBB9E6;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(90, 27, 169, 0.25);
+
+  /* Typography */
+  --ds-font-display: "Salesforce Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-sans: "Salesforce Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 16px;
+  --ds-radius-btn: 10px;
+  --ds-radius-input: 10px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 8px 18px rgba(48, 11, 96, 0.08);
+  --ds-shadow-md: 0 12px 28px rgba(48, 11, 96, 0.12);
+  --ds-shadow-lg: 0 20px 48px rgba(48, 11, 96, 0.16);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Heroku Log Drain) */
+  --ds-term-bg: #300B60;
+  --ds-term-header: #24074A;
+  --ds-term-text: #F6F2FB;
+  --ds-term-muted: #B89AD9;
+  --ds-term-border: #4A1F82;
+  --ds-term-prompt: #D7BFF2;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #4ADE80;
+  --ds-term-keyword: #FDE047;
+  --ds-term-error: #FDA4AF;
+}
+
+/* ==========================================================================
+   Scoped Heroku Cloud PaaS Overrides
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--surface-page);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #300B60 0%, #5A1BA9 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--heroku-purple);
+  border: 1px solid var(--heroku-purple);
+  color: #FFFFFF;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+  box-shadow: 0 4px 12px rgba(90, 27, 169, 0.26);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #370E6B;
+  border-color: #370E6B;
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--ds-text);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: var(--surface-page);
+  border-color: var(--ds-border-strong);
+  box-shadow: 0 2px 6px rgba(48, 11, 96, 0.06);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #EDE5F7;
+  border-color: var(--ds-border-strong);
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card-featured {
+  background-color: var(--heroku-purple-dark);
+  color: #FFFFFF;
+  border: 1px solid #4A1F82;
+  border-radius: 16px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: var(--heroku-purple-light);
+  color: var(--heroku-purple-dark);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-code {
+  background-color: var(--heroku-purple-dark);
+  color: #F6F2FB;
+  border-radius: 14px;
+  font-family: var(--ds-font-mono);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--heroku-purple);
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-tab {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.ds-stage .ds-tab:hover {
+  color: var(--heroku-purple);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--heroku-purple);
+  border-bottom: 2px solid var(--heroku-purple);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage .ds-toggle.is-checked {
+  background-color: var(--heroku-purple);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Salesforce Sans", 'Space Grotesk', sans-serif;
+  --ds-font-sans: "Salesforce Sans", 'Inter', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 16px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #1F1233;
+  --ds-text-secondary: #43325C;
+  --ds-text-muted: #675780;
+  --ds-border: #E5DDF3;
+  --ds-border-strong: #CBB9E6;
+  --ds-bg-subtle: #EFE7F8;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F4EEFA;
+  --ds-surface-inset: #EDE5F7;
+  color: #1F1233;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #1F1233;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #43325C;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #675780;
+}
+
+.ds-stage .ds-card-featured {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-bg-subtle: rgba(255, 255, 255, 0.08);
+  --ds-surface: rgba(255, 255, 255, 0.12);
+  --ds-surface-hover: rgba(255, 255, 255, 0.16);
+  --ds-surface-inset: rgba(255, 255, 255, 0.08);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-h3,
+.ds-stage .ds-card-featured .ds-h2,
+.ds-stage .ds-card-featured .ds-h1 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-body,
+.ds-stage .ds-card-featured .ds-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-card-featured .ds-muted,
+.ds-stage .ds-card-featured .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-card-featured .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary:active {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.ds-stage .ds-card-featured .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-btn-primary:hover {
+  background: #F6F2FB;
+  border-color: #F6F2FB;
+  color: #111111;
+}
+
+.ds-stage .ds-card-featured .ds-btn-primary:active {
+  background: #E9DCF9;
+  border-color: #E9DCF9;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Netflix — Streaming Theater Design System
+   Stark cinema black (#000000), charcoal (#141414), Netflix red (#E50914) 4px CTAs
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --netflix-black: #000000;
+  --netflix-charcoal: #141414;
+  --netflix-panel: #181818;
+  --netflix-white: #FFFFFF;
+  --netflix-muted: #B3B3B3;
+  --netflix-red: #E50914;
+  --netflix-red-hover: #C11119;
+  --netflix-border: #333333;
+  --netflix-overlay: rgba(0, 0, 0, 0.64);
+  --netflix-focus: rgba(255, 255, 255, 0.22);
+
+  /* Mode */
+  --ds-mode: dark;
+
+  /* Surfaces */
+  --ds-bg: #000000;
+  --ds-bg-subtle: #141414;
+  --ds-surface: #141414;
+  --ds-surface-elevated: #181818;
+  --ds-surface-hover: #262626;
+  --ds-surface-inset: #0B0B0B;
+
+  /* Text Hierarchy */
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: #E5E5E5;
+  --ds-text-muted: #B3B3B3;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #000000;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #E50914;
+  --ds-accent-hover: #C11119;
+  --ds-accent-soft: rgba(229, 9, 20, 0.18);
+  --ds-accent-secondary: #FFFFFF;
+  --ds-accent-gradient: linear-gradient(180deg, rgba(229, 9, 20, 0.22) 0%, #141414 100%);
+
+  /* Status Colors */
+  --ds-success: #46D369;
+  --ds-warning: #F5B82E;
+  --ds-danger: #E50914;
+  --ds-info: #54B9C5;
+
+  /* Borders & Focus */
+  --ds-border: #333333;
+  --ds-border-strong: #666666;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px #FFFFFF;
+
+  /* Typography */
+  --ds-font-display: 'Netflix Sans', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Netflix Sans', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Menlo, Monaco, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language (Sharp 4px controls) */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 4px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.55);
+  --ds-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.65);
+  --ds-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.8);
+
+  /* Density & Control Feel */
+  --ds-density: 0.95;
+  --ds-btn-height: 48px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Netflix Studio Encoding Console) */
+  --ds-term-bg: #000000;
+  --ds-term-header: #141414;
+  --ds-term-text: #FFFFFF;
+  --ds-term-muted: #999999;
+  --ds-term-border: #2B2B2B;
+  --ds-term-prompt: #E50914;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #46D369;
+  --ds-term-string: #E5E5E5;
+  --ds-term-keyword: #FF4D57;
+  --ds-term-error: #E50914;
+}
+
+/* --------------------------------------------------------------------------
+   Scoped Component Overrides (.ds-stage)
+   -------------------------------------------------------------------------- */
+
+.ds-stage .ds-nav {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 100%);
+  border-bottom: 1px solid #222222;
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.24) 0%, rgba(20, 20, 20, 0.96) 55%, #000000 100%);
+  border: 1px solid #2A2A2A;
+  border-radius: 8px;
+}
+
+.ds-stage .ds-card {
+  background: var(--netflix-panel);
+  border: 1px solid var(--netflix-border);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-md);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #4D4D4D;
+}
+
+.ds-stage .ds-card-featured {
+  background: linear-gradient(145deg, #220608 0%, #141414 70%);
+  border: 1px solid var(--netflix-red);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--netflix-red);
+  color: var(--netflix-white);
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background 120ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--netflix-red-hover);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #A50E15;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: rgba(109, 109, 110, 0.55);
+  color: var(--netflix-white);
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background 120ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: rgba(109, 109, 110, 0.78);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: rgba(109, 109, 110, 0.45);
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: rgba(22, 22, 22, 0.85);
+  color: var(--netflix-white);
+  border: 1px solid #666666;
+  border-radius: 4px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--netflix-white);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--netflix-red);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--netflix-red);
+  color: var(--netflix-white);
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--netflix-white);
+  border-bottom: 3px solid var(--netflix-red);
+  font-weight: 700;
+}
+
+.ds-stage .ds-sidebar {
+  background: #0A0A0A;
+  border-right: 1px solid #262626;
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: rgba(229, 9, 20, 0.16);
+  color: var(--netflix-white);
+  border-left: 3px solid var(--netflix-red);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Netflix Sans', 'Bebas Neue', 'Oswald', sans-serif;
+  --ds-font-sans: 'Netflix Sans', 'DM Sans', 'Helvetica Neue', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 6px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(109, 109, 110, 0.55);
+  color: #FFFFFF;
+  border: none;
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(109, 109, 110, 0.78);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:active,
+.ds-stage .ds-hero .ds-btn-ghost:active {
+  background: rgba(109, 109, 110, 0.45);
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

@@ -1,0 +1,336 @@
+/* ==========================================================================
+   GitHub Primer Design System — Developer Clarity & Functional Minimalism
+   Faithful translation of design-md/github/DESIGN.md
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* GitHub Primer Native Tokens */
+  --fgColor-default: #1f2328;
+  --fgColor-muted: #59636e;
+  --fgColor-disabled: #818b98;
+  --fgColor-accent: #0969da;
+  --fgColor-success: #1a7f37;
+  --fgColor-danger: #d1242f;
+  --fgColor-attention: #9a6700;
+  --fgColor-done: #8250df;
+  --fgColor-severe: #bc4c00;
+  --fgColor-sponsors: #bf3989;
+  --bgColor-default: #ffffff;
+  --bgColor-muted: #f6f8fa;
+  --bgColor-inset: #f6f8fa;
+  --bgColor-emphasis: #25292e;
+  --borderColor-default: #d1d9e0;
+  --borderColor-muted: #d1d9e0b3;
+  --borderColor-emphasis: #818b98;
+  --button-primary-bgColor-rest: #1f883d;
+  --button-primary-bgColor-hover: #1c8139;
+  --button-default-bgColor-rest: #f6f8fa;
+  --button-default-bgColor-hover: #eff2f5;
+  --focus-outlineColor: #0969da;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #ffffff;
+  --ds-bg-subtle: #f6f8fa;
+  --ds-surface: #ffffff;
+  --ds-surface-elevated: #ffffff;
+  --ds-surface-hover: #f3f4f6;
+  --ds-surface-inset: #f6f8fa;
+
+  /* Text Hierarchy */
+  --ds-text: #1f2328;
+  --ds-text-secondary: #394048;
+  --ds-text-muted: #59636e;
+  --ds-text-on-accent: #ffffff;
+  --ds-text-inverse: #ffffff;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0969da;
+  --ds-accent-hover: #0860ca;
+  --ds-accent-soft: #ddf4ff;
+  --ds-accent-secondary: #1f883d;
+  --ds-accent-gradient: #0969da;
+
+  /* Status Colors */
+  --ds-success: #1a7f37;
+  --ds-warning: #9a6700;
+  --ds-danger: #d1242f;
+  --ds-info: #0969da;
+
+  /* Borders & Focus */
+  --ds-border: #d1d9e0;
+  --ds-border-strong: #818b98;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px #0969da;
+
+  /* Typography */
+  --ds-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 3px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 6px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 1px 0 rgba(31, 35, 40, 0.04), 0 1px 2px 0 rgba(31, 35, 40, 0.03);
+  --ds-shadow-md: 0 0 0 1px rgba(209, 217, 224, 0.5), 0 6px 12px -3px rgba(37, 41, 46, 0.04), 0 6px 18px 0 rgba(37, 41, 46, 0.12);
+  --ds-shadow-lg: 0 8px 16px -4px rgba(37, 41, 46, 0.08), 0 4px 32px -4px rgba(37, 41, 46, 0.08);
+
+  /* Density & Control Feel */
+  --ds-density: 0.9;
+  --ds-btn-height: 36px;
+  --ds-btn-weight: 500;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (GitHub Dark Default) */
+  --ds-term-bg: #0d1117;
+  --ds-term-header: #161b22;
+  --ds-term-text: #e6edf3;
+  --ds-term-muted: #8b949e;
+  --ds-term-border: #30363d;
+  --ds-term-prompt: #39d353;
+  --ds-term-cmd: #e6edf3;
+  --ds-term-accent: #79c0ff;
+  --ds-term-string: #a5d6ff;
+  --ds-term-keyword: #ff7b72;
+  --ds-term-error: #f85149;
+}
+
+/* ==========================================================================
+   Scoped GitHub Primer Component Overrides
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--bgColor-default);
+  color: var(--fgColor-default);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-body-size);
+}
+
+.ds-stage .ds-nav {
+  background-color: var(--bgColor-muted);
+  border-bottom: 1px solid var(--borderColor-default);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: #1F883D;
+  border: 1px solid rgba(31, 35, 40, 0.15);
+  color: #FFFFFF;
+  border-radius: 6px;
+  font-weight: 500;
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: #1A7F37;
+  border-color: rgba(31, 35, 40, 0.18);
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #176F2C;
+  border-color: rgba(31, 35, 40, 0.2);
+  box-shadow: inset 0 1px 0 rgba(0, 45, 17, 0.2);
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: 2px solid #0969DA;
+  outline-offset: 1px;
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #F6F8FA;
+  border: 1px solid rgba(31, 35, 40, 0.15);
+  color: #24292F;
+  border-radius: 6px;
+  font-weight: 500;
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: #F3F4F6;
+  border-color: rgba(31, 35, 40, 0.18);
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #EBECF0;
+  border-color: rgba(31, 35, 40, 0.2);
+  box-shadow: inset 0 1px 0 rgba(31, 35, 40, 0.08);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: 2px solid #0969DA;
+  outline-offset: 1px;
+}
+
+.ds-stage .ds-btn-danger {
+  background-color: #F6F8FA;
+  border: 1px solid rgba(31, 35, 40, 0.15);
+  color: var(--fgColor-danger);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.ds-stage .ds-btn-danger:hover {
+  background-color: var(--fgColor-danger);
+  border-color: rgba(31, 35, 40, 0.15);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-btn-danger:active {
+  background-color: #A40E26;
+  border-color: rgba(31, 35, 40, 0.2);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage .ds-toggle.is-checked {
+  background-color: #0969DA;
+}
+
+.ds-stage .ds-card {
+  background-color: var(--bgColor-default);
+  border: 1px solid var(--borderColor-default);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--borderColor-emphasis);
+}
+
+.ds-stage .ds-card-featured {
+  background-color: var(--bgColor-muted);
+  border: 1px solid var(--fgColor-accent);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background-color: var(--bgColor-muted);
+  border: 1px solid var(--borderColor-default);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(208, 215, 222, 0.2);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  background-color: #ffffff;
+  border-color: var(--fgColor-accent);
+  box-shadow: inset 0 0 0 1px var(--fgColor-accent);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: #ddf4ff;
+  color: var(--fgColor-accent);
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+.ds-stage .ds-badge-success {
+  background-color: #dafbe1;
+  color: var(--fgColor-success);
+}
+
+.ds-stage .ds-badge-warning {
+  background-color: #fff8c5;
+  color: var(--fgColor-attention);
+}
+
+.ds-stage .ds-badge-danger {
+  background-color: #ffebe9;
+  color: var(--fgColor-danger);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 1px solid var(--borderColor-default);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--fgColor-default);
+  font-weight: 600;
+  border-bottom: 2px solid #fd8c73;
+}
+
+.ds-stage .ds-code {
+  background-color: var(--bgColor-muted);
+  border: 1px solid var(--borderColor-default);
+  border-radius: 6px;
+  font-family: var(--ds-font-mono);
+  font-size: 13px;
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 4px solid var(--borderColor-default);
+  color: var(--fgColor-muted);
+}
+
+.ds-stage .ds-table th {
+  background-color: var(--bgColor-muted);
+  border-bottom: 1px solid var(--borderColor-default);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Mona Sans', 'Inter Tight', sans-serif;
+  --ds-font-sans: 'Inter', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 6px;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 1px solid var(--borderColor-default);
+}
+
+.ds-stage .ds-tab {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.ds-stage .ds-tab:hover {
+  color: var(--fgColor-default);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--fgColor-default);
+  border-bottom: 2px solid #FD8C73;
+  font-weight: 600;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

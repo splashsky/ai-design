@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Twilio (Paste) Design System
+   Developer-first enterprise platform with approachable polish, Paste blue
+   (#0263E0) interactivity, restrained brand red (#F22F46), and 8px rhythm.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --twilio-blue-60: #0263E0;
+  --twilio-blue-70: #0047B3;
+  --twilio-blue-10: #E8F0FE;
+  --twilio-red: #F22F46;
+  --twilio-red-strong: #D61F3C;
+  --text-default: #121C2D;
+  --text-weak: #3E546B;
+  --text-weaker: #606B85;
+  --surface-body: #F4F6F8;
+  --surface-default: #FFFFFF;
+  --surface-strong: #DDE4EE;
+  --border-default: #C9D3DD;
+  --border-weak: #E1E7EF;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F4F6F8;
+  --ds-bg-subtle: #EDF1F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F4F6F8;
+  --ds-surface-inset: #DDE4EE;
+
+  /* Text Hierarchy */
+  --ds-text: #121C2D;
+  --ds-text-secondary: #3E546B;
+  --ds-text-muted: #606B85;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0263E0;
+  --ds-accent-hover: #0047B3;
+  --ds-accent-soft: #E8F0FE;
+  --ds-accent-secondary: #F22F46;
+  --ds-accent-gradient: linear-gradient(135deg, #121C2D 0%, #0263E0 100%);
+
+  /* Status Colors */
+  --ds-success: #0C8B5D;
+  --ds-warning: #D97706;
+  --ds-danger: #D61F3C;
+  --ds-info: #0263E0;
+
+  /* Borders & Focus */
+  --ds-border: #E1E7EF;
+  --ds-border-strong: #C9D3DD;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(2, 99, 224, 0.2);
+
+  /* Typography */
+  --ds-font-display: 'Twilio Sans Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Twilio Sans Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'Twilio Sans Mono', 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(18, 28, 45, 0.06);
+  --ds-shadow-md: 0 4px 12px rgba(18, 28, 45, 0.08);
+  --ds-shadow-lg: 0 12px 28px rgba(18, 28, 45, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #121C2D;
+  --ds-term-header: #0B1320;
+  --ds-term-text: #F4F6F8;
+  --ds-term-muted: #8891AA;
+  --ds-term-border: #2A3852;
+  --ds-term-prompt: #F22F46;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #5294FF;
+  --ds-term-string: #36D576;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #F22F46;
+}
+
+/* ==========================================================================
+   Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-weak);
+  border-top: 3px solid var(--twilio-red);
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-weak);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1px solid var(--border-weak);
+  border-left: 4px solid var(--twilio-blue-60);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--twilio-blue-60);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--twilio-blue-70);
+  box-shadow: 0 2px 8px rgba(2, 99, 224, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #003A94;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-default);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--surface-body);
+  border-color: #94A3B8;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E1E7EF;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-danger {
+  background: var(--twilio-red-strong);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-danger:hover {
+  background: #B51B34;
+}
+
+.ds-stage .ds-btn-danger:active {
+  background: #96162B;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  color: var(--text-default);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.ds-stage .ds-input:hover,
+.ds-stage .ds-select:hover,
+.ds-stage .ds-textarea:hover {
+  border-color: #94A3B8;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--twilio-blue-60);
+  box-shadow: 0 0 0 3px rgba(2, 99, 224, 0.16);
+  outline: none;
+}
+
+.ds-stage .ds-badge-success {
+  background: #E7F7F0;
+  color: #0C8B5D;
+}
+
+.ds-stage .ds-badge-warning {
+  background: #FFF4E5;
+  color: #9A5504;
+}
+
+.ds-stage .ds-badge-danger {
+  background: #FDECEE;
+  color: #D61F3C;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--twilio-blue-60);
+  border-bottom: 2px solid var(--twilio-blue-60);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Twilio Sans Display', 'Manrope', sans-serif;
+  --ds-font-sans: 'Twilio Sans Text', 'Plus Jakarta Sans', sans-serif;
+  --ds-font-mono: 'Twilio Sans Mono', 'Fira Code', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 8px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

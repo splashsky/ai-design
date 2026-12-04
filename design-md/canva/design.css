@@ -1,0 +1,347 @@
+/**
+ * Canva Design System
+ * Creative-tool design — playful confidence, turquoise-to-purple gradient energy,
+ * rounded controls, and neutral productivity-first editor surfaces.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --canva-turquoise: #00C4CC;
+  --canva-blue: #2B8CFF;
+  --canva-purple: #8B3DFF;
+  --canva-pink: #FF4ECD;
+  --canva-gradient: linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%);
+  --ink-strong: #1E293B;
+  --ink-default: #334155;
+  --ink-muted: #64748B;
+  --surface-page: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --border-default: #E2E8F0;
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F8FAFC;
+  --ds-bg-subtle: #F1F5F9;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F3F0FF;
+  --ds-surface-inset: #F1F5F9;
+
+  /* Text Hierarchy (WCAG AA verified on #F8FAFC & #FFFFFF) */
+  --ds-text: #1E293B;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #55657B;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #7D2AE8;
+  --ds-accent-hover: #671FD1;
+  --ds-accent-soft: rgba(139, 61, 255, 0.12);
+  --ds-accent-secondary: #00C4CC;
+  --ds-accent-gradient: linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%);
+
+  /* Status Colors */
+  --ds-success: #16A34A;
+  --ds-warning: #D97706;
+  --ds-danger: #DC2626;
+  --ds-info: #2B8CFF;
+
+  /* Borders & Focus */
+  --ds-border: #E2E8F0;
+  --ds-border-strong: #CBD5E1;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(43, 140, 255, 0.22);
+
+  /* Typography */
+  --ds-font-display: 'Canva Sans', Inter, 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Canva Sans', Inter, 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', 'Roboto Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 10px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 14px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 10px rgba(30, 41, 59, 0.05);
+  --ds-shadow-md: 0 8px 18px rgba(30, 41, 59, 0.08);
+  --ds-shadow-lg: 0 16px 28px rgba(30, 41, 59, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1.05;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #181826;
+  --ds-term-header: #232338;
+  --ds-term-text: #F8FAFC;
+  --ds-term-muted: #94A3B8;
+  --ds-term-border: #31314F;
+  --ds-term-prompt: #00C4CC;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #A78BFA;
+  --ds-term-string: #5EEAD4;
+  --ds-term-keyword: #FF7BE5;
+  --ds-term-error: #F87171;
+}
+
+/* Canva Scoped Component Overrides */
+.ds-stage {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background: var(--ds-surface);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(125deg, #00A5AD 0%, #5A32E6 55%, #7D2AE8 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-stage .ds-hero p,
+.ds-stage .ds-hero span {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ds-stage .ds-btn-primary {
+  background: linear-gradient(90deg, #00C4CC 0%, #7D2AE8 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--ds-radius-pill);
+  min-height: 44px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(125, 42, 232, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.16s ease, filter 0.15s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow: 0 8px 20px rgba(125, 42, 232, 0.32);
+}
+
+.ds-stage .ds-btn-primary:active {
+  transform: translateY(1px);
+  filter: brightness(0.95);
+  box-shadow: 0 2px 6px rgba(125, 42, 232, 0.2);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #E2E5E9;
+  color: var(--ds-text);
+  border: 1px solid #D5DAE0;
+  border-radius: var(--ds-radius-pill);
+  min-height: 44px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #D7DCE2;
+  border-color: #CBD2DA;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #CBD2DA;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--ds-surface);
+  border: 2px solid #8B3DFF;
+  border-radius: var(--ds-radius-lg);
+  box-shadow: 0 12px 28px rgba(139, 61, 255, 0.14);
+}
+
+.ds-stage .ds-badge-accent {
+  background: rgba(139, 61, 255, 0.12);
+  color: #671FD1;
+  border-radius: var(--ds-radius-pill);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  border-radius: var(--ds-radius-input);
+}
+
+.ds-stage .ds-input:focus {
+  border-color: var(--canva-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Canva Sans', 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  --ds-font-sans: 'Canva Sans', 'DM Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #1E293B;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #55657B;
+  --ds-border: #E2E8F0;
+  --ds-border-strong: #CBD5E1;
+  --ds-bg-subtle: #F1F5F9;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F3F0FF;
+  --ds-surface-inset: #F1F5F9;
+  color: #1E293B;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #1E293B;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #334155;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #55657B;
+}
+
+.ds-stage .ds-hero .ds-card-featured {
+  --ds-text: #1E293B;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #55657B;
+  --ds-border: #E2E8F0;
+  --ds-border-strong: #CBD5E1;
+  --ds-bg-subtle: #F1F5F9;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F3F0FF;
+  --ds-surface-inset: #F1F5F9;
+  color: #1E293B;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-h3,
+.ds-stage .ds-hero .ds-card-featured .ds-h2 {
+  color: #1E293B;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-muted,
+.ds-stage .ds-hero .ds-card-featured .ds-label {
+  color: #55657B;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

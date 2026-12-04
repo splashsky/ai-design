@@ -1,0 +1,352 @@
+/*
+ * Huawei Design System
+ * Enterprise-scale intelligent technology with bright editorial clarity,
+ * deep navy framing, and measured Huawei red accents.
+ */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --huawei-white: #FFFFFF;
+  --huawei-surface: #F5F7FA;
+  --huawei-navy: #0B1A33;
+  --huawei-navy-soft: #162742;
+  --huawei-text: #1F2937;
+  --huawei-red: #CF0A2C;
+  --huawei-red-deep: #A50822;
+  --huawei-red-soft: #F8D7DE;
+  --huawei-border: #D8E0EA;
+  --huawei-muted: #6B7280;
+  --huawei-blue: #2F6BFF;
+  --huawei-success: #148A58;
+  --huawei-danger: #D14343;
+  --huawei-focus: #F3A7B6;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5F7FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EDF2F7;
+  --ds-surface-inset: #EFF3F8;
+
+  /* Text Hierarchy */
+  --ds-text: #0B1A33;
+  --ds-text-secondary: #1F2937;
+  --ds-text-muted: #5B6472;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #CF0A2C;
+  --ds-accent-hover: #A50822;
+  --ds-accent-soft: #F8D7DE;
+  --ds-accent-secondary: #2F6BFF;
+  --ds-accent-gradient: linear-gradient(135deg, #0B1A33 0%, #162742 65%, #CF0A2C 100%);
+
+  /* Status Colors */
+  --ds-success: #148A58;
+  --ds-warning: #D97706;
+  --ds-danger: #D14343;
+  --ds-info: #2F6BFF;
+
+  /* Borders & Focus */
+  --ds-border: #D8E0EA;
+  --ds-border-strong: #B8C5D6;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 4px rgba(243, 167, 182, 0.48);
+
+  /* Typography */
+  --ds-font-display: "Huawei Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Huawei Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.025em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.04em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 22px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 14px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 8px 18px rgba(11, 26, 51, 0.04);
+  --ds-shadow-md: 0 14px 30px rgba(11, 26, 51, 0.08);
+  --ds-shadow-lg: 0 22px 48px rgba(11, 26, 51, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 48px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0B1A33;
+  --ds-term-header: #162742;
+  --ds-term-text: #EDF2F8;
+  --ds-term-muted: #8FA3BF;
+  --ds-term-border: #253B5E;
+  --ds-term-prompt: #34D399;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #FBBF24;
+  --ds-term-keyword: #F47286;
+  --ds-term-error: #F87171;
+}
+
+/* Huawei Scoped Component Overrides */
+.ds-stage .ds-nav {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--huawei-border);
+  backdrop-filter: blur(10px);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #0B1A33 0%, #162742 100%);
+  color: #FFFFFF;
+  border-radius: var(--ds-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ds-stage .ds-hero h1,
+.ds-stage .ds-hero h2,
+.ds-stage .ds-hero p {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card {
+  background: var(--huawei-white);
+  border: 1px solid var(--huawei-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: 0 14px 30px rgba(11, 26, 51, 0.05);
+}
+
+.ds-stage .ds-card-featured {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 100%);
+  border: 1px solid var(--huawei-border);
+  border-top: 3px solid var(--huawei-red);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--huawei-red);
+  color: #FFFFFF;
+  border: 1px solid var(--huawei-red);
+  border-radius: var(--ds-radius-pill);
+  font-weight: 700;
+  padding-inline: 24px;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--huawei-red-deep);
+  border-color: var(--huawei-red-deep);
+  box-shadow: 0 6px 16px rgba(207, 10, 44, 0.22);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #8C061C;
+  border-color: #8C061C;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--huawei-white);
+  color: var(--huawei-navy);
+  border: 1px solid var(--huawei-border);
+  border-radius: var(--ds-radius-pill);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--huawei-surface);
+  border-color: var(--ds-border-strong);
+  color: var(--huawei-navy);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E7EEF6;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--huawei-red);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--huawei-red);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--huawei-red-soft);
+  color: var(--huawei-red-deep);
+  font-weight: 700;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--huawei-navy);
+  border-bottom-color: var(--huawei-red);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Huawei Sans", 'Sora', sans-serif;
+  --ds-font-sans: "Huawei Sans", 'Manrope', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 22px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #0B1A33;
+  --ds-text-secondary: #1F2937;
+  --ds-text-muted: #5B6472;
+  --ds-border: #D8E0EA;
+  --ds-border-strong: #B8C5D6;
+  --ds-bg-subtle: #F5F7FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #EDF2F7;
+  --ds-surface-inset: #EFF3F8;
+  color: #0B1A33;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #0B1A33;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #1F2937;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #5B6472;
+}
+
+.ds-stage .ds-hero .ds-card-featured {
+  --ds-text: #0B1A33;
+  --ds-text-secondary: #1F2937;
+  --ds-text-muted: #5B6472;
+  --ds-border: #D8E0EA;
+  --ds-border-strong: #B8C5D6;
+  --ds-bg-subtle: #F5F7FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #EDF2F7;
+  --ds-surface-inset: #EFF3F8;
+  color: #0B1A33;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-h3,
+.ds-stage .ds-hero .ds-card-featured .ds-h2 {
+  color: #0B1A33;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-muted,
+.ds-stage .ds-hero .ds-card-featured .ds-label {
+  color: #5B6472;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

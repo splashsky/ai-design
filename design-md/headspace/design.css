@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Headspace Design System — Warm Mindfulness, Sunny Orange & Soft Calm
+   Faithful translation of design-md/headspace/DESIGN.md
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Headspace Native Tokens */
+  --hs-orange: #FF7E1D;
+  --hs-blue: #0061EF;
+  --hs-blue-dark: #0050C8;
+  --hs-cream: #FFF9F2;
+  --hs-white: #FFFFFF;
+  --hs-ink: #2D2C2B;
+  --hs-ink-muted: #63605D;
+  --hs-yellow: #FFCE00;
+  --hs-pink: #FF8FA3;
+  --hs-purple: #5A3FC0;
+  --hs-green: #3DB88B;
+  --hs-navy: #1B1B3A;
+  --hs-border: #EBE6E0;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFF9F2;
+  --ds-bg-subtle: #FFF2E4;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #FFF4E8;
+  --ds-surface-inset: #F7EFE7;
+
+  /* Text Hierarchy */
+  --ds-text: #2D2C2B;
+  --ds-text-secondary: #4A4744;
+  --ds-text-muted: #63605D;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0061EF;
+  --ds-accent-hover: #0050C8;
+  --ds-accent-soft: rgba(255, 126, 29, 0.16);
+  --ds-accent-secondary: #FF7E1D;
+  --ds-accent-gradient: linear-gradient(135deg, #FF7E1D 0%, #FFCE00 100%);
+
+  /* Status Colors */
+  --ds-success: #218560;
+  --ds-warning: #B86B00;
+  --ds-danger: #C93545;
+  --ds-info: #0061EF;
+
+  /* Borders & Focus */
+  --ds-border: #EBE6E0;
+  --ds-border-strong: #D6CEC5;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 4px rgba(0, 97, 239, 0.22);
+
+  /* Typography */
+  --ds-font-display: "Headspace Apercu", "Apercu", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Headspace Apercu", "Apercu", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 17px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 12px;
+  --ds-radius-md: 18px;
+  --ds-radius-lg: 24px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 16px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 16px rgba(45, 44, 43, 0.06);
+  --ds-shadow-md: 0 6px 24px rgba(45, 44, 43, 0.09);
+  --ds-shadow-lg: 0 8px 32px rgba(45, 44, 43, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1.15;
+  --ds-btn-height: 52px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Headspace Sleep Night Mode) */
+  --ds-term-bg: #1B1B3A;
+  --ds-term-header: #25254D;
+  --ds-term-text: #FFF9F2;
+  --ds-term-muted: #ABA8C9;
+  --ds-term-border: #36366B;
+  --ds-term-prompt: #FFCE00;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FF7E1D;
+  --ds-term-string: #3DB88B;
+  --ds-term-keyword: #FF8FA3;
+  --ds-term-error: #FF8FA3;
+}
+
+/* ==========================================================================
+   Scoped Headspace Playful Mindfulness Overrides
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--hs-cream);
+  color: var(--hs-ink);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: var(--hs-cream);
+  border-bottom: 1px solid var(--hs-border);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #FF7E1D 0%, #FF9B3D 100%);
+  color: var(--hs-ink);
+  border-radius: 28px;
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: #0061EF;
+  color: #FFFFFF;
+  border: 1px solid #0055D4;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #0047B3;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: #0055D4;
+  border-color: #0047B3;
+  box-shadow: 0 3px 0 #003D99;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #0047B3;
+  border-color: #003D99;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #003D99;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 3px 0 #0047B3, var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--hs-ink);
+  border: 1.5px solid #DDD4CA;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 #DDD4CA;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: #FFF4E8;
+  border-color: #CBBFB3;
+  box-shadow: 0 2px 0 #CBBFB3;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #FBEBD9;
+  border-color: #CBBFB3;
+  transform: translateY(1.5px);
+  box-shadow: 0 0.5px 0 #CBBFB3;
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 2px 0 #DDD4CA, var(--ds-focus-ring);
+}
+
+.ds-stage .ds-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--hs-border);
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card-featured {
+  background-color: var(--hs-navy);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: var(--hs-yellow);
+  color: var(--hs-ink);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--hs-border);
+  border-radius: 16px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--hs-blue);
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-tab {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.ds-stage .ds-tab:hover {
+  color: var(--hs-ink);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--hs-ink);
+  border-bottom: 3px solid var(--hs-orange);
+  font-weight: 700;
+}
+
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage .ds-toggle.is-checked {
+  background-color: var(--hs-orange);
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 4px solid var(--hs-orange);
+  background-color: #FFFFFF;
+  border-radius: 0 20px 20px 0;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Headspace Apercu", 'Fredoka', 'Nunito', sans-serif;
+  --ds-font-sans: "Headspace Apercu", 'Nunito', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 10px;
+  --ds-hero-radius: 24px;
+}
+
+.ds-stage .ds-card-featured {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-bg-subtle: rgba(255, 255, 255, 0.08);
+  --ds-surface: rgba(255, 255, 255, 0.12);
+  --ds-surface-hover: rgba(255, 255, 255, 0.16);
+  --ds-surface-inset: rgba(255, 255, 255, 0.08);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-h3,
+.ds-stage .ds-card-featured .ds-h2,
+.ds-stage .ds-card-featured .ds-h1 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-body,
+.ds-stage .ds-card-featured .ds-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-card-featured .ds-muted,
+.ds-stage .ds-card-featured .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-card-featured .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: none;
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow: none;
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary:active {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-card {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-segmented {
+  border-width: 2px;
+}

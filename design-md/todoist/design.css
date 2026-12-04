@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Todoist Design System
+   Calm, focused paper-planner productivity built on warm off-white surfaces,
+   crisp tomato-red accents, and compact scannable rows.
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --td-red: #DC4C3E;
+  --td-red-hover: #C3392C;
+  --td-canvas: #FEFDFC;
+  --td-sidebar: #FCFAF8;
+  --td-ink: #202020;
+  --td-ink-muted: #666666;
+  --td-p1: #D1453B;
+  --td-p2: #EB8909;
+  --td-p3: #246FE0;
+  --td-p4: #808080;
+  --td-green: #058527;
+  --td-purple: #692FC2;
+  --td-divider: #F0F0F0;
+  --td-border: #E6E6E6;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FEFDFC;
+  --ds-bg-subtle: #FCFAF8;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F7F4F0;
+  --ds-surface-inset: #F5F2EE;
+
+  /* Text Hierarchy */
+  --ds-text: #202020;
+  --ds-text-secondary: #444444;
+  --ds-text-muted: #666666;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #DC4C3E;
+  --ds-accent-hover: #C3392C;
+  --ds-accent-soft: rgba(220, 76, 62, 0.1);
+  --ds-accent-secondary: #246FE0;
+  --ds-accent-gradient: linear-gradient(135deg, #DC4C3E 0%, #C3392C 100%);
+
+  /* Status Colors */
+  --ds-success: #058527;
+  --ds-warning: #EB8909;
+  --ds-danger: #D1453B;
+  --ds-info: #246FE0;
+
+  /* Borders & Focus */
+  --ds-border: #F0F0F0;
+  --ds-border-strong: #E6E6E6;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px rgba(220, 76, 62, 0.25);
+
+  /* Typography */
+  --ds-font-display: 'Graphik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 5px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 10px;
+  --ds-radius-btn: 5px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --ds-shadow-md: 0 0 8px rgba(0, 0, 0, 0.12);
+  --ds-shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.28);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 36px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1E1D1C;
+  --ds-term-header: #282624;
+  --ds-term-text: #F7F4F0;
+  --ds-term-muted: #A39E99;
+  --ds-term-border: #3A3734;
+  --ds-term-prompt: #DC4C3E;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #EB8909;
+  --ds-term-string: #4ADE80;
+  --ds-term-keyword: #60A5FA;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: var(--td-canvas);
+  border-bottom: 1px solid var(--td-divider);
+}
+
+.ds-stage .ds-sidebar {
+  background: var(--td-sidebar);
+  border-right: 1px solid var(--td-divider);
+}
+
+.ds-stage .ds-sidebar-item:hover {
+  background: #EFEBE6;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--td-border);
+  border-radius: 10px;
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #D4CFC9;
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1px solid rgba(220, 76, 62, 0.4);
+  border-top: 3px solid var(--td-red);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--td-red);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--td-red-hover);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #AE3125;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #F5F2EE;
+  color: #3D3D3D;
+  border: 1px solid #E6E1DA;
+  border-radius: 5px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #ECE7E0;
+  border-color: #D8D1C7;
+  color: #202020;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E2DBD2;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid var(--td-border);
+  border-radius: 10px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-stage .ds-input:hover,
+.ds-stage .ds-select:hover,
+.ds-stage .ds-textarea:hover {
+  border-color: #CFCFCF;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #808080;
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-table tr {
+  border-bottom: 1px solid var(--td-divider);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--td-red);
+  border-bottom: 2px solid var(--td-red);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Graphik', 'Space Grotesk', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 6px;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

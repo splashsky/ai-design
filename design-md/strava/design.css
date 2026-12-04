@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Strava Design System
+   Athlete-first activity feed, signature #FC4C02 orange, flat bordered cards
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --strava-orange: #FC4C02;
+  --strava-orange-dark: #E34402;
+  --strava-white: #FFFFFF;
+  --strava-feed: #F7F7FA;
+  --strava-ink: #242428;
+  --strava-ink-muted: #6D6D78;
+  --strava-border: #DFDFE8;
+  --strava-gold: #F2A900;
+  --strava-silver: #A6A6B0;
+  --strava-bronze: #B87333;
+  --strava-blue: #0073E6;
+  --strava-green: #1BA84A;
+  --strava-black: #000000;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F7F7FA;
+  --ds-bg-subtle: #EFEFF4;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F5F5F9;
+  --ds-surface-inset: #F0F0F5;
+
+  /* Text Hierarchy */
+  --ds-text: #242428;
+  --ds-text-secondary: #43434B;
+  --ds-text-muted: #5F5F6B;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #FC4C02;
+  --ds-accent-hover: #E34402;
+  --ds-accent-soft: rgba(252, 76, 2, 0.12);
+  --ds-accent-secondary: #0073E6;
+  --ds-accent-gradient: linear-gradient(135deg, #FC4C02 0%, #E34402 100%);
+
+  /* Status Colors */
+  --ds-success: #15803D;
+  --ds-warning: #B87D00;
+  --ds-danger: #DC2626;
+  --ds-info: #0073E6;
+
+  /* Borders & Focus */
+  --ds-border: #DFDFE8;
+  --ds-border-strong: #C5C5D2;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(252, 76, 2, 0.24);
+
+  /* Typography */
+  --ds-font-display: "Boathouse", "Maison Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ds-font-sans: "Maison Neue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.04em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 4px;
+  --ds-radius-lg: 4px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: none;
+  --ds-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --ds-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #18181B;
+  --ds-term-header: #242428;
+  --ds-term-text: #F7F7FA;
+  --ds-term-muted: #9A9AA6;
+  --ds-term-border: #35353D;
+  --ds-term-prompt: #FC4C02;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FC4C02;
+  --ds-term-string: #F2A900;
+  --ds-term-keyword: #4ADE80;
+  --ds-term-error: #F87171;
+}
+
+/* Scoped Brand Overrides */
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--strava-border);
+}
+
+.ds-stage .ds-hero {
+  background: #FFFFFF;
+  border: 1px solid var(--strava-border);
+  border-top: 3px solid var(--strava-orange);
+  border-radius: 4px;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--strava-border);
+  border-radius: 4px;
+  box-shadow: none;
+  transition: border-color 150ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #C5C5D2;
+}
+
+.ds-stage .ds-card-featured {
+  border: 1px solid var(--strava-orange);
+  border-left: 4px solid var(--strava-orange);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--strava-orange);
+  color: #FFFFFF;
+  border: 1px solid var(--strava-orange);
+  border-radius: 4px;
+  font-weight: 700;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--strava-orange-dark);
+  border-color: var(--strava-orange-dark);
+  box-shadow: 0 3px 10px rgba(252, 76, 2, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #CC3C00;
+  border-color: #CC3C00;
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--strava-ink);
+  border: 1px solid var(--strava-border);
+  border-radius: 4px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F5F5F9;
+  border-color: #C5C5D2;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #ECECF2;
+  border-color: #B2B2C2;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible,
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  outline: none;
+  border-color: var(--strava-orange);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-badge-warning {
+  background: rgba(242, 169, 0, 0.16);
+  color: #8A5D00;
+  font-weight: 700;
+}
+
+.ds-stage .ds-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--strava-orange);
+  border-bottom: 2px solid var(--strava-orange);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Boathouse", 'Barlow Condensed', 'Oswald', sans-serif;
+  --ds-font-sans: "Maison Neue", 'DM Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 4px;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

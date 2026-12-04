@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Dropbox Design System — design.css
+   Cloud collaboration with editorial confidence: warm cream canvas, dense
+   near-black ink, bold Dropbox blue CTAs, and solid rounded white cards.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --dropbox-blue: #0061FF;
+  --dropbox-blue-hover: #0050D8;
+  --dropbox-ink: #1E1919;
+  --dropbox-white: #FFFFFF;
+  --dropbox-cream: #F7F5F2;
+  --dropbox-cream-deep: #EEE8E2;
+  --dropbox-border: #D8D1CB;
+  --dropbox-muted: #5F5855;
+  --dropbox-blue-soft: #EAF1FF;
+  --dropbox-success: #18794E;
+  --dropbox-warning: #A45C13;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F7F5F2;
+  --ds-bg-subtle: #EEE8E2;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F2ECE6;
+  --ds-surface-inset: #EEE8E2;
+
+  /* Text Hierarchy */
+  --ds-text: #1E1919;
+  --ds-text-secondary: #3B3533;
+  --ds-text-muted: #5F5855;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0061FF;
+  --ds-accent-hover: #0050D8;
+  --ds-accent-soft: #EAF1FF;
+  --ds-accent-secondary: #1E1919;
+  --ds-accent-gradient: #0061FF;
+
+  /* Status Colors */
+  --ds-success: #18794E;
+  --ds-warning: #A45C13;
+  --ds-danger: #C92A2A;
+  --ds-info: #0061FF;
+
+  /* Borders & Focus */
+  --ds-border: #D8D1CB;
+  --ds-border-strong: #B8AEA6;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 4px rgba(0, 97, 255, 0.14);
+
+  /* Typography */
+  --ds-font-display: 'Sharp Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Atlas Grotesk', system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.03em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.04em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 10px;
+  --ds-radius-md: 16px;
+  --ds-radius-lg: 24px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 14px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 8px 20px rgba(30, 25, 25, 0.06);
+  --ds-shadow-md: 0 14px 34px rgba(30, 25, 25, 0.08);
+  --ds-shadow-lg: 0 16px 40px rgba(30, 25, 25, 0.10);
+
+  /* Density & Control Feel */
+  --ds-density: 1.05;
+  --ds-btn-height: 48px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1E1919;
+  --ds-term-header: #2B2525;
+  --ds-term-text: #F7F5F2;
+  --ds-term-muted: #A69D98;
+  --ds-term-border: #3D3636;
+  --ds-term-prompt: #4C91FF;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #0061FF;
+  --ds-term-string: #F2C97D;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Dropbox Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: var(--dropbox-white);
+  border-bottom: 1px solid var(--dropbox-border);
+}
+
+.ds-stage .ds-hero {
+  background: var(--dropbox-ink);
+  color: var(--dropbox-white);
+  border-radius: 24px;
+}
+
+.ds-stage .ds-card {
+  background: var(--dropbox-white);
+  border: 1px solid var(--dropbox-border);
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--dropbox-white);
+  border: 2px solid var(--dropbox-blue);
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-btn {
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #0061FF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  min-height: 46px;
+  padding-inline: 22px;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #0050D8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 97, 255, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #0044B8;
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #1E1919;
+  border: 1px solid #DAD5CE;
+  border-radius: 10px;
+  min-height: 46px;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F2ECE6;
+  border-color: #C4BDB5;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EAE2DA;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid #DAD5CE;
+  border-radius: 10px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #0061FF;
+  box-shadow: 0 0 0 4px rgba(0, 97, 255, 0.16);
+  outline: none;
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: #0061FF;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #0061FF;
+  border-bottom: 2px solid #0061FF;
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--dropbox-blue-soft);
+  color: var(--dropbox-blue);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Sharp Grotesk', 'Manrope', sans-serif;
+  --ds-font-sans: 'Atlas Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 24px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #1E1919;
+  --ds-text-secondary: #3B3533;
+  --ds-text-muted: #5F5855;
+  --ds-border: #D8D1CB;
+  --ds-border-strong: #B8AEA6;
+  --ds-bg-subtle: #EEE8E2;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F2ECE6;
+  --ds-surface-inset: #EEE8E2;
+  color: #1E1919;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #1E1919;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #3B3533;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #5F5855;
+}
+
+.ds-stage .ds-hero .ds-card-featured {
+  --ds-text: #1E1919;
+  --ds-text-secondary: #3B3533;
+  --ds-text-muted: #5F5855;
+  --ds-border: #D8D1CB;
+  --ds-border-strong: #B8AEA6;
+  --ds-bg-subtle: #EEE8E2;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F2ECE6;
+  --ds-surface-inset: #EEE8E2;
+  color: #1E1919;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-h3,
+.ds-stage .ds-hero .ds-card-featured .ds-h2 {
+  color: #1E1919;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-muted,
+.ds-stage .ds-hero .ds-card-featured .ds-label {
+  color: #5F5855;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

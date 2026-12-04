@@ -1,0 +1,295 @@
+/*
+ * IBM Carbon Design System
+ * Engineered enterprise clarity with sharp 0px geometry, layered neutral grays,
+ * IBM Blue 60 (#0F62FE), and IBM Plex typography.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --ibm-blue-60: #0F62FE;
+  --ibm-blue-70: #0043CE;
+  --ibm-blue-80: #002D9C;
+  --ibm-blue-20: #D0E2FF;
+  --ibm-blue-10: #EDF5FF;
+  --gray-100: #161616;
+  --gray-90: #262626;
+  --gray-80: #393939;
+  --gray-70: #525252;
+  --gray-60: #6F6F6F;
+  --gray-50: #8D8D8D;
+  --gray-30: #C6C6C6;
+  --gray-20: #E0E0E0;
+  --gray-10: #F4F4F4;
+  --cool-gray-100: #121619;
+  --cool-gray-90: #21272A;
+  --cool-gray-10: #F2F4F8;
+  --support-error: #DA1E28;
+  --support-success: #24A148;
+  --support-warning: #F1C21B;
+  --support-info: #4589FF;
+  --support-purple: #8A3FFC;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F4F4F4;
+  --ds-bg-subtle: #F2F4F8;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #E8E8E8;
+  --ds-surface-inset: #F4F4F4;
+
+  /* Text Hierarchy */
+  --ds-text: #161616;
+  --ds-text-secondary: #525252;
+  --ds-text-muted: #6F6F6F;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0F62FE;
+  --ds-accent-hover: #0043CE;
+  --ds-accent-soft: #EDF5FF;
+  --ds-accent-secondary: #8A3FFC;
+  --ds-accent-gradient: #0F62FE;
+
+  /* Status Colors */
+  --ds-success: #24A148;
+  --ds-warning: #F1C21B;
+  --ds-danger: #DA1E28;
+  --ds-info: #4589FF;
+
+  /* Borders & Focus */
+  --ds-border: #E0E0E0;
+  --ds-border-strong: #8D8D8D;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px #0F62FE;
+
+  /* Typography */
+  --ds-font-display: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif: "IBM Plex Serif", Georgia, serif;
+  --ds-font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+
+  --ds-heading-weight: 400;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language — Sharp Carbon 0px Geometry */
+  --ds-radius-sm: 0px;
+  --ds-radius-md: 0px;
+  --ds-radius-lg: 0px;
+  --ds-radius-btn: 0px;
+  --ds-radius-input: 0px;
+  --ds-radius-pill: 0px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: none;
+  --ds-shadow-md: 0 2px 6px rgba(22, 22, 22, 0.08);
+  --ds-shadow-lg: 0 8px 24px rgba(22, 22, 22, 0.18);
+
+  /* Density & Control Feel */
+  --ds-density: 0.95;
+  --ds-btn-height: 48px;
+  --ds-btn-weight: 400;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #161616;
+  --ds-term-header: #262626;
+  --ds-term-text: #F4F4F4;
+  --ds-term-muted: #A8A8A8;
+  --ds-term-border: #393939;
+  --ds-term-prompt: #42BE65;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #78A9FF;
+  --ds-term-string: #F1C21B;
+  --ds-term-keyword: #BE95FF;
+  --ds-term-error: #FA4D56;
+}
+
+/* IBM Carbon Scoped Component Overrides */
+.ds-stage .ds-nav {
+  background: var(--gray-100);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--gray-80);
+}
+
+.ds-stage .ds-nav a,
+.ds-stage .ds-nav button {
+  color: #F4F4F4;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--gray-20);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1px solid var(--gray-30);
+  border-left: 4px solid var(--ibm-blue-60);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn,
+.ds-stage .ds-btn-primary,
+.ds-stage .ds-btn-secondary,
+.ds-stage .ds-btn-ghost {
+  border-radius: 0;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9), color 110ms ease, border-color 110ms ease;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #0F62FE;
+  color: #FFFFFF;
+  border: 1px solid #0F62FE;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #0353E9;
+  border-color: #0353E9;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #002D9C;
+  border-color: #002D9C;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #393939;
+  color: #FFFFFF;
+  border: 1px solid #393939;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #4C4C4C;
+  border-color: #4C4C4C;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #6F6F6F;
+  border-color: #6F6F6F;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible,
+.ds-stage .ds-btn-ghost:focus-visible {
+  outline: 2px solid #0F62FE;
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 1px #FFFFFF;
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #F4F4F4;
+  border: none;
+  border-bottom: 1px solid #8D8D8D;
+  border-radius: 0;
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+.ds-stage .ds-input:hover,
+.ds-stage .ds-select:hover,
+.ds-stage .ds-textarea:hover {
+  border-bottom-color: #161616;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  outline: 2px solid #0F62FE;
+  outline-offset: -2px;
+  border-bottom-color: #0F62FE;
+  box-shadow: none;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--gray-100);
+  border-bottom: 2px solid var(--ibm-blue-60);
+}
+
+.ds-stage .ds-badge,
+.ds-stage .ds-toggle,
+.ds-stage .ds-toggle::after,
+.ds-stage .ds-segmented {
+  border-radius: 0;
+}
+
+.ds-stage .ds-badge {
+  font-weight: 400;
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #0F62FE;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  --ds-toggle-radius: 0px;
+  --ds-badge-radius: 0px;
+  --ds-hero-radius: 0px;
+}
+
+.ds-stage .ds-nav {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.84);
+  --ds-text-muted: rgba(255, 255, 255, 0.68);
+  --ds-border: rgba(255, 255, 255, 0.16);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav .ds-btn-ghost {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ds-stage .ds-nav .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav .ds-badge {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Nokia — Connectivity for the AI Era Design System
+   Deep navy (#071A2B), signal blue (#169BFF), teal (#25D0C5), clean enterprise UI
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --nokia-navy: #071A2B;
+  --nokia-deep-blue: #0B3D91;
+  --nokia-blue: #169BFF;
+  --nokia-teal: #25D0C5;
+  --nokia-cyan: #7CE8FF;
+  --white: #FFFFFF;
+  --gray-100: #EAF0F5;
+  --gray-500: #6C7C8D;
+  --ink: #16202A;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F3F7FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EAF0F5;
+  --ds-surface-inset: #E3ECF3;
+
+  /* Text Hierarchy */
+  --ds-text: #16202A;
+  --ds-text-secondary: #334352;
+  --ds-text-muted: #5A6B7C;
+  --ds-text-on-accent: #071A2B;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #169BFF;
+  --ds-accent-hover: #38ACFF;
+  --ds-accent-soft: rgba(22, 155, 255, 0.14);
+  --ds-accent-secondary: #25D0C5;
+  --ds-accent-gradient: linear-gradient(135deg, #0B3D91 0%, #169BFF 60%, #25D0C5 100%);
+
+  /* Status Colors */
+  --ds-success: #0F9D8B;
+  --ds-warning: #C98200;
+  --ds-danger: #D13438;
+  --ds-info: #0B3D91;
+
+  /* Borders & Focus */
+  --ds-border: #EAF0F5;
+  --ds-border-strong: #C3D2DF;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(22, 155, 255, 0.32);
+
+  /* Typography */
+  --ds-font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', 'Roboto Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.65;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 22px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 14px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 12px rgba(7, 26, 43, 0.06);
+  --ds-shadow-md: 0 8px 18px rgba(7, 26, 43, 0.08);
+  --ds-shadow-lg: 0 16px 30px rgba(7, 26, 43, 0.18);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Nokia Optical & 5G Core Telemetry) */
+  --ds-term-bg: #071A2B;
+  --ds-term-header: #0B253D;
+  --ds-term-text: #EAF0F5;
+  --ds-term-muted: #8CA2B8;
+  --ds-term-border: #193A59;
+  --ds-term-prompt: #25D0C5;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #169BFF;
+  --ds-term-string: #7CE8FF;
+  --ds-term-keyword: #56B4FF;
+  --ds-term-error: #FF6B70;
+}
+
+/* --------------------------------------------------------------------------
+   Scoped Component Overrides (.ds-stage)
+   -------------------------------------------------------------------------- */
+
+.ds-stage .ds-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #071A2B 0%, #0B3D91 75%, #0D5799 100%);
+  color: var(--white);
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-hero p,
+.ds-stage .ds-hero .ds-text-muted {
+  color: #C7DCF0;
+}
+
+.ds-stage .ds-card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: 22px;
+  box-shadow: var(--ds-shadow-md);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: linear-gradient(180deg, #0B3D91 0%, #071A2B 100%);
+  color: var(--white);
+  border: 1px solid rgba(124, 232, 255, 0.25);
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-card-featured p,
+.ds-stage .ds-card-featured .ds-text-muted {
+  color: #B8D2EA;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--nokia-blue);
+  color: var(--nokia-navy);
+  border: 1px solid var(--nokia-blue);
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #38ACFF;
+  border-color: #38ACFF;
+  color: var(--nokia-navy);
+  box-shadow: 0 4px 14px rgba(22, 155, 255, 0.30);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #0E84E0;
+  border-color: #0E84E0;
+  color: #FFFFFF;
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--white);
+  color: var(--nokia-deep-blue);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--gray-100);
+  border-color: var(--nokia-blue);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #DCE8F2;
+  border-color: var(--nokia-deep-blue);
+  transform: scale(0.985);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--nokia-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--nokia-blue);
+}
+
+.ds-stage .ds-badge-accent {
+  background: rgba(22, 155, 255, 0.14);
+  color: var(--nokia-deep-blue);
+  font-weight: 600;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--nokia-deep-blue);
+  border-bottom: 2px solid var(--nokia-blue);
+  font-weight: 600;
+}
+
+.ds-stage .ds-sidebar {
+  background: var(--nokia-navy);
+  color: var(--gray-100);
+  border-right: 1px solid #16324C;
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: rgba(22, 155, 255, 0.2);
+  color: var(--nokia-cyan);
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'IBM Plex Sans', sans-serif;
+  --ds-font-sans: 'IBM Plex Sans', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 22px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #16202A;
+  --ds-text-secondary: #334352;
+  --ds-text-muted: #5A6B7C;
+  --ds-border: #EAF0F5;
+  --ds-border-strong: #C3D2DF;
+  --ds-bg-subtle: #F3F7FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #EAF0F5;
+  --ds-surface-inset: #E3ECF3;
+  color: #16202A;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #16202A;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #334352;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #5A6B7C;
+}
+
+.ds-stage .ds-card-featured {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-bg-subtle: rgba(255, 255, 255, 0.08);
+  --ds-surface: rgba(255, 255, 255, 0.12);
+  --ds-surface-hover: rgba(255, 255, 255, 0.16);
+  --ds-surface-inset: rgba(255, 255, 255, 0.08);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.30);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-h3,
+.ds-stage .ds-card-featured .ds-h2,
+.ds-stage .ds-card-featured .ds-h1 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-card-featured .ds-body,
+.ds-stage .ds-card-featured .ds-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-card-featured .ds-muted,
+.ds-stage .ds-card-featured .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-card-featured .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-card-featured .ds-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+.ds-stage .ds-sidebar {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.82);
+  --ds-text-muted: rgba(255, 255, 255, 0.65);
+  --ds-border: rgba(255, 255, 255, 0.14);
+  --ds-surface: rgba(255, 255, 255, 0.08);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-sidebar .ds-sidebar-item {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ds-stage .ds-sidebar .ds-sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-sidebar .ds-sidebar-item.is-active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

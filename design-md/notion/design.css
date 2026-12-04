@@ -1,0 +1,309 @@
+/* ==========================================================================
+   Notion — Connected Workspace Design System
+   Warm paper minimalism (#FFFFFF / #F9F9F8 / #FCF8F5), charcoal ink (#37352F)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --notion-white: #FFFFFF;
+  --notion-paper: #F9F9F8;
+  --notion-paper-warm: #FCF8F5;
+  --notion-ink: #191919;
+  --notion-body: #37352F;
+  --gray-50: #F7F6F3;
+  --gray-100: #F1F1EF;
+  --gray-200: #E9E9E7;
+  --gray-300: #D9D8D4;
+  --gray-500: #9B9A97;
+  --gray-600: #6F6E69;
+  --accent-teal: #03C1BA;
+  --accent-teal-soft: #DDFCFA;
+  --accent-violet: #A361FF;
+  --accent-violet-soft: #F7E5FF;
+  --accent-yellow: #FFB600;
+  --accent-yellow-soft: #FFF4CB;
+  --accent-orange: #FF6522;
+  --accent-orange-soft: #FFEBE3;
+  --link-blue: #2383E2;
+  --link-blue-soft: #E7F3FF;
+  --success-green: #0F9D58;
+  --warning-amber: #FFB110;
+  --error-red: #FF3B30;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F6F3;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F7F6F3;
+  --ds-surface-inset: #F1F1EF;
+
+  /* Text Hierarchy */
+  --ds-text: #191919;
+  --ds-text-secondary: #37352F;
+  --ds-text-muted: #6F6E69;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #191919;
+  --ds-accent-hover: #2B2B2B;
+  --ds-accent-soft: #F1F1EF;
+  --ds-accent-secondary: #2383E2;
+  --ds-accent-gradient: #191919;
+
+  /* Status Colors */
+  --ds-success: #0F9D58;
+  --ds-warning: #B36B00;
+  --ds-danger: #E03E3E;
+  --ds-info: #2383E2;
+
+  /* Borders & Focus */
+  --ds-border: #E9E9E7;
+  --ds-border-strong: #D9D8D4;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(35, 131, 226, 0.2);
+
+  /* Typography */
+  --ds-font-display: 'Notion Inter', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Notion Inter', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  --ds-font-mono: 'SF Mono', 'JetBrains Mono', 'Roboto Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows (Border-first, minimal floating shadow) */
+  --ds-shadow-sm: 0 1px 2px rgba(15, 15, 15, 0.05);
+  --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --ds-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 500;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Notion Dark Code Block) */
+  --ds-term-bg: #191919;
+  --ds-term-header: #202020;
+  --ds-term-text: #F7F6F3;
+  --ds-term-muted: #9B9A97;
+  --ds-term-border: #373530;
+  --ds-term-prompt: #03C1BA;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #A361FF;
+  --ds-term-string: #FFB600;
+  --ds-term-keyword: #69B3FF;
+  --ds-term-error: #FF6E67;
+}
+
+/* --------------------------------------------------------------------------
+   Scoped Component Overrides (.ds-stage)
+   -------------------------------------------------------------------------- */
+
+.ds-stage .ds-nav {
+  background: var(--notion-white);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.ds-stage .ds-hero {
+  background: var(--notion-paper-warm);
+  color: var(--notion-ink);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+}
+
+.ds-stage .ds-card {
+  background: var(--notion-white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  box-shadow: none;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  background: var(--notion-paper-warm);
+  border-color: var(--gray-300);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--notion-paper);
+  border: 1px solid var(--gray-300);
+  border-radius: 12px;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--notion-body);
+  color: var(--notion-white);
+  border: 1px solid var(--notion-body);
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--notion-ink);
+  border-color: var(--notion-ink);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #0F0F0F;
+  transform: translateY(1px) scale(0.985);
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--link-blue);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--notion-white);
+  color: var(--notion-body);
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F7F7F5;
+  border-color: var(--gray-300);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EFEFED;
+  transform: scale(0.985);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: var(--notion-white);
+  color: var(--notion-body);
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--link-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--link-blue);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--notion-ink);
+  border-bottom: 2px solid var(--notion-ink);
+  font-weight: 600;
+}
+
+/* Soft tinted Notion callout badges with charcoal text */
+.ds-stage .ds-badge-accent {
+  background: var(--accent-violet-soft);
+  color: var(--notion-body);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-badge-success {
+  background: var(--accent-teal-soft);
+  color: var(--notion-body);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-badge-warning {
+  background: var(--accent-yellow-soft);
+  color: var(--notion-body);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-badge-danger {
+  background: var(--accent-orange-soft);
+  color: var(--notion-body);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-code {
+  background: var(--gray-50);
+  color: #EB5757;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  font-family: var(--ds-font-mono);
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 3px solid var(--notion-ink);
+  background: var(--gray-50);
+  color: var(--notion-body);
+  border-radius: 0 8px 8px 0;
+}
+
+.ds-stage .ds-sidebar {
+  background: var(--gray-50);
+  border-right: 1px solid var(--gray-200);
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: var(--gray-100);
+  color: var(--notion-ink);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Notion Inter', 'Newsreader', Georgia, serif;
+  --ds-font-sans: 'Notion Inter', 'Inter', system-ui, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 4px;
+  --ds-hero-radius: 12px;
+}
+
+.ds-stage .ds-hero {
+  border-top: 3px solid var(--ds-text);
+  border-bottom: 1px solid var(--ds-border-strong);
+  box-shadow: none;
+}
+
+.ds-stage .ds-card {
+  box-shadow: none;
+}
+
+.ds-stage .ds-blockquote {
+  font-family: var(--ds-font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+}

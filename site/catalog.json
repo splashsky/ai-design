@@ -1,0 +1,5402 @@
+[
+  {
+    "slug": "1password",
+    "name": "1Password",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Identity and access security with a calm, premium SaaS frame. 1Password's public site uses deep indigo and blue gradients, white surfaces, rounded cards, and a modern sans…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#2563EB",
+      "#13233A",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/1password/design.css",
+    "mdPath": "design-md/1password/DESIGN.md"
+  },
+  {
+    "slug": "acer",
+    "name": "Acer",
+    "category": "Consumer Technology",
+    "tagline": "Accessible performance technology with sharp retail clarity. Acer's current public site combines deep charcoal framing, bright green accents, white commerce surfaces, and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#83B81A",
+      "#1E1E1E",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Acer Foco",
+    "density": "normal",
+    "cssPath": "design-md/acer/design.css",
+    "mdPath": "design-md/acer/DESIGN.md"
+  },
+  {
+    "slug": "adobe",
+    "name": "Adobe",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Creative software and digital experience tooling with a bold brand spine. Adobe's current public site uses Adobe Clean, relying on black (#000000), white (#FFFFFF), soft gray…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#2C2C2C",
+      "#FA0F00",
+      "#7B61FF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Adobe Clean",
+    "density": "normal",
+    "cssPath": "design-md/adobe/design.css",
+    "mdPath": "design-md/adobe/DESIGN.md"
+  },
+  {
+    "slug": "adp",
+    "name": "ADP",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Workforce and payroll software design with approachable professionalism and direct conversion focus. ADP’s current site uses a clean HR-tech structure, strong red accents…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#D91F26",
+      "#2563EB",
+      "#1F2937"
+    ],
+    "fontSummary": "Plus Jakarta Sans",
+    "density": "normal",
+    "cssPath": "design-md/adp/design.css",
+    "mdPath": "design-md/adp/DESIGN.md"
+  },
+  {
+    "slug": "affirm",
+    "name": "Affirm",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Buy-now-pay-later fintech with deep blue trust, consumer-retail clarity, and installment-friendly messaging. Affirm's public site uses navy and blue accents, white surfaces…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#1A5CFF",
+      "#102A43",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Calibre",
+    "density": "normal",
+    "cssPath": "design-md/affirm/design.css",
+    "mdPath": "design-md/affirm/DESIGN.md"
+  },
+  {
+    "slug": "airbnb",
+    "name": "Airbnb",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Hospitality marketplace with polished editorial warmth. The current public site ships Airbnb Cereal VF and pairs crisp white (#FFFFFF) and soft neutral surfaces (#F7F7F7…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FF385C",
+      "#92174D",
+      "#222222"
+    ],
+    "fontSummary": "Airbnb Cereal VF",
+    "density": "normal",
+    "cssPath": "design-md/airbnb/design.css",
+    "mdPath": "design-md/airbnb/DESIGN.md"
+  },
+  {
+    "slug": "airbyte",
+    "name": "Airbyte",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Open-source data integration design with bold blue identity, connector-catalog surfaces, pipeline-flow clarity, and ELT-first developer UX.",
+    "mode": "light",
+    "swatches": [
+      "#F9FAFB",
+      "#FFFFFF",
+      "#615EFF",
+      "#0BA5EC",
+      "#101828"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "normal",
+    "cssPath": "design-md/airbyte/design.css",
+    "mdPath": "design-md/airbyte/DESIGN.md"
+  },
+  {
+    "slug": "airtable",
+    "name": "Airtable",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "App-building product design with bright trust-blue accents, calm productivity surfaces, and flexible no-code structure. Airtable’s current web and product language blends…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#1C6BFF",
+      "#18BFFF",
+      "#111827"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/airtable/design.css",
+    "mdPath": "design-md/airtable/DESIGN.md"
+  },
+  {
+    "slug": "aiven",
+    "name": "Aiven",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Open source data infrastructure design with practical cloud clarity, warm orange accents, and production-ready service management surfaces.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#FF6B00",
+      "#2563EB",
+      "#111827"
+    ],
+    "fontSummary": "Red Hat Display",
+    "density": "normal",
+    "cssPath": "design-md/aiven/design.css",
+    "mdPath": "design-md/aiven/DESIGN.md"
+  },
+  {
+    "slug": "algolia",
+    "name": "Algolia",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "AI search and discovery design with deep navy trust, electric blue action, and fast, relevance-first product structure.",
+    "mode": "light",
+    "swatches": [
+      "#F7FAFC",
+      "#FFFFFF",
+      "#3369E7",
+      "#00AEFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/algolia/design.css",
+    "mdPath": "design-md/algolia/DESIGN.md"
+  },
+  {
+    "slug": "amazon",
+    "name": "Amazon",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#EAEDED",
+      "#FFFFFF",
+      "#FFD814",
+      "#007185",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Amazon Ember Display",
+    "density": "compact",
+    "cssPath": "design-md/amazon/design.css",
+    "mdPath": "design-md/amazon/DESIGN.md"
+  },
+  {
+    "slug": "amd",
+    "name": "AMD",
+    "category": "Consumer Technology",
+    "tagline": "High-performance computing with sharp technical confidence. AMD's current public site combines deep charcoal foundations, bright white sections, signature red accents, angular…",
+    "mode": "dark",
+    "swatches": [
+      "#000000",
+      "#111111",
+      "#ED1C24",
+      "#FF5A5F",
+      "#FFFFFF"
+    ],
+    "fontSummary": "AMD Sans",
+    "density": "normal",
+    "cssPath": "design-md/amd/design.css",
+    "mdPath": "design-md/amd/DESIGN.md"
+  },
+  {
+    "slug": "amplitude",
+    "name": "Amplitude",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Product analytics design with bold blue identity, data-dense dashboards, Inter typography, and insight-first surfaces.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#2962FF",
+      "#7C3AED",
+      "#111827"
+    ],
+    "fontSummary": "Plus Jakarta Sans",
+    "density": "compact",
+    "cssPath": "design-md/amplitude/design.css",
+    "mdPath": "design-md/amplitude/DESIGN.md"
+  },
+  {
+    "slug": "anthropic",
+    "name": "Anthropic",
+    "category": "AI & Emerging Tech",
+    "tagline": "AI safety research company with warm editorial elegance. Cream backgrounds (#FAF9F5) and warm terracotta accents (#DA7756, #C4553D), dark charcoal text (#1F1915), Styrene…",
+    "mode": "light",
+    "swatches": [
+      "#FAF9F5",
+      "#FFFFFE",
+      "#C4553D",
+      "#DA7756",
+      "#1F1915"
+    ],
+    "fontSummary": "Tiempos Text",
+    "density": "normal",
+    "cssPath": "design-md/anthropic/design.css",
+    "mdPath": "design-md/anthropic/DESIGN.md"
+  },
+  {
+    "slug": "apple",
+    "name": "Apple",
+    "category": "Consumer Technology",
+    "tagline": "Premium consumer technology with extreme visual restraint. The current public Apple site pairs SF Pro Display, SF Pro Text, and New York with bright white (#FFFFFF), soft…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0071E3",
+      "#1D1D1F",
+      "#FFFFFF"
+    ],
+    "fontSummary": "SF Pro Display",
+    "density": "airy",
+    "cssPath": "design-md/apple/design.css",
+    "mdPath": "design-md/apple/DESIGN.md"
+  },
+  {
+    "slug": "applovin",
+    "name": "AppLovin",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Mobile growth design with vivid coral identity, performance-first dashboards, bold typography, and ad-tech surfaces.",
+    "mode": "light",
+    "swatches": [
+      "#F9FAFB",
+      "#FFFFFF",
+      "#E03444",
+      "#3B82F6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "DM Sans",
+    "density": "compact",
+    "cssPath": "design-md/applovin/design.css",
+    "mdPath": "design-md/applovin/DESIGN.md"
+  },
+  {
+    "slug": "appwrite",
+    "name": "Appwrite",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Open-source backend platform with a dark developer aesthetic — deep charcoal, vivid pink brand accents, and infrastructure-dashboard UI.",
+    "mode": "dark",
+    "swatches": [
+      "#19191D",
+      "#232329",
+      "#E6285E",
+      "#FD366E",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/appwrite/design.css",
+    "mdPath": "design-md/appwrite/DESIGN.md"
+  },
+  {
+    "slug": "arc",
+    "name": "Arc Browser",
+    "category": "Consumer Technology",
+    "tagline": "Innovative browser with a sidebar-first aesthetic — vibrant gradient backgrounds, space-like dark surfaces, and a reimagined tab/space organization UI.",
+    "mode": "dark",
+    "swatches": [
+      "#141432",
+      "#F5F5F7",
+      "#5C6BFF",
+      "#A78BFA",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Bricolage Grotesque",
+    "density": "normal",
+    "cssPath": "design-md/arc/design.css",
+    "mdPath": "design-md/arc/DESIGN.md"
+  },
+  {
+    "slug": "arm",
+    "name": "Arm",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "AI-era semiconductor branding with deep compute minimalism, luminous gradients, and efficiency-first storytelling. Arm’s current visual language combines dark navy foundations…",
+    "mode": "dark",
+    "swatches": [
+      "#0E1625",
+      "#162238",
+      "#4DA3FF",
+      "#8A6DFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Chakra Petch",
+    "density": "normal",
+    "cssPath": "design-md/arm/design.css",
+    "mdPath": "design-md/arm/DESIGN.md"
+  },
+  {
+    "slug": "asana",
+    "name": "Asana",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Work management with a polished, AI-forward enterprise feel. Asana's current public site combines a refined neo-grotesk display system with clean sans UI text, using coral…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0D0D0D",
+      "#FC636B",
+      "#0D0D0D"
+    ],
+    "fontSummary": "Lausanne",
+    "density": "normal",
+    "cssPath": "design-md/asana/design.css",
+    "mdPath": "design-md/asana/DESIGN.md"
+  },
+  {
+    "slug": "assemblyai",
+    "name": "AssemblyAI",
+    "category": "AI & Emerging Tech",
+    "tagline": "Voice AI design with deep indigo identity, developer-first surfaces, mono code aesthetics, and speech-intelligence clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#5C6BC0",
+      "#22D3EE",
+      "#0F172A"
+    ],
+    "fontSummary": "Syne",
+    "density": "normal",
+    "cssPath": "design-md/assemblyai/design.css",
+    "mdPath": "design-md/assemblyai/DESIGN.md"
+  },
+  {
+    "slug": "asus",
+    "name": "ASUS",
+    "category": "Consumer Technology",
+    "tagline": "Personal computing with broad innovation energy. ASUS's current public site blends bright white merchandising surfaces, deep blue and black contrast areas, crisp product-family…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#005BFF",
+      "#0E1420",
+      "#FFFFFF"
+    ],
+    "fontSummary": "TT Norms Pro",
+    "density": "normal",
+    "cssPath": "design-md/asus/design.css",
+    "mdPath": "design-md/asus/DESIGN.md"
+  },
+  {
+    "slug": "atlassian",
+    "name": "Atlassian",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Work coordination software with sharp enterprise clarity and bright blue structure. Atlassian's public site uses Charlie Display and Charlie Text, with white surfaces, pale…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0052CC",
+      "#2684FF",
+      "#172B4D"
+    ],
+    "fontSummary": "Charlie Display",
+    "density": "normal",
+    "cssPath": "design-md/atlassian/design.css",
+    "mdPath": "design-md/atlassian/DESIGN.md"
+  },
+  {
+    "slug": "auth0",
+    "name": "Auth0",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Identity and authentication platform with a clean enterprise aesthetic — dark navy brand, orange accents, and security-infrastructure UI patterns.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#16214D",
+      "#EB5424",
+      "#16214D",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/auth0/design.css",
+    "mdPath": "design-md/auth0/DESIGN.md"
+  },
+  {
+    "slug": "autodesk",
+    "name": "Autodesk",
+    "category": "More Brands & Platforms",
+    "tagline": "Bold industrial-modern brand with black-and-white confidence and high-visibility yellow. Autodesk’s current identity uses Artifakt typography, open whitespace, sharp contrast…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#000000",
+      "#0696D7",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Artifakt Legend",
+    "density": "airy",
+    "cssPath": "design-md/autodesk/design.css",
+    "mdPath": "design-md/autodesk/DESIGN.md"
+  },
+  {
+    "slug": "axiom",
+    "name": "Axiom",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Observability and log analytics platform with a dark engineering aesthetic — deep navy, cyan data accents, and query-driven UI.",
+    "mode": "dark",
+    "swatches": [
+      "#0D1117",
+      "#161B22",
+      "#00D4FF",
+      "#7EE787",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "compact",
+    "cssPath": "design-md/axiom/design.css",
+    "mdPath": "design-md/axiom/DESIGN.md"
+  },
+  {
+    "slug": "bamboohr",
+    "name": "BambooHR",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "HR software platform with a warm, people-first aesthetic — clean white surfaces, sage green brand, and employee-centered UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#5A8F28",
+      "#73AC39",
+      "#1F2D3D"
+    ],
+    "fontSummary": "Proxima Nova",
+    "density": "normal",
+    "cssPath": "design-md/bamboohr/design.css",
+    "mdPath": "design-md/bamboohr/DESIGN.md"
+  },
+  {
+    "slug": "basecamp",
+    "name": "Basecamp",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Project management and team communication platform with a warm, opinionated aesthetic — cream and forest green surfaces, readable typography, and task-list-first UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFCF5",
+      "#FFFFFF",
+      "#1D7544",
+      "#1D7544",
+      "#1A1A18"
+    ],
+    "fontSummary": "Calibre",
+    "density": "airy",
+    "cssPath": "design-md/basecamp/design.css",
+    "mdPath": "design-md/basecamp/DESIGN.md"
+  },
+  {
+    "slug": "beehiiv",
+    "name": "Beehiiv",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Newsletter publishing platform with a creator-first aesthetic — warm neutrals, editorial typography, and growth-focused metrics UI.",
+    "mode": "light",
+    "swatches": [
+      "#FAFAFA",
+      "#FFFFFF",
+      "#F5A623",
+      "#0D0D0D",
+      "#0D0D0D"
+    ],
+    "fontSummary": "Cal Sans",
+    "density": "normal",
+    "cssPath": "design-md/beehiiv/design.css",
+    "mdPath": "design-md/beehiiv/DESIGN.md"
+  },
+  {
+    "slug": "behance",
+    "name": "Behance",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Creative portfolio discovery with Adobe-adjacent polish, white gallery surfaces, and strong project framing. Behance's public site uses a white and light-gray base, dark text…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#1769FF",
+      "#111111",
+      "#111111"
+    ],
+    "fontSummary": "Adobe Clean",
+    "density": "normal",
+    "cssPath": "design-md/behance/design.css",
+    "mdPath": "design-md/behance/DESIGN.md"
+  },
+  {
+    "slug": "bestbuy",
+    "name": "Best Buy",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Electronics retail with strong blue-yellow branding and high-visibility merchandising. Best Buy's public site uses a vivid cobalt blue foundation, bright yellow branding, white…",
+    "mode": "light",
+    "swatches": [
+      "#F3F6FB",
+      "#FFFFFF",
+      "#0046BE",
+      "#FFF200",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Human BBY",
+    "density": "normal",
+    "cssPath": "design-md/bestbuy/design.css",
+    "mdPath": "design-md/bestbuy/DESIGN.md"
+  },
+  {
+    "slug": "betterment",
+    "name": "Betterment",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Digital investment design with calming green identity, trust-forward surfaces, humanist typography, and goal-based financial clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F7FBF9",
+      "#FFFFFF",
+      "#1A7A4A",
+      "#0D9488",
+      "#111827"
+    ],
+    "fontSummary": "GT America",
+    "density": "airy",
+    "cssPath": "design-md/betterment/design.css",
+    "mdPath": "design-md/betterment/DESIGN.md"
+  },
+  {
+    "slug": "bitwarden",
+    "name": "Bitwarden",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Open-source password manager design with trusted blue identity, security-first surfaces, clean type, and transparent privacy messaging.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#175DDC",
+      "#0891B2",
+      "#FFFFFF"
+    ],
+    "fontSummary": "DM Sans",
+    "density": "normal",
+    "cssPath": "design-md/bitwarden/design.css",
+    "mdPath": "design-md/bitwarden/DESIGN.md"
+  },
+  {
+    "slug": "bloomberg",
+    "name": "Bloomberg",
+    "category": "More Brands & Platforms",
+    "tagline": "Information-dense media and terminal design with unmistakable black-and-amber identity. Bloomberg combines bold contrast, efficiency-first hierarchy, modern editorial layouts…",
+    "mode": "dark",
+    "swatches": [
+      "#000000",
+      "#111111",
+      "#FFB000",
+      "#FF6B00",
+      "#FFFFFF"
+    ],
+    "fontSummary": "IBM Plex Mono",
+    "density": "compact",
+    "cssPath": "design-md/bloomberg/design.css",
+    "mdPath": "design-md/bloomberg/DESIGN.md"
+  },
+  {
+    "slug": "bluesky",
+    "name": "Bluesky",
+    "category": "Social & Community",
+    "tagline": "Decentralized social platform with a clean, airy aesthetic — sky-blue brand accents, white surfaces, and a feed-first interface.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0085FF",
+      "#1A1A1A",
+      "#1A1A1A"
+    ],
+    "fontSummary": "Rubik",
+    "density": "normal",
+    "cssPath": "design-md/bluesky/design.css",
+    "mdPath": "design-md/bluesky/DESIGN.md"
+  },
+  {
+    "slug": "booking",
+    "name": "Booking.com",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#F5F5F5",
+      "#FFFFFF",
+      "#FEBB02",
+      "#0071C2",
+      "#FFFFFF"
+    ],
+    "fontSummary": "BlinkMacSystemFont",
+    "density": "normal",
+    "cssPath": "design-md/booking/design.css",
+    "mdPath": "design-md/booking/DESIGN.md"
+  },
+  {
+    "slug": "box",
+    "name": "Box",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Enterprise content management with white space, blue trust cues, and AI-era document workflows. Box's public site uses bright white canvases, navy-blue accents, structured…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0061D5",
+      "#0D2B45",
+      "#182230"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/box/design.css",
+    "mdPath": "design-md/box/DESIGN.md"
+  },
+  {
+    "slug": "brave",
+    "name": "Brave",
+    "category": "Consumer Technology",
+    "tagline": "Privacy browser design with official orange identity, dark neutral contrast, Poppins typography, and protective browsing surfaces.",
+    "mode": "light",
+    "swatches": [
+      "#F6F6F8",
+      "#343546",
+      "#FB542B",
+      "#4F30AB",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Poppins",
+    "density": "normal",
+    "cssPath": "design-md/brave/design.css",
+    "mdPath": "design-md/brave/DESIGN.md"
+  },
+  {
+    "slug": "brex",
+    "name": "Brex",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Intelligent finance for high-speed companies. Brex's current public site pairs deep ink and white surfaces with saturated electric-blue accents, rounded enterprise product…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#161D33",
+      "#2F6BFF",
+      "#0B1020",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Brex Sans",
+    "density": "normal",
+    "cssPath": "design-md/brex/design.css",
+    "mdPath": "design-md/brex/DESIGN.md"
+  },
+  {
+    "slug": "buffer",
+    "name": "Buffer",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Social media management design with warm teal identity, creator-friendly surfaces, clean typography, and calm publishing workflows.",
+    "mode": "light",
+    "swatches": [
+      "#F9FAFB",
+      "#FFFFFF",
+      "#168EEA",
+      "#8B5CF6",
+      "#111827"
+    ],
+    "fontSummary": "Public Sans",
+    "density": "normal",
+    "cssPath": "design-md/buffer/design.css",
+    "mdPath": "design-md/buffer/DESIGN.md"
+  },
+  {
+    "slug": "bun",
+    "name": "Bun",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Fast JavaScript runtime with a warm, minimal dark aesthetic — dark charcoal surfaces, amber-gold brand accent, and developer-documentation-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#18181B",
+      "#1E1E22",
+      "#FBBC05",
+      "#61AFEF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/bun/design.css",
+    "mdPath": "design-md/bun/DESIGN.md"
+  },
+  {
+    "slug": "bytedance",
+    "name": "ByteDance",
+    "category": "Social & Community",
+    "tagline": "Global content platform design with bold red-and-black identity, creator-economy surfaces, dynamic motion, and algorithm-powered UX.",
+    "mode": "dark",
+    "swatches": [
+      "#010101",
+      "#1A1A1A",
+      "#FE2C55",
+      "#25F4EE",
+      "#FFFFFF"
+    ],
+    "fontSummary": "TikTok Display",
+    "density": "normal",
+    "cssPath": "design-md/bytedance/design.css",
+    "mdPath": "design-md/bytedance/DESIGN.md"
+  },
+  {
+    "slug": "calcom",
+    "name": "Cal.com",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Open-source scheduling infrastructure with a developer-friendly, minimal aesthetic — dark surfaces, crisp whites, and calendar-driven UI patterns.",
+    "mode": "dark",
+    "swatches": [
+      "#09090B",
+      "#18181B",
+      "#6366F1",
+      "#10B981",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/calcom/design.css",
+    "mdPath": "design-md/calcom/DESIGN.md"
+  },
+  {
+    "slug": "calendly",
+    "name": "Calendly",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Scheduling product design with calm blue trust, clean booking flows, and precise availability selection.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#006BFF",
+      "#004EBA",
+      "#0B1320"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/calendly/design.css",
+    "mdPath": "design-md/calendly/DESIGN.md"
+  },
+  {
+    "slug": "canny",
+    "name": "Canny",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Customer feedback management platform with a clean, upvote-centric aesthetic — white surfaces, blue brand accents, and feedback-board-first UI patterns.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#2D7FF9",
+      "#8E44AD",
+      "#1A1E2E"
+    ],
+    "fontSummary": "Lexend Deca",
+    "density": "normal",
+    "cssPath": "design-md/canny/design.css",
+    "mdPath": "design-md/canny/DESIGN.md"
+  },
+  {
+    "slug": "canva",
+    "name": "Canva",
+    "category": "More Brands & Platforms",
+    "tagline": "Creative-tool design with playful confidence, rainbow-gradient energy, and strong workflow simplification. Canva combines bright brand color, rounded UI, approachable motion…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#7D2AE8",
+      "#00C4CC",
+      "#1E293B"
+    ],
+    "fontSummary": "Canva Sans",
+    "density": "normal",
+    "cssPath": "design-md/canva/design.css",
+    "mdPath": "design-md/canva/DESIGN.md"
+  },
+  {
+    "slug": "capitalone",
+    "name": "Capital One",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "National bank design with bold red identity, confident card surfaces, clean Sans typography, and accessible financial clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#D03027",
+      "#D03027",
+      "#0A7EA4",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Optimist",
+    "density": "normal",
+    "cssPath": "design-md/capitalone/design.css",
+    "mdPath": "design-md/capitalone/DESIGN.md"
+  },
+  {
+    "slug": "carta",
+    "name": "Carta",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Equity management design with professional navy identity, legal-precision surfaces, clean table hierarchy, and ownership-clarity UX.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#1E3A5F",
+      "#2563EB",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "compact",
+    "cssPath": "design-md/carta/design.css",
+    "mdPath": "design-md/carta/DESIGN.md"
+  },
+  {
+    "slug": "characterai",
+    "name": "Character.AI",
+    "category": "AI & Emerging Tech",
+    "tagline": "Consumer AI entertainment design with conversational surfaces, creator discovery, and a lively blue-led interaction system.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#1A5EFF",
+      "#4F46E5",
+      "#111827"
+    ],
+    "fontSummary": "At Hauss",
+    "density": "normal",
+    "cssPath": "design-md/characterai/design.css",
+    "mdPath": "design-md/characterai/DESIGN.md"
+  },
+  {
+    "slug": "chime",
+    "name": "Chime",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Neobank design with energetic green identity, member-first surfaces, friendly typography, and accessible mobile-first banking.",
+    "mode": "light",
+    "swatches": [
+      "#F0FDF4",
+      "#1C2B4A",
+      "#00D64F",
+      "#1C2B4A",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Circular",
+    "density": "normal",
+    "cssPath": "design-md/chime/design.css",
+    "mdPath": "design-md/chime/DESIGN.md"
+  },
+  {
+    "slug": "circleci",
+    "name": "CircleCI",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "CI/CD platform design with confident black-and-green delivery surfaces, automation-first dashboards, and pipeline clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#00B871",
+      "#2563EB",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/circleci/design.css",
+    "mdPath": "design-md/circleci/DESIGN.md"
+  },
+  {
+    "slug": "cisco",
+    "name": "Cisco",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Infrastructure-led enterprise brand with bright network blue, dark technical gradients, and mobile-first content discipline. Cisco’s current web presence balances futuristic…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#0F1F33",
+      "#027CAD",
+      "#6CCFF6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "CiscoSansTT",
+    "density": "normal",
+    "cssPath": "design-md/cisco/design.css",
+    "mdPath": "design-md/cisco/DESIGN.md"
+  },
+  {
+    "slug": "clerk",
+    "name": "Clerk",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Authentication product design with polished drop-in components, violet developer-brand energy, and secure account-management flows.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#6C47FF",
+      "#0A0A0A",
+      "#111827"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/clerk/design.css",
+    "mdPath": "design-md/clerk/DESIGN.md"
+  },
+  {
+    "slug": "clickhouse",
+    "name": "ClickHouse",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Open-source columnar OLAP database with a bold yellow brand, dark developer console aesthetic, and analytics-query-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#0F1117",
+      "#171B26",
+      "#FACC15",
+      "#61AFEF",
+      "#E8EDF4"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "compact",
+    "cssPath": "design-md/clickhouse/design.css",
+    "mdPath": "design-md/clickhouse/DESIGN.md"
+  },
+  {
+    "slug": "clickup",
+    "name": "ClickUp",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Productivity software with a bright gradient brand, polished dashboards, and all-in-one work platform messaging. ClickUp's public site combines violet, pink, and blue gradients…",
+    "mode": "light",
+    "swatches": [
+      "#F7F8FF",
+      "#FFFFFF",
+      "#6E52F5",
+      "#F63D68",
+      "#101828"
+    ],
+    "fontSummary": "Axiforma",
+    "density": "normal",
+    "cssPath": "design-md/clickup/design.css",
+    "mdPath": "design-md/clickup/DESIGN.md"
+  },
+  {
+    "slug": "cloudflare",
+    "name": "Cloudflare",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Internet infrastructure with bold contrast and unmistakable orange brand energy. Cloudflare's public site mixes white and dark surfaces, sharp typography, orange (#F38020)…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#F38020",
+      "#111111",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/cloudflare/design.css",
+    "mdPath": "design-md/cloudflare/DESIGN.md"
+  },
+  {
+    "slug": "cloudinary",
+    "name": "Cloudinary",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Visual media platform design with official blue foundations, sky-inspired accents, and practical asset workflow clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F6F9FC",
+      "#FFFFFF",
+      "#0077D4",
+      "#48C4D8",
+      "#1B295D"
+    ],
+    "fontSummary": "Red Hat Display",
+    "density": "normal",
+    "cssPath": "design-md/cloudinary/design.css",
+    "mdPath": "design-md/cloudinary/DESIGN.md"
+  },
+  {
+    "slug": "coda",
+    "name": "Coda",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "All-in-one doc design with bold indigo identity, canvas-first surfaces, flexible grid UX, and building-block content hierarchy.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#4338CA",
+      "#0891B2",
+      "#111827"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/coda/design.css",
+    "mdPath": "design-md/coda/DESIGN.md"
+  },
+  {
+    "slug": "cohere",
+    "name": "Cohere",
+    "category": "AI & Emerging Tech",
+    "tagline": "Enterprise AI design with natural-language intelligence, warm neutral foundations, and practical model-platform structure.",
+    "mode": "light",
+    "swatches": [
+      "#F7F4EA",
+      "#11130F",
+      "#1F4D3A",
+      "#F06A4D",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Suisse Intl",
+    "density": "normal",
+    "cssPath": "design-md/cohere/design.css",
+    "mdPath": "design-md/cohere/DESIGN.md"
+  },
+  {
+    "slug": "coinbase",
+    "name": "Coinbase",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Crypto finance with a highly controlled, confidence-first interface. Coinbase's current public site pairs Coinbase Sans with a bright signature blue (#0052FF), abundant white…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0052FF",
+      "#2D6BFF",
+      "#0A0B0D"
+    ],
+    "fontSummary": "Coinbase Sans",
+    "density": "normal",
+    "cssPath": "design-md/coinbase/design.css",
+    "mdPath": "design-md/coinbase/DESIGN.md"
+  },
+  {
+    "slug": "confluent",
+    "name": "Confluent",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Data-streaming platform design with bright coral energy, dark product framing, and concise technical storytelling. Confluent’s current site balances cloud-native momentum with…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFE7E1",
+      "#FF5F46",
+      "#3B82F6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "normal",
+    "cssPath": "design-md/confluent/design.css",
+    "mdPath": "design-md/confluent/DESIGN.md"
+  },
+  {
+    "slug": "contentful",
+    "name": "Contentful",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Headless CMS design with professional blue identity, content-model clarity, structured entry surfaces, and API-first editorial UX.",
+    "mode": "light",
+    "swatches": [
+      "#F7F9FC",
+      "#FFFFFF",
+      "#0059C8",
+      "#7B4FBD",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Avenir Next",
+    "density": "normal",
+    "cssPath": "design-md/contentful/design.css",
+    "mdPath": "design-md/contentful/DESIGN.md"
+  },
+  {
+    "slug": "convex",
+    "name": "Convex",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Backend platform design with playful technical energy, real-time data clarity, and AI-agent-ready product surfaces.",
+    "mode": "light",
+    "swatches": [
+      "#FFF8F3",
+      "#111827",
+      "#FF6A3D",
+      "#7C3AED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/convex/design.css",
+    "mdPath": "design-md/convex/DESIGN.md"
+  },
+  {
+    "slug": "costco",
+    "name": "Costco",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Membership retail with practical red-blue branding and warehouse-scale merchandising. Costco's public site uses white surfaces, brand blue and red, straightforward retail…",
+    "mode": "light",
+    "swatches": [
+      "#F6F7F9",
+      "#FFFFFF",
+      "#005DAA",
+      "#E31837",
+      "#111827"
+    ],
+    "fontSummary": "Barlow",
+    "density": "compact",
+    "cssPath": "design-md/costco/design.css",
+    "mdPath": "design-md/costco/DESIGN.md"
+  },
+  {
+    "slug": "coursera",
+    "name": "Coursera",
+    "category": "Education & Learning",
+    "tagline": "Online learning with marketplace breadth, academic trust, and blue-led clarity. Coursera's public site uses a clean sans system, white and pale-blue surfaces, structured…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0056D2",
+      "#003E9A",
+      "#1F1F1F"
+    ],
+    "fontSummary": "Source Sans 3",
+    "density": "normal",
+    "cssPath": "design-md/coursera/design.css",
+    "mdPath": "design-md/coursera/DESIGN.md"
+  },
+  {
+    "slug": "craft",
+    "name": "Craft",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Modern document editor with a clean, minimal aesthetic — white canvas, soft brand blue, and content-first UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#006EE6",
+      "#007AFF",
+      "#1A1A1A"
+    ],
+    "fontSummary": "SF Pro Text",
+    "density": "normal",
+    "cssPath": "design-md/craft/design.css",
+    "mdPath": "design-md/craft/DESIGN.md"
+  },
+  {
+    "slug": "crowdstrike",
+    "name": "CrowdStrike",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Cybersecurity platform design with dark urgency, high-contrast red emphasis, and mission-clear hierarchy. CrowdStrike’s current brand uses black, white, gray, and red with…",
+    "mode": "dark",
+    "swatches": [
+      "#111111",
+      "#1A1B1E",
+      "#D12127",
+      "#54ADB0",
+      "#FFFFFF"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "normal",
+    "cssPath": "design-md/crowdstrike/design.css",
+    "mdPath": "design-md/crowdstrike/DESIGN.md"
+  },
+  {
+    "slug": "cursor",
+    "name": "Cursor",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "AI code editor design with deep navy identity, editor-first surfaces, agent-panel clarity, and AI-native coding UX.",
+    "mode": "dark",
+    "swatches": [
+      "#0E1117",
+      "#161B27",
+      "#5B9EF5",
+      "#A78BFA",
+      "#E2E8F0"
+    ],
+    "fontSummary": "Geist",
+    "density": "compact",
+    "cssPath": "design-md/cursor/design.css",
+    "mdPath": "design-md/cursor/DESIGN.md"
+  },
+  {
+    "slug": "databricks",
+    "name": "Databricks",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Data-and-AI platform design with sharp technical clarity and optimistic orange energy. Databricks pairs modern enterprise typography, modular product storytelling, and bright…",
+    "mode": "light",
+    "swatches": [
+      "#F7FAFC",
+      "#FFE8E2",
+      "#FF5F46",
+      "#17B5C4",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Red Hat Display",
+    "density": "normal",
+    "cssPath": "design-md/databricks/design.css",
+    "mdPath": "design-md/databricks/DESIGN.md"
+  },
+  {
+    "slug": "datadog",
+    "name": "Datadog",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Observability software with dark dashboards, vivid purple brand cues, and dense technical clarity. Datadog's public site combines white and dark chart surfaces with strong…",
+    "mode": "light",
+    "swatches": [
+      "#F7F7FB",
+      "#FFFFFF",
+      "#632CA6",
+      "#7F56D9",
+      "#FFFFFF"
+    ],
+    "fontSummary": "National 2",
+    "density": "compact",
+    "cssPath": "design-md/datadog/design.css",
+    "mdPath": "design-md/datadog/DESIGN.md"
+  },
+  {
+    "slug": "deel",
+    "name": "Deel",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Global HR and payroll design with bold blue identity, compliance-forward surfaces, clean data tables, and multi-currency clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F4F5F7",
+      "#FFFFFF",
+      "#0052CC",
+      "#00B8D9",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/deel/design.css",
+    "mdPath": "design-md/deel/DESIGN.md"
+  },
+  {
+    "slug": "deepmind",
+    "name": "DeepMind",
+    "category": "AI & Emerging Tech",
+    "tagline": "AI research design with deep indigo identity, science-first surfaces, precision typography, and breakthrough-focused visual storytelling.",
+    "mode": "light",
+    "swatches": [
+      "#F8F9FF",
+      "#0A0A23",
+      "#3C3CCC",
+      "#7C3AED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Google Sans",
+    "density": "airy",
+    "cssPath": "design-md/deepmind/design.css",
+    "mdPath": "design-md/deepmind/DESIGN.md"
+  },
+  {
+    "slug": "dell",
+    "name": "Dell",
+    "category": "Consumer Technology",
+    "tagline": "Technology retail and enterprise computing with blue trust cues and hardware-led commerce. Dell's public site uses white surfaces, blue branding, and broad hardware/category…",
+    "mode": "light",
+    "swatches": [
+      "#F5F8FB",
+      "#FFFFFF",
+      "#0076CE",
+      "#00447C",
+      "#111827"
+    ],
+    "fontSummary": "Roboto",
+    "density": "normal",
+    "cssPath": "design-md/dell/design.css",
+    "mdPath": "design-md/dell/DESIGN.md"
+  },
+  {
+    "slug": "deno",
+    "name": "Deno",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Modern JavaScript runtime design with simple black-and-white foundations, green dinosaur-brand personality, and secure-by-default developer tooling.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#70FFAF",
+      "#000000",
+      "#000000"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/deno/design.css",
+    "mdPath": "design-md/deno/DESIGN.md"
+  },
+  {
+    "slug": "descript",
+    "name": "Descript",
+    "category": "Creative & Creator Platforms",
+    "tagline": "AI video and podcast editing design with warm green identity, timeline-first surfaces, word-based editing clarity, and creator-friendly UX.",
+    "mode": "light",
+    "swatches": [
+      "#FAFAFA",
+      "#1A1A2E",
+      "#1DB954",
+      "#7C3AED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Outfit",
+    "density": "normal",
+    "cssPath": "design-md/descript/design.css",
+    "mdPath": "design-md/descript/DESIGN.md"
+  },
+  {
+    "slug": "digitalocean",
+    "name": "DigitalOcean",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Developer cloud infrastructure with approachable blue branding and practical product clarity. DigitalOcean's public site uses a bright blue anchor, white surfaces, rounded…",
+    "mode": "light",
+    "swatches": [
+      "#F5F9FF",
+      "#FFFFFF",
+      "#0069D9",
+      "#0080FF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/digitalocean/design.css",
+    "mdPath": "design-md/digitalocean/DESIGN.md"
+  },
+  {
+    "slug": "discord",
+    "name": "Discord",
+    "category": "Social & Community",
+    "tagline": "Community chat platform with gaming-focused aesthetic. Blurple accent (#5865F2), dark theme dominant, voice-first communication design.",
+    "mode": "dark",
+    "swatches": [
+      "#313338",
+      "#2B2D31",
+      "#5865F2",
+      "#00A8FC",
+      "#F2F3F5"
+    ],
+    "fontSummary": "Poppins",
+    "density": "normal",
+    "cssPath": "design-md/discord/design.css",
+    "mdPath": "design-md/discord/DESIGN.md"
+  },
+  {
+    "slug": "docker",
+    "name": "Docker",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Container tooling with unmistakable blue branding and developer-centric product proof. Docker's public site uses a bright blue palette, white base surfaces, rounded cards, and…",
+    "mode": "light",
+    "swatches": [
+      "#F4FAFF",
+      "#FFFFFF",
+      "#1D63ED",
+      "#2496ED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/docker/design.css",
+    "mdPath": "design-md/docker/DESIGN.md"
+  },
+  {
+    "slug": "doordash",
+    "name": "DoorDash",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#E02906",
+      "#5C2D91",
+      "#FFFFFF"
+    ],
+    "fontSummary": "DD-TTNorms",
+    "density": "normal",
+    "cssPath": "design-md/doordash/design.css",
+    "mdPath": "design-md/doordash/DESIGN.md"
+  },
+  {
+    "slug": "doppler",
+    "name": "Doppler",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Secrets management design with bold purple identity, developer-first surfaces, audit-trail clarity, and environment-based access UX.",
+    "mode": "light",
+    "swatches": [
+      "#F9FAFB",
+      "#FFFFFF",
+      "#6941C6",
+      "#026AA2",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "compact",
+    "cssPath": "design-md/doppler/design.css",
+    "mdPath": "design-md/doppler/DESIGN.md"
+  },
+  {
+    "slug": "drata",
+    "name": "Drata",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Compliance automation design with confident blue identity, audit-ready surfaces, continuous monitoring clarity, and framework-mapped controls.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#1B4FD8",
+      "#7C3AED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Red Hat Display",
+    "density": "normal",
+    "cssPath": "design-md/drata/design.css",
+    "mdPath": "design-md/drata/DESIGN.md"
+  },
+  {
+    "slug": "dribbble",
+    "name": "Dribbble",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Design discovery with soft pink branding, gallery density, and polished creative-marketplace framing. Dribbble's public site uses white space, dark text, rounded search and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#EA4C89",
+      "#0D0C22",
+      "#111111"
+    ],
+    "fontSummary": "Mona Sans",
+    "density": "normal",
+    "cssPath": "design-md/dribbble/design.css",
+    "mdPath": "design-md/dribbble/DESIGN.md"
+  },
+  {
+    "slug": "drift",
+    "name": "Drift",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Conversational marketing design with bold teal identity, chat-first surfaces, real-time engagement UX, and pipeline-focused messaging.",
+    "mode": "light",
+    "swatches": [
+      "#F7FAFC",
+      "#0B1B2B",
+      "#00C4CC",
+      "#2B6CB0",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/drift/design.css",
+    "mdPath": "design-md/drift/DESIGN.md"
+  },
+  {
+    "slug": "dropbox",
+    "name": "Dropbox",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Cloud collaboration with editorial confidence and product clarity. Dropbox's current public site combines Sharp Grotesk-style display typography with Atlas Grotesk-style body…",
+    "mode": "light",
+    "swatches": [
+      "#F7F5F2",
+      "#FFFFFF",
+      "#0061FF",
+      "#1E1919",
+      "#1E1919"
+    ],
+    "fontSummary": "Sharp Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/dropbox/design.css",
+    "mdPath": "design-md/dropbox/DESIGN.md"
+  },
+  {
+    "slug": "duckduckgo",
+    "name": "DuckDuckGo",
+    "category": "Consumer Technology",
+    "tagline": "Privacy search and browser design with friendly orange identity, clean utility surfaces, and no-tracking clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F7F7F7",
+      "#FFFFFF",
+      "#DE5833",
+      "#2B6CB0",
+      "#111827"
+    ],
+    "fontSummary": "Sora",
+    "density": "normal",
+    "cssPath": "design-md/duckduckgo/design.css",
+    "mdPath": "design-md/duckduckgo/DESIGN.md"
+  },
+  {
+    "slug": "duolingo",
+    "name": "Duolingo",
+    "category": "Education & Learning",
+    "tagline": "Playful learning with high-energy brand character. Duolingo's current public presence pairs a white app-like foundation with vivid green brand accents, rounded…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#58CC02",
+      "#1CB0F6",
+      "#4B4B4B"
+    ],
+    "fontSummary": "din-round",
+    "density": "normal",
+    "cssPath": "design-md/duolingo/design.css",
+    "mdPath": "design-md/duolingo/DESIGN.md"
+  },
+  {
+    "slug": "ebay",
+    "name": "eBay",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#3665F3",
+      "#0064D2",
+      "#111820"
+    ],
+    "fontSummary": "Market Sans",
+    "density": "normal",
+    "cssPath": "design-md/ebay/design.css",
+    "mdPath": "design-md/ebay/DESIGN.md"
+  },
+  {
+    "slug": "elastic",
+    "name": "Elastic",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Technical platform UI with crisp semantic color and controlled depth. Elastic’s product language pairs Inter, dense but readable layouts, EUI token discipline, and strong…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFD",
+      "#FFFFFF",
+      "#0B64DD",
+      "#008B87",
+      "#343741"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "compact",
+    "cssPath": "design-md/elastic/design.css",
+    "mdPath": "design-md/elastic/DESIGN.md"
+  },
+  {
+    "slug": "elevenlabs",
+    "name": "ElevenLabs",
+    "category": "AI & Emerging Tech",
+    "tagline": "AI audio design with stark black-and-white foundations, refined voice-first minimalism, and precise production controls.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#000000",
+      "#5D79DF",
+      "#000000"
+    ],
+    "fontSummary": "Waldenburg",
+    "density": "normal",
+    "cssPath": "design-md/elevenlabs/design.css",
+    "mdPath": "design-md/elevenlabs/DESIGN.md"
+  },
+  {
+    "slug": "epicgames",
+    "name": "Epic Games",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Digital gaming marketplace with sleek, cinematic dark aesthetic. Deep black backgrounds (#121212, #202020), vibrant blue accent (#0074e4), bold yellow free game promotions, and…",
+    "mode": "dark",
+    "swatches": [
+      "#121212",
+      "#202020",
+      "#0074E4",
+      "#26BBFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Brutal Type",
+    "density": "normal",
+    "cssPath": "design-md/epicgames/design.css",
+    "mdPath": "design-md/epicgames/DESIGN.md"
+  },
+  {
+    "slug": "etsy",
+    "name": "Etsy",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#FAF9F7",
+      "#FFFFFF",
+      "#F1641E",
+      "#222222",
+      "#222222"
+    ],
+    "fontSummary": "Guardian Egyptian Web",
+    "density": "normal",
+    "cssPath": "design-md/etsy/design.css",
+    "mdPath": "design-md/etsy/DESIGN.md"
+  },
+  {
+    "slug": "evernote",
+    "name": "Evernote",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Organized, note-centric design built around a signature green, clean white writing surfaces, and a structured sidebar-list-editor layout. Evernote's public product feels…",
+    "mode": "light",
+    "swatches": [
+      "#F8F8F8",
+      "#FFFFFF",
+      "#00A82D",
+      "#0081C2",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Graphik",
+    "density": "normal",
+    "cssPath": "design-md/evernote/design.css",
+    "mdPath": "design-md/evernote/DESIGN.md"
+  },
+  {
+    "slug": "expedia",
+    "name": "Expedia",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Travel booking with royal-blue trust signals, search-led layouts, and marketplace clarity. Expedia's public site uses strong blue framing, white cards, rounded search modules…",
+    "mode": "light",
+    "swatches": [
+      "#F5F8FF",
+      "#FFFFFF",
+      "#1668E3",
+      "#003E9A",
+      "#1F2937"
+    ],
+    "fontSummary": "Rubik",
+    "density": "normal",
+    "cssPath": "design-md/expedia/design.css",
+    "mdPath": "design-md/expedia/DESIGN.md"
+  },
+  {
+    "slug": "expo",
+    "name": "Expo",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "React Native app-platform design with black-and-white developer clarity, blue deployment accents, and native build workflow ergonomics.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#000020",
+      "#4630EB",
+      "#00D4FF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/expo/design.css",
+    "mdPath": "design-md/expo/DESIGN.md"
+  },
+  {
+    "slug": "fastly",
+    "name": "Fastly",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Edge cloud design with bold red identity, performance-metric surfaces, developer-focused configuration UX, and global CDN clarity.",
+    "mode": "light",
+    "swatches": [
+      "#FAFAFA",
+      "#FFFFFF",
+      "#D32F2F",
+      "#1565C0",
+      "#212121"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "compact",
+    "cssPath": "design-md/fastly/design.css",
+    "mdPath": "design-md/fastly/DESIGN.md"
+  },
+  {
+    "slug": "figma",
+    "name": "Figma",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Collaborative product-design platform with a sharp black-and-white foundation and bright product accents. The current public Figma site ships figmaSans, figmaMono, and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#000000",
+      "#4D49FC",
+      "#000000"
+    ],
+    "fontSummary": "ABCWhytePlusVariable",
+    "density": "normal",
+    "cssPath": "design-md/figma/design.css",
+    "mdPath": "design-md/figma/DESIGN.md"
+  },
+  {
+    "slug": "firebase",
+    "name": "Firebase",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Google's application development platform with a warm amber-orange brand, dark console surfaces, and real-time-data-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#111B27",
+      "#1A2535",
+      "#FFCA28",
+      "#F57C00",
+      "#E8EDF4"
+    ],
+    "fontSummary": "Google Sans",
+    "density": "compact",
+    "cssPath": "design-md/firebase/design.css",
+    "mdPath": "design-md/firebase/DESIGN.md"
+  },
+  {
+    "slug": "flyio",
+    "name": "Fly.io",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Edge compute design with terse developer confidence, dark machine surfaces, and globally distributed deployment clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#0B0F14",
+      "#2563EB",
+      "#0E7490",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/flyio/design.css",
+    "mdPath": "design-md/flyio/DESIGN.md"
+  },
+  {
+    "slug": "framer",
+    "name": "Framer",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Designer-first site building with minimal structure and modern motion-ready polish. Framer's public site uses a sharp, clean sans system with a mostly black-and-white base…",
+    "mode": "dark",
+    "swatches": [
+      "#0B0B0D",
+      "#141418",
+      "#0055FF",
+      "#6D5EF8",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Syne",
+    "density": "normal",
+    "cssPath": "design-md/framer/design.css",
+    "mdPath": "design-md/framer/DESIGN.md"
+  },
+  {
+    "slug": "freshdesk",
+    "name": "Freshdesk",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Customer support platform with a vibrant teal brand, clean white workspace, and ticket-centric UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0E76A8",
+      "#25C16F",
+      "#1A2B3C"
+    ],
+    "fontSummary": "Plus Jakarta Sans",
+    "density": "normal",
+    "cssPath": "design-md/freshdesk/design.css",
+    "mdPath": "design-md/freshdesk/DESIGN.md"
+  },
+  {
+    "slug": "ghost",
+    "name": "Ghost",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Independent publishing design with elegant dark identity, minimal editorial surfaces, membership-first UX, and creator-owned content clarity.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#15171A",
+      "#15171A",
+      "#FF6D00",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Georgia",
+    "density": "airy",
+    "cssPath": "design-md/ghost/design.css",
+    "mdPath": "design-md/ghost/DESIGN.md"
+  },
+  {
+    "slug": "gitbook",
+    "name": "GitBook",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Knowledge-layer design with polished documentation surfaces, AI-ready content tools, and warm editorial accents.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#346DFF",
+      "#8B5CF6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Newsreader",
+    "density": "normal",
+    "cssPath": "design-md/gitbook/design.css",
+    "mdPath": "design-md/gitbook/DESIGN.md"
+  },
+  {
+    "slug": "github",
+    "name": "GitHub",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "The official design system for building GitHub's product UI. Primer provides foundations, patterns, and components for creating consistent, accessible, and developer-focused…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0969DA",
+      "#1F883D",
+      "#1F2328"
+    ],
+    "fontSummary": "Mona Sans",
+    "density": "compact",
+    "cssPath": "design-md/github/design.css",
+    "mdPath": "design-md/github/DESIGN.md"
+  },
+  {
+    "slug": "gitlab",
+    "name": "GitLab",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "DevSecOps platform with dark contrast, purple-orange brand energy, and lifecycle-spanning product messaging. GitLab's public site uses a modern sans stack, white and dark…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FC6D26",
+      "#554488",
+      "#FFFFFF"
+    ],
+    "fontSummary": "GitLab Sans",
+    "density": "normal",
+    "cssPath": "design-md/gitlab/design.css",
+    "mdPath": "design-md/gitlab/DESIGN.md"
+  },
+  {
+    "slug": "godaddy",
+    "name": "GoDaddy",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Small-business website and commerce design with confident black-and-green branding and guided-builder simplicity. GoDaddy’s current visual language mixes bold identity, rounded…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#111111",
+      "#97D700",
+      "#111111"
+    ],
+    "fontSummary": "Red Hat Display",
+    "density": "normal",
+    "cssPath": "design-md/godaddy/design.css",
+    "mdPath": "design-md/godaddy/DESIGN.md"
+  },
+  {
+    "slug": "gong",
+    "name": "Gong",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Revenue intelligence design with bold purple identity, call-recording surfaces, deal-signal clarity, and AI-coaching UX.",
+    "mode": "light",
+    "swatches": [
+      "#F8F9FC",
+      "#FFFFFF",
+      "#6B21A8",
+      "#8B5CF6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Plus Jakarta Sans",
+    "density": "normal",
+    "cssPath": "design-md/gong/design.css",
+    "mdPath": "design-md/gong/DESIGN.md"
+  },
+  {
+    "slug": "google",
+    "name": "Google",
+    "category": "Consumer Technology",
+    "tagline": "High-clarity product ecosystem with Material influence and playful restraint. Google's public brand surfaces pair Google Sans with Roboto, white backgrounds, soft gray section…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#1A73E8",
+      "#34A853",
+      "#202124"
+    ],
+    "fontSummary": "Google Sans",
+    "density": "normal",
+    "cssPath": "design-md/google/design.css",
+    "mdPath": "design-md/google/DESIGN.md"
+  },
+  {
+    "slug": "grafana",
+    "name": "Grafana",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Observability-platform design with dark dashboards, strong signal color, and reusable interface logic. Grafana’s Saga system emphasizes accessibility, flexibility, coherence…",
+    "mode": "dark",
+    "swatches": [
+      "#111217",
+      "#1F242A",
+      "#F05A28",
+      "#5794F2",
+      "#F4F5F8"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "compact",
+    "cssPath": "design-md/grafana/design.css",
+    "mdPath": "design-md/grafana/DESIGN.md"
+  },
+  {
+    "slug": "grammarly",
+    "name": "Grammarly",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Writing assistance with polished calm and enterprise trust. Grammarly's current public site pairs a bright white canvas with deep forest-ink contrast, saturated mint-green…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#15C39A",
+      "#0E101A",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Styrene A Web",
+    "density": "normal",
+    "cssPath": "design-md/grammarly/design.css",
+    "mdPath": "design-md/grammarly/DESIGN.md"
+  },
+  {
+    "slug": "greenhouse",
+    "name": "Greenhouse",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Applicant tracking and recruiting platform with a clean, structured aesthetic — white surfaces, green brand anchors, and pipeline-stage-first UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#2D7A57",
+      "#4A90D9",
+      "#1A1A2C"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/greenhouse/design.css",
+    "mdPath": "design-md/greenhouse/DESIGN.md"
+  },
+  {
+    "slug": "groq",
+    "name": "Groq",
+    "category": "AI & Emerging Tech",
+    "tagline": "AI inference design with electric orange identity, speed-first surfaces, token-throughput clarity, and developer-performance UX.",
+    "mode": "dark",
+    "swatches": [
+      "#0A0A0A",
+      "#1A1A1A",
+      "#F55036",
+      "#22C55E",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/groq/design.css",
+    "mdPath": "design-md/groq/DESIGN.md"
+  },
+  {
+    "slug": "gusto",
+    "name": "Gusto",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Payroll and HR platform with a warm, people-first aesthetic — coral-orange brand accents, generous whitespace, and human-centered data UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#D44030",
+      "#5B4FCF",
+      "#1E1E2E"
+    ],
+    "fontSummary": "Tiempos Text",
+    "density": "normal",
+    "cssPath": "design-md/gusto/design.css",
+    "mdPath": "design-md/gusto/DESIGN.md"
+  },
+  {
+    "slug": "hashicorp",
+    "name": "HashiCorp",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Infrastructure-cloud branding with elegant black-and-white fundamentals, bespoke typography, and portfolio gradients derived from product colors. HashiCorp’s current brand…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#F5F5F5",
+      "#000000",
+      "#844FBA",
+      "#FFFFFF"
+    ],
+    "fontSummary": "HashiCorp Sans",
+    "density": "normal",
+    "cssPath": "design-md/hashicorp/design.css",
+    "mdPath": "design-md/hashicorp/DESIGN.md"
+  },
+  {
+    "slug": "headspace",
+    "name": "Headspace",
+    "category": "Consumer Technology",
+    "tagline": "Warm, friendly mindfulness design built around a sunny orange, soft rounded shapes, and playful character illustration. Headspace's public brand makes mental health feel…",
+    "mode": "light",
+    "swatches": [
+      "#FFF9F2",
+      "#FFFFFF",
+      "#0061EF",
+      "#FF7E1D",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Headspace Apercu",
+    "density": "airy",
+    "cssPath": "design-md/headspace/design.css",
+    "mdPath": "design-md/headspace/DESIGN.md"
+  },
+  {
+    "slug": "heroku",
+    "name": "Heroku",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "App platform design with official purple foundations, cloud-blue support, and developer-friendly deployment workflows.",
+    "mode": "light",
+    "swatches": [
+      "#F6F2FB",
+      "#300B60",
+      "#5A1BA9",
+      "#0176D3",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Salesforce Sans",
+    "density": "normal",
+    "cssPath": "design-md/heroku/design.css",
+    "mdPath": "design-md/heroku/DESIGN.md"
+  },
+  {
+    "slug": "hex",
+    "name": "Hex",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Collaborative data notebook and analytics platform with a clean modern aesthetic — white surfaces, vivid amber accents, and notebook-cell-first UI patterns.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#F59E0B",
+      "#6366F1",
+      "#111827"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/hex/design.css",
+    "mdPath": "design-md/hex/DESIGN.md"
+  },
+  {
+    "slug": "homedepot",
+    "name": "Home Depot",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Home improvement retail with vivid orange branding and highly practical commerce structure. Home Depot's public site uses strong orange (#F96302), white surfaces, black text…",
+    "mode": "light",
+    "swatches": [
+      "#F7F7F7",
+      "#FFFFFF",
+      "#F96302",
+      "#111111",
+      "#111111"
+    ],
+    "fontSummary": "Oswald",
+    "density": "compact",
+    "cssPath": "design-md/homedepot/design.css",
+    "mdPath": "design-md/homedepot/DESIGN.md"
+  },
+  {
+    "slug": "hoppscotch",
+    "name": "Hoppscotch",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Open-source API development platform with a vibrant dark aesthetic — deep surfaces, electric green brand accent, and request-testing-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#171823",
+      "#1E1F2E",
+      "#00BFA5",
+      "#61AFEF",
+      "#E0E0F0"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "compact",
+    "cssPath": "design-md/hoppscotch/design.css",
+    "mdPath": "design-md/hoppscotch/DESIGN.md"
+  },
+  {
+    "slug": "hotjar",
+    "name": "Hotjar",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Behavior analytics design with warm coral identity, heatmap visualization surfaces, session-replay clarity, and user-empathy UX.",
+    "mode": "light",
+    "swatches": [
+      "#FFF8F6",
+      "#FFFFFF",
+      "#CC3000",
+      "#7C3AED",
+      "#1A1A2E"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/hotjar/design.css",
+    "mdPath": "design-md/hotjar/DESIGN.md"
+  },
+  {
+    "slug": "hp",
+    "name": "HP",
+    "category": "Consumer Technology",
+    "tagline": "Consumer and business computing with blue brand trust, clean hardware merchandising, and accessible technology framing. HP's public site uses white and pale-blue surfaces…",
+    "mode": "light",
+    "swatches": [
+      "#F5FAFD",
+      "#FFFFFF",
+      "#0073A6",
+      "#0096D6",
+      "#111827"
+    ],
+    "fontSummary": "Forma DJR",
+    "density": "normal",
+    "cssPath": "design-md/hp/design.css",
+    "mdPath": "design-md/hp/DESIGN.md"
+  },
+  {
+    "slug": "huawei",
+    "name": "Huawei",
+    "category": "Consumer Technology",
+    "tagline": "Global intelligent technology with enterprise-scale polish. Huawei's current public presence combines bright white editorial sections, deep navy framing, selective red accents…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#CF0A2C",
+      "#2F6BFF",
+      "#0B1A33"
+    ],
+    "fontSummary": "Huawei Sans",
+    "density": "normal",
+    "cssPath": "design-md/huawei/design.css",
+    "mdPath": "design-md/huawei/DESIGN.md"
+  },
+  {
+    "slug": "hubspot",
+    "name": "HubSpot",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "CRM and growth software with approachable enterprise warmth. HubSpot's current public site mixes friendly display type with practical UI text, pairing white surfaces with warm…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FF5C35",
+      "#0091AE",
+      "#213343"
+    ],
+    "fontSummary": "Lexend Deca",
+    "density": "normal",
+    "cssPath": "design-md/hubspot/design.css",
+    "mdPath": "design-md/hubspot/DESIGN.md"
+  },
+  {
+    "slug": "huggingface",
+    "name": "Hugging Face",
+    "category": "AI & Emerging Tech",
+    "tagline": "Community-first AI platform design with cheerful yellow accents, open-source utility, and dense but approachable information architecture. Hugging Face combines playful brand…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FFD21E",
+      "#FF9D00",
+      "#111827"
+    ],
+    "fontSummary": "Syne",
+    "density": "normal",
+    "cssPath": "design-md/huggingface/design.css",
+    "mdPath": "design-md/huggingface/DESIGN.md"
+  },
+  {
+    "slug": "ibm",
+    "name": "IBM",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Enterprise technology brand with engineered clarity. Neutral gray layers, IBM Blue 60 (#0f62fe), IBM Plex typography, and a rigorously structured 2x grid create a system that…",
+    "mode": "light",
+    "swatches": [
+      "#F4F4F4",
+      "#FFFFFF",
+      "#0F62FE",
+      "#8A3FFC",
+      "#FFFFFF"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "normal",
+    "cssPath": "design-md/ibm/design.css",
+    "mdPath": "design-md/ibm/DESIGN.md"
+  },
+  {
+    "slug": "ikea",
+    "name": "IKEA",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Home retail with democratic warmth, practical utility, and unmistakable brand color. IKEA's public site uses a clean sans system, a white foundation, utility-led merchandising…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0058A3",
+      "#FFDA1A",
+      "#111111"
+    ],
+    "fontSummary": "Noto IKEA",
+    "density": "normal",
+    "cssPath": "design-md/ikea/design.css",
+    "mdPath": "design-md/ikea/DESIGN.md"
+  },
+  {
+    "slug": "instacart",
+    "name": "Instacart",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Grocery marketplace with fresh green branding and a practical shopping-first interface. Instacart's public site uses white surfaces, grocery imagery, rounded shopping controls…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#2F8B1E",
+      "#43B02A",
+      "#1F2937"
+    ],
+    "fontSummary": "Averta",
+    "density": "normal",
+    "cssPath": "design-md/instacart/design.css",
+    "mdPath": "design-md/instacart/DESIGN.md"
+  },
+  {
+    "slug": "instagram",
+    "name": "Instagram",
+    "category": "Social & Community",
+    "tagline": "Visual-first storytelling with a clean, content-forward chrome. Instagram's public product wraps a minimal white (or true-black dark mode) interface around a vivid gradient…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0095F6",
+      "#E1306C",
+      "#262626"
+    ],
+    "fontSummary": "Plus Jakarta Sans",
+    "density": "normal",
+    "cssPath": "design-md/instagram/design.css",
+    "mdPath": "design-md/instagram/DESIGN.md"
+  },
+  {
+    "slug": "intel",
+    "name": "Intel",
+    "category": "Consumer Technology",
+    "tagline": "Computing and silicon innovation with blue brand authority and clean technology framing. Intel's public site uses white and blue surfaces, a modern sans stack, and broad…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0071C5",
+      "#00AEEF",
+      "#14213D"
+    ],
+    "fontSummary": "Intel Clear",
+    "density": "normal",
+    "cssPath": "design-md/intel/design.css",
+    "mdPath": "design-md/intel/DESIGN.md"
+  },
+  {
+    "slug": "intercom",
+    "name": "Intercom",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Customer support software with AI-era warmth, rounded surfaces, and a conversational product tone. Intercom's public site uses clean typography, white and soft-neutral…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#111111",
+      "#FF6B3D",
+      "#111111"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/intercom/design.css",
+    "mdPath": "design-md/intercom/DESIGN.md"
+  },
+  {
+    "slug": "intuit",
+    "name": "Intuit",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Friendly financial software design with optimism, precision, and brand discipline. Avenir Next for Intuit, a 4px grid, bright blue-led interfaces, and tightly controlled use of…",
+    "mode": "light",
+    "swatches": [
+      "#F2F5FA",
+      "#FFFFFF",
+      "#0077C5",
+      "#2CA01C",
+      "#393A3D"
+    ],
+    "fontSummary": "Avenir Next for Intuit",
+    "density": "normal",
+    "cssPath": "design-md/intuit/design.css",
+    "mdPath": "design-md/intuit/DESIGN.md"
+  },
+  {
+    "slug": "jetbrains",
+    "name": "JetBrains",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Developer tools design with black-square brand discipline, vivid product-spectrum color, and dense IDE-ready surfaces.",
+    "mode": "dark",
+    "swatches": [
+      "#0D0E12",
+      "#181A22",
+      "#6B57FF",
+      "#087CFA",
+      "#FFFFFF"
+    ],
+    "fontSummary": "JetBrains Sans",
+    "density": "compact",
+    "cssPath": "design-md/jetbrains/design.css",
+    "mdPath": "design-md/jetbrains/DESIGN.md"
+  },
+  {
+    "slug": "kaggle",
+    "name": "Kaggle",
+    "category": "Education & Learning",
+    "tagline": "The official design system for building Kaggle's product UI. Kaggle is the world's AI proving ground — a platform for 31M+ data scientists, ML engineers, and researchers. The…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#20BEFF",
+      "#003A70",
+      "#212121"
+    ],
+    "fontSummary": "Google Sans",
+    "density": "normal",
+    "cssPath": "design-md/kaggle/design.css",
+    "mdPath": "design-md/kaggle/DESIGN.md"
+  },
+  {
+    "slug": "kickstarter",
+    "name": "Kickstarter",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Optimistic, creator-first crowdfunding design built around a bright signature green, clean white surfaces, and project-centric cards with funding progress. Kickstarter's public…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#037362",
+      "#05CE78",
+      "#282828"
+    ],
+    "fontSummary": "Moderat",
+    "density": "normal",
+    "cssPath": "design-md/kickstarter/design.css",
+    "mdPath": "design-md/kickstarter/DESIGN.md"
+  },
+  {
+    "slug": "klarna",
+    "name": "Klarna",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Flexible payments with distinctly Swedish attitude. Klarna's current public and brand sites pair a bold pink brand core with black, off-white, and occasional warm accent…",
+    "mode": "light",
+    "swatches": [
+      "#FFF8F3",
+      "#FFFFFF",
+      "#FFB3C7",
+      "#000000",
+      "#000000"
+    ],
+    "fontSummary": "Klarna Title",
+    "density": "normal",
+    "cssPath": "design-md/klarna/design.css",
+    "mdPath": "design-md/klarna/DESIGN.md"
+  },
+  {
+    "slug": "lattice",
+    "name": "Lattice",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "People management platform with a clean, professional aesthetic — white surfaces, teal-green brand, and performance-review-first UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#007A6E",
+      "#1976D2",
+      "#1A2332"
+    ],
+    "fontSummary": "Lexend Deca",
+    "density": "normal",
+    "cssPath": "design-md/lattice/design.css",
+    "mdPath": "design-md/lattice/DESIGN.md"
+  },
+  {
+    "slug": "launchdarkly",
+    "name": "LaunchDarkly",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Feature management design with bold teal identity, flag-first surfaces, targeting-rule clarity, and safe release confidence.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#1A2744",
+      "#097D82",
+      "#7C3AED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/launchdarkly/design.css",
+    "mdPath": "design-md/launchdarkly/DESIGN.md"
+  },
+  {
+    "slug": "lemonsqueezy",
+    "name": "Lemon Squeezy",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Merchant of record and digital commerce platform with a bright, playful yellow brand and clean, conversion-focused UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FCD34D",
+      "#6C63FF",
+      "#111827"
+    ],
+    "fontSummary": "Bricolage Grotesque",
+    "density": "normal",
+    "cssPath": "design-md/lemonsqueezy/design.css",
+    "mdPath": "design-md/lemonsqueezy/DESIGN.md"
+  },
+  {
+    "slug": "lenovo",
+    "name": "Lenovo",
+    "category": "Consumer Technology",
+    "tagline": "Computing and device retail with black-red branding, practical hierarchy, and broad catalog structure. Lenovo's public site uses a black-white base, red brand accents, and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#E2231A",
+      "#111111",
+      "#111111"
+    ],
+    "fontSummary": "Lato",
+    "density": "normal",
+    "cssPath": "design-md/lenovo/design.css",
+    "mdPath": "design-md/lenovo/DESIGN.md"
+  },
+  {
+    "slug": "lg",
+    "name": "LG",
+    "category": "Consumer Technology",
+    "tagline": "Consumer electronics and appliances with deep red branding, glossy product presentation, and broad lifestyle-tech merchandising. LG's public site uses white and dark surfaces…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#A50034",
+      "#111111",
+      "#111111"
+    ],
+    "fontSummary": "LG Smart",
+    "density": "normal",
+    "cssPath": "design-md/lg/design.css",
+    "mdPath": "design-md/lg/DESIGN.md"
+  },
+  {
+    "slug": "linear",
+    "name": "Linear",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Product-development platform with disciplined dark surfaces and indigo brand focus. The current public Linear site ships Inter Variable, Berkeley Mono, and Tiempos Headline…",
+    "mode": "dark",
+    "swatches": [
+      "#08090A",
+      "#0F1011",
+      "#5E6AD2",
+      "#828FFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Variable",
+    "density": "compact",
+    "cssPath": "design-md/linear/design.css",
+    "mdPath": "design-md/linear/DESIGN.md"
+  },
+  {
+    "slug": "linkedin",
+    "name": "LinkedIn",
+    "category": "Social & Community",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#F3F2EF",
+      "#FFFFFF",
+      "#0A66C2",
+      "#C37D16",
+      "#191919"
+    ],
+    "fontSummary": "System UI",
+    "density": "normal",
+    "cssPath": "design-md/linkedin/design.css",
+    "mdPath": "design-md/linkedin/DESIGN.md"
+  },
+  {
+    "slug": "liveblocks",
+    "name": "Liveblocks",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Real-time collaboration infrastructure with a clean developer aesthetic — dark surfaces, electric blue presence indicators, and multiplayer-first UI patterns.",
+    "mode": "dark",
+    "swatches": [
+      "#0A0A0B",
+      "#141415",
+      "#6366F1",
+      "#3B82F6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/liveblocks/design.css",
+    "mdPath": "design-md/liveblocks/DESIGN.md"
+  },
+  {
+    "slug": "loom",
+    "name": "Loom",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Async video communication with gentle gradients, rounded UI, and simple productivity framing. Loom's public site uses a bright but soft brand palette, white surfaces, and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#6D5EF8",
+      "#4C8DFF",
+      "#111827"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/loom/design.css",
+    "mdPath": "design-md/loom/DESIGN.md"
+  },
+  {
+    "slug": "lottiefiles",
+    "name": "LottieFiles",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Animation platform and marketplace with a playful, creative aesthetic — vivid teal-green brand, white surfaces, and motion-first UI patterns.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#00C2A8",
+      "#6C5CE7",
+      "#1A1A2E"
+    ],
+    "fontSummary": "Outfit",
+    "density": "normal",
+    "cssPath": "design-md/lottiefiles/design.css",
+    "mdPath": "design-md/lottiefiles/DESIGN.md"
+  },
+  {
+    "slug": "lowes",
+    "name": "Lowe's",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Home improvement retail with deep blue trust cues, clean retail structure, and project-friendly browsing. Lowe's public site uses a blue-led brand frame, white surfaces, and…",
+    "mode": "light",
+    "swatches": [
+      "#F5F7FA",
+      "#FFFFFF",
+      "#004990",
+      "#0B63CE",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Outfit",
+    "density": "normal",
+    "cssPath": "design-md/lowes/design.css",
+    "mdPath": "design-md/lowes/DESIGN.md"
+  },
+  {
+    "slug": "lyft",
+    "name": "Lyft",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Rideshare mobility with human warmth. Lyft's live surfaces serve Rubik as the primary brand font, combining deep magenta-black foundations (#1A1A2E, #0A0A0F) with vibrant…",
+    "mode": "light",
+    "swatches": [
+      "#F8F8F8",
+      "#FFFFFF",
+      "#EA0B8C",
+      "#7B2D8B",
+      "#1A1A1A"
+    ],
+    "fontSummary": "Rubik",
+    "density": "normal",
+    "cssPath": "design-md/lyft/design.css",
+    "mdPath": "design-md/lyft/DESIGN.md"
+  },
+  {
+    "slug": "mailchimp",
+    "name": "Mailchimp",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "The iconic email marketing platform with playful personality and signature yellow branding. Mailchimp pairs a white/light foundation with their iconic #FFE01B (mustard yellow)…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FFE01B",
+      "#0071DB",
+      "#241C15"
+    ],
+    "fontSummary": "Avenir",
+    "density": "normal",
+    "cssPath": "design-md/mailchimp/design.css",
+    "mdPath": "design-md/mailchimp/DESIGN.md"
+  },
+  {
+    "slug": "mapbox",
+    "name": "Mapbox",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Maps and location developer platform with a dark cartographic aesthetic — deep charcoal surfaces, electric teal map accents, and geo-data-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#191919",
+      "#232323",
+      "#1DAADC",
+      "#38BDF8",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "compact",
+    "cssPath": "design-md/mapbox/design.css",
+    "mdPath": "design-md/mapbox/DESIGN.md"
+  },
+  {
+    "slug": "mastodon",
+    "name": "Mastodon",
+    "category": "Social & Community",
+    "tagline": "Decentralized, open-source social network with privacy-first design. Mastodon Purple (#6364FF) accent, dark immersive theme, multi-column TweetDeck-style interface…",
+    "mode": "dark",
+    "swatches": [
+      "#191B22",
+      "#282C37",
+      "#6364FF",
+      "#2B90D9",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Poppins",
+    "density": "normal",
+    "cssPath": "design-md/mastodon/design.css",
+    "mdPath": "design-md/mastodon/DESIGN.md"
+  },
+  {
+    "slug": "mcdonalds",
+    "name": "McDonald's",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Fast-food commerce with strong red-and-yellow branding, friendly utility, and mainstream consumer accessibility. McDonald's public site uses bright brand color, white space…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#DA291C",
+      "#FFC72C",
+      "#111111"
+    ],
+    "fontSummary": "Speedee",
+    "density": "normal",
+    "cssPath": "design-md/mcdonalds/design.css",
+    "mdPath": "design-md/mcdonalds/DESIGN.md"
+  },
+  {
+    "slug": "medium",
+    "name": "Medium",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Reading and writing platform with magazine-like simplicity and strong black-and-green branding. Medium's public site uses restrained editorial layout, serif-forward reading…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#1A8917",
+      "#111111",
+      "#111111"
+    ],
+    "fontSummary": "Charter",
+    "density": "airy",
+    "cssPath": "design-md/medium/design.css",
+    "mdPath": "design-md/medium/DESIGN.md"
+  },
+  {
+    "slug": "mercury",
+    "name": "Mercury",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Startup banking design with clean navy identity, founder-forward surfaces, treasury clarity, and modern financial infrastructure UX.",
+    "mode": "light",
+    "swatches": [
+      "#F9FAFB",
+      "#FFFFFF",
+      "#1A2744",
+      "#0D9488",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Söhne",
+    "density": "normal",
+    "cssPath": "design-md/mercury/design.css",
+    "mdPath": "design-md/mercury/DESIGN.md"
+  },
+  {
+    "slug": "meta",
+    "name": "Meta",
+    "category": "Social & Community",
+    "tagline": "Social infrastructure at global scale. Meta's live surfaces serve Optimistic (Meta's proprietary sans-serif) and Roboto as fallback, combining clean whites and light grays…",
+    "mode": "light",
+    "swatches": [
+      "#F0F2F5",
+      "#FFFFFF",
+      "#1877F2",
+      "#0099FF",
+      "#1C1E21"
+    ],
+    "fontSummary": "Optimistic Display",
+    "density": "normal",
+    "cssPath": "design-md/meta/design.css",
+    "mdPath": "design-md/meta/DESIGN.md"
+  },
+  {
+    "slug": "metamask",
+    "name": "MetaMask",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "The most popular crypto wallet and web3 gateway. MetaMask combines a dark, cyber-focused foundation with fox-inspired branding and purple/blue accent tones for core actions…",
+    "mode": "dark",
+    "swatches": [
+      "#000000",
+      "#1A1B1E",
+      "#9269F3",
+      "#3B82F6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "DM Sans",
+    "density": "normal",
+    "cssPath": "design-md/metamask/design.css",
+    "mdPath": "design-md/metamask/DESIGN.md"
+  },
+  {
+    "slug": "microsoft",
+    "name": "Microsoft",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Broad computing and productivity ecosystem with Fluent-driven clarity. Microsoft's current public site combines Segoe UI Variable, Segoe UI, and product-specific illustration…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0067B8",
+      "#8661C5",
+      "#1A1A1A"
+    ],
+    "fontSummary": "Segoe UI Variable Display",
+    "density": "normal",
+    "cssPath": "design-md/microsoft/design.css",
+    "mdPath": "design-md/microsoft/DESIGN.md"
+  },
+  {
+    "slug": "midjourney",
+    "name": "Midjourney",
+    "category": "AI & Emerging Tech",
+    "tagline": "AI image generation platform with a dark, gallery-first aesthetic — deep charcoal surfaces, muted gold accents, and image-forward grid UI.",
+    "mode": "dark",
+    "swatches": [
+      "#0F0F0F",
+      "#1A1A1A",
+      "#C9A227",
+      "#8B5CF6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Syne",
+    "density": "normal",
+    "cssPath": "design-md/midjourney/design.css",
+    "mdPath": "design-md/midjourney/DESIGN.md"
+  },
+  {
+    "slug": "miro",
+    "name": "Miro",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Collaborative whiteboard software with bright yellow branding and board-first visual structure. Miro's public site pairs white surfaces, dark text, vivid yellow (#FFD02F), and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FFD02F",
+      "#4262FF",
+      "#111111"
+    ],
+    "fontSummary": "Roobert",
+    "density": "normal",
+    "cssPath": "design-md/miro/design.css",
+    "mdPath": "design-md/miro/DESIGN.md"
+  },
+  {
+    "slug": "mistral",
+    "name": "Mistral",
+    "category": "AI & Emerging Tech",
+    "tagline": "Frontier AI platform design with sharp black foundations, a warm orange-to-yellow signature spectrum, and highly controlled enterprise product framing. Mistral combines…",
+    "mode": "light",
+    "swatches": [
+      "#FFFAEB",
+      "#FFF0C3",
+      "#FA500F",
+      "#FF8205",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Sora",
+    "density": "normal",
+    "cssPath": "design-md/mistral/design.css",
+    "mdPath": "design-md/mistral/DESIGN.md"
+  },
+  {
+    "slug": "mixpanel",
+    "name": "Mixpanel",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Product analytics design with rich purple identity, event-driven dashboards, funnel visualization, and user-journey clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F8F9FC",
+      "#FFFFFF",
+      "#7856FF",
+      "#2563EB",
+      "#111827"
+    ],
+    "fontSummary": "Lexend Deca",
+    "density": "compact",
+    "cssPath": "design-md/mixpanel/design.css",
+    "mdPath": "design-md/mixpanel/DESIGN.md"
+  },
+  {
+    "slug": "monday",
+    "name": "monday.com",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Work management with vivid color coding, polished SaaS structure, and strong product modularity. Monday.com's public site uses bright multicolor accents, white surfaces, dark…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#006BFF",
+      "#784BD1",
+      "#1F2430"
+    ],
+    "fontSummary": "Poppins",
+    "density": "normal",
+    "cssPath": "design-md/monday/design.css",
+    "mdPath": "design-md/monday/DESIGN.md"
+  },
+  {
+    "slug": "mongodb",
+    "name": "MongoDB",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Developer-platform design with calm green confidence and open-source product rigor. MongoDB’s LeafyGreen system uses strong accessibility rules, a disciplined green-led…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#E3FCF7",
+      "#00ED64",
+      "#016BF8",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Euclid Circular A",
+    "density": "normal",
+    "cssPath": "design-md/mongodb/design.css",
+    "mdPath": "design-md/mongodb/DESIGN.md"
+  },
+  {
+    "slug": "monzo",
+    "name": "Monzo",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Mobile banking with cheerful confidence. Monzo's current public site centers its signature Hot Coral card, bright white and soft cream surfaces, rounded app-first modules…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FF5A5F",
+      "#FF5A5F",
+      "#2D6CDF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Monzo Sans",
+    "density": "normal",
+    "cssPath": "design-md/monzo/design.css",
+    "mdPath": "design-md/monzo/DESIGN.md"
+  },
+  {
+    "slug": "mozilla",
+    "name": "Mozilla",
+    "category": "More Brands & Platforms",
+    "tagline": "Mission-driven web brand with activist energy. High-contrast black and off-white, bright green and seed accents, Mozilla Headline and Mozilla Text, and bold editorial blocks…",
+    "mode": "light",
+    "swatches": [
+      "#FAFAFA",
+      "#FFFFFF",
+      "#161616",
+      "#0060DF",
+      "#161616"
+    ],
+    "fontSummary": "Mozilla Headline",
+    "density": "normal",
+    "cssPath": "design-md/mozilla/design.css",
+    "mdPath": "design-md/mozilla/DESIGN.md"
+  },
+  {
+    "slug": "mux",
+    "name": "Mux",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Video infrastructure platform for developers with a dark engineering aesthetic — deep charcoal, electric pink accents, and video-player-first UI patterns.",
+    "mode": "dark",
+    "swatches": [
+      "#121212",
+      "#1C1C1C",
+      "#FA50B5",
+      "#34D399",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Chakra Petch",
+    "density": "normal",
+    "cssPath": "design-md/mux/design.css",
+    "mdPath": "design-md/mux/DESIGN.md"
+  },
+  {
+    "slug": "n26",
+    "name": "N26",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Digital banking with calm European clarity. N26's current public site combines white surfaces, deep charcoal and teal-green brand accents, soft gradients, clean app previews…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#1F7F76",
+      "#2AA89B",
+      "#FFFFFF"
+    ],
+    "fontSummary": "N26 Sans",
+    "density": "normal",
+    "cssPath": "design-md/n26/design.css",
+    "mdPath": "design-md/n26/DESIGN.md"
+  },
+  {
+    "slug": "n8n",
+    "name": "n8n",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Open-source workflow automation platform with a dark canvas aesthetic — deep gray surfaces, orange node accents, and workflow-graph-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#121417",
+      "#1E2227",
+      "#FF6D5A",
+      "#5C9DF5",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "compact",
+    "cssPath": "design-md/n8n/design.css",
+    "mdPath": "design-md/n8n/DESIGN.md"
+  },
+  {
+    "slug": "neon",
+    "name": "Neon",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Serverless Postgres design with dark developer-native surfaces, bright green database accents, and branch-based workflow clarity.",
+    "mode": "dark",
+    "swatches": [
+      "#0E0E0E",
+      "#171717",
+      "#00E599",
+      "#00A6FF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/neon/design.css",
+    "mdPath": "design-md/neon/DESIGN.md"
+  },
+  {
+    "slug": "netflix",
+    "name": "Netflix",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Streaming entertainment with cinematic contrast. The public Netflix signup site is built around Netflix Sans and a stark palette of black (#000000), charcoal (#141414…",
+    "mode": "dark",
+    "swatches": [
+      "#000000",
+      "#141414",
+      "#E50914",
+      "#FFFFFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Netflix Sans",
+    "density": "normal",
+    "cssPath": "design-md/netflix/design.css",
+    "mdPath": "design-md/netflix/DESIGN.md"
+  },
+  {
+    "slug": "netlify",
+    "name": "Netlify",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Modern web platform with bright teal-blue energy, black-and-white structure, and agent-ready developer tooling. Netlify's public site uses clean sans typography, strong…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#00C7B7",
+      "#0F172A",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/netlify/design.css",
+    "mdPath": "design-md/netlify/DESIGN.md"
+  },
+  {
+    "slug": "newrelic",
+    "name": "New Relic",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Observability platform design with bold teal identity, full-stack telemetry surfaces, query-builder clarity, and site-reliability UX.",
+    "mode": "light",
+    "swatches": [
+      "#F4F5F7",
+      "#FFFFFF",
+      "#00AC69",
+      "#007DC3",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "compact",
+    "cssPath": "design-md/newrelic/design.css",
+    "mdPath": "design-md/newrelic/DESIGN.md"
+  },
+  {
+    "slug": "nike",
+    "name": "Nike",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Performance retail with aggressive simplicity and image-led energy. Nike's public site stays rooted in black (#111111), white (#FFFFFF), soft grays, strong product photography…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#111111",
+      "#D33918",
+      "#111111"
+    ],
+    "fontSummary": "Futura Condensed Extra Bold",
+    "density": "normal",
+    "cssPath": "design-md/nike/design.css",
+    "mdPath": "design-md/nike/DESIGN.md"
+  },
+  {
+    "slug": "nokia",
+    "name": "Nokia",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Connectivity-for-the-AI-era branding with cool gradients, dark technological depth, and clean industrial structure. Nokia’s current site uses bright blues and teals, dark…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#071A2B",
+      "#169BFF",
+      "#25D0C5",
+      "#FFFFFF"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "normal",
+    "cssPath": "design-md/nokia/design.css",
+    "mdPath": "design-md/nokia/DESIGN.md"
+  },
+  {
+    "slug": "nothing",
+    "name": "Nothing",
+    "category": "Consumer Technology",
+    "tagline": "Monochrome, industrial, dot-matrix design built around stark black-and-white surfaces, a single signal red, and pixel-grid typography. Nothing's public brand feels like…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#F2F2F2",
+      "#000000",
+      "#D71921",
+      "#FFFFFF"
+    ],
+    "fontSummary": "NDot",
+    "density": "airy",
+    "cssPath": "design-md/nothing/design.css",
+    "mdPath": "design-md/nothing/DESIGN.md"
+  },
+  {
+    "slug": "notion",
+    "name": "Notion",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Connected workspace with editorial calm. The live site currently serves NotionInter webfonts and pairs warm white surfaces (#FFFFFF, #F9F9F8, #FCF8F5) with charcoal content…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#191919",
+      "#2383E2",
+      "#191919"
+    ],
+    "fontSummary": "Notion Inter",
+    "density": "normal",
+    "cssPath": "design-md/notion/design.css",
+    "mdPath": "design-md/notion/DESIGN.md"
+  },
+  {
+    "slug": "novu",
+    "name": "Novu",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Open-source notification infrastructure with a dark developer aesthetic — deep surfaces, electric indigo accents, and workflow-driven UI.",
+    "mode": "dark",
+    "swatches": [
+      "#0F0F12",
+      "#1A1A24",
+      "#7C3AED",
+      "#60A5FA",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/novu/design.css",
+    "mdPath": "design-md/novu/DESIGN.md"
+  },
+  {
+    "slug": "nutanix",
+    "name": "Nutanix",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Hybrid-cloud platform design with deep purple branding, dark product surfaces, and enterprise infrastructure clarity. Nutanix’s current visual language frames platform…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#F3E8FF",
+      "#7C3AED",
+      "#4B1F6F",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/nutanix/design.css",
+    "mdPath": "design-md/nutanix/DESIGN.md"
+  },
+  {
+    "slug": "nvidia",
+    "name": "NVIDIA",
+    "category": "Consumer Technology",
+    "tagline": "High-performance computing and AI with black surfaces, luminous green branding, and premium technical polish. NVIDIA's public site uses dark contrast, bright green (#76B900)…",
+    "mode": "dark",
+    "swatches": [
+      "#0B0B0B",
+      "#171717",
+      "#76B900",
+      "#FFFFFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "NVIDIA Sans",
+    "density": "normal",
+    "cssPath": "design-md/nvidia/design.css",
+    "mdPath": "design-md/nvidia/DESIGN.md"
+  },
+  {
+    "slug": "obsidian",
+    "name": "Obsidian",
+    "category": "Consumer Technology",
+    "tagline": "Markdown knowledge base with a dark, graph-centric aesthetic — deep charcoal surfaces, amethyst purple accents, and linked-thought-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#1E1E1E",
+      "#252525",
+      "#7C6DF5",
+      "#61AFEF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/obsidian/design.css",
+    "mdPath": "design-md/obsidian/DESIGN.md"
+  },
+  {
+    "slug": "okta",
+    "name": "Okta",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Identity-platform design with clear blue actions, neutral enterprise surfaces, and accessibility-first structure. Okta’s Odyssey system aims for consistency, efficiency, and…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#1662DD",
+      "#0F172A",
+      "#0F172A"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/okta/design.css",
+    "mdPath": "design-md/okta/DESIGN.md"
+  },
+  {
+    "slug": "oneplus",
+    "name": "OnePlus",
+    "category": "Consumer Technology",
+    "tagline": "Premium mobile technology with focused intensity. OnePlus's current public presence combines deep black and white contrast, unmistakable red brand accents, clean device…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#000000",
+      "#EB0029",
+      "#000000",
+      "#FFFFFF"
+    ],
+    "fontSummary": "OnePlus Sans",
+    "density": "normal",
+    "cssPath": "design-md/oneplus/design.css",
+    "mdPath": "design-md/oneplus/DESIGN.md"
+  },
+  {
+    "slug": "openai",
+    "name": "OpenAI",
+    "category": "AI & Emerging Tech",
+    "tagline": "Research-driven AI company with academic elegance. Clean whites (#ffffff) and conversational darks (#212121, #343541), signature ChatGPT green (#10a37f), Söhne typeface with…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#10A37F",
+      "#202123",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Söhne",
+    "density": "normal",
+    "cssPath": "design-md/openai/design.css",
+    "mdPath": "design-md/openai/DESIGN.md"
+  },
+  {
+    "slug": "opera",
+    "name": "Opera",
+    "category": "Consumer Technology",
+    "tagline": "Browser design with red brand energy, polished product families, and expressive but controlled browsing surfaces.",
+    "mode": "light",
+    "swatches": [
+      "#F7F7F8",
+      "#111111",
+      "#FF1B2D",
+      "#9B5CFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Outfit",
+    "density": "normal",
+    "cssPath": "design-md/opera/design.css",
+    "mdPath": "design-md/opera/DESIGN.md"
+  },
+  {
+    "slug": "oracle",
+    "name": "Oracle",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Enterprise cloud and applications with stark red-black branding and high-density product breadth. Oracle's public site uses white, black, and Oracle red to frame an extensive…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#C74634",
+      "#161513",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Oracle Sans",
+    "density": "compact",
+    "cssPath": "design-md/oracle/design.css",
+    "mdPath": "design-md/oracle/DESIGN.md"
+  },
+  {
+    "slug": "paddle",
+    "name": "Paddle",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "SaaS payment infrastructure with a clean, merchant-confident aesthetic — deep blue brand, green revenue accents, and billing-dashboard-first UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0B4FFF",
+      "#00B87A",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/paddle/design.css",
+    "mdPath": "design-md/paddle/DESIGN.md"
+  },
+  {
+    "slug": "pagerduty",
+    "name": "PagerDuty",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Incident management design with bold green identity, on-call surfaces, alert-severity hierarchy, and operations-first clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F6F8FA",
+      "#FFFFFF",
+      "#06AC38",
+      "#3D70D6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "compact",
+    "cssPath": "design-md/pagerduty/design.css",
+    "mdPath": "design-md/pagerduty/DESIGN.md"
+  },
+  {
+    "slug": "palantir",
+    "name": "Palantir",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Operational software design with rigorous structure and dark analytical clarity. Palantir’s application styling guidance and Blueprint-derived UI patterns create interfaces…",
+    "mode": "dark",
+    "swatches": [
+      "#182026",
+      "#293742",
+      "#137CBD",
+      "#2B95D6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "compact",
+    "cssPath": "design-md/palantir/design.css",
+    "mdPath": "design-md/palantir/DESIGN.md"
+  },
+  {
+    "slug": "paloaltonetworks",
+    "name": "Palo Alto Networks",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Cybersecurity platform design with black-and-white authority, saturated brand accents, and clear enterprise hierarchy. Palo Alto Networks frames AI and security through strong…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#E24329",
+      "#00A3A3",
+      "#FFFFFF"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "normal",
+    "cssPath": "design-md/paloaltonetworks/design.css",
+    "mdPath": "design-md/paloaltonetworks/DESIGN.md"
+  },
+  {
+    "slug": "patreon",
+    "name": "Patreon",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Creator membership platform with a warm coral identity, rounded UI, and creator-economy pragmatism. Patreon's public site uses bright coral (#FF424D), white surfaces, friendly…",
+    "mode": "light",
+    "swatches": [
+      "#FFF7F6",
+      "#FFFFFF",
+      "#111111",
+      "#FF424D",
+      "#111111"
+    ],
+    "fontSummary": "ABC Favorit",
+    "density": "normal",
+    "cssPath": "design-md/patreon/design.css",
+    "mdPath": "design-md/patreon/DESIGN.md"
+  },
+  {
+    "slug": "paypal",
+    "name": "PayPal",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Digital payments with a polished blue trust system. PayPal's current public site combines PayPal Pro / PayPal Sans-style typography with deep navy (#003087), bright blue…",
+    "mode": "light",
+    "swatches": [
+      "#F5F7FA",
+      "#003087",
+      "#0070E0",
+      "#003087",
+      "#FFFFFF"
+    ],
+    "fontSummary": "PayPal Pro",
+    "density": "normal",
+    "cssPath": "design-md/paypal/design.css",
+    "mdPath": "design-md/paypal/DESIGN.md"
+  },
+  {
+    "slug": "peloton",
+    "name": "Peloton",
+    "category": "Consumer Technology",
+    "tagline": "Premium, motivational fitness design built around bold metrics and cinematic instructor content. Peloton's public product pairs a near-black studio-inspired shell with a…",
+    "mode": "dark",
+    "swatches": [
+      "#0B0B0B",
+      "#1A1A1A",
+      "#DF0A22",
+      "#D9A441",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Sailec",
+    "density": "normal",
+    "cssPath": "design-md/peloton/design.css",
+    "mdPath": "design-md/peloton/DESIGN.md"
+  },
+  {
+    "slug": "pendo",
+    "name": "Pendo",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Product experience design with bold indigo identity, in-app guide surfaces, NPS-first feedback clarity, and product-led growth UX.",
+    "mode": "light",
+    "swatches": [
+      "#F8F9FC",
+      "#FFFFFF",
+      "#2348B1",
+      "#0891B2",
+      "#111827"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/pendo/design.css",
+    "mdPath": "design-md/pendo/DESIGN.md"
+  },
+  {
+    "slug": "penpot",
+    "name": "Penpot",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Open-source design and prototyping tool with a dark canvas-first aesthetic — obsidian surfaces, violet-indigo accents, and precision design-tool UI patterns.",
+    "mode": "dark",
+    "swatches": [
+      "#1E1E1E",
+      "#272727",
+      "#7C3AED",
+      "#A78BFA",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Work Sans",
+    "density": "compact",
+    "cssPath": "design-md/penpot/design.css",
+    "mdPath": "design-md/penpot/DESIGN.md"
+  },
+  {
+    "slug": "perplexity",
+    "name": "Perplexity",
+    "category": "AI & Emerging Tech",
+    "tagline": "Answer-engine design with paper-white calm, dark citation-focused reading, and a restrained turquoise intelligence accent.",
+    "mode": "light",
+    "swatches": [
+      "#FBFAF4",
+      "#FFFFFF",
+      "#20808D",
+      "#016A71",
+      "#091717"
+    ],
+    "fontSummary": "pplxSans",
+    "density": "normal",
+    "cssPath": "design-md/perplexity/design.css",
+    "mdPath": "design-md/perplexity/DESIGN.md"
+  },
+  {
+    "slug": "pika",
+    "name": "Pika",
+    "category": "AI & Emerging Tech",
+    "tagline": "AI video generation platform with a vibrant dark aesthetic — deep backgrounds, electric purple-pink brand accents, and video-canvas-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#0A0A0F",
+      "#141420",
+      "#E040FB",
+      "#7B2FBE",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Sora",
+    "density": "normal",
+    "cssPath": "design-md/pika/design.css",
+    "mdPath": "design-md/pika/DESIGN.md"
+  },
+  {
+    "slug": "pinecone",
+    "name": "Pinecone",
+    "category": "AI & Emerging Tech",
+    "tagline": "Vector database platform for AI with a clean dark developer aesthetic — deep surfaces, vivid teal-green brand accents, and data-pipeline UI patterns.",
+    "mode": "dark",
+    "swatches": [
+      "#0D0F1C",
+      "#161929",
+      "#00C18A",
+      "#4AE3B5",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Syne",
+    "density": "normal",
+    "cssPath": "design-md/pinecone/design.css",
+    "mdPath": "design-md/pinecone/DESIGN.md"
+  },
+  {
+    "slug": "pinterest",
+    "name": "Pinterest",
+    "category": "More Brands & Platforms",
+    "tagline": "Inspiration-first consumer product with soft warmth and bold action cues. Pinterest Red (#e60023), rounded surfaces, large image-led cards, and Gestalt's mobile-friendly…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#E60023",
+      "#111111",
+      "#111111"
+    ],
+    "fontSummary": "Outfit",
+    "density": "normal",
+    "cssPath": "design-md/pinterest/design.css",
+    "mdPath": "design-md/pinterest/DESIGN.md"
+  },
+  {
+    "slug": "pipedrive",
+    "name": "Pipedrive",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Sales-driven CRM with a pipeline-first visual language — bold greens, clean data tables, and action-oriented UI.",
+    "mode": "light",
+    "swatches": [
+      "#F5F5F5",
+      "#FFFFFF",
+      "#1D9148",
+      "#25B85D",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/pipedrive/design.css",
+    "mdPath": "design-md/pipedrive/DESIGN.md"
+  },
+  {
+    "slug": "pitch",
+    "name": "Pitch",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Collaborative presentation platform with a sleek dark aesthetic — matte black surfaces, vibrant cover accents, and presentation-canvas-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#111111",
+      "#222222",
+      "#FF4D4D",
+      "#7C4DFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Clash Display",
+    "density": "normal",
+    "cssPath": "design-md/pitch/design.css",
+    "mdPath": "design-md/pitch/DESIGN.md"
+  },
+  {
+    "slug": "plaid",
+    "name": "Plaid",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Open-finance product design with dark trust-first foundations, bright blue holographic gradients, and precise onboarding flows. Plaid's current web and product language…",
+    "mode": "light",
+    "swatches": [
+      "#F7FAFC",
+      "#162033",
+      "#0A85FF",
+      "#275EF1",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/plaid/design.css",
+    "mdPath": "design-md/plaid/DESIGN.md"
+  },
+  {
+    "slug": "planetscale",
+    "name": "PlanetScale",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Database platform design with official black-and-white restraint, purple primary brand color, and clean deploy-request workflows.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#5B34DA",
+      "#000000",
+      "#000000"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/planetscale/design.css",
+    "mdPath": "design-md/planetscale/DESIGN.md"
+  },
+  {
+    "slug": "playstation",
+    "name": "PlayStation",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Premium gaming ecosystem with iconic blue identity. PlayStation Blue (#003791), dark immersive backgrounds, SST typography, trophy achievements, and controller-centric…",
+    "mode": "dark",
+    "swatches": [
+      "#000000",
+      "#1F1F1F",
+      "#0070D1",
+      "#00BFFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "SST",
+    "density": "normal",
+    "cssPath": "design-md/playstation/design.css",
+    "mdPath": "design-md/playstation/DESIGN.md"
+  },
+  {
+    "slug": "posthog",
+    "name": "PostHog",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Open-source product analytics design with bold hedgehog-orange identity, self-hosted-first surfaces, event-explorer clarity, and developer-native UX.",
+    "mode": "light",
+    "swatches": [
+      "#F9F4F0",
+      "#FFFFFF",
+      "#F54E00",
+      "#1DC9B7",
+      "#1D1F27"
+    ],
+    "fontSummary": "Matter",
+    "density": "normal",
+    "cssPath": "design-md/posthog/design.css",
+    "mdPath": "design-md/posthog/DESIGN.md"
+  },
+  {
+    "slug": "postman",
+    "name": "Postman",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "API-platform design with energetic orange branding, dense product diagrams, and developer-friendly modularity. Postman’s current web and platform experience balances strong…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFE7DE",
+      "#FF6C37",
+      "#2563EB",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/postman/design.css",
+    "mdPath": "design-md/postman/DESIGN.md"
+  },
+  {
+    "slug": "productboard",
+    "name": "Productboard",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Product management and roadmap platform with a clean, structured aesthetic — white surfaces, violet-purple brand accents, and insight-driven UI patterns.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#6B4FBB",
+      "#2D9CDB",
+      "#1A1A2E"
+    ],
+    "fontSummary": "Lexend Deca",
+    "density": "normal",
+    "cssPath": "design-md/productboard/design.css",
+    "mdPath": "design-md/productboard/DESIGN.md"
+  },
+  {
+    "slug": "proton",
+    "name": "Proton",
+    "category": "Consumer Technology",
+    "tagline": "Privacy ecosystem design with deep purple foundations, secure product clarity, and calm encrypted-service surfaces.",
+    "mode": "light",
+    "swatches": [
+      "#F6F7FB",
+      "#1B1340",
+      "#6D4AFF",
+      "#8B5CF6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Sora",
+    "density": "normal",
+    "cssPath": "design-md/proton/design.css",
+    "mdPath": "design-md/proton/DESIGN.md"
+  },
+  {
+    "slug": "qualcomm",
+    "name": "Qualcomm",
+    "category": "Consumer Technology",
+    "tagline": "Intelligent computing everywhere with enterprise-scale polish. Qualcomm's current public site blends bright white sections, deep navy framing, vivid blue-teal gradients…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0066FF",
+      "#00C2C7",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Qualcomm Sans",
+    "density": "normal",
+    "cssPath": "design-md/qualcomm/design.css",
+    "mdPath": "design-md/qualcomm/DESIGN.md"
+  },
+  {
+    "slug": "qualtrics",
+    "name": "Qualtrics",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Experience-management design with flexible survey styling, clean enterprise surfaces, and explicit accessibility safeguards. Qualtrics supports multiple survey layouts and…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#4F46E5",
+      "#111827",
+      "#111827"
+    ],
+    "fontSummary": "Poppins",
+    "density": "normal",
+    "cssPath": "design-md/qualtrics/design.css",
+    "mdPath": "design-md/qualtrics/DESIGN.md"
+  },
+  {
+    "slug": "railway",
+    "name": "Railway",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Deployment platform design with dark command-center surfaces, violet infrastructure accents, and fast project-to-production workflows.",
+    "mode": "dark",
+    "swatches": [
+      "#0B0D12",
+      "#151821",
+      "#8B5CF6",
+      "#EC4899",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/railway/design.css",
+    "mdPath": "design-md/railway/DESIGN.md"
+  },
+  {
+    "slug": "ramp",
+    "name": "Ramp",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Corporate finance design with confident green identity, spend-control surfaces, real-time savings highlights, and finance-team clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#0A0A0A",
+      "#27AE60",
+      "#2563EB",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/ramp/design.css",
+    "mdPath": "design-md/ramp/DESIGN.md"
+  },
+  {
+    "slug": "raycast",
+    "name": "Raycast",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Developer launcher and productivity tool with a dark macOS-native aesthetic — obsidian surfaces, precise typography, and keyboard-first UI patterns.",
+    "mode": "dark",
+    "swatches": [
+      "#141416",
+      "#1C1C1E",
+      "#FF6363",
+      "#FF8A8A",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "compact",
+    "cssPath": "design-md/raycast/design.css",
+    "mdPath": "design-md/raycast/DESIGN.md"
+  },
+  {
+    "slug": "readwise",
+    "name": "Readwise",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Reading and highlight management platform with a warm, book-inspired aesthetic — warm dark surfaces, amber-gold accents, and reader-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#1C1C1E",
+      "#242428",
+      "#F2A635",
+      "#4B9FE1",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Lora",
+    "density": "normal",
+    "cssPath": "design-md/readwise/design.css",
+    "mdPath": "design-md/readwise/DESIGN.md"
+  },
+  {
+    "slug": "realme",
+    "name": "realme",
+    "category": "Consumer Technology",
+    "tagline": "Youth-focused technology with energetic confidence. realme's current global site combines bright yellow, black, and white with bold product imagery, confident category labels…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FFD600",
+      "#3B82F6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "realme Sans",
+    "density": "normal",
+    "cssPath": "design-md/realme/design.css",
+    "mdPath": "design-md/realme/DESIGN.md"
+  },
+  {
+    "slug": "redhat",
+    "name": "Red Hat",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Enterprise open-source brand with editorial red-black energy and product-grade PatternFly structure. Red Hat Display/Text/Mono, disciplined spacing, semantic color, and modular…",
+    "mode": "light",
+    "swatches": [
+      "#F0F0F0",
+      "#FFFFFF",
+      "#0066CC",
+      "#EE0000",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Red Hat Display",
+    "density": "normal",
+    "cssPath": "design-md/redhat/design.css",
+    "mdPath": "design-md/redhat/DESIGN.md"
+  },
+  {
+    "slug": "reddit",
+    "name": "Reddit",
+    "category": "Social & Community",
+    "tagline": "Community-driven social platform with card-based content, threaded discussions, and the iconic orangered accent. Clean, scannable, and built for endless scrolling.",
+    "mode": "light",
+    "swatches": [
+      "#DAE0E6",
+      "#FFFFFF",
+      "#FF4500",
+      "#0079D3",
+      "#1C1C1C"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "compact",
+    "cssPath": "design-md/reddit/design.css",
+    "mdPath": "design-md/reddit/DESIGN.md"
+  },
+  {
+    "slug": "redis",
+    "name": "Redis",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Fast data-platform design with bold red identity, black technical contrast, and performance-first product framing.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#111111",
+      "#DC382D",
+      "#111111",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/redis/design.css",
+    "mdPath": "design-md/redis/DESIGN.md"
+  },
+  {
+    "slug": "render",
+    "name": "Render",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Cloud platform design with clean builder-first surfaces, blue production accents, and simple deploy-to-scale workflows.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#0F172A",
+      "#2563EB",
+      "#38BDF8",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/render/design.css",
+    "mdPath": "design-md/render/DESIGN.md"
+  },
+  {
+    "slug": "replicate",
+    "name": "Replicate",
+    "category": "AI & Emerging Tech",
+    "tagline": "ML model hosting platform with a minimal, technical aesthetic — near-black surfaces, monospace code emphasis, and model-card-first UI patterns.",
+    "mode": "dark",
+    "swatches": [
+      "#111111",
+      "#1C1C1C",
+      "#4F46E5",
+      "#7DD3FC",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "compact",
+    "cssPath": "design-md/replicate/design.css",
+    "mdPath": "design-md/replicate/DESIGN.md"
+  },
+  {
+    "slug": "replit",
+    "name": "Replit",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Browser IDE and AI app-building design with vivid orange identity, clean coding surfaces, and practical workspace ergonomics.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#FF3C00",
+      "#2563EB",
+      "#FFFFFF"
+    ],
+    "fontSummary": "ABC Diatype",
+    "density": "normal",
+    "cssPath": "design-md/replit/design.css",
+    "mdPath": "design-md/replit/DESIGN.md"
+  },
+  {
+    "slug": "resend",
+    "name": "Resend",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Developer email API design with clean black identity, code-first surfaces, deliverability-metric clarity, and DX-obsessed simplicity.",
+    "mode": "light",
+    "swatches": [
+      "#FAFAFA",
+      "#FFFFFF",
+      "#000000",
+      "#3B82F6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Geist",
+    "density": "normal",
+    "cssPath": "design-md/resend/design.css",
+    "mdPath": "design-md/resend/DESIGN.md"
+  },
+  {
+    "slug": "retool",
+    "name": "Retool",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Internal tools design with confident blue identity, drag-and-drop builder surfaces, component-palette clarity, and data-connection UX.",
+    "mode": "light",
+    "swatches": [
+      "#F8F9FB",
+      "#FFFFFF",
+      "#3B82F6",
+      "#4F46E5",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "compact",
+    "cssPath": "design-md/retool/design.css",
+    "mdPath": "design-md/retool/DESIGN.md"
+  },
+  {
+    "slug": "revolut",
+    "name": "Revolut",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Global money movement with sleek app-first confidence. Revolut's current public site uses bright white surfaces, deep near-black framing, sharp product screenshots, metallic…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#2563FF",
+      "#0B0D12",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Aeonik",
+    "density": "normal",
+    "cssPath": "design-md/revolut/design.css",
+    "mdPath": "design-md/revolut/DESIGN.md"
+  },
+  {
+    "slug": "rippling",
+    "name": "Rippling",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Workforce management design with bold yellow identity, unified HR-IT-Finance surfaces, employee-record clarity, and automation-forward UX.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#0F1C2E",
+      "#0B5FFF",
+      "#7C3AED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Lexend Deca",
+    "density": "compact",
+    "cssPath": "design-md/rippling/design.css",
+    "mdPath": "design-md/rippling/DESIGN.md"
+  },
+  {
+    "slug": "rive",
+    "name": "Rive",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Bold, motion-first design built around a deep black canvas, vivid interactive animations, and crisp white typography. Rive's public brand showcases real-time interactive…",
+    "mode": "dark",
+    "swatches": [
+      "#000000",
+      "#141414",
+      "#FFFFFF",
+      "#4B7BFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Display",
+    "density": "airy",
+    "cssPath": "design-md/rive/design.css",
+    "mdPath": "design-md/rive/DESIGN.md"
+  },
+  {
+    "slug": "robinhood",
+    "name": "Robinhood",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Investing and trading with a stripped-down, high-contrast fintech identity. Robinhood's public site uses a mostly black-and-white base with its signature vivid green (#00C805)…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#00C805",
+      "#0A0A0A",
+      "#0A0A0A"
+    ],
+    "fontSummary": "Graphik",
+    "density": "normal",
+    "cssPath": "design-md/robinhood/design.css",
+    "mdPath": "design-md/robinhood/DESIGN.md"
+  },
+  {
+    "slug": "roblox",
+    "name": "Roblox",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Playful, high-energy platform design for a user-generated game universe. Roblox's public product pairs a clean white/dark UI shell with bold rounded typography, saturated…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#E2242A",
+      "#1D1D1D",
+      "#1D1D1D"
+    ],
+    "fontSummary": "Builder Sans",
+    "density": "normal",
+    "cssPath": "design-md/roblox/design.css",
+    "mdPath": "design-md/roblox/DESIGN.md"
+  },
+  {
+    "slug": "runway",
+    "name": "Runway",
+    "category": "AI & Emerging Tech",
+    "tagline": "Creative AI video design with stark black-and-white brand discipline, cinematic media surfaces, and precise generation controls.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#000000",
+      "#3B82F6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/runway/design.css",
+    "mdPath": "design-md/runway/DESIGN.md"
+  },
+  {
+    "slug": "salesforce",
+    "name": "Salesforce",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Enterprise CRM with bright cloud-brand optimism and structured product breadth. Salesforce's public site uses Salesforce Sans, cloud-heavy imagery, white and sky-blue surfaces…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0176D3",
+      "#032D60",
+      "#032D60"
+    ],
+    "fontSummary": "Salesforce Sans",
+    "density": "normal",
+    "cssPath": "design-md/salesforce/design.css",
+    "mdPath": "design-md/salesforce/DESIGN.md"
+  },
+  {
+    "slug": "samsung",
+    "name": "Samsung",
+    "category": "Consumer Technology",
+    "tagline": "Consumer electronics with premium hardware polish and broad product merchandising. Samsung's public site blends Samsung Sharp Sans with SamsungOne, using a black-and-white…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#000000",
+      "#1428A0",
+      "#000000"
+    ],
+    "fontSummary": "Samsung Sharp Sans",
+    "density": "normal",
+    "cssPath": "design-md/samsung/design.css",
+    "mdPath": "design-md/samsung/DESIGN.md"
+  },
+  {
+    "slug": "sanity",
+    "name": "Sanity",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Content operating system design with bright red identity, structured editorial surfaces, and schema-first collaboration.",
+    "mode": "light",
+    "swatches": [
+      "#F7F7F5",
+      "#101112",
+      "#F03E2F",
+      "#2563EB",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Newsreader",
+    "density": "normal",
+    "cssPath": "design-md/sanity/design.css",
+    "mdPath": "design-md/sanity/DESIGN.md"
+  },
+  {
+    "slug": "sap",
+    "name": "SAP",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Enterprise application design with calm clarity and rigorous structure. SAP Fiori combines the proprietary 72 typeface, Horizon theme colors, a responsive 12-column grid, and…",
+    "mode": "light",
+    "swatches": [
+      "#F5F6F7",
+      "#FFFFFF",
+      "#0070F2",
+      "#0064D9",
+      "#FFFFFF"
+    ],
+    "fontSummary": "72",
+    "density": "normal",
+    "cssPath": "design-md/sap/design.css",
+    "mdPath": "design-md/sap/DESIGN.md"
+  },
+  {
+    "slug": "scaleai",
+    "name": "Scale AI",
+    "category": "AI & Emerging Tech",
+    "tagline": "AI data platform and model evaluation infrastructure with a clean enterprise aesthetic — white and slate surfaces, vivid purple-indigo accents, and data-labeling-first UI.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#5C4EE5",
+      "#4839C8",
+      "#0D0E1A"
+    ],
+    "fontSummary": "Syne",
+    "density": "normal",
+    "cssPath": "design-md/scaleai/design.css",
+    "mdPath": "design-md/scaleai/DESIGN.md"
+  },
+  {
+    "slug": "segment",
+    "name": "Segment",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Customer data platform design with bold green identity, data-pipeline clarity, integration catalog surfaces, and schema-driven UX.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#52BD95",
+      "#0891B2",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/segment/design.css",
+    "mdPath": "design-md/segment/DESIGN.md"
+  },
+  {
+    "slug": "sentry",
+    "name": "Sentry",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Developer error-monitoring design with deep purple night surfaces, sharp debugging hierarchy, and high-contrast alert accents.",
+    "mode": "dark",
+    "swatches": [
+      "#150F23",
+      "#1F1633",
+      "#6A5FC1",
+      "#FA7FAA",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Dammit Sans",
+    "density": "normal",
+    "cssPath": "design-md/sentry/design.css",
+    "mdPath": "design-md/sentry/DESIGN.md"
+  },
+  {
+    "slug": "servicenow",
+    "name": "ServiceNow",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Enterprise workflow design with customizable structure, strong branding hooks, and pragmatic platform clarity. ServiceNow’s modern theming model uses global styles, brand color…",
+    "mode": "light",
+    "swatches": [
+      "#F7F9FB",
+      "#FFFFFF",
+      "#1F8476",
+      "#4B5D6B",
+      "#1B2430"
+    ],
+    "fontSummary": "Lato",
+    "density": "normal",
+    "cssPath": "design-md/servicenow/design.css",
+    "mdPath": "design-md/servicenow/DESIGN.md"
+  },
+  {
+    "slug": "shopify",
+    "name": "Shopify",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#F1F1F1",
+      "#FFFFFF",
+      "#008060",
+      "#005BD3",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Plus Jakarta Sans",
+    "density": "compact",
+    "cssPath": "design-md/shopify/design.css",
+    "mdPath": "design-md/shopify/DESIGN.md"
+  },
+  {
+    "slug": "sketch",
+    "name": "Sketch",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Crafted, Mac-native design built around a warm diamond-orange accent, soft light surfaces, and precise native-feeling controls. Sketch's public brand celebrates design craft…",
+    "mode": "light",
+    "swatches": [
+      "#F9F9F9",
+      "#FFFFFF",
+      "#FA6400",
+      "#0A84FF",
+      "#1C1C1E"
+    ],
+    "fontSummary": "Sketch Sans",
+    "density": "normal",
+    "cssPath": "design-md/sketch/design.css",
+    "mdPath": "design-md/sketch/DESIGN.md"
+  },
+  {
+    "slug": "slack",
+    "name": "Slack",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Work collaboration with enterprise utility and brand warmth. Slack's current public site mixes Larsseit-style display typography with Slack-Circular-Pro-style UI text, anchored…",
+    "mode": "light",
+    "swatches": [
+      "#F8F5F0",
+      "#FFFFFF",
+      "#4A154B",
+      "#2EB67D",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Larsseit",
+    "density": "normal",
+    "cssPath": "design-md/slack/design.css",
+    "mdPath": "design-md/slack/DESIGN.md"
+  },
+  {
+    "slug": "snapchat",
+    "name": "Snapchat",
+    "category": "Social & Community",
+    "tagline": "Camera-first social platform with ephemeral messaging. Signature Yellow (#FFFC00), playful Gen-Z aesthetic, Bitmoji-integrated, designed for spontaneous visual communication.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FFFC00",
+      "#0FADFF",
+      "#000000"
+    ],
+    "fontSummary": "Avenir Next",
+    "density": "normal",
+    "cssPath": "design-md/snapchat/design.css",
+    "mdPath": "design-md/snapchat/DESIGN.md"
+  },
+  {
+    "slug": "snowflake",
+    "name": "Snowflake",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Data-platform design with cool precision and AI-era confidence. Bright glacier blue, dark cloud navies, crisp technical typography, and modular enterprise blocks create…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#29B5E8",
+      "#0B8ACD",
+      "#0B1E3B"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/snowflake/design.css",
+    "mdPath": "design-md/snowflake/DESIGN.md"
+  },
+  {
+    "slug": "snyk",
+    "name": "Snyk",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Developer security design with dark product confidence, bright green remediation cues, and clear vulnerability-to-fix workflows.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#145CFF",
+      "#7C3AED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/snyk/design.css",
+    "mdPath": "design-md/snyk/DESIGN.md"
+  },
+  {
+    "slug": "sofi",
+    "name": "SoFi",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Consumer finance with a bright cyan-blue identity, rounded fintech surfaces, and benefit-led product framing. SoFi's public site uses strong teal/cyan branding, white cards…",
+    "mode": "light",
+    "swatches": [
+      "#F3FBFE",
+      "#FFFFFF",
+      "#00A3E0",
+      "#0087BC",
+      "#0F172A"
+    ],
+    "fontSummary": "Apercu",
+    "density": "normal",
+    "cssPath": "design-md/sofi/design.css",
+    "mdPath": "design-md/sofi/DESIGN.md"
+  },
+  {
+    "slug": "sonar",
+    "name": "Sonar",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Code quality and security design with clean developer dashboards, orange-blue brand energy, and issue remediation clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#236AFA",
+      "#FF7A1A",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/sonar/design.css",
+    "mdPath": "design-md/sonar/DESIGN.md"
+  },
+  {
+    "slug": "sony",
+    "name": "Sony",
+    "category": "Consumer Technology",
+    "tagline": "Consumer electronics with black-and-white premium restraint and entertainment-adjacent polish. Sony's public electronics site uses dark framing, white text and surfaces, and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#111111",
+      "#000000",
+      "#FFFFFF"
+    ],
+    "fontSummary": "SST",
+    "density": "normal",
+    "cssPath": "design-md/sony/design.css",
+    "mdPath": "design-md/sony/DESIGN.md"
+  },
+  {
+    "slug": "soundcloud",
+    "name": "SoundCloud",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Creator-driven audio design built around a signature orange, clean white surfaces, and waveform-first track players. SoundCloud's public product feels open, community-focused…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FF5500",
+      "#0066CC",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Oswald",
+    "density": "compact",
+    "cssPath": "design-md/soundcloud/design.css",
+    "mdPath": "design-md/soundcloud/DESIGN.md"
+  },
+  {
+    "slug": "spline",
+    "name": "Spline",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Immersive, dark 3D-first design built around a near-black canvas, glossy interactive 3D scenes, and a crisp blue accent. Spline's public brand feels futuristic yet playful…",
+    "mode": "dark",
+    "swatches": [
+      "#0E0E11",
+      "#18181C",
+      "#4D7CFE",
+      "#9B6BFF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Display",
+    "density": "normal",
+    "cssPath": "design-md/spline/design.css",
+    "mdPath": "design-md/spline/DESIGN.md"
+  },
+  {
+    "slug": "spotify",
+    "name": "Spotify",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Streaming product with immersive dark-mode gravity. The current public Spotify web surfaces ship SpotifyMixUI, SpotifyMixUITitle, SpotifyMixUITitleVariable, and SpotifyMixMono…",
+    "mode": "dark",
+    "swatches": [
+      "#121212",
+      "#181818",
+      "#1ED760",
+      "#1DB954",
+      "#FFFFFF"
+    ],
+    "fontSummary": "SpotifyMixUITitle",
+    "density": "normal",
+    "cssPath": "design-md/spotify/design.css",
+    "mdPath": "design-md/spotify/DESIGN.md"
+  },
+  {
+    "slug": "square",
+    "name": "Square",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Commerce infrastructure with black-and-white precision and practical business breadth. Square's public site uses a clean sans system, sharp monochrome structure, and modest…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0D0D0D",
+      "#12805C",
+      "#0D0D0D"
+    ],
+    "fontSummary": "Square Sans Display",
+    "density": "normal",
+    "cssPath": "design-md/square/design.css",
+    "mdPath": "design-md/square/DESIGN.md"
+  },
+  {
+    "slug": "squarespace",
+    "name": "Squarespace",
+    "category": "More Brands & Platforms",
+    "tagline": "Editorial website-builder design with New York polish and expressive restraint. Squarespace pairs the custom Clarkson typeface, spacious black-and-white layouts, rich…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#000000",
+      "#000000",
+      "#24313F",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Clarkson",
+    "density": "airy",
+    "cssPath": "design-md/squarespace/design.css",
+    "mdPath": "design-md/squarespace/DESIGN.md"
+  },
+  {
+    "slug": "starbucks",
+    "name": "Starbucks",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#00704A",
+      "#CBA258",
+      "#1E3932"
+    ],
+    "fontSummary": "Lander",
+    "density": "normal",
+    "cssPath": "design-md/starbucks/design.css",
+    "mdPath": "design-md/starbucks/DESIGN.md"
+  },
+  {
+    "slug": "steam",
+    "name": "Steam",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Digital gaming distribution platform with dark, immersive aesthetic. Navy blue gradients (#1b2838), Steam cyan accent (#66c0f4), and commerce-focused UI patterns for the…",
+    "mode": "dark",
+    "swatches": [
+      "#1B2838",
+      "#223648",
+      "#66C0F4",
+      "#5C7E10",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Motiva Sans",
+    "density": "compact",
+    "cssPath": "design-md/steam/design.css",
+    "mdPath": "design-md/steam/DESIGN.md"
+  },
+  {
+    "slug": "storyblok",
+    "name": "Storyblok",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Headless CMS design with bright blue brand confidence, visual editing clarity, and component-based content structure.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#00A9FF",
+      "#7C3AED",
+      "#0B1F33"
+    ],
+    "fontSummary": "Newsreader",
+    "density": "normal",
+    "cssPath": "design-md/storyblok/design.css",
+    "mdPath": "design-md/storyblok/DESIGN.md"
+  },
+  {
+    "slug": "strava",
+    "name": "Strava",
+    "category": "Consumer Technology",
+    "tagline": "Energetic, athlete-first design built around a signature orange, clean white feeds, and data-rich activity cards with maps and splits. Strava's public product balances social…",
+    "mode": "light",
+    "swatches": [
+      "#F7F7FA",
+      "#FFFFFF",
+      "#FC4C02",
+      "#0073E6",
+      "#242428"
+    ],
+    "fontSummary": "Boathouse",
+    "density": "normal",
+    "cssPath": "design-md/strava/design.css",
+    "mdPath": "design-md/strava/DESIGN.md"
+  },
+  {
+    "slug": "stripe",
+    "name": "Stripe",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Financial infrastructure with developer-grade precision. The live site currently serves Sohne and Source Code Pro, combining white and mist-blue surfaces (#FFFFFF, #F8FAFD)…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFD",
+      "#FFFFFF",
+      "#533AFD",
+      "#0073E6",
+      "#061B31"
+    ],
+    "fontSummary": "Sohne",
+    "density": "normal",
+    "cssPath": "design-md/stripe/design.css",
+    "mdPath": "design-md/stripe/DESIGN.md"
+  },
+  {
+    "slug": "stytch",
+    "name": "Stytch",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Authentication and identity platform with a clean enterprise aesthetic — deep navy, electric purple accents, and security-first UI patterns.",
+    "mode": "light",
+    "swatches": [
+      "#F9FAFB",
+      "#FFFFFF",
+      "#7B5EA7",
+      "#4F87F7",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/stytch/design.css",
+    "mdPath": "design-md/stytch/DESIGN.md"
+  },
+  {
+    "slug": "substack",
+    "name": "Substack",
+    "category": "Creative & Creator Platforms",
+    "tagline": "Publishing with literary simplicity, serif display tone, and restrained orange brand cues. Substack's public site uses a clean editorial layout, black-and-white structure, and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FF6719",
+      "#111111",
+      "#111111"
+    ],
+    "fontSummary": "Georgia",
+    "density": "airy",
+    "cssPath": "design-md/substack/design.css",
+    "mdPath": "design-md/substack/DESIGN.md"
+  },
+  {
+    "slug": "supabase",
+    "name": "Supabase",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "",
+    "mode": "dark",
+    "swatches": [
+      "#1C1C1C",
+      "#1F1F1F",
+      "#3ECF8E",
+      "#24B47E",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/supabase/design.css",
+    "mdPath": "design-md/supabase/DESIGN.md"
+  },
+  {
+    "slug": "superhuman",
+    "name": "Superhuman",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "AI-powered email client with a keyboard-first dark aesthetic — obsidian surfaces, gold highlights, and speed-obsessed interaction patterns.",
+    "mode": "dark",
+    "swatches": [
+      "#141414",
+      "#1A1A1A",
+      "#F5A623",
+      "#D4881A",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "compact",
+    "cssPath": "design-md/superhuman/design.css",
+    "mdPath": "design-md/superhuman/DESIGN.md"
+  },
+  {
+    "slug": "tailscale",
+    "name": "Tailscale",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Secure networking design with calm infrastructure clarity, friendly mesh diagrams, and low-friction admin surfaces.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#3B6DF6",
+      "#5EEAD4",
+      "#111827"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/tailscale/design.css",
+    "mdPath": "design-md/tailscale/DESIGN.md"
+  },
+  {
+    "slug": "target",
+    "name": "Target",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#CC0000",
+      "#0066CC",
+      "#333333"
+    ],
+    "fontSummary": "Outfit",
+    "density": "normal",
+    "cssPath": "design-md/target/design.css",
+    "mdPath": "design-md/target/DESIGN.md"
+  },
+  {
+    "slug": "telegram",
+    "name": "Telegram",
+    "category": "Social & Community",
+    "tagline": "The official design system for building Telegram's web product UI. Rooted in clarity, speed, and privacy-first interaction — a minimal but expressive communication platform.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#2481CC",
+      "#26A5E4",
+      "#000000"
+    ],
+    "fontSummary": "System UI",
+    "density": "normal",
+    "cssPath": "design-md/telegram/design.css",
+    "mdPath": "design-md/telegram/DESIGN.md"
+  },
+  {
+    "slug": "temporal",
+    "name": "Temporal",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Durable execution design with dark reliability surfaces, green workflow accents, and code-first orchestration clarity.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#0D0F14",
+      "#6EEB83",
+      "#7C3AED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/temporal/design.css",
+    "mdPath": "design-md/temporal/DESIGN.md"
+  },
+  {
+    "slug": "tesla",
+    "name": "Tesla",
+    "category": "More Brands & Platforms",
+    "tagline": "Minimalist product design with cinematic restraint and direct-to-consumer confidence. Tesla’s web presence relies on black-and-white contrast, ultra-clean typography, giant…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#000000",
+      "#171A20",
+      "#3E6AE1",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Gotham",
+    "density": "airy",
+    "cssPath": "design-md/tesla/design.css",
+    "mdPath": "design-md/tesla/DESIGN.md"
+  },
+  {
+    "slug": "threads",
+    "name": "Threads",
+    "category": "Social & Community",
+    "tagline": "A comprehensive design guide for Threads' visual identity (2023-2026)",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#000000",
+      "#0095F6",
+      "#000000"
+    ],
+    "fontSummary": "System UI",
+    "density": "normal",
+    "cssPath": "design-md/threads/design.css",
+    "mdPath": "design-md/threads/DESIGN.md"
+  },
+  {
+    "slug": "tiktok",
+    "name": "TikTok",
+    "category": "Social & Community",
+    "tagline": "",
+    "mode": "dark",
+    "swatches": [
+      "#000000",
+      "#121212",
+      "#FE2C55",
+      "#25F4EE",
+      "#FFFFFF"
+    ],
+    "fontSummary": "TikTok Sans",
+    "density": "normal",
+    "cssPath": "design-md/tiktok/design.css",
+    "mdPath": "design-md/tiktok/DESIGN.md"
+  },
+  {
+    "slug": "todoist",
+    "name": "Todoist",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Calm, focused productivity design built around a warm off-white canvas, a signature tomato-red accent, and dense-but-breathable task lists. Todoist's public product and…",
+    "mode": "light",
+    "swatches": [
+      "#FEFDFC",
+      "#FFFFFF",
+      "#DC4C3E",
+      "#246FE0",
+      "#202020"
+    ],
+    "fontSummary": "Graphik",
+    "density": "normal",
+    "cssPath": "design-md/todoist/design.css",
+    "mdPath": "design-md/todoist/DESIGN.md"
+  },
+  {
+    "slug": "togetherai",
+    "name": "Together AI",
+    "category": "AI & Emerging Tech",
+    "tagline": "AI inference platform with a sleek dark aesthetic — deep navy-black surfaces, electric blue-purple brand gradient, and API-first developer UI.",
+    "mode": "dark",
+    "swatches": [
+      "#09090F",
+      "#111120",
+      "#5865F2",
+      "#A855F7",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Sora",
+    "density": "normal",
+    "cssPath": "design-md/togetherai/design.css",
+    "mdPath": "design-md/togetherai/DESIGN.md"
+  },
+  {
+    "slug": "trello",
+    "name": "Trello",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Visual task management with playful productivity and board-first clarity. Trello's public site uses a bright, approachable design language rooted in white, pale blue, bold blue…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0C66E4",
+      "#8777D9",
+      "#172B4D"
+    ],
+    "fontSummary": "Charlie Display",
+    "density": "normal",
+    "cssPath": "design-md/trello/design.css",
+    "mdPath": "design-md/trello/DESIGN.md"
+  },
+  {
+    "slug": "tripadvisor",
+    "name": "Tripadvisor",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Travel discovery with content-heavy browsing, green brand cues, and review-driven utility. Tripadvisor's public site uses white surfaces, black text, rounded search controls…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#34E0A1",
+      "#00AA6C",
+      "#111111"
+    ],
+    "fontSummary": "Trip Sans",
+    "density": "normal",
+    "cssPath": "design-md/tripadvisor/design.css",
+    "mdPath": "design-md/tripadvisor/DESIGN.md"
+  },
+  {
+    "slug": "turso",
+    "name": "Turso",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Edge database design with black-and-lime technical contrast, SQLite clarity, and distributed data workflows.",
+    "mode": "light",
+    "swatches": [
+      "#FAFAFA",
+      "#050505",
+      "#C7FF00",
+      "#22C55E",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/turso/design.css",
+    "mdPath": "design-md/turso/DESIGN.md"
+  },
+  {
+    "slug": "twilio",
+    "name": "Twilio",
+    "category": "More Brands & Platforms",
+    "tagline": "Developer-first enterprise platform with approachable polish. Twilio Sans, a disciplined 8px grid, token-driven semantics, and restrained use of brand red create a system that…",
+    "mode": "light",
+    "swatches": [
+      "#F4F6F8",
+      "#FFFFFF",
+      "#0263E0",
+      "#F22F46",
+      "#121C2D"
+    ],
+    "fontSummary": "Twilio Sans Display",
+    "density": "normal",
+    "cssPath": "design-md/twilio/design.css",
+    "mdPath": "design-md/twilio/DESIGN.md"
+  },
+  {
+    "slug": "twitch",
+    "name": "Twitch",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Live streaming platform with gaming-first aesthetic. Twitch Purple (#9146FF) accent, dark immersive backgrounds, real-time engagement through chat, emotes, and community features.",
+    "mode": "dark",
+    "swatches": [
+      "#0E0E10",
+      "#18181B",
+      "#9146FF",
+      "#BF94FF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Roobert",
+    "density": "normal",
+    "cssPath": "design-md/twitch/design.css",
+    "mdPath": "design-md/twitch/DESIGN.md"
+  },
+  {
+    "slug": "typeform",
+    "name": "Typeform",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Conversational form design with editorial personality, expressive brand customization, and low-friction question-by-question interaction.",
+    "mode": "light",
+    "swatches": [
+      "#F6F4EF",
+      "#FFFFFF",
+      "#2A222B",
+      "#EF6451",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Tobias",
+    "density": "airy",
+    "cssPath": "design-md/typeform/design.css",
+    "mdPath": "design-md/typeform/DESIGN.md"
+  },
+  {
+    "slug": "uber",
+    "name": "Uber",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Urban mobility with a crisp black-and-white interface core. Uber's current public site uses Uber Move Display and Uber Move Text, leaning on black (#000000), white (#FFFFFF)…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#000000",
+      "#0A7F5A",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Uber Move Display",
+    "density": "normal",
+    "cssPath": "design-md/uber/design.css",
+    "mdPath": "design-md/uber/DESIGN.md"
+  },
+  {
+    "slug": "udemy",
+    "name": "Udemy",
+    "category": "Education & Learning",
+    "tagline": "Course marketplace with strong category browsing, educational commerce clarity, and a dark-purple brand anchor. Udemy's public site combines white surfaces, black text, purple…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#A435F0",
+      "#5624D0",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Udemy Sans",
+    "density": "normal",
+    "cssPath": "design-md/udemy/design.css",
+    "mdPath": "design-md/udemy/DESIGN.md"
+  },
+  {
+    "slug": "unity",
+    "name": "Unity",
+    "category": "More Brands & Platforms",
+    "tagline": "Creator-platform design with dark technical confidence and game-industry energy. Unity’s current web presence leans on black-and-white contrast, cool slate surfaces, bold…",
+    "mode": "dark",
+    "swatches": [
+      "#111111",
+      "#1A1F28",
+      "#7BC8FF",
+      "#8E82FF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Space Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/unity/design.css",
+    "mdPath": "design-md/unity/DESIGN.md"
+  },
+  {
+    "slug": "venmo",
+    "name": "Venmo",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Peer-to-peer payments with bright blue consumer-fintech energy and playful simplicity. Venmo's public site uses its iconic blue, white space, rounded consumer UI, and social…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0074D6",
+      "#008CFF",
+      "#0F172A"
+    ],
+    "fontSummary": "Scto Grotesk",
+    "density": "normal",
+    "cssPath": "design-md/venmo/design.css",
+    "mdPath": "design-md/venmo/DESIGN.md"
+  },
+  {
+    "slug": "vercel",
+    "name": "Vercel",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Developer infrastructure platform with extreme minimalism. Pure black (#171717) and white (#ffffff) foundation, Geist typeface with aggressive letter-spacing, shadow-as-border…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#171717",
+      "#0A72EF",
+      "#171717"
+    ],
+    "fontSummary": "Geist",
+    "density": "normal",
+    "cssPath": "design-md/vercel/design.css",
+    "mdPath": "design-md/vercel/DESIGN.md"
+  },
+  {
+    "slug": "vimeo",
+    "name": "Vimeo",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Professional video platform with a clean editorial aesthetic — white-first surfaces, rich blue accents, and creator-focused UI patterns.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#F8F8F8",
+      "#1AB7EA",
+      "#00ADEF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Graphik",
+    "density": "normal",
+    "cssPath": "design-md/vimeo/design.css",
+    "mdPath": "design-md/vimeo/DESIGN.md"
+  },
+  {
+    "slug": "vmware",
+    "name": "VMware",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Enterprise-ready consumer-simple design with strong action blue, compact controls, and reusable app structure. VMware’s Clarity system focuses on accessibility, consistency…",
+    "mode": "light",
+    "swatches": [
+      "#F5F8FA",
+      "#FFFFFF",
+      "#0065C4",
+      "#137CBD",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Red Hat Display",
+    "density": "compact",
+    "cssPath": "design-md/vmware/design.css",
+    "mdPath": "design-md/vmware/DESIGN.md"
+  },
+  {
+    "slug": "walmart",
+    "name": "Walmart",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0071DC",
+      "#FFC220",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Bogle",
+    "density": "normal",
+    "cssPath": "design-md/walmart/design.css",
+    "mdPath": "design-md/walmart/DESIGN.md"
+  },
+  {
+    "slug": "wayfair",
+    "name": "Wayfair",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Home furnishings retail with broad catalog density, warm merchandising, and soft home-oriented polish. Wayfair's public site uses a white base, dark text, subtle category…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#7B189F",
+      "#C74634",
+      "#1F2937"
+    ],
+    "fontSummary": "Rubik",
+    "density": "normal",
+    "cssPath": "design-md/wayfair/design.css",
+    "mdPath": "design-md/wayfair/DESIGN.md"
+  },
+  {
+    "slug": "weaviate",
+    "name": "Weaviate",
+    "category": "Enterprise, Cloud & Infrastructure",
+    "tagline": "Open-source vector database with a dark, developer-focused aesthetic — deep navy surfaces, green-teal brand accent, and data-exploration-first UI.",
+    "mode": "dark",
+    "swatches": [
+      "#0D1117",
+      "#1A2230",
+      "#00D2A0",
+      "#818CF8",
+      "#FFFFFF"
+    ],
+    "fontSummary": "IBM Plex Sans",
+    "density": "compact",
+    "cssPath": "design-md/weaviate/design.css",
+    "mdPath": "design-md/weaviate/DESIGN.md"
+  },
+  {
+    "slug": "webflow",
+    "name": "Webflow",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Visual website building with premium black-and-white structure and electric blue product energy. Webflow's current public site pairs a sharp sans-serif system with black…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#146EF5",
+      "#4353FF",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/webflow/design.css",
+    "mdPath": "design-md/webflow/DESIGN.md"
+  },
+  {
+    "slug": "wandb",
+    "name": "Weights & Biases",
+    "category": "AI & Emerging Tech",
+    "tagline": "ML experiment tracking and model monitoring platform with a dark research aesthetic — deep navy, golden-yellow run markers, and experiment-first data UI.",
+    "mode": "dark",
+    "swatches": [
+      "#0F111A",
+      "#1A1D2E",
+      "#FFBE00",
+      "#42A5F5",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Source Sans 3",
+    "density": "compact",
+    "cssPath": "design-md/wandb/design.css",
+    "mdPath": "design-md/wandb/DESIGN.md"
+  },
+  {
+    "slug": "whatsapp",
+    "name": "WhatsApp",
+    "category": "Social & Community",
+    "tagline": "Utilitarian, trustworthy messaging built for speed and clarity. WhatsApp's public product pairs a calm green-and-white identity with a chat-bubble-first layout, dense contact…",
+    "mode": "light",
+    "swatches": [
+      "#F0F2F5",
+      "#FFFFFF",
+      "#25D366",
+      "#128C7E",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Outfit",
+    "density": "compact",
+    "cssPath": "design-md/whatsapp/design.css",
+    "mdPath": "design-md/whatsapp/DESIGN.md"
+  },
+  {
+    "slug": "whimsical",
+    "name": "Whimsical",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Visual thinking design with friendly violet identity, infinite-canvas surfaces, diagramming simplicity, and collaborative flow UX.",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#6C47FF",
+      "#3B82F6",
+      "#1A1A2E"
+    ],
+    "fontSummary": "Fraunces",
+    "density": "normal",
+    "cssPath": "design-md/whimsical/design.css",
+    "mdPath": "design-md/whimsical/DESIGN.md"
+  },
+  {
+    "slug": "wise",
+    "name": "Wise",
+    "category": "Finance, Payments & Crypto",
+    "tagline": "Global money movement with practical clarity. Wise's current public site uses a fresh green brand palette, white and pale-mint surfaces, bold product-led typography, and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#163300",
+      "#9FE870",
+      "#163300",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Wise Sans",
+    "density": "normal",
+    "cssPath": "design-md/wise/design.css",
+    "mdPath": "design-md/wise/DESIGN.md"
+  },
+  {
+    "slug": "wix",
+    "name": "Wix",
+    "category": "More Brands & Platforms",
+    "tagline": "Friendly no-code web-design platform with bright utility color and high customization energy. Wix combines the custom Madefor typeface, bold brand colors, theme-driven site…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#0C6EFC",
+      "#674FE6",
+      "#111827"
+    ],
+    "fontSummary": "Wix Madefor Display",
+    "density": "normal",
+    "cssPath": "design-md/wix/design.css",
+    "mdPath": "design-md/wix/DESIGN.md"
+  },
+  {
+    "slug": "workday",
+    "name": "Workday",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Enterprise operations design with calm authority and warm orange emphasis. Workday’s current visual language pairs soft neutrals, ink-heavy typography, rounded enterprise…",
+    "mode": "light",
+    "swatches": [
+      "#F7F3EC",
+      "#FFFFFF",
+      "#F38B00",
+      "#123C69",
+      "#0F172A"
+    ],
+    "fontSummary": "Workday Sans",
+    "density": "airy",
+    "cssPath": "design-md/workday/design.css",
+    "mdPath": "design-md/workday/DESIGN.md"
+  },
+  {
+    "slug": "workos",
+    "name": "WorkOS",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Enterprise auth design with confident blue identity, SSO-first surfaces, admin portal clarity, and B2B-ready integration UX.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#3730A3",
+      "#6363F1",
+      "#7C3AED",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Inter Tight",
+    "density": "normal",
+    "cssPath": "design-md/workos/design.css",
+    "mdPath": "design-md/workos/DESIGN.md"
+  },
+  {
+    "slug": "x",
+    "name": "X",
+    "category": "Social & Community",
+    "tagline": "A comprehensive design guide for X's current visual identity (2024-2026)",
+    "mode": "dark",
+    "swatches": [
+      "#000000",
+      "#16181C",
+      "#1D9BF0",
+      "#E7E9EA",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Chirp",
+    "density": "compact",
+    "cssPath": "design-md/x/design.css",
+    "mdPath": "design-md/x/DESIGN.md"
+  },
+  {
+    "slug": "xbox",
+    "name": "Xbox",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "Microsoft Fluent Design meets gaming. Xbox Green (#107C10), deep dark backgrounds, Segoe UI typography, Game Pass branding, achievement gamerscore, and controller-centric Xbox…",
+    "mode": "dark",
+    "swatches": [
+      "#0E0E0E",
+      "#1F1F1F",
+      "#107C10",
+      "#10B910",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Segoe UI Display",
+    "density": "normal",
+    "cssPath": "design-md/xbox/design.css",
+    "mdPath": "design-md/xbox/DESIGN.md"
+  },
+  {
+    "slug": "xero",
+    "name": "Xero",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Friendly accounting-software design with small-business optimism and product-system rigor. Xero pairs bright sky-blue branding, calm financial UI structure, and a large…",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#13B5EA",
+      "#0E9DCD",
+      "#1F2A37"
+    ],
+    "fontSummary": "Manrope",
+    "density": "normal",
+    "cssPath": "design-md/xero/design.css",
+    "mdPath": "design-md/xero/DESIGN.md"
+  },
+  {
+    "slug": "xiaomi",
+    "name": "Xiaomi",
+    "category": "Consumer Technology",
+    "tagline": "Consumer technology at global scale with bold accessibility. Xiaomi's current public site combines bright white surfaces, vivid orange brand accents, broad product-category…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FF6900",
+      "#191919",
+      "#191919"
+    ],
+    "fontSummary": "MiSans",
+    "density": "normal",
+    "cssPath": "design-md/xiaomi/design.css",
+    "mdPath": "design-md/xiaomi/DESIGN.md"
+  },
+  {
+    "slug": "youtube",
+    "name": "YouTube",
+    "category": "Media, Entertainment & Gaming",
+    "tagline": "A dense, video-first grid built for endless discovery. YouTube's public product pairs a neutral white/dark surface with confident red brand accents, thumbnail-driven grids, and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#FF0000",
+      "#0F0F0F",
+      "#0F0F0F"
+    ],
+    "fontSummary": "Oswald",
+    "density": "compact",
+    "cssPath": "design-md/youtube/design.css",
+    "mdPath": "design-md/youtube/DESIGN.md"
+  },
+  {
+    "slug": "zapier",
+    "name": "Zapier",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Automation software with a bold orange identity, practical workflow structure, and AI workflow emphasis. Zapier's public site uses orange (#FF4F00), white space, dark text, and…",
+    "mode": "light",
+    "swatches": [
+      "#FFFDF9",
+      "#FFFFFF",
+      "#FF4F00",
+      "#191919",
+      "#191919"
+    ],
+    "fontSummary": "Degular",
+    "density": "normal",
+    "cssPath": "design-md/zapier/design.css",
+    "mdPath": "design-md/zapier/DESIGN.md"
+  },
+  {
+    "slug": "zenbrowser",
+    "name": "Zen Browser",
+    "category": "Consumer Technology",
+    "tagline": "Calm privacy-first browser design with customizable chrome, quiet gradients, compact productivity features, and a focus on a less distracting web.",
+    "mode": "light",
+    "swatches": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#4F8CFF",
+      "#8B5CF6",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Archivo",
+    "density": "normal",
+    "cssPath": "design-md/zenbrowser/design.css",
+    "mdPath": "design-md/zenbrowser/DESIGN.md"
+  },
+  {
+    "slug": "zendesk",
+    "name": "Zendesk",
+    "category": "Business, Operations & Workplace Software",
+    "tagline": "Support-centric product design with restrained enterprise clarity. Garden’s neutral grays, kale depth, blue interaction states, and semantic color model create interfaces that…",
+    "mode": "light",
+    "swatches": [
+      "#F8F9F9",
+      "#ECF9F9",
+      "#1F73B7",
+      "#4A9999",
+      "#FFFFFF"
+    ],
+    "fontSummary": "Plus Jakarta Sans",
+    "density": "normal",
+    "cssPath": "design-md/zendesk/design.css",
+    "mdPath": "design-md/zendesk/DESIGN.md"
+  },
+  {
+    "slug": "zillow",
+    "name": "Zillow",
+    "category": "Commerce, Retail & Local Services",
+    "tagline": "Real-estate discovery with high-trust search flows and map-driven clarity. Zillow's public site uses a white and soft-blue foundation, dark text, large search-led hero areas…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#006AFF",
+      "#0F4AA1",
+      "#1B1F23"
+    ],
+    "fontSummary": "Zillow Sans",
+    "density": "normal",
+    "cssPath": "design-md/zillow/design.css",
+    "mdPath": "design-md/zillow/DESIGN.md"
+  },
+  {
+    "slug": "zoom",
+    "name": "Zoom",
+    "category": "Developer Tools, Productivity & SaaS",
+    "tagline": "Communication software with a bright, approachable productivity frame. Zoom's current public site combines Happy Display-style headlines with Almaden Sans-style UI text, using…",
+    "mode": "light",
+    "swatches": [
+      "#FFFFFF",
+      "#FFFFFF",
+      "#0B5CFF",
+      "#0B1739",
+      "#0B1739"
+    ],
+    "fontSummary": "Happy Display",
+    "density": "normal",
+    "cssPath": "design-md/zoom/design.css",
+    "mdPath": "design-md/zoom/DESIGN.md"
+  }
+]

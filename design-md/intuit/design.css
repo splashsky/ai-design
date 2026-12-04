@@ -1,0 +1,229 @@
+/*
+ * Intuit Design System
+ * Optimistic financial clarity with Intuit Blue (#0077C5), protected QuickBooks
+ * green (#2CA01C), 4px grid rhythm, and approachable pill controls.
+ */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --intuit-blue: #0077C5;
+  --intuit-blue-dark: #0B5CAB;
+  --intuit-blue-soft: #E8F4FB;
+  --quickbooks-green: #2CA01C;
+  --kiwi-50: #D7F26E;
+  --agave-50: #9BE7B0;
+  --ink-strong: #393A3D;
+  --ink-default: #4C4D50;
+  --ink-muted: #6B6C72;
+  --border-default: #D4D7DC;
+  --surface-page: #F2F5FA;
+  --surface-card: #FFFFFF;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F2F5FA;
+  --ds-bg-subtle: #E8F4FB;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EDF2F8;
+  --ds-surface-inset: #ECEEF1;
+
+  /* Text Hierarchy */
+  --ds-text: #393A3D;
+  --ds-text-secondary: #4C4D50;
+  --ds-text-muted: #5D5E64;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0077C5;
+  --ds-accent-hover: #0B5CAB;
+  --ds-accent-soft: #E8F4FB;
+  --ds-accent-secondary: #2CA01C;
+  --ds-accent-gradient: linear-gradient(135deg, #0077C5 0%, #0B5CAB 100%);
+
+  /* Status Colors */
+  --ds-success: #108000;
+  --ds-warning: #C97A00;
+  --ds-danger: #D52B1E;
+  --ds-info: #0077C5;
+
+  /* Borders & Focus */
+  --ds-border: #D4D7DC;
+  --ds-border-strong: #B4B8C0;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 119, 197, 0.2);
+
+  /* Typography */
+  --ds-font-display: "Avenir Next for Intuit", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Avenir Next for Intuit", "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 12px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 12px rgba(57, 58, 61, 0.07);
+  --ds-shadow-md: 0 12px 24px rgba(57, 58, 61, 0.11);
+  --ds-shadow-lg: 0 20px 44px rgba(57, 58, 61, 0.15);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1B232E;
+  --ds-term-header: #243040;
+  --ds-term-text: #F2F5FA;
+  --ds-term-muted: #98A6B8;
+  --ds-term-border: #334257;
+  --ds-term-prompt: #9BE7B0;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #56B4F5;
+  --ds-term-string: #D7F26E;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #FCA5A5;
+}
+
+/* Intuit Scoped Component Overrides */
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E8F4FB 100%);
+  border: 1px solid #CBE3F5;
+  border-radius: 24px;
+}
+
+.ds-stage .ds-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card-featured {
+  background: linear-gradient(160deg, #FFFFFF 65%, rgba(215, 242, 110, 0.28) 100%);
+  border: 1px solid #B7E4C7;
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--intuit-blue);
+  color: #FFFFFF;
+  border: 1px solid var(--intuit-blue);
+  border-radius: var(--ds-radius-pill);
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--intuit-blue-dark);
+  border-color: var(--intuit-blue-dark);
+  box-shadow: 0 6px 14px rgba(0, 119, 197, 0.22);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #084785;
+  border-color: #084785;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink-strong);
+  border: 1px solid var(--border-default);
+  border-radius: var(--ds-radius-pill);
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--surface-page);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: var(--intuit-blue-soft);
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--intuit-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--intuit-blue-dark);
+  border-bottom-color: var(--intuit-blue);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--intuit-blue);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--intuit-blue-soft);
+  color: var(--intuit-blue-dark);
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge-success {
+  background: #E7F7E5;
+  color: #108000;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Avenir Next for Intuit", 'Plus Jakarta Sans', sans-serif;
+  --ds-font-sans: "Avenir Next for Intuit", 'Work Sans', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

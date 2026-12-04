@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Pipedrive Design System
+   Sales-driven CRM with pipeline-first visual language — bold growth green
+   (#25B85D / #1D9148), crisp 4px-6px deal cards, green-accented stage
+   column headers, and confident action-oriented data density.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --color-primary: #25B85D;
+  --color-primary-dark: #1D9148;
+  --color-primary-light: #E6F9EE;
+  --color-neutral-900: #1A1A1A;
+  --color-neutral-700: #4A4A4A;
+  --color-neutral-400: #9E9E9E;
+  --color-neutral-100: #F5F5F5;
+  --color-white: #FFFFFF;
+  --color-danger: #E74C3C;
+  --color-warning: #F39C12;
+  --color-info: #2980B9;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F5F5F5;
+  --ds-bg-subtle: #EDEDED;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F8FAF9;
+  --ds-surface-inset: #EFEFEF;
+
+  /* Text Hierarchy (WCAG AA verified) */
+  --ds-text: #1A1A1A;
+  --ds-text-secondary: #4A4A4A;
+  --ds-text-muted: #666666;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #1D9148;
+  --ds-accent-hover: #16753A;
+  --ds-accent-soft: #E6F9EE;
+  --ds-accent-secondary: #25B85D;
+  --ds-accent-gradient: #25B85D;
+
+  /* Status Colors */
+  --ds-success: #1D9148;
+  --ds-warning: #C27803;
+  --ds-danger: #D63B2C;
+  --ds-info: #2980B9;
+
+  /* Borders & Focus */
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #D0D0D0;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(37, 184, 93, 0.2);
+
+  /* Typography */
+  --ds-font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --ds-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 36px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #161A18;
+  --ds-term-header: #202623;
+  --ds-term-text: #EFF5F1;
+  --ds-term-muted: #93A39A;
+  --ds-term-border: #313B35;
+  --ds-term-prompt: #25B85D;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #52D684;
+  --ds-term-string: #F39C12;
+  --ds-term-keyword: #5DADE2;
+  --ds-term-error: #E74C3C;
+}
+
+/* --------------------------------------------------------------------------
+   Scoped Component Overrides (.ds-stage)
+   -------------------------------------------------------------------------- */
+
+.ds-stage {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+  font-family: var(--ds-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-stage .ds-nav {
+  background: #1A1A1A;
+  color: #FFFFFF;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.ds-stage .ds-nav a,
+.ds-stage .ds-nav button {
+  color: #EAEAEA;
+}
+
+.ds-stage .ds-hero {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-card {
+  background: var(--color-white);
+  border: 1px solid #E8E8E8;
+  border-radius: 6px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--color-white);
+  border: 1px solid var(--color-primary);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 6px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ds-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--ds-accent);
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #126130;
+  border-color: #126130;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--color-neutral-900);
+  border: 1px solid #D0D0D0;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F5F5F5;
+  border-color: #B4B4B4;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EBEBEB;
+  border-color: #9E9E9E;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid #D0D0D0;
+  border-radius: 4px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 184, 93, 0.15);
+}
+
+.ds-stage .ds-badge-accent,
+.ds-stage .ds-badge-success {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-table th {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-700);
+  border-bottom: 2px solid var(--color-primary);
+  font-weight: 600;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--color-primary-dark);
+  border-bottom-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Manrope', sans-serif;
+  --ds-font-sans: 'DM Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 6px;
+}
+
+.ds-stage .ds-nav {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.84);
+  --ds-text-muted: rgba(255, 255, 255, 0.68);
+  --ds-border: rgba(255, 255, 255, 0.16);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav .ds-btn-ghost {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ds-stage .ds-nav .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav .ds-badge {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

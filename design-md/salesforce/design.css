@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Salesforce Design System — Theme Stylesheet
+   Optimistic enterprise cloud CRM: bright white & sky-blue surfaces,
+   vivid Salesforce Lightning blue (#0176D3), deep navy (#032D60) hierarchy,
+   and rounded cloud-platform solution cards.
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Native Salesforce Brand Tokens */
+  --sf-blue: #0176D3;
+  --sf-blue-deep: #032D60;
+  --sf-white: #FFFFFF;
+  --sf-sky: #EAF5FE;
+  --sf-ink: #181818;
+  --sf-muted: #5C5C5C;
+  --sf-border: #D8E6F4;
+  --sf-green: #2E844A;
+  --sf-orange: #FE9339;
+  --sf-focus: rgba(1, 118, 211, 0.16);
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #EAF5FE;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F2F8FE;
+  --ds-surface-inset: #EAF5FE;
+
+  /* Text Hierarchy */
+  --ds-text: #032D60;
+  --ds-text-secondary: #181818;
+  --ds-text-muted: #5C5C5C;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0176D3;
+  --ds-accent-hover: #0263B0;
+  --ds-accent-soft: #EAF5FE;
+  --ds-accent-secondary: #032D60;
+  --ds-accent-gradient: linear-gradient(135deg, #0176D3 0%, #032D60 100%);
+
+  /* Status Colors */
+  --ds-success: #2E844A;
+  --ds-warning: #FE9339;
+  --ds-danger: #BA0517;
+  --ds-info: #0176D3;
+
+  /* Borders & Focus */
+  --ds-border: #D8E6F4;
+  --ds-border-strong: #AACAE8;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 4px rgba(1, 118, 211, 0.16);
+
+  /* Typography */
+  --ds-font-display: "Salesforce Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Salesforce Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.04em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 16px;
+  --ds-radius-lg: 24px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 14px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 8px 20px rgba(3, 45, 96, 0.05);
+  --ds-shadow-md: 0 12px 28px rgba(3, 45, 96, 0.06);
+  --ds-shadow-lg: 0 16px 34px rgba(3, 45, 96, 0.1);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 48px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #032D60;
+  --ds-term-header: #063975;
+  --ds-term-text: #F2F8FE;
+  --ds-term-muted: #93B8DE;
+  --ds-term-border: #124E91;
+  --ds-term-prompt: #57C478;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #5EB4FF;
+  --ds-term-string: #FE9339;
+  --ds-term-keyword: #90D0FE;
+  --ds-term-error: #FF7B89;
+}
+
+/* ==========================================================================
+   Scoped Brand Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--sf-white);
+  color: var(--sf-ink);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background: var(--sf-white);
+  border-bottom: 1px solid var(--sf-border);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(180deg, #EAF5FE 0%, #FFFFFF 100%);
+  color: var(--sf-blue-deep);
+  border: 1px solid var(--sf-border);
+  border-radius: 24px;
+}
+
+.ds-stage .ds-hero p {
+  color: var(--sf-ink);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--sf-blue);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  min-height: 48px;
+  font-weight: 700;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: #0263B0;
+  box-shadow: 0 4px 12px rgba(1, 118, 211, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #014F8E;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: var(--sf-white);
+  color: var(--sf-blue-deep);
+  border: 1px solid var(--sf-border);
+  border-radius: 999px;
+  min-height: 48px;
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: var(--sf-sky);
+  border-color: var(--sf-blue);
+  color: var(--sf-blue);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #D6ECFD;
+  border-color: #0263B0;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background-color: var(--sf-blue);
+}
+
+.ds-stage .ds-card {
+  background: var(--sf-white);
+  border: 1px solid var(--sf-border);
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-md);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--sf-white);
+  border: 2px solid var(--sf-blue);
+  border-radius: 24px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: var(--sf-white);
+  color: var(--sf-ink);
+  border: 1px solid var(--sf-border);
+  border-radius: 14px;
+  min-height: 48px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--sf-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--sf-sky);
+  color: var(--sf-blue-deep);
+  font-weight: 700;
+}
+
+.ds-stage .ds-badge-warning {
+  background: rgba(254, 147, 57, 0.18);
+  color: #8C3D00;
+  font-weight: 700;
+}
+
+.ds-stage .ds-sidebar {
+  background: var(--sf-sky);
+  border-right: 1px solid var(--sf-border);
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: var(--sf-white);
+  color: var(--sf-blue);
+  font-weight: 700;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--sf-blue);
+  border-bottom: 3px solid var(--sf-blue);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Salesforce Sans", 'Inter Tight', sans-serif;
+  --ds-font-sans: "Salesforce Sans", 'DM Sans', sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 24px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Amplitude Design System
+   Insight-first product analytics with electric blue & data-dense clarity.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Amplitude Tokens */
+  --amp-blue: #2962FF;
+  --amp-blue-dark: #1A47CC;
+  --amp-purple: #7C3AED;
+  --amp-teal: #0D9488;
+  --amp-orange: #F59E0B;
+  --amp-red: #EF4444;
+  --surface-card: #FFFFFF;
+  --surface-bg: #F8FAFC;
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --border-default: #E5E7EB;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F8FAFC;
+  --ds-bg-subtle: #F1F5F9;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EFF6FF;
+  --ds-surface-inset: #F1F5F9;
+
+  /* Text Hierarchy */
+  --ds-text: #111827;
+  --ds-text-secondary: #374151;
+  --ds-text-muted: #5B6472;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #2962FF;
+  --ds-accent-hover: #1A47CC;
+  --ds-accent-soft: #EFF6FF;
+  --ds-accent-secondary: #7C3AED;
+  --ds-accent-gradient: linear-gradient(135deg, #2962FF 0%, #1A47CC 100%);
+
+  /* Status Colors (Chart Series Discipline) */
+  --ds-success: #0D9488;
+  --ds-warning: #D97706;
+  --ds-danger: #DC2626;
+  --ds-info: #2962FF;
+
+  /* Borders & Focus */
+  --ds-border: #E5E7EB;
+  --ds-border-strong: #CBD5E1;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(41, 98, 255, 0.24);
+
+  /* Typography */
+  --ds-font-display: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.015em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-btn: 8px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 4px rgba(17, 24, 39, 0.06);
+  --ds-shadow-md: 0 8px 24px rgba(41, 98, 255, 0.10);
+  --ds-shadow-lg: 0 24px 56px rgba(17, 24, 39, 0.18);
+
+  /* Density & Control Feel */
+  --ds-density: 0.90;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Analytics Query Console) */
+  --ds-term-bg: #0F172A;
+  --ds-term-header: #1E293B;
+  --ds-term-text: #F8FAFC;
+  --ds-term-muted: #94A3B8;
+  --ds-term-border: #334155;
+  --ds-term-prompt: #14B8A6;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #FBBF24;
+  --ds-term-keyword: #A78BFA;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Amplitude Scoped Component Overrides
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.ds-stage .ds-hero {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-top: 3px solid #2962FF;
+  border-radius: 16px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #2962FF;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  font-weight: 600;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #1A47CC;
+  box-shadow: 0 4px 12px rgba(41, 98, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #1438A3;
+  transform: translateY(0) scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1A47CC;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #DBEAFE;
+  border-color: #2962FF;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  min-height: 40px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #2962FF;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #2962FF;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #2962FF;
+  border-bottom-color: #2962FF;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(17, 24, 39, 0.05);
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1.5px solid #2962FF;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(41, 98, 255, 0.10);
+}
+
+.ds-stage .ds-badge-accent {
+  background: #EFF6FF;
+  color: #1A47CC;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+.ds-stage .ds-table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Plus Jakarta Sans', sans-serif;
+  --ds-font-sans: 'Work Sans', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 16px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

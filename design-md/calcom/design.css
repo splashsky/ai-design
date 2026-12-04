@@ -1,0 +1,232 @@
+/**
+ * Cal.com Design System
+ * Open-source scheduling infrastructure — dark-mode-first charcoal surfaces,
+ * crisp white contrast, indigo brand actions, and green availability precision.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --color-brand: #6366F1;
+  --color-brand-dark: #4F46E5;
+  --color-brand-light: #EEF2FF;
+  --color-success: #10B981;
+  --color-neutral-950: #09090B;
+  --color-neutral-900: #18181B;
+  --color-neutral-800: #27272A;
+  --color-neutral-600: #52525B;
+  --color-neutral-400: #A1A1AA;
+  --color-neutral-200: #E4E4E7;
+  --color-neutral-50: #FAFAFA;
+  --color-white: #FFFFFF;
+  --color-error: #EF4444;
+  --calendar-cell: 40px;
+
+  /* Mode */
+  --ds-mode: dark;
+
+  /* Surfaces */
+  --ds-bg: #09090B;
+  --ds-bg-subtle: #111114;
+  --ds-surface: #18181B;
+  --ds-surface-elevated: #27272A;
+  --ds-surface-hover: #27272A;
+  --ds-surface-inset: #121215;
+
+  /* Text Hierarchy (WCAG AA verified on #09090B & #18181B) */
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: #D4D4D8;
+  --ds-text-muted: #A1A1AA;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #09090B;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #6366F1;
+  --ds-accent-hover: #4F46E5;
+  --ds-accent-soft: rgba(99, 102, 241, 0.16);
+  --ds-accent-secondary: #10B981;
+  --ds-accent-gradient: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+
+  /* Status Colors */
+  --ds-success: #10B981;
+  --ds-warning: #F59E0B;
+  --ds-danger: #EF4444;
+  --ds-info: #6366F1;
+
+  /* Borders & Focus */
+  --ds-border: #27272A;
+  --ds-border-strong: #3F3F46;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.28);
+
+  /* Typography */
+  --ds-font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.025em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 8px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --ds-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --ds-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #09090B;
+  --ds-term-header: #18181B;
+  --ds-term-text: #FAFAFA;
+  --ds-term-muted: #A1A1AA;
+  --ds-term-border: #27272A;
+  --ds-term-prompt: #10B981;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #818CF8;
+  --ds-term-string: #34D399;
+  --ds-term-keyword: #A5B4FC;
+  --ds-term-error: #F87171;
+}
+
+/* Cal.com Scoped Component Overrides */
+.ds-stage {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background: rgba(9, 9, 11, 0.9);
+  border-bottom: 1px solid var(--ds-border);
+  backdrop-filter: blur(8px);
+}
+
+.ds-stage .ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-md);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14), var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--ds-radius-btn);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(99, 102, 241, 0.28);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #4338CA;
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--ds-radius-btn);
+  color: var(--ds-text);
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  border-color: #52525B;
+  background: var(--ds-surface-elevated);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #1F1F23;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-input);
+  color: var(--ds-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--ds-accent);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-badge-success {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: #FFFFFF;
+  border-radius: var(--ds-radius-md);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Space Grotesk', sans-serif;
+  --ds-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 12px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--ds-border-strong);
+}

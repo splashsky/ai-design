@@ -1,0 +1,235 @@
+/* ==========================================================================
+   PostHog Design System — Theme Stylesheet
+   Open-source product analytics with bold hedgehog orange (#F54E00), warm
+   off-white canvas (#F9F4F0), teal session-replay accents, and mono event keys.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --ph-orange: #F54E00;
+  --ph-orange-dark: #C43D00;
+  --ph-yellow: #F9BD2B;
+  --ph-teal: #1DC9B7;
+  --ph-green: #36B37E;
+  --ph-red: #F3333D;
+  --surface-card: #FFFFFF;
+  --surface-bg: #F9F4F0;
+  --surface-dark: #1D1F27;
+  --text-primary: #1D1F27;
+  --text-secondary: #747EA3;
+  --border-default: #E8E8E8;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F9F4F0;
+  --ds-bg-subtle: #EEEFE9;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #FFF6F1;
+  --ds-surface-inset: #F4EFEA;
+
+  /* Text Hierarchy */
+  --ds-text: #1D1F27;
+  --ds-text-secondary: #43485E;
+  --ds-text-muted: #5C6480;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #F54E00;
+  --ds-accent-hover: #C43D00;
+  --ds-accent-soft: #FFF1EB;
+  --ds-accent-secondary: #1DC9B7;
+  --ds-accent-gradient: linear-gradient(135deg, #F54E00 0%, #F9BD2B 100%);
+
+  /* Status Colors */
+  --ds-success: #36B37E;
+  --ds-warning: #F9BD2B;
+  --ds-danger: #F3333D;
+  --ds-info: #1DC9B7;
+
+  /* Borders & Focus */
+  --ds-border: #E5DFD9;
+  --ds-border-strong: #C9C1B9;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(245, 78, 0, 0.22);
+
+  /* Typography */
+  --ds-font-display: 'Matter', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-sans: 'Matter', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'Source Code Pro', 'JetBrains Mono', Menlo, monospace;
+
+  --ds-heading-weight: 800;
+  --ds-heading-tracking: -0.025em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.65;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 8px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(29, 31, 39, 0.07);
+  --ds-shadow-md: 0 8px 24px rgba(245, 78, 0, 0.10);
+  --ds-shadow-lg: 0 20px 50px rgba(29, 31, 39, 0.16);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1D1F27;
+  --ds-term-header: #15171E;
+  --ds-term-text: #F4F5F8;
+  --ds-term-muted: #8E97B8;
+  --ds-term-border: #2E3240;
+  --ds-term-prompt: #F54E00;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #1DC9B7;
+  --ds-term-string: #F9BD2B;
+  --ds-term-keyword: #36B37E;
+  --ds-term-error: #F3333D;
+}
+
+/* Scoped Component Overrides */
+.ds-stage .ds-nav {
+  background: #F9F4F0;
+  border-bottom: 1.5px solid #E5DFD9;
+}
+
+.ds-stage .ds-hero {
+  background: #FFFFFF;
+  border: 1.5px solid #1D1F27;
+  box-shadow: 0 4px 0 #1D1F27;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #F54E00;
+  color: #FFFFFF;
+  border: 1.5px solid #C43D00;
+  box-shadow: 0 3px 0 #B33700;
+  transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #FF5B14;
+  border-color: #C43D00;
+  box-shadow: 0 3px 0 #B33700;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #E04600;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #B33700;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #1D1F27;
+  border: 1.5px solid #D6CFC7;
+  box-shadow: 0 3px 0 #D6CFC7;
+  transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #FAF7F4;
+  border-color: #C7BEB4;
+  box-shadow: 0 3px 0 #C7BEB4;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #F4EFEA;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C7BEB4;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #F54E00;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #36B37E;
+  border-color: #2A9668;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #1D1F27;
+  border-bottom-color: #F54E00;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid #E5DFD9;
+  box-shadow: 0 2px 8px rgba(29, 31, 39, 0.06);
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 2px solid #F54E00;
+  box-shadow: 0 4px 0 rgba(245, 78, 0, 0.18);
+}
+
+.ds-stage .ds-badge-accent {
+  background: #FFF1EB;
+  color: #C43D00;
+  border: 1px solid rgba(245, 78, 0, 0.25);
+  font-family: var(--ds-font-mono);
+}
+
+.ds-stage .ds-badge-warning {
+  background: #FEF3D1;
+  color: #7A5200;
+}
+
+.ds-stage .ds-code {
+  font-family: var(--ds-font-mono);
+  background: #1D1F27;
+  color: #F4F5F8;
+  border: 1px solid #2E3240;
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 3px solid #1DC9B7;
+  background: #FFFFFF;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Matter', 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+  --ds-font-sans: 'Matter', 'IBM Plex Sans', sans-serif;
+  --ds-font-mono: 'Source Code Pro', 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 10px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-card:hover {
+  transform: translateY(-2px);
+  border-color: #D6CFC7;
+  box-shadow: 0 6px 16px rgba(29, 31, 39, 0.08);
+}
+
+.ds-stage .ds-segmented {
+  border-width: 1.5px;
+}

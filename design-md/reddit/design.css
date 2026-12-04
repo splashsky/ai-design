@@ -1,0 +1,242 @@
+/* ==========================================================================
+   Reddit Design System — Theme Stylesheet
+   Community-driven social platform with Orangered (#FF4500) upvotes, Reddit
+   Blue (#0079D3) links, Periwinkle (#7193FF) secondary, and crisp 4px cards.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --orangered: #FF4500;
+  --periwinkle: #7193FF;
+  --link-color: #0079D3;
+  --bg-canvas: #DAE0E6;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-inset: #F6F7F8;
+  --text-primary: #1C1C1C;
+  --text-secondary: #7C7C7C;
+  --text-tertiary: #878A8C;
+  --border-color: #EDEFF1;
+  --online-green: #46D160;
+  --gold: #FFD635;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #DAE0E6;
+  --ds-bg-subtle: #EDEFF1;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F6F7F8;
+  --ds-surface-inset: #F6F7F8;
+
+  /* Text Hierarchy */
+  --ds-text: #1C1C1C;
+  --ds-text-secondary: #474A4D;
+  --ds-text-muted: #5C5F62;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #FF4500;
+  --ds-accent-hover: #E63E00;
+  --ds-accent-soft: rgba(255, 69, 0, 0.12);
+  --ds-accent-secondary: #0079D3;
+  --ds-accent-gradient: linear-gradient(135deg, #FF4500 0%, #FF6B35 100%);
+
+  /* Status Colors */
+  --ds-success: #46D160;
+  --ds-warning: #FFB000;
+  --ds-danger: #EA0027;
+  --ds-info: #0079D3;
+
+  /* Borders & Focus */
+  --ds-border: #EDEFF1;
+  --ds-border-strong: #CCCCCC;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 121, 211, 0.25);
+
+  /* Typography */
+  --ds-font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'Source Code Pro', Menlo, Monaco, Consolas, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 4px;
+  --ds-radius-lg: 4px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.10);
+  --ds-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  /* Density & Control Feel */
+  --ds-density: 0.9;
+  --ds-btn-height: 36px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1A1A1B;
+  --ds-term-header: #030303;
+  --ds-term-text: #D7DADC;
+  --ds-term-muted: #818384;
+  --ds-term-border: #343536;
+  --ds-term-prompt: #FF4500;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #4FBCFF;
+  --ds-term-string: #46D160;
+  --ds-term-keyword: #7193FF;
+  --ds-term-error: #FF585B;
+}
+
+/* Scoped Component Overrides */
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid #EDEFF1;
+}
+
+.ds-stage .ds-hero {
+  background: #FFFFFF;
+  border: 1px solid #EDEFF1;
+  border-top: 4px solid #FF4500;
+  border-radius: 4px;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid #EDEFF1;
+  border-radius: 4px;
+  transition: border-color 150ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #898989;
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1px solid #FF4500;
+  border-radius: 4px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #FF4500;
+  color: #FFFFFF;
+  border: 1px solid #FF4500;
+  border-radius: 9999px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #E63E00;
+  border-color: #E63E00;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #CC3700;
+  border-color: #CC3700;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #EDEFF1;
+  color: #1C1C1C;
+  border: 1px solid #E2E5E8;
+  border-radius: 9999px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #E2E6E9;
+  border-color: #D5D9DD;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #D7DCE0;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #FF4500;
+  border-color: #FF4500;
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #F6F7F8;
+  border-color: #EDEFF1;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  background: #FFFFFF;
+  border-color: #0079D3;
+}
+
+.ds-stage .ds-tab.is-active {
+  background: rgba(0, 121, 211, 0.1);
+  color: #0079D3;
+  border-radius: 9999px;
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 2px solid #EDEFF1;
+  background: #FFFFFF;
+  transition: border-color 150ms ease;
+}
+
+.ds-stage .ds-blockquote:hover {
+  border-left-color: #0079D3;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-sans: 'IBM Plex Sans', sans-serif;
+  --ds-font-mono: 'Source Code Pro', 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 4px;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

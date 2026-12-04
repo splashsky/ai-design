@@ -1,0 +1,237 @@
+/**
+ * Coinbase Design System
+ * Trust-first crypto finance — stark white canvas, iconic Coinbase Blue (#0052FF),
+ * pale blue support surfaces, calm exact typography, and 24px rounded market cards.
+ */
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --coinbase-blue: #0052FF;
+  --coinbase-blue-soft: #EEF4FF;
+  --coinbase-white: #FFFFFF;
+  --coinbase-ink: #0A0B0D;
+  --coinbase-muted: #5B616E;
+  --coinbase-border: #E3E8EF;
+  --coinbase-surface: #F7F9FC;
+  --coinbase-success: #098551;
+  --coinbase-danger: #CF202F;
+  --coinbase-info: #2D6BFF;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F9FC;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EEF4FF;
+  --ds-surface-inset: #F7F9FC;
+
+  /* Text Hierarchy (WCAG AA verified on #FFFFFF & #F7F9FC) */
+  --ds-text: #0A0B0D;
+  --ds-text-secondary: #32353D;
+  --ds-text-muted: #5B616E;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0052FF;
+  --ds-accent-hover: #003EC4;
+  --ds-accent-soft: #EEF4FF;
+  --ds-accent-secondary: #2D6BFF;
+  --ds-accent-gradient: #0052FF;
+
+  /* Status Colors */
+  --ds-success: #098551;
+  --ds-warning: #B45309;
+  --ds-danger: #CF202F;
+  --ds-info: #0052FF;
+
+  /* Borders & Focus */
+  --ds-border: #E3E8EF;
+  --ds-border-strong: #CBD3DF;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 4px rgba(0, 82, 255, 0.14);
+
+  /* Typography */
+  --ds-font-display: "Coinbase Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Coinbase Sans", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.025em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 10px;
+  --ds-radius-md: 16px;
+  --ds-radius-lg: 24px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 16px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 6px 18px rgba(10, 11, 13, 0.05);
+  --ds-shadow-md: 0 12px 28px rgba(10, 11, 13, 0.06);
+  --ds-shadow-lg: 0 14px 32px rgba(10, 11, 13, 0.08);
+
+  /* Density & Control Feel */
+  --ds-density: 1.05;
+  --ds-btn-height: 48px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0A0B0D;
+  --ds-term-header: #16181D;
+  --ds-term-text: #F7F9FC;
+  --ds-term-muted: #8A919E;
+  --ds-term-border: #262A33;
+  --ds-term-prompt: #578BFA;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #578BFA;
+  --ds-term-string: #27AD75;
+  --ds-term-keyword: #93B4FF;
+  --ds-term-error: #F0616D;
+}
+
+/* Coinbase Scoped Component Overrides */
+.ds-stage {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background: var(--ds-bg);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-hero {
+  background: var(--coinbase-blue-soft);
+  border: 1px solid #D6E4FF;
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ds-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--ds-accent);
+  border-radius: var(--ds-radius-pill);
+  min-height: 48px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+  box-shadow: 0 4px 12px rgba(0, 82, 255, 0.22);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #0032A0;
+  border-color: #0032A0;
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #EEF0F3;
+  color: var(--ds-text);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-pill);
+  min-height: 48px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #E2E6EC;
+  border-color: rgba(10, 11, 13, 0.06);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #D7DCE4;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-md);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-accent);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  border-radius: var(--ds-radius-input);
+  min-height: 52px;
+}
+
+.ds-stage .ds-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--coinbase-blue-soft);
+  color: var(--ds-accent);
+  border-radius: var(--ds-radius-pill);
+}
+
+.ds-stage .ds-badge-success {
+  background: rgba(9, 133, 81, 0.1);
+  color: #098551;
+  border-radius: var(--ds-radius-pill);
+}
+
+.ds-stage .ds-badge-danger {
+  background: rgba(207, 32, 47, 0.1);
+  color: #CF202F;
+  border-radius: var(--ds-radius-pill);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Coinbase Sans", 'Space Grotesk', 'DM Sans', sans-serif;
+  --ds-font-sans: "Coinbase Sans", 'DM Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 24px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

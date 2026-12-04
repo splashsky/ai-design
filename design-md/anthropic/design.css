@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Anthropic (Claude) Design System
+   Warm editorial elegance: cream canvas, terracotta coral & scholarly calm.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Anthropic Tokens */
+  --bg-cream: #FAF9F5;
+  --bg-cream-deep: #F5F3ED;
+  --bg-warm-white: #FFFFFE;
+  --text-primary: #1F1915;
+  --text-warm-dark: #2D2825;
+  --anthropic-coral: #DA7756;
+  --anthropic-terracotta: #C4553D;
+  --anthropic-coral-light: #F5DDD4;
+  --anthropic-coral-subtle: rgba(218, 119, 86, 0.12);
+  --anthropic-coral-hover: #E88B6A;
+  --warm-50: #FAF9F7;
+  --warm-100: #F5F3EF;
+  --warm-200: #EBE8E2;
+  --warm-300: #DDD9D1;
+  --warm-400: #B5AFA5;
+  --warm-500: #8A8279;
+  --warm-600: #6B6359;
+  --warm-700: #4D463E;
+  --warm-800: #2D2825;
+  --warm-900: #1F1915;
+  --error-red: #D84C4C;
+  --warning-amber: #D4883A;
+  --success-green: #3D8B6E;
+  --info-blue: #4A7FB5;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces (Warm Cream — never clinical pure white) */
+  --ds-bg: #FAF9F5;
+  --ds-bg-subtle: #F5F3ED;
+  --ds-surface: #FFFFFE;
+  --ds-surface-elevated: #FFFFFE;
+  --ds-surface-hover: #F5F3EF;
+  --ds-surface-inset: #F5F3ED;
+
+  /* Text Hierarchy (Warm Charcoal) */
+  --ds-text: #1F1915;
+  --ds-text-secondary: #4D463E;
+  --ds-text-muted: #6B6359;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FAF9F5;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #C4553D;
+  --ds-accent-hover: #B34A35;
+  --ds-accent-soft: #F5DDD4;
+  --ds-accent-secondary: #DA7756;
+  --ds-accent-gradient: linear-gradient(135deg, #C4553D 0%, #DA7756 100%);
+
+  /* Status Colors */
+  --ds-success: #3D8B6E;
+  --ds-warning: #B87320;
+  --ds-danger: #C43C3C;
+  --ds-info: #4A7FB5;
+
+  /* Borders & Focus */
+  --ds-border: #EBE8E2;
+  --ds-border-strong: #DDD9D1;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px #FAF9F5, 0 0 0 4px #DA7756;
+
+  /* Typography */
+  --ds-font-display: "Tiempos Text", Georgia, "Times New Roman", serif;
+  --ds-font-sans: "Styrene A", "Styrene B", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ds-font-serif: "Tiempos Text", Georgia, "Times New Roman", serif;
+  --ds-font-mono: "JetBrains Mono", "SF Mono", "Fira Code", Menlo, monospace;
+
+  --ds-heading-weight: 500;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.65;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.06em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 8px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows (Warm-tinted, subtle) */
+  --ds-shadow-sm: 0 1px 2px rgba(31, 25, 21, 0.04);
+  --ds-shadow-md: 0 2px 8px rgba(31, 25, 21, 0.06);
+  --ds-shadow-lg: 0 12px 32px rgba(31, 25, 21, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1.08;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 500;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Claude Warm Obsidian) */
+  --ds-term-bg: #1F1D1B;
+  --ds-term-header: #2A2826;
+  --ds-term-text: #F5F3EF;
+  --ds-term-muted: #B5AFA5;
+  --ds-term-border: #3A3634;
+  --ds-term-prompt: #DA7756;
+  --ds-term-cmd: #FFFFFE;
+  --ds-term-accent: #E88B6A;
+  --ds-term-string: #6EE7B7;
+  --ds-term-keyword: #C4B5FD;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Anthropic Scoped Component Overrides
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: #FAF9F5;
+  border-bottom: 1px solid #EBE8E2;
+}
+
+.ds-stage .ds-hero {
+  background: #F5F3ED;
+  border: 1px solid #EBE8E2;
+  border-radius: 16px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #C4553D;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #DA7756;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #B34A35;
+  transform: scale(0.985);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: transparent;
+  color: #1F1915;
+  border: 1px solid #DDD9D1;
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F5F3EF;
+  border-color: #B5AFA5;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EBE8E2;
+  border-color: #A19B91;
+  transform: scale(0.985);
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFE;
+  border: 1px solid #EBE8E2;
+  border-radius: 12px;
+  box-shadow: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #DDD9D1;
+  box-shadow: none;
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #DA7756;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #C4553D;
+  border-bottom-color: #C4553D;
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFE;
+  border: 1px solid #EBE8E2;
+  border-left: 3px solid #DA7756;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(31, 25, 21, 0.06);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFE;
+  color: #1F1915;
+  border: 1px solid #DDD9D1;
+  border-radius: 8px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #DA7756;
+  box-shadow: 0 0 0 3px rgba(218, 119, 86, 0.14);
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 3px solid #DA7756;
+  background: #F5F3ED;
+  color: #2D2825;
+  font-family: "Tiempos Text", Georgia, serif;
+}
+
+.ds-stage .ds-code {
+  background: #F5DDD4;
+  color: #A63F29;
+  border-radius: 4px;
+}
+
+.ds-stage .ds-badge-accent {
+  background: #F5DDD4;
+  color: #A63F29;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Tiempos Text", 'Newsreader', Georgia, serif;
+  --ds-font-sans: "Styrene A", 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ds-font-mono: "JetBrains Mono", "SF Mono", "Fira Code", Menlo, monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 4px;
+  --ds-hero-radius: 12px;
+}
+
+.ds-stage .ds-hero {
+  border-top: 3px solid var(--ds-text);
+  border-bottom: 1px solid var(--ds-border-strong);
+  box-shadow: none;
+}
+
+.ds-stage .ds-card {
+  box-shadow: none;
+}
+
+.ds-stage .ds-blockquote {
+  font-family: var(--ds-font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+}

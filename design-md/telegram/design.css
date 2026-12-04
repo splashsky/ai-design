@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Telegram Web Design System
+   Fast frictionless messaging, Telegram Blue #2481CC/#26A5E4, crisp clarity
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --tg-color-brand: #26A5E4;
+  --tg-color-accent: #2481CC;
+  --tg-color-highlight: #179CDE;
+  --tg-color-accent-dark: #1C93E3;
+  --tg-color-white: #FFFFFF;
+  --tg-bg-default: #FFFFFF;
+  --tg-bg-muted: #F7F7F7;
+  --tg-bg-surface: #ECF3F8;
+  --tg-bg-accent-tint: #E5F1FA;
+  --tg-bubble-out: #EFFDDE;
+  --tg-text-default: #000000;
+  --tg-text-muted: #7D7F81;
+  --tg-border-default: #E6E6E6;
+  --tg-border-subtle: #E8E8E8;
+  --tg-link-color: #0088CC;
+  --tg-color-error: #FF3B30;
+  --tg-color-success: #34C759;
+  --tg-color-premium: #F5AE3E;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F7F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F0F6FA;
+  --ds-surface-inset: #ECF3F8;
+
+  /* Text Hierarchy */
+  --ds-text: #000000;
+  --ds-text-secondary: #333333;
+  --ds-text-muted: #6C7075;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #2481CC;
+  --ds-accent-hover: #1A6AAE;
+  --ds-accent-soft: #E5F1FA;
+  --ds-accent-secondary: #26A5E4;
+  --ds-accent-gradient: linear-gradient(135deg, #26A5E4 0%, #2481CC 100%);
+
+  /* Status Colors */
+  --ds-success: #248A3D;
+  --ds-warning: #B87400;
+  --ds-danger: #D92D20;
+  --ds-info: #0088CC;
+
+  /* Borders & Focus */
+  --ds-border: #E8E8E8;
+  --ds-border-strong: #CCCCCC;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(36, 129, 204, 0.28);
+
+  /* Typography */
+  --ds-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: Monaco, Menlo, Consolas, "Courier New", monospace;
+
+  --ds-heading-weight: 500;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.58;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 2px;
+  --ds-radius-md: 4px;
+  --ds-radius-lg: 6px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 16px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 1px rgba(20, 60, 83, 0.1);
+  --ds-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --ds-shadow-lg: 0 8px 24px rgba(20, 60, 83, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 0.96;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 500;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #17212B;
+  --ds-term-header: #0E1621;
+  --ds-term-text: #F5F5F5;
+  --ds-term-muted: #7F91A4;
+  --ds-term-border: #243447;
+  --ds-term-prompt: #26A5E4;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #30AAFD;
+  --ds-term-string: #7EE787;
+  --ds-term-keyword: #79C0FF;
+  --ds-term-error: #FF6B6B;
+}
+
+/* Scoped Brand Overrides */
+.ds-stage .ds-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--tg-border-subtle);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #ECF3F8 100%);
+  border: 1px solid var(--tg-border-subtle);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--tg-border-default);
+  border-radius: 6px;
+  box-shadow: none;
+  transition: border-color 150ms ease, box-shadow 160ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #D2DCE3;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--tg-bubble-out);
+  border: 1px solid #CFE8B4;
+  border-radius: 12px 0 12px 12px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--tg-color-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--tg-color-accent);
+  border-radius: 4px;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #1A6AAE;
+  border-color: #1A6AAE;
+  box-shadow: 0 3px 10px rgba(36, 129, 204, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #155B96;
+  border-color: #155B96;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--tg-color-accent);
+  border: 1px solid #D5E2EC;
+  border-radius: 4px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F0F6FA;
+  border-color: var(--tg-color-brand);
+  color: #1A6AAE;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: var(--tg-bg-accent-tint);
+  border-color: var(--tg-color-accent);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible,
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  outline: none;
+  border-color: var(--tg-color-accent);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-code {
+  background: var(--tg-bg-surface);
+  color: #36414F;
+  border-radius: 4px;
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 4px solid var(--tg-color-highlight);
+  background: var(--tg-bg-accent-tint);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--tg-color-accent);
+  border-bottom: 3px solid var(--tg-color-highlight);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 6px;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

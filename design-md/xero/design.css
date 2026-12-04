@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Xero Design System
+   Friendly small-business accounting — bright Xero sky-blue (#13B5EA),
+   calm light neutral canvas, rounded workflow panels, and crisp readability.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --xero-blue: #13B5EA;
+  --xero-blue-dark: #0E9DCD;
+  --xero-blue-soft: #E8F8FD;
+  --ink-strong: #1F2A37;
+  --ink-default: #334155;
+  --ink-muted: #64748B;
+  --surface-page: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --border-default: #DDE5EC;
+  --success: #0F9D58;
+  --warning: #F4B400;
+  --danger: #D93025;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F8FAFC;
+  --ds-bg-subtle: #F1F5F9;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F0F9FC;
+  --ds-surface-inset: #EFF4F8;
+
+  /* Text Hierarchy */
+  --ds-text: #1F2A37;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #64748B;
+  --ds-text-on-accent: #0B2239;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #13B5EA;
+  --ds-accent-hover: #0E9DCD;
+  --ds-accent-soft: #E8F8FD;
+  --ds-accent-secondary: #0E9DCD;
+  --ds-accent-gradient: linear-gradient(135deg, #13B5EA 0%, #0E9DCD 100%);
+
+  /* Status Colors */
+  --ds-success: #0F9D58;
+  --ds-warning: #B45309;
+  --ds-danger: #D93025;
+  --ds-info: #13B5EA;
+
+  /* Borders & Focus */
+  --ds-border: #DDE5EC;
+  --ds-border-strong: #CBD5E1;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(19, 181, 234, 0.22);
+
+  /* Typography */
+  --ds-font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', 'Roboto Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 14px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 6px 14px rgba(31, 42, 55, 0.06);
+  --ds-shadow-md: 0 8px 18px rgba(31, 42, 55, 0.08);
+  --ds-shadow-lg: 0 18px 32px rgba(31, 42, 55, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0F1E2B;
+  --ds-term-header: #162B3D;
+  --ds-term-text: #F0F9FC;
+  --ds-term-muted: #8FA8BE;
+  --ds-term-border: #244059;
+  --ds-term-prompt: #13B5EA;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #38BDF8;
+  --ds-term-string: #34D399;
+  --ds-term-keyword: #F4B400;
+  --ds-term-error: #F87171;
+}
+
+/* Scoped Component Overrides */
+.ds-stage {
+  background-color: var(--surface-page);
+  color: var(--ink-strong);
+}
+
+.ds-stage .ds-nav {
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E8F8FD 100%);
+  border: 1px solid var(--border-default);
+  border-radius: 20px;
+}
+
+.ds-stage .ds-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--surface-card);
+  border: 1.5px solid var(--xero-blue);
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--xero-blue);
+  color: #0B2239;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: background 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--xero-blue-dark);
+  box-shadow: 0 4px 12px rgba(19, 181, 234, 0.28);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #0A84AE;
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--surface-card);
+  color: var(--ink-strong);
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F0F9FC;
+  border-color: #B4D7E5;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E2F3F9;
+  transform: scale(0.985);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  border-color: var(--xero-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--xero-blue);
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #086888;
+  border-bottom-color: var(--xero-blue);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--xero-blue-soft);
+  color: #086888;
+  font-weight: 600;
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 3px solid var(--xero-blue);
+  background: var(--xero-blue-soft);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Manrope', sans-serif;
+  --ds-font-sans: 'DM Sans', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

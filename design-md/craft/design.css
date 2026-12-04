@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Craft Design System — design.css
+   Writing-first document editor: pure white canvas, Apple-adjacent iOS blue
+   accent, serene editorial hierarchy, soft block cards, and minimal chrome.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root,
+.ds-stage {
+  /* ------------------------------------------------------------------------
+     Brand Native Tokens (Craft)
+     ------------------------------------------------------------------------ */
+  --color-primary: #007AFF;
+  --color-primary-dark: #005EC4;
+  --color-primary-dim: rgba(0, 122, 255, 0.1);
+  --color-bg-base: #FFFFFF;
+  --color-bg-surface: #F8F8F8;
+  --color-bg-block: #F3F4F6;
+  --color-border: #E8E8E8;
+  --color-border-subtle: #F0F0F0;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B6B6B;
+  --color-text-muted: #AAAAAA;
+  --color-text-link: #007AFF;
+  --color-success: #34C759;
+  --color-error: #FF3B30;
+  --color-tag: #FF9500;
+
+  /* ------------------------------------------------------------------------
+     Standardized --ds-* Theme Contract
+     ------------------------------------------------------------------------ */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F8F8F8;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F3F4F6;
+  --ds-surface-inset: #F3F4F6;
+
+  /* Text Hierarchy */
+  --ds-text: #1A1A1A;
+  --ds-text-secondary: #4A4A4A;
+  --ds-text-muted: #666666;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #006EE6;
+  --ds-accent-hover: #005EC4;
+  --ds-accent-soft: rgba(0, 122, 255, 0.1);
+  --ds-accent-secondary: #007AFF;
+  --ds-accent-gradient: linear-gradient(135deg, #007AFF 0%, #005EC4 100%);
+
+  /* Status Colors */
+  --ds-success: #248A3D;
+  --ds-warning: #C26B00;
+  --ds-danger: #D70015;
+  --ds-info: #007AFF;
+
+  /* Borders & Focus */
+  --ds-border: #E8E8E8;
+  --ds-border-strong: #D4D4D4;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 122, 255, 0.22);
+
+  /* Typography */
+  --ds-font-display: 'SF Pro Text', 'Inter', -apple-system, sans-serif;
+  --ds-font-sans: 'SF Pro Text', 'Inter', -apple-system, sans-serif;
+  --ds-font-serif: 'New York', Georgia, serif;
+  --ds-font-mono: 'SF Mono', 'JetBrains Mono', monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.7;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 10px;
+  --ds-radius-btn: 8px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --ds-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 1.05;
+  --ds-btn-height: 38px;
+  --ds-btn-weight: 500;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1C1C1E;
+  --ds-term-header: #2C2C2E;
+  --ds-term-text: #F2F2F7;
+  --ds-term-muted: #98989D;
+  --ds-term-border: #3A3A3C;
+  --ds-term-prompt: #34C759;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #5AC8FA;
+  --ds-term-string: #FFD60A;
+  --ds-term-keyword: #BF5AF2;
+  --ds-term-error: #FF453A;
+}
+
+/* ==========================================================================
+   Scoped Showcase Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* Signature Craft Card Block */
+.ds-stage .ds-card {
+  background-color: var(--color-bg-block);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ds-stage .ds-card-featured {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--ds-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--ds-accent);
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #004DA3;
+  border-color: #004DA3;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: var(--color-bg-block);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #E5E7EB;
+  border-color: #C4C4C4;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background-color: var(--color-primary);
+}
+
+.ds-stage .ds-badge-warning {
+  background-color: rgba(255, 149, 0, 0.12);
+  color: #B25E00;
+  border-radius: 999px;
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: var(--color-primary-dim);
+  color: var(--color-primary-dark);
+  border-radius: 999px;
+}
+
+.ds-stage .ds-blockquote {
+  font-family: var(--ds-font-serif);
+  font-size: 17px;
+  line-height: 1.75;
+  border-left: 3px solid var(--color-primary);
+  background-color: var(--color-bg-surface);
+  border-radius: 0 8px 8px 0;
+}
+
+.ds-stage .ds-code {
+  background-color: var(--color-bg-block);
+  border-radius: 6px;
+  font-family: var(--ds-font-mono);
+}
+
+.ds-stage .ds-sidebar {
+  background-color: var(--color-bg-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.ds-stage .ds-sidebar-item:hover {
+  background-color: var(--color-bg-block);
+}
+
+.ds-stage .ds-tab.is-active {
+  background-color: var(--color-primary-dim);
+  color: var(--color-primary-dark);
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'SF Pro Text', 'Lora', Georgia, serif;
+  --ds-font-sans: 'SF Pro Text', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 4px;
+  --ds-hero-radius: 10px;
+}
+
+.ds-stage .ds-hero {
+  border-top: 3px solid var(--ds-text);
+  border-bottom: 1px solid var(--ds-border-strong);
+  box-shadow: none;
+}
+
+.ds-stage .ds-card {
+  box-shadow: none;
+}
+
+.ds-stage .ds-blockquote {
+  font-family: var(--ds-font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+}

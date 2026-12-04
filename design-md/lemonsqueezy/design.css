@@ -1,0 +1,235 @@
+/*
+ * Lemon Squeezy Design System
+ * Playful creator-commerce platform with vivid lemon yellow (#FCD34D),
+ * dark ink contrast, cheerful purple accents (#6C63FF), and clean white cards.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --color-primary: #FCD34D;
+  --color-primary-dark: #F59E0B;
+  --color-primary-text: #1C1C1C;
+  --color-accent: #6C63FF;
+  --color-bg-base: #FFFFFF;
+  --color-bg-surface: #FAFAFA;
+  --color-bg-yellow-tint: #FFFBEB;
+  --color-border: #E5E7EB;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-success: #10B981;
+  --color-error: #EF4444;
+  --color-warning: #F59E0B;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #FAFAFA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #FFFBEB;
+  --ds-surface-inset: #F4F4F5;
+
+  /* Text Hierarchy */
+  --ds-text: #111827;
+  --ds-text-secondary: #374151;
+  --ds-text-muted: #5E6673;
+  --ds-text-on-accent: #1C1C1C;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #FCD34D;
+  --ds-accent-hover: #F59E0B;
+  --ds-accent-soft: #FFFBEB;
+  --ds-accent-secondary: #6C63FF;
+  --ds-accent-gradient: linear-gradient(135deg, #FCD34D 0%, #FBBF24 100%);
+
+  /* Status Colors */
+  --ds-success: #059669;
+  --ds-warning: #D97706;
+  --ds-danger: #DC2626;
+  --ds-info: #6C63FF;
+
+  /* Borders & Focus */
+  --ds-border: #E5E7EB;
+  --ds-border-strong: #D1D5DB;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(252, 211, 77, 0.38);
+
+  /* Typography */
+  --ds-font-display: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.05em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 8px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --ds-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --ds-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 0.96;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #18181B;
+  --ds-term-header: #27272A;
+  --ds-term-text: #FAFAFA;
+  --ds-term-muted: #A1A1AA;
+  --ds-term-border: #3F3F46;
+  --ds-term-prompt: #FCD34D;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #A78BFA;
+  --ds-term-string: #34D399;
+  --ds-term-keyword: #F59E0B;
+  --ds-term-error: #F87171;
+}
+
+/* Lemon Squeezy Scoped Component Overrides */
+.ds-stage .ds-hero {
+  background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+  border: 1px solid #FDE68A;
+  border-radius: 12px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #FFC233;
+  color: #1C1C1C;
+  border: 1px solid #E5A800;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #D99B00;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 120ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #FCD34D;
+  border-color: #D99B00;
+  color: #111827;
+  box-shadow: 0 3px 0 #C48A00;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #F5B81A;
+  border-color: #C48A00;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #C48A00;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 2px 0 #E5E7EB;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 120ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #FAFAFA;
+  border-color: #D1D5DB;
+  box-shadow: 0 2px 0 #D1D5DB;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #F3F4F6;
+  border-color: #D1D5DB;
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #D1D5DB;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 3px 0 #D99B00, var(--ds-focus-ring);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #111827;
+  border-bottom-color: #FFC233;
+  font-weight: 700;
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #FFC233;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 45%);
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  font-weight: 700;
+}
+
+.ds-stage .ds-badge-success {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--color-primary-dark);
+  box-shadow: var(--ds-focus-ring);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  --ds-font-sans: 'Plus Jakarta Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 10px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-card:hover {
+  transform: translateY(-2px);
+}
+
+.ds-stage .ds-segmented {
+  border-width: 1px;
+}

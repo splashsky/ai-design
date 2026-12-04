@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Cursor Design System — design.css
+   AI-native code editor: nocturnal deep-navy surfaces, 1px hairline borders,
+   AI blue suggestions, Agent purple workflows, and inline diff precision.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* ------------------------------------------------------------------------
+     Brand Native Tokens (Cursor)
+     ------------------------------------------------------------------------ */
+  --cur-blue: #5B9EF5;
+  --cur-blue-dark: #3D82E0;
+  --cur-bg: #0E1117;
+  --cur-panel: #161B27;
+  --cur-border: #2A3042;
+  --cur-green: #4ADE80;
+  --cur-red: #F87171;
+  --cur-amber: #FBBF24;
+  --cur-purple: #A78BFA;
+  --text-primary: #E2E8F0;
+  --text-secondary: #8892A4;
+  --text-dim: #4A5568;
+
+  /* ------------------------------------------------------------------------
+     Standardized --ds-* Theme Contract
+     ------------------------------------------------------------------------ */
+  --ds-mode: dark;
+
+  /* Surfaces */
+  --ds-bg: #0E1117;
+  --ds-bg-subtle: #131722;
+  --ds-surface: #161B27;
+  --ds-surface-elevated: #1D2333;
+  --ds-surface-hover: #21283B;
+  --ds-surface-inset: #0A0D12;
+
+  /* Text Hierarchy */
+  --ds-text: #E2E8F0;
+  --ds-text-secondary: #B8C2D4;
+  --ds-text-muted: #8892A4;
+  --ds-text-on-accent: #0E1117;
+  --ds-text-inverse: #0E1117;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #5B9EF5;
+  --ds-accent-hover: #3D82E0;
+  --ds-accent-soft: rgba(91, 158, 245, 0.14);
+  --ds-accent-secondary: #A78BFA;
+  --ds-accent-gradient: linear-gradient(135deg, #5B9EF5 0%, #A78BFA 100%);
+
+  /* Status Colors */
+  --ds-success: #4ADE80;
+  --ds-warning: #FBBF24;
+  --ds-danger: #F87171;
+  --ds-info: #5B9EF5;
+
+  /* Borders & Focus */
+  --ds-border: #2A3042;
+  --ds-border-strong: #3C455E;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px rgba(91, 158, 245, 0.35);
+
+  /* Typography */
+  --ds-font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', Menlo, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 10px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows (Hairline Borders Replace Soft Shadows) */
+  --ds-shadow-sm: 0 0 0 1px #2A3042;
+  --ds-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --ds-shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+
+  /* Density & Control Feel */
+  --ds-density: 0.85;
+  --ds-btn-height: 34px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0A0D12;
+  --ds-term-header: #161B27;
+  --ds-term-text: #E2E8F0;
+  --ds-term-muted: #8892A4;
+  --ds-term-border: #2A3042;
+  --ds-term-prompt: #5B9EF5;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #A78BFA;
+  --ds-term-string: #4ADE80;
+  --ds-term-keyword: #FBBF24;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Scoped Showcase Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--cur-bg);
+  color: var(--text-primary);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: var(--cur-panel);
+  border-bottom: 1px solid var(--cur-border);
+}
+
+.ds-stage .ds-card {
+  background-color: var(--cur-panel);
+  border: 1px solid var(--cur-border);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--ds-shadow-sm);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+/* AI Agent Mode Featured Card */
+.ds-stage .ds-card-featured {
+  background-color: var(--cur-panel);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 12px 12px 12px 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(167, 139, 250, 0.2), var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--cur-blue);
+  color: var(--cur-bg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: var(--cur-blue-dark);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #2E6FCC;
+  color: #FFFFFF;
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #1D2333;
+  color: var(--text-primary);
+  border: 1px solid var(--cur-border);
+  border-radius: 6px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: #242B3E;
+  border-color: var(--ds-border-strong);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #161B27;
+  border-color: var(--cur-border);
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background-color: var(--cur-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--cur-border);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--cur-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-badge {
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+.ds-stage .ds-kbd {
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  background-color: #1D2333;
+  color: var(--text-primary);
+  border: 1px solid var(--cur-border);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 0 #0A0D12;
+}
+
+.ds-stage .ds-toggle.is-on {
+  background-color: var(--cur-blue);
+}
+
+/* AI Suggestion Blockquote */
+.ds-stage .ds-blockquote {
+  background-color: rgba(91, 158, 245, 0.08);
+  border-left: 2px solid var(--cur-blue);
+  font-family: var(--ds-font-mono);
+  color: var(--text-secondary);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: rgba(167, 139, 250, 0.16);
+  color: var(--cur-purple);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+.ds-stage .ds-badge-success {
+  background-color: rgba(74, 222, 128, 0.12);
+  color: var(--cur-green);
+}
+
+.ds-stage .ds-badge-danger {
+  background-color: rgba(248, 113, 113, 0.12);
+  color: var(--cur-red);
+}
+
+.ds-stage .ds-tab.is-active {
+  background-color: var(--cur-bg);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--cur-blue);
+}
+
+.ds-stage .ds-sidebar {
+  background-color: var(--cur-panel);
+  border-right: 1px solid var(--cur-border);
+}
+
+.ds-stage .ds-window {
+  border: 1px solid var(--cur-border);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Geist', 'Inter Tight', sans-serif;
+  --ds-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-mono: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', Menlo, monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 10px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--ds-border-strong);
+}

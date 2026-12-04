@@ -1,0 +1,379 @@
+/* ==========================================================================
+   Nike — Performance Retail Design System
+   Stark athletic monochrome (#111111 / #FFFFFF), condensed display, pill CTAs
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --nike-black: #111111;
+  --nike-white: #FFFFFF;
+  --nike-gray-050: #F5F5F5;
+  --nike-gray-200: #E5E5E5;
+  --nike-muted: #757575;
+  --nike-ink: #000000;
+  --nike-sale: #D33918;
+  --nike-success: #12805C;
+  --nike-warm: #F7EBDD;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5F5F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #EFEFEF;
+
+  /* Text Hierarchy */
+  --ds-text: #111111;
+  --ds-text-secondary: #2A2A2A;
+  --ds-text-muted: #707070;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #111111;
+  --ds-accent-hover: #2A2A2A;
+  --ds-accent-soft: #F5F5F5;
+  --ds-accent-secondary: #D33918;
+  --ds-accent-gradient: #111111;
+
+  /* Status Colors */
+  --ds-success: #12805C;
+  --ds-warning: #B45309;
+  --ds-danger: #D33918;
+  --ds-info: #111111;
+
+  /* Borders & Focus */
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #111111;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #111111;
+
+  /* Typography */
+  --ds-font-display: 'Futura Condensed Extra Bold', 'Helvetica Neue Condensed', 'Arial Narrow', Arial, sans-serif;
+  --ds-font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 800;
+  --ds-heading-tracking: -0.025em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.06em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 9999px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows (Minimal retail elevation) */
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --ds-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.06);
+  --ds-shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.08);
+
+  /* Density & Control Feel */
+  --ds-density: 1.05;
+  --ds-btn-height: 42px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Nike SNKRS Drop Console) */
+  --ds-term-bg: #000000;
+  --ds-term-header: #111111;
+  --ds-term-text: #FFFFFF;
+  --ds-term-muted: #8E8E8E;
+  --ds-term-border: #2B2B2B;
+  --ds-term-prompt: #FFFFFF;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #D33918;
+  --ds-term-string: #E5E5E5;
+  --ds-term-keyword: #F7EBDD;
+  --ds-term-error: #FF5533;
+}
+
+/* --------------------------------------------------------------------------
+   Scoped Component Overrides (.ds-stage)
+   -------------------------------------------------------------------------- */
+
+.ds-stage .ds-nav {
+  background: var(--nike-white);
+  border-bottom: 1px solid var(--nike-gray-200);
+}
+
+.ds-stage .ds-hero {
+  background: var(--nike-ink);
+  color: var(--nike-white);
+  border-radius: 16px;
+}
+
+.ds-stage .ds-hero h1,
+.ds-stage .ds-hero h2 {
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.ds-stage .ds-hero p,
+.ds-stage .ds-hero .ds-text-muted {
+  color: #CCCCCC;
+}
+
+.ds-stage .ds-card {
+  background: var(--nike-white);
+  border: 1px solid var(--nike-gray-200);
+  border-radius: 16px;
+  box-shadow: none;
+  transition: border-color 140ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #BDBDBD;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--nike-gray-050);
+  border: 1px solid var(--nike-black);
+  border-radius: 16px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--nike-black);
+  color: var(--nike-white);
+  border: none;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #2A2A2A;
+  transform: translateY(-1px);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #000000;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--nike-white);
+  color: var(--nike-black);
+  border: 1px solid var(--nike-gray-200);
+  border-radius: 9999px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--nike-gray-050);
+  border-color: #9E9E9E;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EBEBEB;
+  border-color: var(--nike-black);
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--nike-black);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select {
+  background: var(--nike-gray-050);
+  border: 1px solid var(--nike-gray-200);
+  border-radius: 9999px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus {
+  background: var(--nike-white);
+  border-color: var(--nike-black);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--nike-black);
+  color: var(--nike-white);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ds-stage .ds-badge-danger {
+  background: #FDECE8;
+  color: #B42C0F;
+  font-weight: 700;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--nike-black);
+  border-bottom: 2px solid var(--nike-black);
+  font-weight: 700;
+}
+
+.ds-stage .ds-sidebar {
+  background: var(--nike-white);
+  border-right: 1px solid var(--nike-gray-200);
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: var(--nike-gray-050);
+  color: var(--nike-black);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Futura Condensed Extra Bold', 'Oswald', 'Archivo Black', sans-serif;
+  --ds-font-sans: 'Barlow', 'Helvetica Neue', sans-serif;
+  --ds-font-mono: 'Space Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 16px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-btn-primary:active {
+  background: rgba(255, 255, 255, 0.78);
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #111111;
+  --ds-text-secondary: #2A2A2A;
+  --ds-text-muted: #707070;
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #111111;
+  --ds-bg-subtle: #F5F5F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #EFEFEF;
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #2A2A2A;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #707070;
+}
+
+.ds-stage .ds-hero .ds-card-featured {
+  --ds-text: #111111;
+  --ds-text-secondary: #2A2A2A;
+  --ds-text-muted: #707070;
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #111111;
+  --ds-bg-subtle: #F5F5F5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #EFEFEF;
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-h3,
+.ds-stage .ds-hero .ds-card-featured .ds-h2 {
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-muted,
+.ds-stage .ds-hero .ds-card-featured .ds-label {
+  color: #707070;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}

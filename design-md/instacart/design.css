@@ -1,0 +1,225 @@
+/*
+ * Instacart Design System
+ * Fresh grocery marketplace UI with Instacart green accents,
+ * soft botanical-white surfaces, and rounded shopping controls.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --instacart-green: #43B02A;
+  --instacart-green-deep: #2F8B1E;
+  --instacart-white: #FFFFFF;
+  --instacart-surface: #F7FBF5;
+  --instacart-ink: #1F2937;
+  --instacart-muted: #5C6672;
+  --instacart-border: #E1ECD9;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7FBF5;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EFF7EA;
+  --ds-surface-inset: #F1F7ED;
+
+  /* Text Hierarchy */
+  --ds-text: #1F2937;
+  --ds-text-secondary: #374151;
+  --ds-text-muted: #5C6672;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #2F8B1E;
+  --ds-accent-hover: #246E17;
+  --ds-accent-soft: #E8F6E3;
+  --ds-accent-secondary: #43B02A;
+  --ds-accent-gradient: linear-gradient(135deg, #43B02A 0%, #2F8B1E 100%);
+
+  /* Status Colors */
+  --ds-success: #2F8B1E;
+  --ds-warning: #D97706;
+  --ds-danger: #DC2626;
+  --ds-info: #0284C7;
+
+  /* Borders & Focus */
+  --ds-border: #E1ECD9;
+  --ds-border-strong: #C2D9B4;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(67, 176, 42, 0.25);
+
+  /* Typography */
+  --ds-font-display: "Averta", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Averta", "Inter", system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 10px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 999px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 4px 12px rgba(31, 41, 55, 0.05);
+  --ds-shadow-md: 0 10px 24px rgba(31, 41, 55, 0.08);
+  --ds-shadow-lg: 0 18px 40px rgba(31, 41, 55, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #102014;
+  --ds-term-header: #162B1C;
+  --ds-term-text: #ECFDF5;
+  --ds-term-muted: #86A88E;
+  --ds-term-border: #25432D;
+  --ds-term-prompt: #43B02A;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #86EFAC;
+  --ds-term-string: #FDE047;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #FCA5A5;
+}
+
+/* Instacart Scoped Component Overrides */
+.ds-stage .ds-hero {
+  background: linear-gradient(180deg, #F7FBF5 0%, #FFFFFF 100%);
+  border: 1px solid var(--instacart-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-stage .ds-card {
+  background: var(--instacart-white);
+  border: 1px solid var(--instacart-border);
+  border-radius: var(--ds-radius-lg);
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--instacart-surface);
+  border: 1px solid #BFE3B1;
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ds-accent);
+  color: #FFFFFF;
+  border: 1px solid var(--ds-accent);
+  border-radius: var(--ds-radius-pill);
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+  box-shadow: 0 6px 14px rgba(47, 139, 30, 0.22);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #1D5A12;
+  border-color: #1D5A12;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--instacart-ink);
+  border: 1px solid var(--instacart-border);
+  border-radius: var(--ds-radius-pill);
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--instacart-surface);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: var(--ds-accent-soft);
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input {
+  border-radius: var(--ds-radius-pill);
+  border-color: var(--instacart-border);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--instacart-green);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--instacart-green);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--ds-accent-soft);
+  color: #1E6112;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Averta", 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --ds-font-sans: "Averta", 'DM Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  transform: translateY(-1px) scale(1.01);
+}

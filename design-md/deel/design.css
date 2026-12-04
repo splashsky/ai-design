@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Deel Design System — design.css
+   Global HR & payroll platform: bold Deel blue CTAs, deep navy sidebar,
+   clean multi-currency tables, and strict green/amber/red compliance states.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* ------------------------------------------------------------------------
+     Brand Native Tokens (Deel)
+     ------------------------------------------------------------------------ */
+  --deel-blue: #0052CC;
+  --deel-blue-dark: #003D99;
+  --deel-teal: #00B8D9;
+  --deel-green: #36B37E;
+  --deel-amber: #FFAB00;
+  --deel-red: #FF5630;
+  --surface-card: #FFFFFF;
+  --surface-bg: #F4F5F7;
+  --surface-sidebar: #0A1929;
+  --text-primary: #172B4D;
+  --border-default: #DFE1E6;
+
+  /* ------------------------------------------------------------------------
+     Standardized --ds-* Theme Contract
+     ------------------------------------------------------------------------ */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F4F5F7;
+  --ds-bg-subtle: #EBEDF0;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F0F3F8;
+  --ds-surface-inset: #E8ECF2;
+
+  /* Text Hierarchy */
+  --ds-text: #172B4D;
+  --ds-text-secondary: #344563;
+  --ds-text-muted: #5E6C84;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0052CC;
+  --ds-accent-hover: #003D99;
+  --ds-accent-soft: rgba(0, 82, 204, 0.1);
+  --ds-accent-secondary: #00B8D9;
+  --ds-accent-gradient: linear-gradient(135deg, #0052CC 0%, #003D99 100%);
+
+  /* Status Colors (Strict Compliance Scale) */
+  --ds-success: #1E7E57;
+  --ds-warning: #B26E00;
+  --ds-danger: #CC3314;
+  --ds-info: #008299;
+
+  /* Borders & Focus */
+  --ds-border: #DFE1E6;
+  --ds-border-strong: #C1C7D0;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 82, 204, 0.24);
+
+  /* Typography */
+  --ds-font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'JetBrains Mono', 'Roboto Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 10px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 4px rgba(23, 43, 77, 0.08);
+  --ds-shadow-md: 0 8px 24px rgba(0, 82, 204, 0.1);
+  --ds-shadow-lg: 0 20px 50px rgba(23, 43, 77, 0.18);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0A1929;
+  --ds-term-header: #11263D;
+  --ds-term-text: #EDF2F7;
+  --ds-term-muted: #8EA4BD;
+  --ds-term-border: #1F3A56;
+  --ds-term-prompt: #36B37E;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #00B8D9;
+  --ds-term-string: #FFAB00;
+  --ds-term-keyword: #60A5FA;
+  --ds-term-error: #FF5630;
+}
+
+/* ==========================================================================
+   Scoped Showcase Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--surface-bg);
+  color: var(--text-primary);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.ds-stage .ds-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card-featured {
+  background-color: #FFFFFF;
+  border: 1px solid var(--deel-blue);
+  border-top: 3px solid var(--deel-blue);
+  border-radius: 10px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--deel-blue);
+  color: #FFFFFF;
+  border: 1px solid var(--deel-blue);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: var(--deel-blue-dark);
+  border-color: var(--deel-blue-dark);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #002F78;
+  border-color: #002F78;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: var(--ds-surface-hover);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: var(--ds-surface-inset);
+  border-color: #A5ADBA;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--deel-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--deel-blue);
+  border-bottom: 2px solid var(--deel-blue);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle.is-on {
+  background-color: var(--deel-blue);
+}
+
+/* Strict Compliance Pill Badges */
+.ds-stage .ds-badge-success {
+  background-color: rgba(54, 179, 126, 0.16);
+  color: #136B46;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge-warning {
+  background-color: rgba(255, 171, 0, 0.2);
+  color: #7A4B00;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge-danger {
+  background-color: rgba(255, 86, 48, 0.16);
+  color: #B32609;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Multi-Currency Payroll Tables */
+.ds-stage .ds-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-stage .ds-table th {
+  background-color: #F4F5F7;
+  color: var(--ds-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Deep Navy Global Navigation Sidebar */
+.ds-stage .ds-sidebar {
+  background-color: var(--surface-sidebar);
+  color: #C7D4E2;
+  border-right: 1px solid #132A42;
+}
+
+.ds-stage .ds-sidebar-item:hover {
+  background-color: rgba(0, 184, 217, 0.14);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Manrope', sans-serif;
+  --ds-font-sans: 'DM Sans', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 10px;
+}
+
+.ds-stage .ds-sidebar {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.82);
+  --ds-text-muted: rgba(255, 255, 255, 0.65);
+  --ds-border: rgba(255, 255, 255, 0.14);
+  --ds-surface: rgba(255, 255, 255, 0.08);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-sidebar .ds-sidebar-item {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ds-stage .ds-sidebar .ds-sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-sidebar .ds-sidebar-item.is-active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

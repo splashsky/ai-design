@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Tripadvisor Design System
+   Travel discovery with review-driven utility, crisp white surfaces,
+   pill search controls, and vibrant Tripadvisor owl green (#34E0A1).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --ta-green: #34E0A1;
+  --ta-green-dark: #00AA6C;
+  --ta-black: #111111;
+  --ta-white: #FFFFFF;
+  --ta-surface: #F7F7F7;
+  --ta-muted: #6B7280;
+  --ta-border: #E5E5E5;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F7F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F2F2F2;
+  --ds-surface-inset: #F2F2F2;
+
+  /* Text Hierarchy */
+  --ds-text: #111111;
+  --ds-text-secondary: #333333;
+  --ds-text-muted: #545963;
+  --ds-text-on-accent: #000000;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #34E0A1;
+  --ds-accent-hover: #25C98E;
+  --ds-accent-soft: rgba(52, 224, 161, 0.18);
+  --ds-accent-secondary: #00AA6C;
+  --ds-accent-gradient: linear-gradient(135deg, #34E0A1 0%, #00AA6C 100%);
+
+  /* Status Colors */
+  --ds-success: #008552;
+  --ds-warning: #D97706;
+  --ds-danger: #CC2936;
+  --ds-info: #0263E0;
+
+  /* Borders & Focus */
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #CCCCCC;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(52, 224, 161, 0.45);
+
+  /* Typography */
+  --ds-font-display: 'Trip Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Trip Sans', 'Inter', system-ui, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 9999px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 8px 20px rgba(0, 0, 0, 0.08);
+  --ds-shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #111111;
+  --ds-term-header: #1C1C1C;
+  --ds-term-text: #F7F7F7;
+  --ds-term-muted: #9CA3AF;
+  --ds-term-border: #2E2E2E;
+  --ds-term-prompt: #34E0A1;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #34E0A1;
+  --ds-term-string: #FDE047;
+  --ds-term-keyword: #6EE7B7;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ta-border);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #F0FDF7 0%, #FFFFFF 65%);
+  border: 1px solid rgba(0, 170, 108, 0.25);
+  border-radius: 20px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ta-green);
+  color: #000000;
+  border: 1px solid rgba(0, 170, 108, 0.35);
+  border-radius: var(--ds-radius-pill);
+  font-weight: 700;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  border-color: var(--ta-green-dark);
+  box-shadow: 0 4px 12px rgba(52, 224, 161, 0.30);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #1EB57E;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #111111;
+  color: #FFFFFF;
+  border: 1px solid #111111;
+  border-radius: var(--ds-radius-pill);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #2B2B2B;
+  border-color: #2B2B2B;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #3D3D3D;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ta-border);
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #CCCCCC;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 2px solid var(--ta-green);
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid var(--ta-border);
+  border-radius: var(--ds-radius-pill);
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-stage .ds-textarea {
+  border-radius: 16px;
+}
+
+.ds-stage .ds-input:hover,
+.ds-stage .ds-select:hover,
+.ds-stage .ds-textarea:hover {
+  border-color: #BDBDBD;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #111111;
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--ta-green);
+  color: #000000;
+  font-weight: 700;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #111111;
+  border-bottom: 2.5px solid #111111;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Trip Sans', 'Outfit', sans-serif;
+  --ds-font-sans: 'Trip Sans', 'Plus Jakarta Sans', sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}

@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Pinterest Design System (Gestalt)
+   Inspiration-first visual discovery — warm neutral canvas (#F7F7F7),
+   unmistakable Pinterest Red (#E60023) pill Save CTAs, soft #EFEFEF gray
+   utility buttons and filter chips, 16px rounded cards, and #0074E8 focus.
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --pinterest-red: #E60023;
+  --pinterest-red-hover: #AD081B;
+  --pinterest-red-soft: #FFE0E5;
+  --ink-strong: #111111;
+  --ink-default: #211922;
+  --ink-muted: #5C5C5C;
+  --ink-subtle: #767676;
+  --surface-default: #FFFFFF;
+  --surface-soft: #F7F7F7;
+  --surface-muted: #EFEFEF;
+  --border-default: #DDDDDD;
+  --focus-blue: #0074E8;
+  --success-green: #0FA573;
+  --warning-gold: #E9A817;
+  --info-sky: #4A90E2;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F7F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #EFEFEF;
+  --ds-surface-inset: #EFEFEF;
+
+  /* Text Hierarchy */
+  --ds-text: #111111;
+  --ds-text-secondary: #211922;
+  --ds-text-muted: #5C5C5C;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #E60023;
+  --ds-accent-hover: #AD081B;
+  --ds-accent-soft: #FFE0E5;
+  --ds-accent-secondary: #111111;
+  --ds-accent-gradient: #E60023;
+
+  /* Status Colors */
+  --ds-success: #0FA573;
+  --ds-warning: #B47B00;
+  --ds-danger: #E60023;
+  --ds-info: #0074E8;
+
+  /* Borders & Focus */
+  --ds-border: #EFEFEF;
+  --ds-border-strong: #DDDDDD;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 4px rgba(0, 116, 232, 0.25);
+
+  /* Typography */
+  --ds-font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.45;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 12px;
+  --ds-radius-md: 16px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 16px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.08);
+  --ds-shadow-md: 0 8px 24px rgba(17, 17, 17, 0.14);
+  --ds-shadow-lg: 0 16px 36px rgba(17, 17, 17, 0.18);
+
+  /* Density & Control Feel */
+  --ds-density: 1.05;
+  --ds-btn-height: 48px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #19151A;
+  --ds-term-header: #241E26;
+  --ds-term-text: #FAF7FA;
+  --ds-term-muted: #A69BA8;
+  --ds-term-border: #362E38;
+  --ds-term-prompt: #E60023;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FF6B81;
+  --ds-term-string: #34D399;
+  --ds-term-keyword: #60A5FA;
+  --ds-term-error: #FF4D6A;
+}
+
+/* --------------------------------------------------------------------------
+   Scoped Component Overrides (.ds-stage)
+   -------------------------------------------------------------------------- */
+
+.ds-stage {
+  background: var(--surface-default);
+  color: var(--ink-default);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--surface-muted);
+}
+
+.ds-stage .ds-hero {
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--surface-muted);
+}
+
+.ds-stage .ds-card {
+  background: var(--surface-default);
+  border: 1px solid var(--surface-muted);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.08);
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--surface-default);
+  border: 2px solid var(--ink-strong);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.12);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--pinterest-red);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--pinterest-red-hover);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #960717;
+  transform: scale(0.97);
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #EFEFEF;
+  color: var(--ink-strong);
+  border: none;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background 120ms ease, transform 120ms ease, box-shadow 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #E2E2E2;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #D5D5D5;
+  transform: scale(0.97);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+  color: var(--ink-strong);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  outline: none;
+  border-color: var(--focus-blue);
+  box-shadow: 0 0 0 4px rgba(0, 116, 232, 0.15);
+}
+
+.ds-stage .ds-badge {
+  background: var(--surface-muted);
+  color: var(--ink-strong);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--pinterest-red-soft);
+  color: var(--pinterest-red-hover);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--ink-strong);
+  border-bottom-color: var(--ink-strong);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --ds-font-sans: 'DM Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

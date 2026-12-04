@@ -1,0 +1,261 @@
+/* ==========================================================================
+   Airbnb Design System
+   Hospitality marketplace with editorial warmth, generous radii & Rausch coral.
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Native Airbnb Tokens */
+  --palette-white: #FFFFFF;
+  --palette-faint: #F7F7F7;
+  --palette-capiz: #F7F6F2;
+  --palette-hapuna: #F5F1EA;
+  --palette-hof: #222222;
+  --palette-grey100: #F7F7F7;
+  --palette-grey200: #F2F2F2;
+  --palette-grey300: #EBEBEB;
+  --palette-grey400: #DDDDDD;
+  --palette-grey600: #8C8C8C;
+  --palette-grey700: #6C6C6C;
+  --palette-grey1000: #222222;
+  --palette-rausch: #FF385C;
+  --palette-product-rausch: #E00B41;
+  --palette-rausch-start: #E61E4D;
+  --palette-rausch-mid: #E31C5F;
+  --palette-rausch-end: #D70466;
+  --palette-plus: #92174D;
+  --palette-luxe: #460479;
+  --palette-spruce: #008A05;
+  --palette-ondo: #E07912;
+  --palette-arches: #C13515;
+  --palette-blue600: #318CF7;
+  --material-extra-thick: rgba(255, 255, 255, 0.925);
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F6F2;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F7F7F7;
+  --ds-surface-inset: #F5F1EA;
+
+  /* Text Hierarchy */
+  --ds-text: #222222;
+  --ds-text-secondary: #3F3F3F;
+  --ds-text-muted: #6A6A6A;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #FF385C;
+  --ds-accent-hover: #E00B41;
+  --ds-accent-soft: rgba(255, 56, 92, 0.10);
+  --ds-accent-secondary: #92174D;
+  --ds-accent-gradient: linear-gradient(135deg, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+
+  /* Status Colors */
+  --ds-success: #008A05;
+  --ds-warning: #E07912;
+  --ds-danger: #C13515;
+  --ds-info: #318CF7;
+
+  /* Borders & Focus */
+  --ds-border: #EBEBEB;
+  --ds-border-strong: #DDDDDD;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #222222;
+
+  /* Typography */
+  --ds-font-display: "Airbnb Cereal VF", "Circular", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Airbnb Cereal VF", "Circular", -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.45;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 16px;
+  --ds-radius-lg: 24px;
+  --ds-radius-btn: 12px;
+  --ds-radius-input: 12px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --ds-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.14);
+  --ds-shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.24);
+
+  /* Density & Control Feel */
+  --ds-density: 1.05;
+  --ds-btn-height: 48px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Warm Charcoal & Rausch) */
+  --ds-term-bg: #1B1918;
+  --ds-term-header: #262322;
+  --ds-term-text: #F7F6F2;
+  --ds-term-muted: #A39D96;
+  --ds-term-border: #3A3533;
+  --ds-term-prompt: #FF385C;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FF6B86;
+  --ds-term-string: #F5C27B;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Airbnb Scoped Component Overrides
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: rgba(255, 255, 255, 0.925);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  border-bottom: 1px solid #EBEBEB;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(160deg, #F7F6F2 0%, #F5F1EA 100%);
+  border: 1px solid #EBEBEB;
+  border-radius: 24px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: linear-gradient(135deg, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(227, 28, 95, 0.25);
+  transition: transform 120ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  filter: brightness(0.96);
+  box-shadow: 0 8px 24px rgba(215, 4, 102, 0.34);
+  transform: translateY(-1px) scale(1.01);
+}
+
+.ds-stage .ds-btn-primary:active {
+  filter: brightness(0.92);
+  box-shadow: 0 3px 10px rgba(215, 4, 102, 0.26);
+  transform: translateY(0) scale(0.975);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #222222;
+  border: 1px solid #DDDDDD;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F7F7F7;
+  border-color: #222222;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EFEFEF;
+  border-color: #222222;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid #EBEBEB;
+  border-radius: 24px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
+  border-color: #DDDDDD;
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  color: #222222;
+  border: 1px solid #DDDDDD;
+  border-radius: 9999px;
+  min-height: 48px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-textarea {
+  border-radius: 16px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #222222;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #222222;
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #222222;
+}
+
+.ds-stage .ds-badge-accent {
+  background: rgba(255, 56, 92, 0.10);
+  color: #C80B3B;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Airbnb Cereal VF", 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  --ds-font-sans: "Airbnb Cereal VF", 'Plus Jakarta Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 24px;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  transform: translateY(-1px) scale(1.01);
+}

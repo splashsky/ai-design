@@ -1,0 +1,237 @@
+/**
+ * Canny Design System
+ * Customer feedback management — upvote-centric white surfaces, blue voting accents,
+ * and color-coded roadmap status pills.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --color-primary: #2D7FF9;
+  --color-primary-dark: #1A6AE0;
+  --color-primary-light: #EBF3FF;
+  --color-bg-base: #FFFFFF;
+  --color-bg-subtle: #F8F9FB;
+  --color-text-primary: #1A1E2E;
+  --color-text-secondary: #52566E;
+  --color-text-muted: #9DA3BE;
+  --color-text-link: #2D7FF9;
+  --color-border: #E3E6F0;
+  --color-border-subtle: #EEF0FA;
+  --color-vote-active: #2D7FF9;
+  --color-status-open: #2D7FF9;
+  --color-status-planned: #F5A623;
+  --color-status-progress: #8E44AD;
+  --color-status-complete: #27AE60;
+  --color-status-closed: #95A5A6;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F8F9FB;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F8F9FB;
+  --ds-surface-inset: #EEF0FA;
+
+  /* Text Hierarchy (WCAG AA verified on #FFFFFF & #F8F9FB) */
+  --ds-text: #1A1E2E;
+  --ds-text-secondary: #52566E;
+  --ds-text-muted: #626782;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #2D7FF9;
+  --ds-accent-hover: #1A6AE0;
+  --ds-accent-soft: #EBF3FF;
+  --ds-accent-secondary: #8E44AD;
+  --ds-accent-gradient: linear-gradient(135deg, #2D7FF9 0%, #1A6AE0 100%);
+
+  /* Status Colors */
+  --ds-success: #27AE60;
+  --ds-warning: #F5A623;
+  --ds-danger: #DC2626;
+  --ds-info: #2D7FF9;
+
+  /* Borders & Focus */
+  --ds-border: #E3E6F0;
+  --ds-border-strong: #CBD1E3;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(45, 127, 249, 0.16);
+
+  /* Typography */
+  --ds-font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --ds-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --ds-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 0.95;
+  --ds-btn-height: 38px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1A1E2E;
+  --ds-term-header: #23283D;
+  --ds-term-text: #F8F9FB;
+  --ds-term-muted: #9DA3BE;
+  --ds-term-border: #303652;
+  --ds-term-prompt: #2D7FF9;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #4ADE80;
+  --ds-term-keyword: #C084FC;
+  --ds-term-error: #F87171;
+}
+
+/* Canny Scoped Component Overrides */
+.ds-stage {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-accent);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border: 1px solid var(--ds-accent);
+  border-radius: var(--ds-radius-btn);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(45, 127, 249, 0.2);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+  box-shadow: 0 4px 12px rgba(45, 127, 249, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #1459C2;
+  border-color: #1459C2;
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-btn);
+  color: var(--ds-text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(26, 30, 46, 0.04);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  border-color: rgba(45, 127, 249, 0.55);
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-hover);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #DCEBFF;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-badge {
+  border-radius: var(--ds-radius-pill);
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge-accent {
+  background: #EBF3FF;
+  color: #1A6AE0;
+}
+
+.ds-stage .ds-badge-warning {
+  background: #FEF3DC;
+  color: #9A6106;
+}
+
+.ds-stage .ds-badge-success {
+  background: #E8F5EE;
+  color: #1A7F37;
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  border: 1.5px solid var(--ds-border);
+  border-radius: var(--ds-radius-input);
+}
+
+.ds-stage .ds-table tbody tr:hover {
+  background: var(--ds-bg-subtle);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Lexend Deca', sans-serif;
+  --ds-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 8px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

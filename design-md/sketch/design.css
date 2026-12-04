@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Sketch Design System — Theme Stylesheet
+   Crafted Mac-native design tool: warm diamond-orange (#FA6400) primary CTAs,
+   calm light-gray canvas (#F9F9F9), macOS-blue (#0A84FF) focus & selection,
+   and soft-shadowed floating panels.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Sketch Brand Tokens */
+  --sk-orange: #FA6400;
+  --sk-orange-dark: #E05A00;
+  --sk-yellow: #F7B500;
+  --sk-white: #FFFFFF;
+  --sk-canvas: #F9F9F9;
+  --sk-ink: #1C1C1E;
+  --sk-ink-muted: #6E6E73;
+  --sk-border: #E5E5EA;
+  --sk-blue: #0A84FF;
+  --sk-purple: #8E5CF7;
+  --sk-green: #30D158;
+  --sk-dark: #161616;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F9F9F9;
+  --ds-bg-subtle: #F2F2F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F2F2F7;
+  --ds-surface-inset: #EFEFF4;
+
+  /* Text Hierarchy */
+  --ds-text: #1C1C1E;
+  --ds-text-secondary: #3A3A3C;
+  --ds-text-muted: #636366;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #FA6400;
+  --ds-accent-hover: #E05A00;
+  --ds-accent-soft: rgba(250, 100, 0, 0.12);
+  --ds-accent-secondary: #0A84FF;
+  --ds-accent-gradient: linear-gradient(135deg, #F7B500 0%, #FA6400 100%);
+
+  /* Status Colors */
+  --ds-success: #248A3D;
+  --ds-warning: #B25000;
+  --ds-danger: #D70015;
+  --ds-info: #0A84FF;
+
+  /* Borders & Focus (macOS blue focus ring) */
+  --ds-border: #E5E5EA;
+  --ds-border-strong: #D1D1D6;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.35);
+
+  /* Typography */
+  --ds-font-display: "Sketch Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.03em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-btn: 8px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --ds-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #161616;
+  --ds-term-header: #242426;
+  --ds-term-text: #F2F2F7;
+  --ds-term-muted: #98989D;
+  --ds-term-border: #38383A;
+  --ds-term-prompt: #30D158;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #FA6400;
+  --ds-term-string: #F7B500;
+  --ds-term-keyword: #8E5CF7;
+  --ds-term-error: #FF453A;
+}
+
+/* ==========================================================================
+   Scoped Brand Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--sk-canvas);
+  color: var(--sk-ink);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.ds-stage .ds-hero {
+  background: var(--sk-white);
+  border: 1px solid var(--sk-border);
+  border-radius: 16px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--sk-orange);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--sk-orange-dark);
+  box-shadow: 0 3px 10px rgba(250, 100, 0, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #C75000;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--sk-white);
+  color: var(--sk-ink);
+  border: 1px solid var(--sk-border);
+  border-radius: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F2F2F7;
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E5E5EA;
+  border-color: #C7C7CC;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--sk-blue);
+}
+
+.ds-stage .ds-card {
+  background: var(--sk-white);
+  border: 1px solid var(--sk-border);
+  border-radius: 16px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--sk-white);
+  border: 1.5px solid var(--sk-orange);
+  border-radius: 16px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--sk-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-badge-accent {
+  background: rgba(247, 181, 0, 0.18);
+  color: #9A4100;
+  font-weight: 600;
+}
+
+.ds-stage .ds-sidebar {
+  background: #F2F2F7;
+  border-right: 1px solid var(--sk-border);
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: var(--sk-blue);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--sk-ink);
+  border-bottom: 2px solid var(--sk-blue);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Sketch Sans", 'Fraunces', Georgia, serif;
+  --ds-font-sans: 'Plus Jakarta Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 16px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

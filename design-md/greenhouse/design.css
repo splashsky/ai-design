@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Greenhouse Design System — Structured Recruiting & Pipeline ATS
+   Faithful translation of design-md/greenhouse/DESIGN.md
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Greenhouse Native Tokens */
+  --color-primary: #3D9970;
+  --color-primary-dark: #2D7A57;
+  --color-primary-light: #EAF5EF;
+  --color-stage-applied: #3D9970;
+  --color-stage-review: #F5A623;
+  --color-stage-interview: #4A90D9;
+  --color-stage-offer: #7B68EE;
+  --color-stage-hired: #2ECC71;
+  --color-stage-rejected: #E74C3C;
+  --color-bg-base: #FFFFFF;
+  --color-bg-subtle: #F7F8FA;
+  --color-text-primary: #1A1A2C;
+  --color-text-secondary: #5A6070;
+  --color-text-muted: #9EA6B4;
+  --color-border: #E0E4EA;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F8FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F2F5F8;
+  --ds-surface-inset: #F7F8FA;
+
+  /* Text Hierarchy */
+  --ds-text: #1A1A2C;
+  --ds-text-secondary: #434857;
+  --ds-text-muted: #5A6070;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #2D7A57;
+  --ds-accent-hover: #236245;
+  --ds-accent-soft: #EAF5EF;
+  --ds-accent-secondary: #4A90D9;
+  --ds-accent-gradient: linear-gradient(135deg, #3D9970 0%, #2D7A57 100%);
+
+  /* Status Colors (Pipeline Stages) */
+  --ds-success: #1A7F37;
+  --ds-warning: #B8760A;
+  --ds-danger: #B91C1C;
+  --ds-info: #2773B8;
+
+  /* Borders & Focus */
+  --ds-border: #E0E4EA;
+  --ds-border-strong: #C6CDD8;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(61, 153, 112, 0.18);
+
+  /* Typography */
+  --ds-font-display: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.05em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --ds-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 38px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1A1A2C;
+  --ds-term-header: #24243B;
+  --ds-term-text: #F7F8FA;
+  --ds-term-muted: #9EA6B4;
+  --ds-term-border: #343452;
+  --ds-term-prompt: #3D9970;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #4A90D9;
+  --ds-term-string: #7CE3B5;
+  --ds-term-keyword: #B1A5FF;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Scoped Greenhouse Pipeline ATS Overrides
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--ds-font-sans);
+  font-size: 14px;
+}
+
+.ds-stage .ds-nav {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--color-primary-dark);
+  color: #FFFFFF;
+  border: 1px solid var(--color-primary-dark);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+  box-shadow: 0 2px 8px rgba(45, 122, 87, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #1B4D36;
+  border-color: #1B4D36;
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--ds-border-strong);
+  box-shadow: 0 1px 3px rgba(26, 26, 44, 0.05);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: #EEF1F5;
+  border-color: var(--ds-border-strong);
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: #EAF5EF;
+  color: #236245;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+}
+
+.ds-stage .ds-badge-success {
+  background-color: #DAFCE6;
+  color: #1A7F37;
+}
+
+.ds-stage .ds-badge-warning {
+  background-color: #FEF3DC;
+  color: #B8760A;
+}
+
+.ds-stage .ds-badge-danger {
+  background-color: #FEE8E8;
+  color: #B91C1C;
+}
+
+.ds-stage .ds-table th {
+  background-color: var(--color-bg-subtle);
+  border-bottom: 3px solid var(--color-primary);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  border: 1.5px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-tab {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.ds-stage .ds-tab:hover {
+  color: var(--color-primary-dark);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--color-primary-dark);
+  border-bottom: 2px solid var(--color-primary);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage .ds-toggle.is-checked {
+  background-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Manrope', sans-serif;
+  --ds-font-sans: 'DM Sans', sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 8px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

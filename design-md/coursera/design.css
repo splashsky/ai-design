@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Coursera Design System — design.css
+   Academic online-learning marketplace: bright white and pale-blue surfaces,
+   Coursera Blue trust cues, pill CTAs, and structured program cards.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* ------------------------------------------------------------------------
+     Brand Native Tokens (Coursera)
+     ------------------------------------------------------------------------ */
+  --coursera-blue: #0056D2;
+  --coursera-blue-deep: #003E9A;
+  --coursera-white: #FFFFFF;
+  --coursera-surface: #F5F8FF;
+  --coursera-ink: #1F1F1F;
+  --coursera-muted: #6B7280;
+  --coursera-border: #D9E3F5;
+  --coursera-success: #16825D;
+  --coursera-warm: #FFF0D9;
+
+  /* ------------------------------------------------------------------------
+     Standardized --ds-* Theme Contract
+     ------------------------------------------------------------------------ */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5F8FF;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F0F5FF;
+  --ds-surface-inset: #EAF1FF;
+
+  /* Text Hierarchy */
+  --ds-text: #1F1F1F;
+  --ds-text-secondary: #374151;
+  --ds-text-muted: #5B6370;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0056D2;
+  --ds-accent-hover: #0045AB;
+  --ds-accent-soft: rgba(0, 86, 210, 0.1);
+  --ds-accent-secondary: #003E9A;
+  --ds-accent-gradient: linear-gradient(135deg, #0056D2 0%, #003E9A 100%);
+
+  /* Status Colors */
+  --ds-success: #16825D;
+  --ds-warning: #B45309;
+  --ds-danger: #C81E1E;
+  --ds-info: #0056D2;
+
+  /* Borders & Focus */
+  --ds-border: #D9E3F5;
+  --ds-border-strong: #B6C9EB;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 86, 210, 0.24);
+
+  /* Typography */
+  --ds-font-display: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.03em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 999px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 8px 18px rgba(0, 86, 210, 0.04);
+  --ds-shadow-md: 0 10px 24px rgba(0, 86, 210, 0.06);
+  --ds-shadow-lg: 0 14px 28px rgba(0, 86, 210, 0.1);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0D1B2A;
+  --ds-term-header: #16283D;
+  --ds-term-text: #F0F5FF;
+  --ds-term-muted: #93A8C4;
+  --ds-term-border: #243C5A;
+  --ds-term-prompt: #34D399;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #FDE68A;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Scoped Showcase Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--coursera-border);
+}
+
+.ds-stage .ds-hero {
+  background-color: var(--coursera-surface);
+  border: 1px solid var(--coursera-border);
+  border-radius: 20px;
+}
+
+/* Program & Course Cards */
+.ds-stage .ds-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--coursera-border);
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-md);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--ds-border-strong);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-card-featured {
+  background-color: var(--coursera-surface);
+  border: 2px solid var(--coursera-blue);
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--coursera-blue);
+  color: #FFFFFF;
+  border: 1px solid var(--coursera-blue);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #00398E;
+  border-color: #00398E;
+  transform: translateY(0) scale(0.99);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--coursera-ink);
+  border: 1px solid var(--coursera-border);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: var(--ds-surface-hover);
+  border-color: var(--ds-border-strong);
+  color: var(--coursera-blue);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: var(--ds-surface-inset);
+  border-color: var(--coursera-blue);
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select {
+  background-color: #FFFFFF;
+  border: 1px solid var(--coursera-border);
+  border-radius: 999px;
+  color: var(--coursera-ink);
+}
+
+.ds-stage .ds-textarea {
+  background-color: #FFFFFF;
+  border: 1px solid var(--coursera-border);
+  border-radius: 14px;
+  color: var(--coursera-ink);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--coursera-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-badge-warning {
+  background-color: var(--coursera-warm);
+  color: #7C4A03;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.ds-stage .ds-badge-success {
+  background-color: rgba(22, 130, 93, 0.12);
+  color: var(--coursera-success);
+  border-radius: 999px;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--coursera-blue);
+  border-bottom: 2px solid var(--coursera-blue);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  transform: translateY(-1px) scale(1.01);
+}

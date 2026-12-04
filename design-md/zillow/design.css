@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Zillow Design System
+   High-trust real-estate discovery — crisp white and soft-blue (#F5F8FF)
+   surfaces, strong Zillow blue (#006AFF) CTAs, pill search shells, and cards.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --zillow-blue: #006AFF;
+  --zillow-blue-hover: #0058D6;
+  --zillow-blue-deep: #0F4AA1;
+  --zillow-white: #FFFFFF;
+  --zillow-surface: #F5F8FF;
+  --zillow-ink: #1B1F23;
+  --zillow-muted: #69707A;
+  --zillow-border: #DCE5F5;
+  --zillow-success: #16825D;
+  --zillow-warning: #A76014;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F5F8FF;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F5F8FF;
+  --ds-surface-inset: #EEF3FC;
+
+  /* Text Hierarchy */
+  --ds-text: #1B1F23;
+  --ds-text-secondary: #374151;
+  --ds-text-muted: #69707A;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #006AFF;
+  --ds-accent-hover: #0058D6;
+  --ds-accent-soft: rgba(0, 106, 255, 0.1);
+  --ds-accent-secondary: #0F4AA1;
+  --ds-accent-gradient: linear-gradient(135deg, #006AFF 0%, #0F4AA1 100%);
+
+  /* Status Colors */
+  --ds-success: #16825D;
+  --ds-warning: #A76014;
+  --ds-danger: #DC2626;
+  --ds-info: #006AFF;
+
+  /* Borders & Focus */
+  --ds-border: #DCE5F5;
+  --ds-border-strong: #B8CBEB;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(0, 106, 255, 0.22);
+
+  /* Typography */
+  --ds-font-display: 'Zillow Sans', 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Zillow Sans', 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.02em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 999px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 8px 18px rgba(15, 74, 161, 0.05);
+  --ds-shadow-md: 0 12px 26px rgba(15, 74, 161, 0.07);
+  --ds-shadow-lg: 0 16px 32px rgba(15, 74, 161, 0.11);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0D1B33;
+  --ds-term-header: #13284A;
+  --ds-term-text: #F5F8FF;
+  --ds-term-muted: #93A8C8;
+  --ds-term-border: #223E6B;
+  --ds-term-prompt: #388BFF;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #34D399;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #F87171;
+}
+
+/* Scoped Component Overrides */
+.ds-stage {
+  background-color: var(--zillow-white);
+  color: var(--zillow-ink);
+}
+
+.ds-stage .ds-nav {
+  background: var(--zillow-white);
+  border-bottom: 1px solid var(--zillow-border);
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #F5F8FF 0%, #E6F0FF 100%);
+  border: 1px solid var(--zillow-border);
+  border-radius: 20px;
+}
+
+.ds-stage .ds-card {
+  background: var(--zillow-white);
+  border: 1px solid var(--zillow-border);
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--zillow-white);
+  border: 1px solid #B8CBEB;
+  border-radius: 20px;
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--zillow-blue);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--zillow-blue-hover);
+  box-shadow: 0 4px 12px rgba(0, 106, 255, 0.25);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #0049B3;
+  transform: translateY(0) scale(0.985);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--zillow-white);
+  color: var(--zillow-ink);
+  border: 1px solid var(--zillow-border);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--zillow-surface);
+  border-color: #B8CBEB;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E6F0FF;
+  transform: scale(0.985);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  border-color: var(--zillow-blue);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select {
+  border: 1px solid var(--zillow-border);
+  border-radius: 999px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--zillow-blue);
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--zillow-surface);
+  color: var(--zillow-blue-deep);
+  border: 1px solid var(--zillow-border);
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 3px solid var(--zillow-blue);
+  background: var(--zillow-surface);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  transform: translateY(-1px) scale(1.01);
+}

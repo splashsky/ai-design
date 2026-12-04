@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Supabase Design System
+   Open-source PostgreSQL backend, dark #1C1C1C studio, emerald #3ECF8E accent
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --brand-green: #3ECF8E;
+  --brand-green-light: #4FF8A8;
+  --brand-green-dark: #24B47E;
+  --brand-green-darker: #1A8F63;
+  --background-dark: #1C1C1C;
+  --background-darker: #111111;
+  --background-darkest: #0A0A0A;
+  --surface-dark: #1F1F1F;
+  --surface-elevated: #252525;
+  --surface-overlay: #2A2A2A;
+  --border-default: #2E2E2E;
+  --border-light: #3A3A3A;
+  --success: #3ECF8E;
+  --warning: #F5A623;
+  --error: #EF4444;
+  --info: #3B82F6;
+
+  /* Mode */
+  --ds-mode: dark;
+
+  /* Surfaces */
+  --ds-bg: #1C1C1C;
+  --ds-bg-subtle: #111111;
+  --ds-surface: #1F1F1F;
+  --ds-surface-elevated: #252525;
+  --ds-surface-hover: #2A2A2A;
+  --ds-surface-inset: #0A0A0A;
+
+  /* Text Hierarchy */
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: #D4D4D4;
+  --ds-text-muted: #B3B3B3;
+  --ds-text-on-accent: #111111;
+  --ds-text-inverse: #111111;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #3ECF8E;
+  --ds-accent-hover: #4FF8A8;
+  --ds-accent-soft: rgba(62, 207, 142, 0.14);
+  --ds-accent-secondary: #24B47E;
+  --ds-accent-gradient: linear-gradient(135deg, #3ECF8E 0%, #24B47E 100%);
+
+  /* Status Colors */
+  --ds-success: #3ECF8E;
+  --ds-warning: #F5A623;
+  --ds-danger: #EF4444;
+  --ds-info: #3B82F6;
+
+  /* Borders & Focus */
+  --ds-border: #2E2E2E;
+  --ds-border-strong: #3A3A3A;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(62, 207, 142, 0.25);
+
+  /* Typography */
+  --ds-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "Source Code Pro", "SF Mono", Monaco, Consolas, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.05em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 6px;
+  --ds-radius-input: 6px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --ds-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(62, 207, 142, 0.16);
+
+  /* Density & Control Feel */
+  --ds-density: 0.94;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 500;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #0A0A0A;
+  --ds-term-header: #1F1F1F;
+  --ds-term-text: #FFFFFF;
+  --ds-term-muted: #8B8B8B;
+  --ds-term-border: #2E2E2E;
+  --ds-term-prompt: #3ECF8E;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #61AFEF;
+  --ds-term-string: #98C379;
+  --ds-term-keyword: #C678DD;
+  --ds-term-error: #EF4444;
+}
+
+/* Scoped Brand Overrides */
+.ds-stage .ds-nav {
+  background: var(--background-darker);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.ds-stage .ds-hero {
+  background: radial-gradient(ellipse at 50% 0%, rgba(62, 207, 142, 0.16) 0%, #111111 72%);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+}
+
+.ds-stage .ds-card {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--border-light);
+}
+
+.ds-stage .ds-card-featured {
+  background: linear-gradient(180deg, rgba(62, 207, 142, 0.08) 0%, #1F1F1F 100%);
+  border: 1px solid var(--brand-green);
+  border-top: 2px solid var(--brand-green);
+  box-shadow: 0 0 24px rgba(62, 207, 142, 0.15);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--brand-green);
+  color: #111111;
+  border: 1px solid var(--brand-green);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms ease, box-shadow 160ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--brand-green-light);
+  border-color: var(--brand-green-light);
+  color: #111111;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(62, 207, 142, 0.34);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: var(--brand-green-dark);
+  border-color: var(--brand-green-dark);
+  color: #111111;
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #242424;
+  color: #FFFFFF;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #2E2E2E;
+  border-color: #444444;
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #1F1F1F;
+  border-color: #3A3A3A;
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible,
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  outline: none;
+  border-color: var(--brand-green);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--brand-green);
+  border-bottom: 2px solid var(--brand-green);
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge-accent {
+  background: rgba(62, 207, 142, 0.12);
+  color: var(--brand-green);
+  border: 1px solid rgba(62, 207, 142, 0.25);
+}
+
+.ds-stage .ds-table td {
+  font-family: var(--ds-font-mono);
+  font-size: 13px;
+}
+
+.ds-stage .ds-sidebar {
+  background: var(--background-darker);
+  border-right: 1px solid var(--border-default);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --ds-font-sans: 'Inter', sans-serif;
+  --ds-font-mono: "Source Code Pro", 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 8px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--ds-border-strong);
+}

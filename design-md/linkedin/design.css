@@ -1,0 +1,270 @@
+/* ==========================================================================
+   LinkedIn Design System — design.css
+   Professional career networking, warm light gray canvas, crisp white cards,
+   and authoritative LinkedIn Blue (#0A66C2) pill actions.
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --li-blue: #0A66C2;
+  --li-blue-light: #70B5F9;
+  --li-blue-dark: #004182;
+  --li-blue-active: #00264D;
+  --li-bg: #F3F2EF;
+  --li-surface: #FFFFFF;
+  --li-border: #E0DFDC;
+  --li-search-bg: #EEF3F8;
+  --li-text-primary: rgba(0, 0, 0, 0.9);
+  --li-text-secondary: rgba(0, 0, 0, 0.6);
+  --li-text-disabled: rgba(0, 0, 0, 0.4);
+  --li-success: #057642;
+  --li-success-light: #7FC15E;
+  --li-error: #B24020;
+  --li-premium: #C37D16;
+  --li-premium-gradient: linear-gradient(135deg, #E7A33E 0%, #C37D16 50%, #8B5A0B 100%);
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F3F2EF;
+  --ds-bg-subtle: #EAE8E3;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F3F2EF;
+  --ds-surface-inset: #EEF3F8;
+
+  /* Text Hierarchy */
+  --ds-text: #191919;
+  --ds-text-secondary: #4D4D4D;
+  --ds-text-muted: #666666;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0A66C2;
+  --ds-accent-hover: #004182;
+  --ds-accent-soft: rgba(10, 102, 194, 0.1);
+  --ds-accent-secondary: #C37D16;
+  --ds-accent-gradient: linear-gradient(180deg, #0A66C2 0%, #004182 100%);
+
+  /* Status Colors */
+  --ds-success: #057642;
+  --ds-warning: #C37D16;
+  --ds-danger: #B24020;
+  --ds-info: #0A66C2;
+
+  /* Borders & Focus */
+  --ds-border: #E0DFDC;
+  --ds-border-strong: rgba(0, 0, 0, 0.4);
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #0A66C2;
+
+  /* Typography */
+  --ds-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  --ds-font-serif: Georgia, "Times New Roman", serif;
+  --ds-font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.45;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  --ds-shadow-md: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.12);
+  --ds-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.2);
+
+  /* Density & Control Feel */
+  --ds-density: 0.95;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1B1F23;
+  --ds-term-header: #111417;
+  --ds-term-text: #F3F2EF;
+  --ds-term-muted: #98A2B3;
+  --ds-term-border: #30363D;
+  --ds-term-prompt: #7FC15E;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #70B5F9;
+  --ds-term-string: #E7A33E;
+  --ds-term-keyword: #98D8F4;
+  --ds-term-error: #DF704D;
+}
+
+/* ==========================================================================
+   Scoped Brand Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: var(--li-surface);
+  border-bottom: 1px solid var(--li-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.ds-stage .ds-hero {
+  background: var(--li-surface);
+  border: 1px solid var(--li-border);
+  border-top: 4px solid var(--li-blue);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card {
+  background: var(--li-surface);
+  border: 1px solid var(--li-border);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  border-color: var(--li-blue);
+  box-shadow: 0 0 0 1px rgba(10, 102, 194, 0.18), 0 4px 12px rgba(10, 102, 194, 0.08);
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--li-blue);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--li-blue-dark);
+  box-shadow: 0 2px 6px rgba(0, 65, 130, 0.22);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: var(--li-blue-active);
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: transparent;
+  color: var(--li-blue);
+  border: 1px solid var(--li-blue);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: rgba(10, 102, 194, 0.08);
+  border-color: var(--li-blue-dark);
+  box-shadow: inset 0 0 0 1px var(--li-blue-dark);
+  color: var(--li-blue-dark);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: rgba(10, 102, 194, 0.14);
+  border-color: var(--li-blue-active);
+  box-shadow: inset 0 0 0 1px var(--li-blue-active);
+  color: var(--li-blue-active);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.32);
+  border-radius: 4px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:hover,
+.ds-stage .ds-select:hover,
+.ds-stage .ds-textarea:hover {
+  border-color: rgba(0, 0, 0, 0.55);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--li-blue);
+  box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.2);
+}
+
+.ds-stage .ds-tab {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ds-stage .ds-tab:hover:not(.is-active) {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--ds-text);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--ds-text);
+  border-bottom: 2px solid var(--ds-text);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle.is-checked,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: var(--li-success);
+}
+
+.ds-stage .ds-badge-accent {
+  background: #E8F4FD;
+  color: var(--li-blue-dark);
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  background: #E8F4FD;
+  color: var(--li-blue);
+  border-left: 3px solid var(--li-blue);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 12px;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}

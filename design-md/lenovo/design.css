@@ -1,0 +1,330 @@
+/*
+ * Lenovo Design System
+ * Global computing and hardware retail clarity with high-contrast
+ * black-white framing, Lenovo Red (#E2231A) CTAs, and Lato typography.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --lenovo-red: #E2231A;
+  --lenovo-red-dark: #B91C15;
+  --lenovo-black: #111111;
+  --lenovo-white: #FFFFFF;
+  --lenovo-surface: #F7F7F7;
+  --lenovo-muted: #5C6470;
+  --lenovo-border: #E5E5E5;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F7F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F0F0F0;
+  --ds-surface-inset: #F2F2F2;
+
+  /* Text Hierarchy */
+  --ds-text: #111111;
+  --ds-text-secondary: #2E2E2E;
+  --ds-text-muted: #5C6470;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #E2231A;
+  --ds-accent-hover: #B91C15;
+  --ds-accent-soft: #FDECEC;
+  --ds-accent-secondary: #111111;
+  --ds-accent-gradient: linear-gradient(135deg, #111111 0%, #2C2C2C 70%, #E2231A 100%);
+
+  /* Status Colors */
+  --ds-success: #15803D;
+  --ds-warning: #C26E00;
+  --ds-danger: #E2231A;
+  --ds-info: #1D4ED8;
+
+  /* Borders & Focus */
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #CCCCCC;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(226, 35, 26, 0.25);
+
+  /* Typography */
+  --ds-font-display: "Lato", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Lato", system-ui, -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.04em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 14px;
+  --ds-radius-btn: 999px;
+  --ds-radius-input: 10px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(17, 17, 17, 0.05);
+  --ds-shadow-md: 0 8px 22px rgba(17, 17, 17, 0.09);
+  --ds-shadow-lg: 0 18px 40px rgba(17, 17, 17, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 0.94;
+  --ds-btn-height: 42px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #111111;
+  --ds-term-header: #1C1C1C;
+  --ds-term-text: #F5F5F5;
+  --ds-term-muted: #9CA3AF;
+  --ds-term-border: #2E2E2E;
+  --ds-term-prompt: #E2231A;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #86EFAC;
+  --ds-term-keyword: #FDE047;
+  --ds-term-error: #F87171;
+}
+
+/* Lenovo Scoped Component Overrides */
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 2px solid var(--lenovo-black);
+}
+
+.ds-stage .ds-hero {
+  background: #111111;
+  color: #FFFFFF;
+  border-radius: var(--ds-radius-lg);
+  border-left: 5px solid var(--lenovo-red);
+}
+
+.ds-stage .ds-hero h1,
+.ds-stage .ds-hero h2,
+.ds-stage .ds-hero p {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--lenovo-red);
+  color: #FFFFFF;
+  border: 1px solid var(--lenovo-red);
+  border-radius: var(--ds-radius-pill);
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--lenovo-red-dark);
+  border-color: var(--lenovo-red-dark);
+  box-shadow: 0 6px 14px rgba(226, 35, 26, 0.24);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #991610;
+  border-color: #991610;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: var(--lenovo-black);
+  border: 1px solid var(--lenovo-border);
+  border-radius: var(--ds-radius-pill);
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--lenovo-surface);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EAEAEA;
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-btn-primary:focus-visible,
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--lenovo-red);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--lenovo-black);
+  border-bottom-color: var(--lenovo-red);
+  font-weight: 700;
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: var(--lenovo-red);
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid var(--lenovo-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-stage .ds-card-featured {
+  background: var(--lenovo-surface);
+  border: 1px solid var(--lenovo-border);
+  border-top: 3px solid var(--lenovo-red);
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-stage .ds-badge-accent {
+  background: var(--lenovo-red);
+  color: #FFFFFF;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 14px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #111111;
+  --ds-text-secondary: #2E2E2E;
+  --ds-text-muted: #5C6470;
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #CCCCCC;
+  --ds-bg-subtle: #F7F7F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F0F0F0;
+  --ds-surface-inset: #F2F2F2;
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #2E2E2E;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #5C6470;
+}
+
+.ds-stage .ds-hero .ds-card-featured {
+  --ds-text: #111111;
+  --ds-text-secondary: #2E2E2E;
+  --ds-text-muted: #5C6470;
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #CCCCCC;
+  --ds-bg-subtle: #F7F7F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F0F0F0;
+  --ds-surface-inset: #F2F2F2;
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-h3,
+.ds-stage .ds-hero .ds-card-featured .ds-h2 {
+  color: #111111;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-muted,
+.ds-stage .ds-hero .ds-card-featured .ds-label {
+  color: #5C6470;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}

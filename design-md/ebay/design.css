@@ -1,0 +1,255 @@
+/* ==========================================================================
+   eBay Evo Design System — design.css
+   Global commerce marketplace: accessible WCAG 2.2 AA contrast, Market Sans
+   clarity, eBay Blue pill CTAs, multicolor brand heritage, and clean item tiles.
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  /* Brand Native Tokens */
+  --color-blue-600: #3665F3;
+  --color-blue-500: #3E73FF;
+  --color-blue-700: #2C54C8;
+  --color-blue-100: #E6EEFF;
+  --ebay-red: #E53238;
+  --ebay-blue: #0064D2;
+  --ebay-yellow: #F5AF02;
+  --ebay-green: #86B817;
+  --color-foreground-primary: #111820;
+  --color-foreground-secondary: #707070;
+  --color-background-primary: #FFFFFF;
+  --color-background-secondary: #F7F7F7;
+  --color-border-subtle: #E5E5E5;
+  --color-border-strong: #767676;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F7F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F7F7F7;
+  --ds-surface-inset: #E5E5E5;
+
+  /* Text Hierarchy */
+  --ds-text: #111820;
+  --ds-text-secondary: #363636;
+  --ds-text-muted: #707070;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #3665F3;
+  --ds-accent-hover: #2C54C8;
+  --ds-accent-soft: #E6EEFF;
+  --ds-accent-secondary: #0064D2;
+  --ds-accent-gradient: linear-gradient(90deg, #E53238 0%, #0064D2 35%, #F5AF02 70%, #86B817 100%);
+
+  /* Status Colors */
+  --ds-success: #2E7D0D;
+  --ds-warning: #8B6914;
+  --ds-danger: #E0103A;
+  --ds-info: #3665F3;
+
+  /* Borders & Focus */
+  --ds-border: #E5E5E5;
+  --ds-border-strong: #767676;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(54, 101, 243, 0.25);
+
+  /* Typography */
+  --ds-font-display: 'Market Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ds-font-sans: 'Market Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.45;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 24px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10);
+  --ds-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 0.96;
+  --ds-btn-height: 40px;
+  --ds-btn-weight: 700;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #111820;
+  --ds-term-header: #1C2530;
+  --ds-term-text: #F7F7F7;
+  --ds-term-muted: #A6A6A6;
+  --ds-term-border: #2E3A48;
+  --ds-term-prompt: #86B817;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #3E73FF;
+  --ds-term-string: #F5AF02;
+  --ds-term-keyword: #93C5FD;
+  --ds-term-error: #E53238;
+}
+
+/* ==========================================================================
+   eBay Evo Scoped Component Overrides (.ds-stage)
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E5E5;
+  border-top: 3px solid transparent;
+  border-image: var(--ds-accent-gradient) 1;
+}
+
+.ds-stage .ds-card {
+  border: 1px solid #E5E5E5;
+  border-radius: 12px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.ds-stage .ds-card-featured {
+  border: 1px solid #3665F3;
+  background: linear-gradient(180deg, #E6EEFF 0%, #FFFFFF 35%);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn {
+  border-radius: 24px;
+  font-weight: 700;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #3665F3;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 24px;
+  font-weight: 700;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #2C54C8;
+  box-shadow: 0 4px 12px rgba(54, 101, 243, 0.25);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #1F3D9E;
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #3665F3;
+  border: 1px solid #3665F3;
+  border-radius: 24px;
+  font-weight: 700;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: rgba(54, 101, 243, 0.06);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: rgba(54, 101, 243, 0.12);
+  transform: scale(0.98);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid #C7C7C7;
+  border-radius: 8px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ds-stage .ds-input:hover,
+.ds-stage .ds-select:hover,
+.ds-stage .ds-textarea:hover {
+  border-color: #767676;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #3665F3;
+  box-shadow: 0 0 0 3px rgba(54, 101, 243, 0.20);
+  outline: none;
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: #3665F3;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #111820;
+  border-bottom: 2px solid #3665F3;
+  font-weight: 700;
+}
+
+.ds-stage .ds-badge-success {
+  background: #E8F4E1;
+  color: #2E7D0D;
+}
+
+.ds-stage .ds-badge-warning {
+  background: #FEF4D9;
+  color: #8B6914;
+}
+
+.ds-stage .ds-badge-danger {
+  background: #FDEDED;
+  color: #CC0000;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Market Sans', 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  --ds-font-sans: 'Market Sans', 'DM Sans', sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 12px;
+}
+
+.ds-stage .ds-card-featured {
+  border-top: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-radius: var(--ds-radius-btn);
+  border-bottom-color: transparent;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  transform: translateY(-1px) scale(1.01);
+}

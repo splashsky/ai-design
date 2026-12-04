@@ -1,0 +1,264 @@
+/* ==========================================================================
+   BambooHR Design System — design.css
+   People-first HR platform: bright white surfaces, warm sage green brand
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --color-primary: #73AC39;
+  --color-primary-dark: #5A8F28;
+  --color-primary-light: #EFF6E6;
+  --color-bg-base: #FFFFFF;
+  --color-bg-surface: #F7F8FA;
+  --color-bg-card: #FFFFFF;
+  --color-border: #E0E4EA;
+  --color-border-strong: #C5CDD9;
+  --color-text-primary: #1F2D3D;
+  --color-text-secondary: #6B7A8D;
+  --color-text-muted: #A0AABB;
+  --color-success: #73AC39;
+  --color-error: #E53E3E;
+  --color-warning: #F6AD55;
+  --color-info: #4299E1;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #F7F8FA;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F7F8FA;
+  --ds-surface-inset: #EFF2F6;
+
+  /* Text Hierarchy */
+  --ds-text: #1F2D3D;
+  --ds-text-secondary: #4A5A6D;
+  --ds-text-muted: #6B7A8D;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #5A8F28;
+  --ds-accent-hover: #4A7820;
+  --ds-accent-soft: #EFF6E6;
+  --ds-accent-secondary: #73AC39;
+  --ds-accent-gradient: linear-gradient(135deg, #73AC39 0%, #5A8F28 100%);
+
+  /* Status Colors */
+  --ds-success: #5A8F28;
+  --ds-warning: #B7791F;
+  --ds-danger: #C53030;
+  --ds-info: #2B6CB0;
+
+  /* Borders & Focus */
+  --ds-border: #E0E4EA;
+  --ds-border-strong: #C5CDD9;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(115, 172, 57, 0.22);
+
+  /* Typography */
+  --ds-font-display: 'Proxima Nova', 'Inter', -apple-system, sans-serif;
+  --ds-font-sans: 'Proxima Nova', 'Inter', -apple-system, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'SF Mono', Menlo, ui-monospace, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 14px;
+  --ds-body-line-height: 1.5;
+  --ds-label-transform: uppercase;
+  --ds-label-tracking: 0.05em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-btn: 4px;
+  --ds-radius-input: 4px;
+  --ds-radius-pill: 12px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10);
+  --ds-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.15);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 38px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1F2D3D;
+  --ds-term-header: #16212E;
+  --ds-term-text: #F7F8FA;
+  --ds-term-muted: #A0AABB;
+  --ds-term-border: #32445A;
+  --ds-term-prompt: #9AE65C;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #73AC39;
+  --ds-term-string: #F6AD55;
+  --ds-term-keyword: #63B3ED;
+  --ds-term-error: #FC8181;
+}
+
+/* Scoped Brand Overrides */
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E0E4EA;
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #EFF6E6 0%, #FFFFFF 100%);
+  border: 1px solid #D7E6C5;
+  border-radius: 8px;
+  color: #1F2D3D;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #73AC39;
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 9px 20px;
+  font-weight: 600;
+  transition: background 150ms ease, box-shadow 150ms ease, transform 80ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #5A8F28;
+  box-shadow: 0 3px 10px rgba(90, 143, 40, 0.22);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #4A7820;
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #1F2D3D;
+  border: 1px solid #C5CDD9;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background 150ms ease, border-color 150ms ease, transform 80ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F7F8FA;
+  border-color: #A0AABB;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EFF2F6;
+  border-color: #8A96A8;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid #E0E4EA;
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-sm);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: #C5CDD9;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1px solid #73AC39;
+  border-top: 3px solid #73AC39;
+  border-radius: 8px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  border: 1px solid #C5CDD9;
+  border-radius: 4px;
+  color: #1F2D3D;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #73AC39;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #73AC39;
+  border-color: #73AC39;
+}
+
+.ds-stage .ds-table th {
+  background: #F7F8FA;
+  border-bottom: 2px solid #C5CDD9;
+  color: #6B7A8D;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.ds-stage .ds-table td {
+  border-bottom: 1px solid #E0E4EA;
+}
+
+.ds-stage .ds-table tr:hover td {
+  background: #F7F8FA;
+}
+
+.ds-stage .ds-badge-accent,
+.ds-stage .ds-badge-success {
+  background: #EFF6E6;
+  color: #5A8F28;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Proxima Nova', 'Lexend Deca', sans-serif;
+  --ds-font-sans: 'Proxima Nova', 'Inter', sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 6px;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

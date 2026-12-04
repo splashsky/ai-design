@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Red Hat Design System — Theme Stylesheet
+   Enterprise open-source authority blending Red Hat Red (#EE0000) brand presence,
+   PatternFly Blue (#0066CC) product interactions, and Red Hat Display/Text/Mono.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Brand Tokens */
+  --redhat-red: #EE0000;
+  --redhat-red-dark: #C9190B;
+  --patternfly-blue: #0066CC;
+  --patternfly-blue-hover: #004080;
+  --patternfly-cyan: #73BCF7;
+  --black: #151515;
+  --gray-900: #1F1F1F;
+  --gray-700: #4F5255;
+  --gray-400: #8A8D90;
+  --gray-200: #D2D2D2;
+  --gray-100: #F0F0F0;
+  --white: #FFFFFF;
+  --success: #3E8635;
+  --warning: #F0AB00;
+  --danger: #C9190B;
+  --info: #2B9AF3;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F0F0F0;
+  --ds-bg-subtle: #E8E8E8;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #F0F0F0;
+
+  /* Text Hierarchy */
+  --ds-text: #151515;
+  --ds-text-secondary: #383A3C;
+  --ds-text-muted: #4F5255;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #0066CC;
+  --ds-accent-hover: #004080;
+  --ds-accent-soft: rgba(0, 102, 204, 0.10);
+  --ds-accent-secondary: #EE0000;
+  --ds-accent-gradient: linear-gradient(135deg, #151515 0%, #2B2B2B 100%);
+
+  /* Status Colors */
+  --ds-success: #3E8635;
+  --ds-warning: #F0AB00;
+  --ds-danger: #C9190B;
+  --ds-info: #2B9AF3;
+
+  /* Borders & Focus */
+  --ds-border: #D2D2D2;
+  --ds-border-strong: #8A8D90;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 2px rgba(0, 102, 204, 0.25);
+
+  /* Typography */
+  --ds-font-display: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: 'Red Hat Mono', 'SF Mono', Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.015em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.55;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 3px;
+  --ds-radius-md: 3px;
+  --ds-radius-lg: 3px;
+  --ds-radius-btn: 3px;
+  --ds-radius-input: 3px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 1px 2px rgba(21, 21, 21, 0.06);
+  --ds-shadow-md: 0 2px 4px rgba(21, 21, 21, 0.08);
+  --ds-shadow-lg: 0 8px 20px rgba(21, 21, 21, 0.14);
+
+  /* Density & Control Feel */
+  --ds-density: 0.92;
+  --ds-btn-height: 36px;
+  --ds-btn-weight: 500;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #151515;
+  --ds-term-header: #1F1F1F;
+  --ds-term-text: #F0F0F0;
+  --ds-term-muted: #9FA3A7;
+  --ds-term-border: #383A3C;
+  --ds-term-prompt: #EE0000;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #73BCF7;
+  --ds-term-string: #7CC674;
+  --ds-term-keyword: #F4C145;
+  --ds-term-error: #F0561D;
+}
+
+/* Scoped Component Overrides */
+.ds-stage .ds-nav {
+  background: #151515;
+  color: #FFFFFF;
+  border-top: 3px solid #EE0000;
+  border-bottom: 1px solid #2E2E2E;
+}
+
+.ds-stage .ds-hero {
+  background: #151515;
+  color: #FFFFFF;
+  border: 1px solid #2E2E2E;
+  border-left: 4px solid #EE0000;
+  border-radius: 3px;
+}
+
+.ds-stage .ds-hero p {
+  color: #D2D2D2;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid #D2D2D2;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(21, 21, 21, 0.05);
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1px solid #D2D2D2;
+  border-top: 3px solid #EE0000;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(21, 21, 21, 0.08);
+}
+
+.ds-stage .ds-btn-primary {
+  background: #0066CC;
+  color: #FFFFFF;
+  border: 1px solid #0066CC;
+  border-radius: 3px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #004080;
+  border-color: #004080;
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #002F5F;
+  border-color: #002F5F;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #151515;
+  border: 1px solid #D2D2D2;
+  border-radius: 3px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F0F0F0;
+  border-color: #B8BBBE;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #E5E5E5;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-btn-danger {
+  background: #C9190B;
+  color: #FFFFFF;
+  border: 1px solid #C9190B;
+  border-radius: 3px;
+  transition: background 140ms ease, transform 100ms ease;
+}
+
+.ds-stage .ds-btn-danger:hover {
+  background: #A30000;
+  border-color: #A30000;
+}
+
+.ds-stage .ds-btn-danger:active {
+  background: #820000;
+  transform: translateY(1px);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #0066CC;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #0066CC;
+  border-color: #0066CC;
+}
+
+.ds-stage .ds-blockquote {
+  background: #F0F0F0;
+  border-left: 4px solid #0066CC;
+  border-radius: 3px;
+  color: #151515;
+}
+
+.ds-stage .ds-badge-accent {
+  background: #FDEAE8;
+  color: #A30000;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Red Hat Display', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-sans: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-mono: 'Red Hat Mono', 'SF Mono', Menlo, monospace;
+  --ds-toggle-radius: 3px;
+  --ds-badge-radius: 3px;
+  --ds-hero-radius: 3px;
+}
+
+.ds-stage .ds-hero {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.86);
+  --ds-text-muted: rgba(255, 255, 255, 0.72);
+  --ds-border: rgba(255, 255, 255, 0.18);
+  --ds-border-strong: rgba(255, 255, 255, 0.34);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  --ds-accent-soft: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-display,
+.ds-stage .ds-hero .ds-h1,
+.ds-stage .ds-hero .ds-h2,
+.ds-stage .ds-hero .ds-h3 {
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-lead,
+.ds-stage .ds-hero .ds-body {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ds-stage .ds-hero .ds-muted,
+.ds-stage .ds-hero .ds-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-stage .ds-hero .ds-badge-accent {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary,
+.ds-stage .ds-hero .ds-btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ds-stage .ds-hero .ds-btn-secondary:hover,
+.ds-stage .ds-hero .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.50);
+}
+
+.ds-stage .ds-hero .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-hero .ds-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88);
+  color: #000000;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) {
+  --ds-text: #151515;
+  --ds-text-secondary: #383A3C;
+  --ds-text-muted: #4F5255;
+  --ds-border: #D2D2D2;
+  --ds-border-strong: #8A8D90;
+  --ds-bg-subtle: #E8E8E8;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #F0F0F0;
+  color: #151515;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h3,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-h2 {
+  color: #151515;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-body,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-lead {
+  color: #383A3C;
+}
+
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-muted,
+.ds-stage .ds-hero .ds-card:not(.ds-card-featured) .ds-label {
+  color: #4F5255;
+}
+
+.ds-stage .ds-hero .ds-card-featured {
+  --ds-text: #151515;
+  --ds-text-secondary: #383A3C;
+  --ds-text-muted: #4F5255;
+  --ds-border: #D2D2D2;
+  --ds-border-strong: #8A8D90;
+  --ds-bg-subtle: #E8E8E8;
+  --ds-surface: #FFFFFF;
+  --ds-surface-hover: #F5F5F5;
+  --ds-surface-inset: #F0F0F0;
+  color: #151515;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-h3,
+.ds-stage .ds-hero .ds-card-featured .ds-h2 {
+  color: #151515;
+}
+
+.ds-stage .ds-hero .ds-card-featured .ds-muted,
+.ds-stage .ds-hero .ds-card-featured .ds-label {
+  color: #4F5255;
+}
+
+.ds-stage .ds-nav {
+  --ds-text: #FFFFFF;
+  --ds-text-secondary: rgba(255, 255, 255, 0.84);
+  --ds-text-muted: rgba(255, 255, 255, 0.68);
+  --ds-border: rgba(255, 255, 255, 0.16);
+  --ds-surface-hover: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav .ds-btn-ghost {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ds-stage .ds-nav .ds-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.ds-stage .ds-nav .ds-badge {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.ds-stage .ds-nav .ds-btn-primary {
+  background: #FFFFFF;
+  color: #111111;
+  border-color: #FFFFFF;
+}
+
+.ds-stage .ds-card {
+  border-radius: var(--ds-radius-md);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 2px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 700;
+}
+
+.ds-stage .ds-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}

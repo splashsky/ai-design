@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Gusto Design System — Warm People-First Payroll & HR
+   Faithful translation of design-md/gusto/DESIGN.md
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Gusto Native Tokens */
+  --color-primary: #F45D48;
+  --color-primary-dark: #D44030;
+  --color-primary-light: #FEF0EE;
+  --color-secondary: #5B4FCF;
+  --color-bg-base: #FFFFFF;
+  --color-bg-subtle: #F8F8F8;
+  --color-bg-warm: #FFF8F7;
+  --color-text-primary: #1E1E2E;
+  --color-text-secondary: #5C5C7A;
+  --color-text-muted: #9E9EB8;
+  --color-border: #E2E2EF;
+  --color-border-subtle: #F0F0FA;
+  --color-success: #28A745;
+  --color-warning: #F5A623;
+  --color-error: #DC3545;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #FFFFFF;
+  --ds-bg-subtle: #FFF8F7;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #FEF0EE;
+  --ds-surface-inset: #F8F8F8;
+
+  /* Text Hierarchy */
+  --ds-text: #1E1E2E;
+  --ds-text-secondary: #43435E;
+  --ds-text-muted: #5C5C7A;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #D44030;
+  --ds-accent-hover: #B83324;
+  --ds-accent-soft: #FEF0EE;
+  --ds-accent-secondary: #5B4FCF;
+  --ds-accent-gradient: linear-gradient(135deg, #F45D48 0%, #D44030 100%);
+
+  /* Status Colors */
+  --ds-success: #1E7E34;
+  --ds-warning: #B36B00;
+  --ds-danger: #C82333;
+  --ds-info: #5B4FCF;
+
+  /* Borders & Focus */
+  --ds-border: #E2E2EF;
+  --ds-border-strong: #C9C9DF;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(244, 93, 72, 0.22);
+
+  /* Typography */
+  --ds-font-display: "Tiempos Text", "Georgia", serif;
+  --ds-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-serif: "Tiempos Text", "Georgia", serif;
+  --ds-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 15px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-btn: 8px;
+  --ds-radius-input: 8px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --ds-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1.05;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme */
+  --ds-term-bg: #1E1E2E;
+  --ds-term-header: #28283D;
+  --ds-term-text: #FFF8F7;
+  --ds-term-muted: #A6A6C2;
+  --ds-term-border: #3B3B58;
+  --ds-term-prompt: #F45D48;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #9E95F5;
+  --ds-term-string: #6EE7B7;
+  --ds-term-keyword: #FDE68A;
+  --ds-term-error: #FDA4AF;
+}
+
+/* ==========================================================================
+   Scoped Gusto People-First Overrides
+   ========================================================================== */
+
+.ds-stage {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--ds-font-sans);
+}
+
+.ds-stage .ds-nav {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.ds-stage .ds-hero {
+  background-color: var(--color-bg-warm);
+  border: 1px solid #FBE2DE;
+  border-radius: 16px;
+}
+
+.ds-stage .ds-hero h1,
+.ds-stage .ds-hero h2 {
+  font-family: var(--ds-font-serif);
+}
+
+.ds-stage .ds-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-card-featured {
+  background-color: var(--color-bg-warm);
+  border: 1px solid #F8C9C1;
+  border-top: 4px solid var(--color-primary);
+  border-radius: 12px;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-stage .ds-btn-primary {
+  background-color: var(--color-primary-dark);
+  color: #FFFFFF;
+  border: 1px solid var(--color-primary-dark);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background-color: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+  box-shadow: 0 3px 10px rgba(212, 64, 48, 0.25);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background-color: #9E2A1D;
+  border-color: #9E2A1D;
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background-color: var(--color-bg-warm);
+  border-color: #F4B9B0;
+  box-shadow: 0 2px 6px rgba(244, 93, 72, 0.08);
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background-color: var(--color-primary-light);
+  border-color: #F4B9B0;
+  transform: translateY(0.5px);
+}
+
+.ds-stage .ds-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-stage .ds-badge-accent {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--ds-focus-ring);
+  outline: none;
+}
+
+.ds-stage .ds-tab {
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.ds-stage .ds-tab:hover {
+  color: var(--color-primary-dark);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--color-primary-dark);
+  border-bottom: 2px solid var(--color-primary);
+  font-weight: 600;
+}
+
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage .ds-toggle.is-checked {
+  background-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: "Tiempos Text", 'Fraunces', Georgia, serif;
+  --ds-font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', monospace;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 4px;
+  --ds-hero-radius: 12px;
+}
+
+.ds-stage .ds-hero {
+  border-top: 3px solid var(--ds-text);
+  border-bottom: 1px solid var(--ds-border-strong);
+  box-shadow: none;
+}
+
+.ds-stage .ds-card {
+  box-shadow: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--ds-border-strong);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-blockquote {
+  font-family: var(--ds-font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+}

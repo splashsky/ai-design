@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Airtable Design System
+   Flexible no-code app building with bright trust-blue & optimistic clarity.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+.ds-stage {
+  /* Native Airtable Tokens */
+  --airtable-blue: #1C6BFF;
+  --airtable-blue-dark: #1557D6;
+  --airtable-blue-soft: #E8F0FF;
+  --ink-strong: #111827;
+  --ink-default: #334155;
+  --ink-muted: #64748B;
+  --surface-page: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --border-default: #E2E8F0;
+  --aqua: #18BFFF;
+  --yellow: #FACC15;
+  --coral: #FF6B6B;
+  --green: #16A34A;
+
+  /* Mode */
+  --ds-mode: light;
+
+  /* Surfaces */
+  --ds-bg: #F8FAFC;
+  --ds-bg-subtle: #F1F5F9;
+  --ds-surface: #FFFFFF;
+  --ds-surface-elevated: #FFFFFF;
+  --ds-surface-hover: #F1F6FF;
+  --ds-surface-inset: #EFF4FA;
+
+  /* Text Hierarchy */
+  --ds-text: #111827;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #58687D;
+  --ds-text-on-accent: #FFFFFF;
+  --ds-text-inverse: #FFFFFF;
+
+  /* Brand & Semantic Accents */
+  --ds-accent: #1C6BFF;
+  --ds-accent-hover: #1557D6;
+  --ds-accent-soft: #E8F0FF;
+  --ds-accent-secondary: #18BFFF;
+  --ds-accent-gradient: linear-gradient(135deg, #1C6BFF 0%, #18BFFF 100%);
+
+  /* Status Colors */
+  --ds-success: #16A34A;
+  --ds-warning: #CA8A04;
+  --ds-danger: #E11D48;
+  --ds-info: #1C6BFF;
+
+  /* Borders & Focus */
+  --ds-border: #E2E8F0;
+  --ds-border-strong: #CBD5E1;
+  --ds-border-width: 1px;
+  --ds-focus-ring: 0 0 0 3px rgba(28, 107, 255, 0.18);
+
+  /* Typography */
+  --ds-font-display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-serif: Georgia, serif;
+  --ds-font-mono: "SF Mono", "Roboto Mono", Menlo, monospace;
+
+  --ds-heading-weight: 700;
+  --ds-heading-tracking: -0.02em;
+  --ds-body-size: 16px;
+  --ds-body-line-height: 1.6;
+  --ds-label-transform: none;
+  --ds-label-tracking: 0.01em;
+
+  /* Radii & Shape Language */
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 20px;
+  --ds-radius-btn: 9999px;
+  --ds-radius-input: 12px;
+  --ds-radius-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --ds-shadow-sm: 0 6px 14px rgba(17, 24, 39, 0.06);
+  --ds-shadow-md: 0 8px 18px rgba(17, 24, 39, 0.08);
+  --ds-shadow-lg: 0 18px 30px rgba(17, 24, 39, 0.12);
+
+  /* Density & Control Feel */
+  --ds-density: 1;
+  --ds-btn-height: 44px;
+  --ds-btn-weight: 600;
+  --ds-btn-transform: none;
+
+  /* Terminal Emulator Theme (Builder Formula & Scripting) */
+  --ds-term-bg: #0F172A;
+  --ds-term-header: #1E293B;
+  --ds-term-text: #F8FAFC;
+  --ds-term-muted: #94A3B8;
+  --ds-term-border: #334155;
+  --ds-term-prompt: #18BFFF;
+  --ds-term-cmd: #FFFFFF;
+  --ds-term-accent: #60A5FA;
+  --ds-term-string: #FACC15;
+  --ds-term-keyword: #FF6B6B;
+  --ds-term-error: #F87171;
+}
+
+/* ==========================================================================
+   Airtable Scoped Component Overrides
+   ========================================================================== */
+
+.ds-stage .ds-nav {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.ds-stage .ds-hero {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E8F0FF 65%, #E6F8FF 100%);
+  border: 1px solid #D8E6FF;
+  border-radius: 20px;
+}
+
+.ds-stage .ds-btn-primary {
+  background: #1C6BFF;
+  color: #FFFFFF;
+  border: 1px solid #1C6BFF;
+  border-radius: 9999px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: #1557D6;
+  border-color: #1557D6;
+  box-shadow: 0 6px 14px rgba(28, 107, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.ds-stage .ds-btn-primary:active {
+  background: #1147B3;
+  border-color: #1147B3;
+  transform: translateY(0) scale(0.985);
+}
+
+.ds-stage .ds-btn-secondary {
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px solid #E2E8F0;
+  border-radius: 9999px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.ds-stage .ds-btn-secondary:active {
+  background: #EFF4FA;
+  border-color: #94A3B8;
+  transform: scale(0.985);
+}
+
+.ds-stage .ds-toggle.is-on {
+  background: #1C6BFF;
+}
+
+.ds-stage .ds-tab.is-active {
+  color: #1C6BFF;
+  border-bottom-color: #1C6BFF;
+}
+
+.ds-stage .ds-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  box-shadow: 0 6px 14px rgba(17, 24, 39, 0.05);
+}
+
+.ds-stage .ds-card-featured {
+  background: #FFFFFF;
+  border: 1.5px solid #1C6BFF;
+  border-radius: 20px;
+  box-shadow: 0 18px 30px rgba(17, 24, 39, 0.10);
+}
+
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  background: #FFFFFF;
+  color: #111827;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  min-height: 44px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: #1C6BFF;
+  box-shadow: 0 0 0 3px rgba(28, 107, 255, 0.14);
+}
+
+.ds-stage .ds-badge-accent {
+  background: #E8F0FF;
+  color: #1557D6;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contrast, Typography & Element Polish (auto-verified)
+   ========================================================================== */
+
+:root,
+.ds-stage {
+  --ds-font-display: 'Inter Tight', sans-serif;
+  --ds-font-sans: 'DM Sans', sans-serif;
+  --ds-toggle-radius: 9999px;
+  --ds-badge-radius: 9999px;
+  --ds-hero-radius: 20px;
+}
+
+.ds-stage .ds-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ds-stage .ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}
