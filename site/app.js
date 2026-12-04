@@ -4,12 +4,16 @@
  */
 
 const APPS = [
-  { id: 'website', label: 'Website', module: './apps/website.js', desc: 'Landing page, hero, features & pricing' },
-  { id: 'blog', label: 'Blog', module: './apps/blog.js', desc: 'Editorial article, typography & pull quotes' },
-  { id: 'terminal', label: 'Terminal', module: './apps/terminal.js', desc: 'Interactive themed CLI emulator' },
-  { id: 'settings', label: 'OS Settings', module: './apps/settings.js', desc: 'Desktop preferences, toggles & forms' },
-  { id: 'dashboard', label: 'Dashboard', module: './apps/dashboard.js', desc: 'KPIs, data table & workspace widgets' },
-  { id: 'spec', label: 'Spec & CSS', module: './apps/spec.js', desc: 'Live token palette, type scale & CSS spec' },
+  { id: 'website', label: 'Website', module: './apps/website.js', desc: 'Landing page, hero, features & pricing', key: '1' },
+  { id: 'blog', label: 'Blog', module: './apps/blog.js', desc: 'Editorial article, typography & pull quotes', key: '2' },
+  { id: 'settings', label: 'macOS Settings', module: './apps/settings.js', desc: 'Desktop preferences, toggles & forms', key: '3' },
+  { id: 'terminal', label: 'Terminal', module: './apps/terminal.js', desc: 'Interactive themed CLI emulator', key: '4' },
+  { id: 'dashboard', label: 'Dashboard', module: './apps/dashboard.js', desc: 'KPIs, data table & workspace widgets', key: '5' },
+  { id: 'chat', label: 'Team Chat', module: './apps/chat.js', desc: 'Channels, threads & real-time messaging', key: '6' },
+  { id: 'music', label: 'Music Player', module: './apps/music.js', desc: 'Now playing, queue, waveform & controls', key: '7' },
+  { id: 'mail', label: 'Mail Client', module: './apps/mail.js', desc: 'Inbox list, message reader & quick compose', key: '8' },
+  { id: 'canvas', label: 'Design Tool', module: './apps/canvas.js', desc: 'Layers, artboard inspector & vector controls', key: '9' },
+  { id: 'spec', label: 'Spec & CSS', module: './apps/spec.js', desc: 'Live token palette, type scale & CSS spec', key: '0' },
 ];
 
 const KNOWN_GOOGLE_FONTS = new Map([
@@ -798,6 +802,9 @@ async function switchApp(appId) {
     const active = tab.dataset.app === appId;
     tab.classList.toggle('is-active', active);
     tab.setAttribute('aria-selected', String(active));
+    if (active) {
+      tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   });
 
   syncUrlParams();
@@ -879,11 +886,35 @@ function closePalette() {
 function renderPaletteResults(query) {
   const q = query.trim();
 
+  const actions = [
+    {
+      type: 'action',
+      action: 'toggle-era',
+      name: 'Toggle 2008–12 Tactile Layer',
+      sub:
+        state.era === '2010'
+          ? 'Currently ON — switch back to modern flat layer (T)'
+          : 'Currently OFF — matte paper, linen weave & brushed metal (T)',
+      keywords: 'toggle 2008 2010 2012 tactile skeuomorphic era texture layer linen paper',
+      badge: state.era === '2010' ? 'ON' : 'OFF',
+    },
+  ];
+
+  const matchedActions = actions
+    .map((act) => ({
+      ...act,
+      score: q
+        ? Math.max(fuzzyScore(q, act.name), fuzzyScore(q, act.sub) * 0.8, fuzzyScore(q, act.keywords) * 0.9)
+        : 40,
+    }))
+    .filter((act) => act.score > 0);
+
   const matchedApps = APPS.map((a) => ({
     type: 'app',
     id: a.id,
     name: a.label,
     sub: a.desc,
+    key: a.key,
     score: q ? Math.max(fuzzyScore(q, a.label), fuzzyScore(q, a.desc)) : 50,
   }))
     .filter((a) => a.score > 0)
@@ -906,12 +937,12 @@ function renderPaletteResults(query) {
     .sort((a, b) => b.score - a.score)
     .slice(0, q ? 24 : 18);
 
-  state.paletteItems = [...matchedThemes, ...matchedApps];
+  state.paletteItems = [...matchedThemes, ...matchedApps, ...matchedActions];
   state.paletteIndex = 0;
 
   if (state.paletteItems.length === 0) {
     dom.paletteResults.innerHTML =
-      '<div class="shell-empty-state">No matching design systems or apps.</div>';
+      '<div class="shell-empty-state">No matching design systems, apps, or actions.</div>';
     return;
   }
 
@@ -941,7 +972,7 @@ function renderPaletteResults(query) {
   }
 
   if (matchedApps.length > 0) {
-    html += `<div class="shell-palette-group-label">Apps</div>`;
+    html += `<div class="shell-palette-group-label">Apps (${matchedApps.length})</div>`;
     for (const item of matchedApps) {
       html += `
         <button type="button" class="shell-palette-item ${idx === 0 ? 'is-selected' : ''}" data-pidx="${idx}" role="option">
@@ -949,7 +980,23 @@ function renderPaletteResults(query) {
             <span class="shell-palette-item-name">${escapeHtml(item.name)}</span>
             <span class="shell-palette-item-sub">${escapeHtml(item.sub)}</span>
           </span>
-          <span class="shell-mode-badge">App</span>
+          <span class="shell-mode-badge">App ${escapeHtml(item.key || '')}</span>
+        </button>
+      `;
+      idx++;
+    }
+  }
+
+  if (matchedActions.length > 0) {
+    html += `<div class="shell-palette-group-label">Actions</div>`;
+    for (const item of matchedActions) {
+      html += `
+        <button type="button" class="shell-palette-item ${idx === 0 ? 'is-selected' : ''}" data-pidx="${idx}" role="option">
+          <span class="shell-palette-item-left">
+            <span class="shell-palette-item-name">${escapeHtml(item.name)}</span>
+            <span class="shell-palette-item-sub">${escapeHtml(item.sub)}</span>
+          </span>
+          <span class="shell-mode-badge">${escapeHtml(item.badge)}</span>
         </button>
       `;
       idx++;
@@ -979,6 +1026,8 @@ function selectPaletteItem(index = state.paletteIndex) {
     switchTheme(item.theme.slug);
   } else if (item.type === 'app') {
     switchApp(item.id);
+  } else if (item.type === 'action' && item.action === 'toggle-era') {
+    setEra(state.era === '2010' ? 'modern' : '2010', true);
   }
 }
 
@@ -1151,8 +1200,14 @@ function bindEvents() {
     } else if (e.key.toLowerCase() === 'i') {
       e.preventDefault();
       setInspectorOpen(!state.inspectorOpen);
-    } else if (e.key >= '1' && e.key <= '6') {
+    } else if (e.key >= '1' && e.key <= '9') {
       const appDef = APPS[Number(e.key) - 1];
+      if (appDef) {
+        e.preventDefault();
+        switchApp(appDef.id);
+      }
+    } else if (e.key === '0') {
+      const appDef = APPS[9];
       if (appDef) {
         e.preventDefault();
         switchApp(appDef.id);

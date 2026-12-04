@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Design AI Studio — 300 Real-World Design Systems</title>
-  <meta name="description" content="Interactive showcase studio for 300 real-world company design systems rendered live across 6 apps.">
+  <meta name="description" content="Interactive showcase studio for 300 real-world company design systems rendered live across 10 apps.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='7' height='7' rx='2' fill='%236366F1'/%3E%3Crect x='10' y='1' width='7' height='7' rx='3.5' fill='%23EC4899'/%3E%3Crect x='1' y='10' width='7' height='7' rx='3.5' fill='%2310B981'/%3E%3Crect x='10' y='10' width='7' height='7' rx='2' fill='%23F59E0B'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,16 +81,6 @@
         </button>
       </div>
 
-      <!-- App Switcher Segmented Tabs -->
-      <nav class="shell-app-tabs" role="tablist" aria-label="Preview apps">
-        <button class="shell-app-tab is-active" type="button" role="tab" aria-selected="true" data-app="website">Website</button>
-        <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="blog">Blog</button>
-        <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="terminal">Terminal</button>
-        <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="settings">OS Settings</button>
-        <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="dashboard">Dashboard</button>
-        <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="spec">Spec &amp; CSS</button>
-      </nav>
-
       <!-- Viewport + Era Layer + Inspector Controls -->
       <div class="shell-topbar-right">
         <button id="btn-toggle-era" class="shell-era-btn" type="button" title="Toggle 2008–2012 subtle gradients &amp; tactile textures layer (T)" aria-pressed="false">
@@ -132,6 +122,94 @@
         </button>
       </div>
     </header>
+
+    <!-- Dedicated 10-App Navigation Strip -->
+    <nav class="shell-appbar" role="tablist" aria-label="Preview interfaces">
+      <button class="shell-app-tab is-active" type="button" role="tab" aria-selected="true" data-app="website">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M1.5 5.5H14.5" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        <span>Website</span>
+        <span class="shell-tab-key">1</span>
+      </button>
+      <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="blog">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2.5" y="1.8" width="11" height="12.4" rx="1.8" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M5 5.5H11M5 8.2H11M5 10.9H8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span>Blog</span>
+        <span class="shell-tab-key">2</span>
+      </button>
+      <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="settings">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="5.5" cy="4.5" r="1.6" fill="var(--shell-bg)" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="10.5" cy="8" r="1.6" fill="var(--shell-bg)" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="6.5" cy="11.5" r="1.6" fill="var(--shell-bg)" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        <span>macOS Settings</span>
+        <span class="shell-tab-key">3</span>
+      </button>
+      <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="terminal">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4.5 6.2L6.8 8L4.5 9.8M8.2 10H11.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Terminal</span>
+        <span class="shell-tab-key">4</span>
+      </button>
+      <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="dashboard">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.35"/>
+          <rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.35"/>
+          <rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.35"/>
+          <rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.35"/>
+        </svg>
+        <span>Dashboard</span>
+        <span class="shell-tab-key">5</span>
+      </button>
+      <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="chat">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 3.5C2.5 2.7 3.2 2 4 2H12C12.8 2 13.5 2.7 13.5 3.5V9.5C13.5 10.3 12.8 11 12 11H6.5L3.5 13.5V11H4C3.2 11 2.5 10.3 2.5 9.5V3.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+          <path d="M5.5 5.8H10.5M5.5 8.1H8.6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+        <span>Team Chat</span>
+        <span class="shell-tab-key">6</span>
+      </button>
+      <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="music">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M6.5 11.8V4.2L13 2.8V10.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="4.7" cy="11.8" r="1.8" stroke="currentColor" stroke-width="1.35"/>
+          <circle cx="11.2" cy="10.4" r="1.8" stroke="currentColor" stroke-width="1.35"/>
+        </svg>
+        <span>Music Player</span>
+        <span class="shell-tab-key">7</span>
+      </button>
+      <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="mail">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1.8" y="3" width="12.4" height="10" rx="1.8" stroke="currentColor" stroke-width="1.35"/>
+          <path d="M2.5 4.2L8 8.4L13.5 4.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Mail Client</span>
+        <span class="shell-tab-key">8</span>
+      </button>
+      <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="canvas">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 13L5.6 3.5L13 6.4L9 8.6L3 13Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+          <circle cx="11.8" cy="11.8" r="1.8" stroke="currentColor" stroke-width="1.35"/>
+        </svg>
+        <span>Design Tool</span>
+        <span class="shell-tab-key">9</span>
+      </button>
+      <button class="shell-app-tab" type="button" role="tab" aria-selected="false" data-app="spec">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M5.5 4.5L2 8L5.5 11.5M10.5 4.5L14 8L10.5 11.5M8.8 3.2L7.2 12.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Spec &amp; CSS</span>
+        <span class="shell-tab-key">0</span>
+      </button>
+    </nav>
 
     <!-- Workspace -->
     <div class="shell-workspace">
@@ -218,7 +296,7 @@
           <circle cx="7.2" cy="7.2" r="4.7" stroke="currentColor" stroke-width="1.5"/>
           <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-        <input id="palette-search" class="shell-palette-input" type="text" placeholder="Jump to any of 300 design systems or 6 apps…" autocomplete="off" spellcheck="false">
+        <input id="palette-search" class="shell-palette-input" type="text" placeholder="Jump to any of 300 design systems, 10 apps, or actions…" autocomplete="off" spellcheck="false">
         <kbd class="shell-kbd">ESC</kbd>
       </div>
       <div id="palette-results" class="shell-palette-results" role="listbox"></div>
@@ -228,7 +306,7 @@
         <span><kbd class="shell-kbd">[</kbd><kbd class="shell-kbd">]</kbd> Flip</span>
         <span><kbd class="shell-kbd">R</kbd> Random</span>
         <span><kbd class="shell-kbd">T</kbd> 2008–12</span>
-        <span><kbd class="shell-kbd">1–6</kbd> Apps</span>
+        <span><kbd class="shell-kbd">1–0</kbd> Apps</span>
         <span><kbd class="shell-kbd">I</kbd> Inspect</span>
       </div>
     </div>
