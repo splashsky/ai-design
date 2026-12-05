@@ -109,7 +109,7 @@
     ],
     "fontSummary": "Airbnb Cereal VF",
     "density": "normal",
-    "widgetLanguage": "consumer-plush",
+    "widgetLanguage": "airbnb-cereal-warmth",
     "cssPath": "design-md/airbnb/design.css",
     "mdPath": "design-md/airbnb/DESIGN.md"
   },
@@ -261,7 +261,7 @@
     ],
     "fontSummary": "Tiempos Text",
     "density": "normal",
-    "widgetLanguage": "editorial-ink",
+    "widgetLanguage": "anthropic-editorial-paper",
     "cssPath": "design-md/anthropic/design.css",
     "mdPath": "design-md/anthropic/DESIGN.md"
   },
@@ -280,7 +280,7 @@
     ],
     "fontSummary": "SF Pro Display",
     "density": "airy",
-    "widgetLanguage": "cupertino-glass",
+    "widgetLanguage": "apple-cupertino-glass",
     "cssPath": "design-md/apple/design.css",
     "mdPath": "design-md/apple/DESIGN.md"
   },
@@ -337,7 +337,7 @@
     ],
     "fontSummary": "Bricolage Grotesque",
     "density": "normal",
-    "widgetLanguage": "obsidian-glass",
+    "widgetLanguage": "arc-browser-tactile",
     "cssPath": "design-md/arc/design.css",
     "mdPath": "design-md/arc/DESIGN.md"
   },
@@ -641,7 +641,7 @@
     ],
     "fontSummary": "IBM Plex Mono",
     "density": "compact",
-    "widgetLanguage": "swiss-precision",
+    "widgetLanguage": "bloomberg-terminal-grid",
     "cssPath": "design-md/bloomberg/design.css",
     "mdPath": "design-md/bloomberg/DESIGN.md"
   },
@@ -869,7 +869,7 @@
     ],
     "fontSummary": "Canva Sans",
     "density": "normal",
-    "widgetLanguage": "consumer-plush",
+    "widgetLanguage": "canva-studio-vibrant",
     "cssPath": "design-md/canva/design.css",
     "mdPath": "design-md/canva/DESIGN.md"
   },
@@ -1059,7 +1059,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
-    "widgetLanguage": "enterprise-utilitarian",
+    "widgetLanguage": "cloudflare-edge-blueprint",
     "cssPath": "design-md/cloudflare/design.css",
     "mdPath": "design-md/cloudflare/DESIGN.md"
   },
@@ -1135,7 +1135,7 @@
     ],
     "fontSummary": "Coinbase Sans",
     "density": "normal",
-    "widgetLanguage": "fintech-crisp",
+    "widgetLanguage": "coinbase-blue-precision",
     "cssPath": "design-md/coinbase/design.css",
     "mdPath": "design-md/coinbase/DESIGN.md"
   },
@@ -1287,7 +1287,7 @@
     ],
     "fontSummary": "Geist",
     "density": "compact",
-    "widgetLanguage": "obsidian-glass",
+    "widgetLanguage": "cursor-editor-precision",
     "cssPath": "design-md/cursor/design.css",
     "mdPath": "design-md/cursor/DESIGN.md"
   },
@@ -1325,7 +1325,7 @@
     ],
     "fontSummary": "National 2",
     "density": "compact",
-    "widgetLanguage": "enterprise-utilitarian",
+    "widgetLanguage": "datadog-telemetry-dense",
     "cssPath": "design-md/datadog/design.css",
     "mdPath": "design-md/datadog/DESIGN.md"
   },
@@ -1458,7 +1458,7 @@
     ],
     "fontSummary": "Poppins",
     "density": "normal",
-    "widgetLanguage": "consumer-plush",
+    "widgetLanguage": "discord-blurple-guild",
     "cssPath": "design-md/discord/design.css",
     "mdPath": "design-md/discord/DESIGN.md"
   },
@@ -1629,7 +1629,7 @@
     ],
     "fontSummary": "din-round",
     "density": "normal",
-    "widgetLanguage": "toyetic-3d",
+    "widgetLanguage": "duolingo-toyetic-3d",
     "cssPath": "design-md/duolingo/design.css",
     "mdPath": "design-md/duolingo/DESIGN.md"
   },
@@ -1819,7 +1819,7 @@
     ],
     "fontSummary": "ABCWhytePlusVariable",
     "density": "normal",
-    "widgetLanguage": "neobrutalist-ink",
+    "widgetLanguage": "figma-canvas-craft",
     "cssPath": "design-md/figma/design.css",
     "mdPath": "design-md/figma/DESIGN.md"
   },
@@ -1876,7 +1876,7 @@
     ],
     "fontSummary": "Syne",
     "density": "normal",
-    "widgetLanguage": "obsidian-glass",
+    "widgetLanguage": "framer-motion-glass",
     "cssPath": "design-md/framer/design.css",
     "mdPath": "design-md/framer/DESIGN.md"
   },
@@ -1952,7 +1952,7 @@
     ],
     "fontSummary": "Mona Sans",
     "density": "compact",
-    "widgetLanguage": "enterprise-utilitarian",
+    "widgetLanguage": "github-primer-crisp",
     "cssPath": "design-md/github/design.css",
     "mdPath": "design-md/github/DESIGN.md"
   },
@@ -2028,7 +2028,7 @@
     ],
     "fontSummary": "Google Sans",
     "density": "normal",
-    "widgetLanguage": "material-tonal",
+    "widgetLanguage": "google-material-3",
     "cssPath": "design-md/google/design.css",
     "mdPath": "design-md/google/DESIGN.md"
   },
@@ -2351,7 +2351,7 @@
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "normal",
-    "widgetLanguage": "swiss-precision",
+    "widgetLanguage": "ibm-carbon-swiss",
     "cssPath": "design-md/ibm/design.css",
     "mdPath": "design-md/ibm/DESIGN.md"
   },
@@ -2655,7 +2655,7 @@
     ],
     "fontSummary": "Inter Variable",
     "density": "compact",
-    "widgetLanguage": "obsidian-glass",
+    "widgetLanguage": "linear-luminous",
     "cssPath": "design-md/linear/design.css",
     "mdPath": "design-md/linear/DESIGN.md"
   },
@@ -2864,7 +2864,7 @@
     ],
     "fontSummary": "Charter",
     "density": "airy",
-    "widgetLanguage": "editorial-ink",
+    "widgetLanguage": "medium-literary-press",
     "cssPath": "design-md/medium/design.css",
     "mdPath": "design-md/medium/DESIGN.md"
   },
@@ -2883,7 +2883,7 @@
     ],
     "fontSummary": "Söhne",
     "density": "normal",
-    "widgetLanguage": "fintech-crisp",
+    "widgetLanguage": "mercury-banking-serenity",
     "cssPath": "design-md/mercury/design.css",
     "mdPath": "design-md/mercury/DESIGN.md"
   },
@@ -2978,7 +2978,7 @@
     ],
     "fontSummary": "Roobert",
     "density": "normal",
-    "widgetLanguage": "neobrutalist-ink",
+    "widgetLanguage": "miro-whiteboard-sticky",
     "cssPath": "design-md/miro/design.css",
     "mdPath": "design-md/miro/DESIGN.md"
   },
@@ -3187,7 +3187,7 @@
     ],
     "fontSummary": "Netflix Sans",
     "density": "normal",
-    "widgetLanguage": "cyber-chamfer",
+    "widgetLanguage": "netflix-cinema-bold",
     "cssPath": "design-md/netflix/design.css",
     "mdPath": "design-md/netflix/DESIGN.md"
   },
@@ -3282,7 +3282,7 @@
     ],
     "fontSummary": "NDot",
     "density": "airy",
-    "widgetLanguage": "hardware-dot",
+    "widgetLanguage": "nothing-glyph-hardware",
     "cssPath": "design-md/nothing/design.css",
     "mdPath": "design-md/nothing/DESIGN.md"
   },
@@ -3301,7 +3301,7 @@
     ],
     "fontSummary": "Notion Inter",
     "density": "normal",
-    "widgetLanguage": "editorial-ink",
+    "widgetLanguage": "notion-paper-blocks",
     "cssPath": "design-md/notion/design.css",
     "mdPath": "design-md/notion/DESIGN.md"
   },
@@ -3358,7 +3358,7 @@
     ],
     "fontSummary": "NVIDIA Sans",
     "density": "normal",
-    "widgetLanguage": "cyber-chamfer",
+    "widgetLanguage": "nvidia-geforce-chamfer",
     "cssPath": "design-md/nvidia/design.css",
     "mdPath": "design-md/nvidia/DESIGN.md"
   },
@@ -3434,7 +3434,7 @@
     ],
     "fontSummary": "Söhne",
     "density": "normal",
-    "widgetLanguage": "obsidian-glass",
+    "widgetLanguage": "openai-calm-atelier",
     "cssPath": "design-md/openai/design.css",
     "mdPath": "design-md/openai/DESIGN.md"
   },
@@ -3833,7 +3833,7 @@
     ],
     "fontSummary": "Matter",
     "density": "normal",
-    "widgetLanguage": "neobrutalist-ink",
+    "widgetLanguage": "posthog-hedgehog-ink",
     "cssPath": "design-md/posthog/design.css",
     "mdPath": "design-md/posthog/DESIGN.md"
   },
@@ -3985,7 +3985,7 @@
     ],
     "fontSummary": "Inter Tight",
     "density": "compact",
-    "widgetLanguage": "obsidian-glass",
+    "widgetLanguage": "raycast-command-glass",
     "cssPath": "design-md/raycast/design.css",
     "mdPath": "design-md/raycast/DESIGN.md"
   },
@@ -4156,7 +4156,7 @@
     ],
     "fontSummary": "Geist",
     "density": "normal",
-    "widgetLanguage": "obsidian-glass",
+    "widgetLanguage": "resend-monolith-glow",
     "cssPath": "design-md/resend/design.css",
     "mdPath": "design-md/resend/DESIGN.md"
   },
@@ -4460,7 +4460,7 @@
     ],
     "fontSummary": "Plus Jakarta Sans",
     "density": "compact",
-    "widgetLanguage": "consumer-plush",
+    "widgetLanguage": "shopify-polaris-bevel",
     "cssPath": "design-md/shopify/design.css",
     "mdPath": "design-md/shopify/DESIGN.md"
   },
@@ -4498,7 +4498,7 @@
     ],
     "fontSummary": "Larsseit",
     "density": "normal",
-    "widgetLanguage": "consumer-plush",
+    "widgetLanguage": "slack-aubergine-crisp",
     "cssPath": "design-md/slack/design.css",
     "mdPath": "design-md/slack/DESIGN.md"
   },
@@ -4669,7 +4669,7 @@
     ],
     "fontSummary": "SpotifyMixUITitle",
     "density": "normal",
-    "widgetLanguage": "consumer-plush",
+    "widgetLanguage": "spotify-encore-plush",
     "cssPath": "design-md/spotify/design.css",
     "mdPath": "design-md/spotify/DESIGN.md"
   },
@@ -4745,7 +4745,7 @@
     ],
     "fontSummary": "Motiva Sans",
     "density": "compact",
-    "widgetLanguage": "cyber-chamfer",
+    "widgetLanguage": "steam-deck-tactile",
     "cssPath": "design-md/steam/design.css",
     "mdPath": "design-md/steam/DESIGN.md"
   },
@@ -4802,7 +4802,7 @@
     ],
     "fontSummary": "Sohne",
     "density": "normal",
-    "widgetLanguage": "fintech-crisp",
+    "widgetLanguage": "stripe-prismatic",
     "cssPath": "design-md/stripe/design.css",
     "mdPath": "design-md/stripe/DESIGN.md"
   },
@@ -4840,7 +4840,7 @@
     ],
     "fontSummary": "Georgia",
     "density": "airy",
-    "widgetLanguage": "editorial-ink",
+    "widgetLanguage": "substack-print-ink",
     "cssPath": "design-md/substack/design.css",
     "mdPath": "design-md/substack/DESIGN.md"
   },
@@ -4859,7 +4859,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
-    "widgetLanguage": "terminal-hacker",
+    "widgetLanguage": "supabase-emerald-studio",
     "cssPath": "design-md/supabase/design.css",
     "mdPath": "design-md/supabase/DESIGN.md"
   },
@@ -4973,7 +4973,7 @@
     ],
     "fontSummary": "Gotham",
     "density": "airy",
-    "widgetLanguage": "luxury-atelier",
+    "widgetLanguage": "tesla-cockpit-minimal",
     "cssPath": "design-md/tesla/design.css",
     "mdPath": "design-md/tesla/DESIGN.md"
   },
@@ -5144,7 +5144,7 @@
     ],
     "fontSummary": "Roobert",
     "density": "normal",
-    "widgetLanguage": "cyber-chamfer",
+    "widgetLanguage": "twitch-glitch-offset",
     "cssPath": "design-md/twitch/design.css",
     "mdPath": "design-md/twitch/DESIGN.md"
   },
@@ -5182,7 +5182,7 @@
     ],
     "fontSummary": "Uber Move Display",
     "density": "normal",
-    "widgetLanguage": "consumer-plush",
+    "widgetLanguage": "uber-base-geometric",
     "cssPath": "design-md/uber/design.css",
     "mdPath": "design-md/uber/DESIGN.md"
   },
@@ -5258,7 +5258,7 @@
     ],
     "fontSummary": "Geist",
     "density": "normal",
-    "widgetLanguage": "obsidian-glass",
+    "widgetLanguage": "vercel-geist-grid",
     "cssPath": "design-md/vercel/design.css",
     "mdPath": "design-md/vercel/DESIGN.md"
   },
