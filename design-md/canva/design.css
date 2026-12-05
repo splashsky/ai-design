@@ -676,3 +676,350 @@
 .ds-stage .ds-kbd {
   border-radius: 8px;
 }
+
+/* === Bespoke Widget Language === */
+
+:root,
+.ds-stage {
+  --ds-widget-language: "canva-studio-vibrant";
+  --ds-toggle-w: 44px;
+  --ds-toggle-h: 24px;
+  --ds-toggle-knob: 18px;
+  --ds-toggle-border-w: 1px;
+  --ds-toggle-radius: 9999px;
+  --ds-toggle-knob-radius: 9999px;
+  --ds-slider-track-h: 6px;
+  --ds-slider-track-radius: 9999px;
+  --ds-slider-thumb-w: 20px;
+  --ds-slider-thumb-h: 20px;
+  --ds-slider-thumb-radius: 9999px;
+  --ds-slider-thumb-border-w: 3px;
+  --ds-check-size: 18px;
+  --ds-check-radius: 6px;
+  --ds-check-border-w: 1.5px;
+  --ds-progress-h: 8px;
+  --ds-progress-radius: 9999px;
+  --ds-badge-radius: 9999px;
+}
+
+/* Plush 10px Gradient-Kissed Creative Studio Buttons */
+.ds-stage .ds-btn {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, filter 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.ds-stage .ds-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ds-surface), 0 0 0 4px var(--ds-accent);
+}
+
+.ds-stage .ds-btn-primary,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary {
+  background: linear-gradient(100deg, #00B4BE 0%, #7D2AE8 100%);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 4px 14px color-mix(in srgb, var(--ds-accent) 30%, transparent);
+}
+
+.ds-stage .ds-btn-primary:hover,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary:hover {
+  background: linear-gradient(100deg, #00C4CC 0%, #8B3DFF 100%);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 22px color-mix(in srgb, var(--ds-accent) 42%, transparent);
+}
+
+.ds-stage .ds-btn-primary:active,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  filter: brightness(0.95);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ds-accent) 24%, transparent);
+}
+
+.ds-stage .ds-btn-secondary,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary {
+  background: var(--ds-surface-elevated);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ds-text) 6%, transparent);
+}
+
+.ds-stage .ds-btn-secondary:hover,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary:hover {
+  background: var(--ds-surface-hover);
+  color: var(--ds-text);
+  border-color: color-mix(in srgb, var(--ds-accent) 45%, var(--ds-border-strong));
+  transform: translateY(-1px);
+}
+
+/* Preserve High-Contrast White Primary CTA on Gradient Hero */
+.ds-stage .ds-hero .ds-btn-primary {
+  background: #FFFFFF;
+  color: #1E293B;
+  border-color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
+.ds-stage .ds-hero .ds-btn-primary:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0F172A;
+}
+
+/* Friendly Generous 44x24 Pill Toggle */
+.ds-stage .ds-toggle,
+.ds-stage[data-design-mode="dark"] .ds-toggle {
+  width: var(--ds-toggle-w);
+  height: var(--ds-toggle-h);
+  padding: 0 2px;
+  border-radius: var(--ds-toggle-radius);
+  border: var(--ds-toggle-border-w) solid var(--ds-border-strong);
+  background: color-mix(in srgb, var(--ds-text) 14%, var(--ds-surface-inset));
+}
+
+.ds-stage .ds-toggle::after {
+  width: var(--ds-toggle-knob);
+  height: var(--ds-toggle-knob);
+  border-radius: var(--ds-toggle-knob-radius);
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage[data-design-mode="dark"] .ds-toggle.is-on,
+.ds-stage[data-design-mode="dark"] .ds-toggle[aria-checked="true"] {
+  background: linear-gradient(90deg, #00B4BE 0%, #7D2AE8 100%);
+  border-color: transparent;
+}
+
+.ds-stage .ds-toggle.is-on::after,
+.ds-stage .ds-toggle[aria-checked="true"]::after {
+  transform: translateX(calc(var(--ds-toggle-w) - var(--ds-toggle-knob) - var(--ds-toggle-border-w) * 2 - 4px));
+  background: #FFFFFF;
+}
+
+/* Smooth 6px Rounded Slider Track with Vibrant 20px Circular Knob & Hover Halo */
+.ds-stage .ds-slider::-webkit-slider-runnable-track {
+  height: var(--ds-slider-track-h);
+  border-radius: var(--ds-slider-track-radius);
+  background: color-mix(in srgb, var(--ds-accent) 18%, var(--ds-border));
+  border: none;
+}
+
+.ds-stage .ds-slider::-moz-range-track {
+  height: var(--ds-slider-track-h);
+  border-radius: var(--ds-slider-track-radius);
+  background: color-mix(in srgb, var(--ds-accent) 18%, var(--ds-border));
+  border: none;
+}
+
+.ds-stage .ds-slider::-webkit-slider-thumb {
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
+  margin-top: calc((var(--ds-slider-track-h) - var(--ds-slider-thumb-h)) / 2);
+  border-radius: var(--ds-slider-thumb-radius);
+  background: var(--ds-accent);
+  border: var(--ds-slider-thumb-border-w) solid var(--ds-surface);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ds-accent) 36%, rgba(0, 0, 0, 0.22));
+}
+
+.ds-stage .ds-slider::-moz-range-thumb {
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
+  border-radius: var(--ds-slider-thumb-radius);
+  background: var(--ds-accent);
+  border: var(--ds-slider-thumb-border-w) solid var(--ds-surface);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ds-accent) 36%, rgba(0, 0, 0, 0.22));
+}
+
+.ds-stage .ds-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ds-accent) 22%, transparent), 0 3px 10px rgba(0, 0, 0, 0.24);
+}
+
+.ds-stage .ds-slider:hover::-moz-range-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ds-accent) 22%, transparent), 0 3px 10px rgba(0, 0, 0, 0.24);
+}
+
+/* Soft-Rounded 6px Checkboxes & Friendly Radios */
+.ds-stage .ds-checkbox {
+  width: var(--ds-check-size);
+  height: var(--ds-check-size);
+  border-radius: var(--ds-check-radius);
+  border: var(--ds-check-border-w) solid var(--ds-border-strong);
+  background: var(--ds-surface);
+}
+
+.ds-stage .ds-checkbox:checked {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+}
+
+.ds-stage .ds-radio {
+  width: var(--ds-check-size);
+  height: var(--ds-check-size);
+  border-radius: 9999px;
+  border: var(--ds-check-border-w) solid var(--ds-border-strong);
+  background: var(--ds-surface);
+}
+
+.ds-stage .ds-radio:checked {
+  border-color: var(--ds-accent);
+}
+
+/* Approachable 12px Creative Inputs */
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea,
+.ds-stage[data-design-mode="dark"] .ds-input,
+.ds-stage[data-design-mode="dark"] .ds-select,
+.ds-stage[data-design-mode="dark"] .ds-textarea {
+  border-radius: 12px;
+  border: 1.5px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.ds-stage[data-design-mode="dark"] .ds-input,
+.ds-stage[data-design-mode="dark"] .ds-select,
+.ds-stage[data-design-mode="dark"] .ds-textarea {
+  background: var(--ds-surface-inset);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--ds-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-accent) 22%, transparent);
+  outline: none;
+}
+
+/* Playful Pill Segmented Control & Full-Pill Solid Active Tabs */
+.ds-stage .ds-segmented {
+  border-radius: 9999px;
+  padding: 4px;
+  background: var(--ds-surface-inset);
+  border: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-segmented > button {
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-segmented > button.is-active {
+  background: var(--ds-surface-elevated);
+  color: var(--ds-text);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ds-text) 10%, transparent);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: none;
+  gap: 6px;
+}
+
+.ds-stage .ds-tab {
+  border-radius: 9999px;
+  border-bottom: none;
+  font-weight: 600;
+}
+
+.ds-stage .ds-tab.is-active,
+.ds-stage[data-design-mode="dark"] .ds-tab.is-active {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border-bottom-color: transparent;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--ds-accent) 28%, transparent);
+}
+
+/* Playful Pill Badges & Gradient Progress */
+.ds-stage .ds-badge,
+.ds-stage[data-design-mode="dark"] .ds-badge {
+  border-radius: var(--ds-badge-radius);
+  padding: 4px 11px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-badge-accent,
+.ds-stage[data-design-mode="dark"] .ds-badge-accent {
+  background: var(--ds-accent-soft);
+  color: color-mix(in srgb, var(--ds-accent) 88%, var(--ds-text));
+  border-color: color-mix(in srgb, var(--ds-accent) 30%, transparent);
+}
+
+.ds-stage .ds-progress {
+  height: var(--ds-progress-h);
+  border-radius: var(--ds-progress-radius);
+  background: color-mix(in srgb, var(--ds-accent) 14%, var(--ds-surface-inset));
+}
+
+.ds-stage .ds-progress > span,
+.ds-stage .ds-progress > div {
+  border-radius: var(--ds-progress-radius);
+  background: linear-gradient(90deg, #00C4CC 0%, #8B3DFF 100%);
+}
+
+/* Clean Buoyant Studio Cards with Soft Elevated Hover Float */
+.ds-stage .ds-card,
+.ds-stage[data-design-mode="dark"] .ds-card {
+  border-radius: 20px;
+  border: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-sm);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.ds-stage .ds-card:hover,
+.ds-stage[data-design-mode="dark"] .ds-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ds-shadow-md);
+  border-color: color-mix(in srgb, var(--ds-accent) 34%, var(--ds-border-strong));
+}
+
+.ds-stage .ds-card-featured,
+.ds-stage[data-design-mode="dark"] .ds-card-featured {
+  border-radius: 20px;
+  border: 1.5px solid color-mix(in srgb, var(--ds-accent) 62%, var(--ds-border));
+  border-top: 3px solid var(--ds-accent);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--ds-accent) 18%, transparent);
+}
+
+/* Kbd, Sidebar, Blockquote, Alert & Table Header */
+.ds-stage .ds-kbd {
+  border-radius: 8px;
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface-elevated);
+  color: var(--ds-text-secondary);
+  box-shadow: 0 1px 0 var(--ds-border-strong);
+}
+
+.ds-stage .ds-sidebar-item {
+  border-radius: 9999px;
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  border-radius: 9999px;
+  background: var(--ds-accent-soft);
+  color: color-mix(in srgb, var(--ds-accent) 88%, var(--ds-text));
+  font-weight: 700;
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 3px solid var(--ds-accent);
+  border-radius: 0 14px 14px 0;
+}
+
+.ds-stage .ds-alert {
+  border-radius: 16px;
+  border: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-table th {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 1.5px solid var(--ds-border);
+}
