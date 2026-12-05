@@ -109,6 +109,7 @@ const state = {
   filtered: [],
   activeSlug: 'stripe',
   activeAppId: 'website',
+  modeOverride: null,
   era: loadEra(),
   favorites: loadFavorites(),
   viewport: 'desktop',
@@ -142,6 +143,8 @@ const dom = {
   pillName: document.getElementById('pill-theme-name'),
   pillMode: document.getElementById('pill-theme-mode'),
   appTabs: Array.from(document.querySelectorAll('.shell-app-tab')),
+  modeToggle: document.querySelector('.shell-mode-toggle'),
+  modeButtons: Array.from(document.querySelectorAll('.shell-mode-btn')),
   vpButtons: Array.from(document.querySelectorAll('.shell-vp-btn')),
   btnToggleEra: document.getElementById('btn-toggle-era'),
   btnToggleInspector: document.getElementById('btn-toggle-inspector'),
@@ -244,6 +247,66 @@ function getActiveTheme() {
   return state.catalog.find((t) => t.slug === state.activeSlug) || state.catalog[0] || null;
 }
 
+function getEffectiveMode(theme = getActiveTheme()) {
+  return state.modeOverride || (theme ? theme.mode : 'light');
+}
+
+function applyStageMode(notify = false) {
+  const theme = getActiveTheme();
+  const nativeMode = theme ? theme.mode : 'light';
+  const effectiveMode = getEffectiveMode(theme);
+  const isOverride = state.modeOverride !== null;
+
+  dom.stage.setAttribute('data-design-mode', effectiveMode);
+
+  dom.modeButtons.forEach((btn) => {
+    const active = btn.dataset.stageMode === effectiveMode;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  if (dom.modeToggle) {
+    dom.modeToggle.classList.toggle('is-pinned', isOverride);
+  }
+
+  if (dom.pillMode) {
+    const label = effectiveMode === 'dark' ? 'Dark' : 'Light';
+    dom.pillMode.textContent = effectiveMode !== nativeMode ? `${label} · Alt` : label;
+  }
+
+  dom.stage.dispatchEvent(
+    new CustomEvent('ds:modechange', {
+      detail: {
+        mode: effectiveMode,
+        nativeMode,
+        isOverride,
+      },
+    })
+  );
+
+  if (typeof notify === 'string' && notify) {
+    showToast(notify);
+  }
+}
+
+function toggleStageMode() {
+  const theme = getActiveTheme();
+  const next = getEffectiveMode(theme) === 'dark' ? 'light' : 'dark';
+  state.modeOverride = theme && next === theme.mode ? null : next;
+  applyStageMode(false);
+  syncUrlParams();
+  const label = next === 'dark' ? 'Dark' : 'Light';
+  const suffix = state.modeOverride === null ? 'Brand default' : 'Alt';
+  showToast(`${label} mode (${suffix})`);
+}
+
+function resetStageMode() {
+  state.modeOverride = null;
+  applyStageMode(false);
+  syncUrlParams();
+  showToast('Reset to brand default mode');
+}
+
 function isTypingTarget(target) {
   if (!target) return false;
   const tag = target.tagName;
@@ -259,7 +322,9 @@ function readUrlParams() {
   const theme = params.get('theme');
   const app = params.get('app');
   const era = params.get('era');
-  return { theme, app, era };
+  const rawMode = params.get('mode');
+  const mode = rawMode === 'light' || rawMode === 'dark' ? rawMode : null;
+  return { theme, app, era, mode };
 }
 
 function syncUrlParams() {
@@ -271,7 +336,16 @@ function syncUrlParams() {
   } else {
     url.searchParams.delete('era');
   }
-  window.history.replaceState({ theme: state.activeSlug, app: state.activeAppId, era: state.era }, '', url.toString());
+  if (state.modeOverride === 'light' || state.modeOverride === 'dark') {
+    url.searchParams.set('mode', state.modeOverride);
+  } else {
+    url.searchParams.delete('mode');
+  }
+  window.history.replaceState(
+    { theme: state.activeSlug, app: state.activeAppId, era: state.era, mode: state.modeOverride },
+    '',
+    url.toString()
+  );
 }
 
 /* ---------- Dynamic Google Fonts Loader ---------- */
@@ -612,7 +686,9 @@ function updateActiveCardInList() {
 function updateTopbar(theme) {
   if (!theme) return;
   dom.pillName.textContent = theme.name;
-  dom.pillMode.textContent = theme.mode === 'dark' ? 'Dark' : 'Light';
+  const effectiveMode = getEffectiveMode(theme);
+  const modeLabel = effectiveMode === 'dark' ? 'Dark' : 'Light';
+  dom.pillMode.textContent = effectiveMode !== theme.mode ? `${modeLabel} · Alt` : modeLabel;
 
   const dots = dom.pillSwatches.querySelectorAll('.shell-swatch-dot');
   const picks = [theme.swatches[0], theme.swatches[2], theme.swatches[3] || theme.swatches[4]];
@@ -716,6 +792,7 @@ async function mountActiveApp(cssText) {
 
   const ctx = {
     theme,
+    effectiveMode: getEffectiveMode(theme),
     catalog: state.catalog,
     cssText,
     switchTheme,
@@ -777,7 +854,7 @@ async function switchTheme(slug) {
   syncUrlParams();
 
   dom.stage.setAttribute('data-design-theme', theme.slug);
-  dom.stage.setAttribute('data-design-mode', theme.mode);
+  applyStageMode(false);
 
   const [, cssText] = await Promise.all([
     loadDesignStylesheet(theme.cssPath),
@@ -886,7 +963,34 @@ function closePalette() {
 function renderPaletteResults(query) {
   const q = query.trim();
 
+  const activeTheme = getActiveTheme();
+  const effectiveMode = getEffectiveMode(activeTheme);
+  const nativeMode = activeTheme ? activeTheme.mode : 'light';
+  const modeBadge = effectiveMode === 'dark' ? 'Dark' : 'Light';
+
   const actions = [
+    {
+      type: 'action',
+      action: 'toggle-mode',
+      name: 'Toggle Light / Dark Mode',
+      sub:
+        effectiveMode === 'dark'
+          ? 'Currently Dark — switch preview stage to Light mode (M)'
+          : 'Currently Light — switch preview stage to Dark mode (M)',
+      keywords: 'toggle light dark mode theme appearance color scheme invert switch',
+      badge: modeBadge,
+    },
+    {
+      type: 'action',
+      action: 'reset-mode',
+      name: 'Reset to Brand Default Mode',
+      sub:
+        state.modeOverride === null
+          ? `Already following brand default (${nativeMode === 'dark' ? 'Dark' : 'Light'}) (Shift+M)`
+          : `Unpin override and follow brand native mode (${nativeMode === 'dark' ? 'Dark' : 'Light'}) (Shift+M)`,
+      keywords: 'reset brand default auto mode light dark unpin native',
+      badge: state.modeOverride === null ? 'Auto' : nativeMode === 'dark' ? 'Dark' : 'Light',
+    },
     {
       type: 'action',
       action: 'toggle-era',
@@ -1026,6 +1130,10 @@ function selectPaletteItem(index = state.paletteIndex) {
     switchTheme(item.theme.slug);
   } else if (item.type === 'app') {
     switchApp(item.id);
+  } else if (item.type === 'action' && item.action === 'toggle-mode') {
+    toggleStageMode();
+  } else if (item.type === 'action' && item.action === 'reset-mode') {
+    resetStageMode();
   } else if (item.type === 'action' && item.action === 'toggle-era') {
     setEra(state.era === '2010' ? 'modern' : '2010', true);
   }
@@ -1044,6 +1152,25 @@ function bindEvents() {
 
   dom.appTabs.forEach((tab) => {
     tab.addEventListener('click', () => switchApp(tab.dataset.app));
+  });
+
+  dom.modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const clickedMode = btn.dataset.stageMode;
+      if (clickedMode !== 'light' && clickedMode !== 'dark') return;
+      if (state.modeOverride === clickedMode) {
+        state.modeOverride = null;
+        applyStageMode(true);
+        syncUrlParams();
+        showToast('Following brand default mode');
+      } else {
+        state.modeOverride = clickedMode;
+        applyStageMode(true);
+        syncUrlParams();
+        const label = clickedMode === 'dark' ? 'Dark' : 'Light';
+        showToast(`${label} mode (click again or Shift+M for brand default)`);
+      }
+    });
   });
 
   dom.vpButtons.forEach((btn) => {
@@ -1194,6 +1321,13 @@ function bindEvents() {
     } else if (e.key.toLowerCase() === 'r') {
       e.preventDefault();
       randomTheme();
+    } else if (e.key.toLowerCase() === 'm') {
+      e.preventDefault();
+      if (e.shiftKey) {
+        resetStageMode();
+      } else {
+        toggleStageMode();
+      }
     } else if (e.key.toLowerCase() === 't') {
       e.preventDefault();
       setEra(state.era === '2010' ? 'modern' : '2010', true);
@@ -1216,9 +1350,14 @@ function bindEvents() {
   });
 
   window.addEventListener('popstate', () => {
-    const { theme, app, era } = readUrlParams();
+    const { theme, app, era, mode } = readUrlParams();
     if (era === '2010' || era === 'modern') {
       setEra(era, false);
+    }
+    const nextMode = mode === 'light' || mode === 'dark' ? mode : null;
+    if (nextMode !== state.modeOverride) {
+      state.modeOverride = nextMode;
+      applyStageMode(false);
     }
     if (app && APPS.some((a) => a.id === app) && app !== state.activeAppId) {
       switchApp(app);
@@ -1259,7 +1398,10 @@ async function init() {
   dom.themeCount.textContent = String(state.catalog.length);
   populateCategorySelect();
 
-  const { theme: urlTheme, app: urlApp, era: urlEra } = readUrlParams();
+  const { theme: urlTheme, app: urlApp, era: urlEra, mode: urlMode } = readUrlParams();
+  if (urlMode === 'light' || urlMode === 'dark') {
+    state.modeOverride = urlMode;
+  }
   if (urlEra === '2010' || urlEra === 'modern') {
     setEra(urlEra, false);
   } else {

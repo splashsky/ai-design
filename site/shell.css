@@ -173,6 +173,7 @@ html,
 .shell-icon-btn:focus-visible,
 .shell-theme-pill:focus-visible,
 .shell-app-tab:focus-visible,
+.shell-mode-btn:focus-visible,
 .shell-vp-btn:focus-visible,
 .shell-inspect-btn:focus-visible,
 .shell-era-btn:focus-visible,
@@ -364,7 +365,48 @@ html,
   color: #c7d2fe;
 }
 
-/* Viewport Toggle & Inspect Button */
+/* Mode Toggle, Viewport Toggle & Inspect Button */
+
+.shell-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: var(--shell-radius-sm);
+  background: var(--shell-bg);
+  border: 1px solid var(--shell-border);
+  flex-shrink: 0;
+}
+
+.shell-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--shell-text-muted);
+  cursor: pointer;
+  transition: background var(--shell-transition), color var(--shell-transition), border-color var(--shell-transition);
+}
+
+.shell-mode-btn:hover {
+  color: var(--shell-text);
+}
+
+.shell-mode-btn.is-active {
+  background: var(--shell-surface-2);
+  color: var(--shell-text);
+}
+
+.shell-mode-toggle.is-pinned .shell-mode-btn.is-active {
+  background: var(--shell-accent-soft);
+  border-color: rgba(99, 102, 241, 0.45);
+  color: #e0e7ff;
+}
 
 .shell-viewport-toggle {
   display: inline-flex;
