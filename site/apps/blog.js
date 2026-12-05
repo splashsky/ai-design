@@ -482,7 +482,7 @@ export default {
           min-width: 0;
         }
         .app-blog-pill {
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-hairline);
           background: var(--ds-surface);
           color: var(--ds-text-secondary);
           font: inherit;
@@ -508,7 +508,7 @@ export default {
         }
         .app-blog-switcher {
           padding: var(--ds-space-4) 0;
-          border-bottom: var(--ds-border-width) solid var(--ds-border);
+          border-bottom: var(--ds-border-width) solid var(--ds-divider-soft);
           background: var(--ds-bg-subtle);
         }
         .app-blog-switcher-grid {
@@ -525,7 +525,7 @@ export default {
           display: flex;
           flex-direction: column;
           gap: var(--ds-space-2);
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-hairline);
           background: var(--ds-surface);
           color: var(--ds-text);
           font: inherit;
@@ -593,7 +593,7 @@ export default {
           display: flex;
           flex-direction: column;
           gap: var(--ds-space-1);
-          border-left: var(--ds-border-width) solid var(--ds-border);
+          border-left: var(--ds-border-width) solid var(--ds-divider-soft);
         }
         .app-blog-toc-btn {
           background: none;
@@ -647,7 +647,7 @@ export default {
           padding: var(--ds-space-2) var(--ds-space-4);
           margin-bottom: var(--ds-space-5);
           border-radius: var(--ds-radius-md);
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-hairline);
           background: var(--ds-bg-subtle);
           min-width: 0;
         }
@@ -702,8 +702,8 @@ export default {
           flex-wrap: wrap;
           padding: var(--ds-space-4) 0;
           margin: var(--ds-space-5) 0 var(--ds-space-6);
-          border-top: var(--ds-border-width) solid var(--ds-border);
-          border-bottom: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
+          border-bottom: var(--ds-border-width) solid var(--ds-divider-soft);
           min-width: 0;
         }
         .app-blog-author-info {
@@ -825,7 +825,7 @@ export default {
         .app-blog-discussion {
           margin-top: var(--ds-space-10);
           padding-top: var(--ds-space-8);
-          border-top: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
           display: flex;
           flex-direction: column;
           gap: var(--ds-space-5);
@@ -933,7 +933,7 @@ export default {
           min-width: 0;
         }
         .app-blog-related {
-          border-top: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
           padding: var(--ds-section-gap) 0 calc(var(--ds-section-gap) + var(--ds-space-3));
           background: var(--ds-bg-subtle);
         }
@@ -978,7 +978,7 @@ export default {
           font-size: var(--ds-text-xs);
           color: var(--ds-text-muted);
           padding-top: var(--ds-space-2);
-          border-top: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
         }
 
         @container ds-stage (max-width: 1020px) {
@@ -1002,7 +1002,7 @@ export default {
             padding: var(--ds-panel-pad);
             border-radius: var(--ds-radius-md);
             background: var(--ds-bg-subtle);
-            border: var(--ds-border-width) solid var(--ds-border);
+            border: var(--ds-border-width) solid var(--ds-hairline);
           }
           .app-blog-toc-list {
             display: grid;

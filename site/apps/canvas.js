@@ -1266,6 +1266,39 @@ export default {
             text-overflow: ellipsis;
           }
         }
+
+        /* ---- Soft surface refinements ---- */
+        .app-cvs-artboard {
+          border-color: var(--ds-hairline);
+          box-shadow: var(--ds-shadow-lg), 0 0 0 1px color-mix(in srgb, var(--ds-border) 22%, transparent);
+        }
+        .app-cvs-toolbar { border-bottom-color: var(--ds-divider-soft); }
+        .app-cvs-toolgroup,
+        .app-cvs-zoom { border-color: var(--ds-hairline); }
+        .app-cvs-zoom-val { border-left-color: var(--ds-divider-soft); border-right-color: var(--ds-divider-soft); }
+        .app-cvs-right { border-left-color: var(--ds-hairline); }
+        .app-cvs-insp-head,
+        .app-cvs-insp-sec { border-bottom-color: var(--ds-divider-soft); }
+        .app-cvs-num-field,
+        .app-cvs-compact-input {
+          border: var(--ds-border-width, 1px) solid var(--ds-hairline) !important;
+          background: var(--ds-surface-inset, var(--ds-bg-subtle)) !important;
+          box-shadow: none;
+        }
+        .app-cvs-num-field:focus-within,
+        .app-cvs-compact-input:focus {
+          border-color: var(--ds-accent) !important;
+          box-shadow: var(--ds-focus-ring);
+        }
+        .app-cvs-align-btn { border-color: var(--ds-hairline); }
+        .app-cvs-align-btn:hover { border-color: var(--ds-border-subtle); }
+        .app-cvs-pin {
+          border: 1px solid var(--ds-border-subtle);
+          box-shadow: var(--ds-shadow-md), 0 0 0 1px color-mix(in srgb, var(--ds-accent) 30%, transparent);
+        }
+        .app-cvs-status-bar { border-color: var(--ds-hairline); }
+        .app-cvs-dim-pill { box-shadow: var(--ds-shadow-sm); border: none; }
+        .app-cvs-swatch-pill { border-color: var(--ds-hairline); }
       </style>
 
       <div class="app-cvs-stage">

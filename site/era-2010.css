@@ -2,36 +2,36 @@
    Design AI Studio — 2008–2012 Tactile Real-Material Layer
    Non-destructive overlay activated ONLY when #ds-stage has data-era="2010".
    Inspired by early iPhone OS & Mac OS X Snow Leopard / Lion:
-   matte physical materials (uncoated paper tooth, fine linen weave, brushed
-   anodized aluminum chrome, debossed wells, subtle overhead lighting, etched
-   hairlines, and quiet letterpress) — zero plastic candy gloss.
+   matte physical materials (uncoated paper tooth, fine linen weave, subtle
+   brushed anodized chrome, gentle debossed wells, soft overhead lighting,
+   and quiet letterpress) — zero harsh white lips or plastic candy gloss.
    ========================================================================== */
 
-/* ---------- Real Material Texture Primitives ---------- */
+/* ---------- Real Material Texture & Mode-Aware Lighting Tokens ---------- */
 
 .ds-stage[data-era="2010"] {
   /* Fine uncoated paper / organic micro-grain */
-  --era-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.042'/%3E%3C/svg%3E");
+  --era-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.036'/%3E%3C/svg%3E");
 
   /* Slightly finer tooth for cards & elevated cardstock */
-  --era-card-tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23c)' opacity='0.026'/%3E%3C/svg%3E");
+  --era-card-tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23c)' opacity='0.022'/%3E%3C/svg%3E");
 
-  /* Horizontal brushed metal grain (Snow Leopard / Lion chrome) */
-  --era-brushed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='40'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='40' filter='url(%23b)' opacity='0.038'/%3E%3C/svg%3E");
+  /* Gentle horizontal brushed grain for chrome bars */
+  --era-brushed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='40'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='40' filter='url(%23b)' opacity='0.028'/%3E%3C/svg%3E");
 
   /* Subtle woven linen cross-thread (early iOS / OS X backdrop) */
   --era-linen-light:
     repeating-linear-gradient(
       0deg,
-      rgba(0, 0, 0, 0.014) 0px,
-      rgba(0, 0, 0, 0.014) 1px,
+      rgba(0, 0, 0, 0.011) 0px,
+      rgba(0, 0, 0, 0.011) 1px,
       transparent 1px,
       transparent 4px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.010) 0px,
-      rgba(0, 0, 0, 0.010) 1px,
+      rgba(0, 0, 0, 0.008) 0px,
+      rgba(0, 0, 0, 0.008) 1px,
       transparent 1px,
       transparent 4px
     );
@@ -39,18 +39,51 @@
   --era-linen-dark:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.018) 0px,
-      rgba(255, 255, 255, 0.018) 1px,
+      rgba(255, 255, 255, 0.013) 0px,
+      rgba(255, 255, 255, 0.013) 1px,
       transparent 1px,
       transparent 4px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.09) 0px,
-      rgba(0, 0, 0, 0.09) 1px,
+      rgba(0, 0, 0, 0.07) 0px,
+      rgba(0, 0, 0, 0.07) 1px,
       transparent 1px,
       transparent 4px
     );
+
+  /* Light-mode material lighting defaults (overridden softly for dark mode below) */
+  --era-sheen: rgba(255, 255, 255, 0.16);
+  --era-sheen-soft: rgba(255, 255, 255, 0.10);
+  --era-sheen-ctrl: rgba(255, 255, 255, 0.24);
+  --era-sheen-knob: rgba(255, 255, 255, 0.45);
+  --era-bottom-shade: rgba(0, 0, 0, 0.04);
+  --era-recess-shadow: rgba(0, 0, 0, 0.10);
+  --era-recess-lip: rgba(255, 255, 255, 0.16);
+  --era-grad-top: rgba(255, 255, 255, 0.05);
+  --era-grad-bot: rgba(0, 0, 0, 0.03);
+  --era-btn-top: rgba(255, 255, 255, 0.08);
+  --era-btn-bot: rgba(0, 0, 0, 0.06);
+  --era-border-soft: color-mix(in srgb, var(--ds-border) 58%, transparent);
+  --era-border-faint: color-mix(in srgb, var(--ds-border) 40%, transparent);
+  --era-knob-bg: linear-gradient(180deg, #fafbfc 0%, #e8eaef 100%);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"] {
+  --era-sheen: rgba(255, 255, 255, 0.05);
+  --era-sheen-soft: rgba(255, 255, 255, 0.03);
+  --era-sheen-ctrl: rgba(255, 255, 255, 0.065);
+  --era-sheen-knob: rgba(255, 255, 255, 0.22);
+  --era-bottom-shade: rgba(0, 0, 0, 0.20);
+  --era-recess-shadow: rgba(0, 0, 0, 0.36);
+  --era-recess-lip: transparent;
+  --era-grad-top: rgba(255, 255, 255, 0.022);
+  --era-grad-bot: rgba(0, 0, 0, 0.09);
+  --era-btn-top: rgba(255, 255, 255, 0.045);
+  --era-btn-bot: rgba(0, 0, 0, 0.11);
+  --era-border-soft: color-mix(in srgb, var(--ds-border) 50%, transparent);
+  --era-border-faint: color-mix(in srgb, var(--ds-border) 34%, transparent);
+  --era-knob-bg: linear-gradient(180deg, #e5e8ee 0%, #cdd2dc 100%);
 }
 
 /* ---------- Canvas Backdrop: Matte Paper & Subtle Linen ---------- */
@@ -62,7 +95,7 @@
   background-image:
     var(--era-paper-grain),
     var(--era-linen-light),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(0, 0, 0, 0.025) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(0, 0, 0, 0.02) 100%);
 }
 
 .ds-stage[data-era="2010"][data-design-mode="dark"],
@@ -72,7 +105,7 @@
   background-image:
     var(--era-paper-grain),
     var(--era-linen-dark),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0%, rgba(0, 0, 0, 0.08) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, rgba(0, 0, 0, 0.07) 100%);
 }
 
 /* ---------- Quiet Letterpress Typography ---------- */
@@ -81,24 +114,24 @@
 .ds-stage[data-era="2010"][data-design-mode="light"] .ds-h1,
 .ds-stage[data-era="2010"][data-design-mode="light"] .ds-h2,
 .ds-stage[data-era="2010"][data-design-mode="light"] .ds-h3 {
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.58);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .ds-stage[data-era="2010"][data-design-mode="dark"] .ds-display,
 .ds-stage[data-era="2010"][data-design-mode="dark"] .ds-h1,
 .ds-stage[data-era="2010"][data-design-mode="dark"] .ds-h2,
 .ds-stage[data-era="2010"][data-design-mode="dark"] .ds-h3 {
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.52);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.30);
 }
 
 /* ---------- Brushed Anodized Navigation & Window Titlebars ---------- */
 
 .ds-stage[data-era="2010"] .ds-nav {
   position: sticky;
+  border-bottom-color: var(--era-border-soft);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
-    0 1px 4px rgba(0, 0, 0, 0.08);
+    inset 0 -1px 0 var(--era-bottom-shade),
+    0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
 .ds-stage[data-era="2010"] .ds-nav::after {
@@ -108,7 +141,7 @@
   pointer-events: none;
   background-image:
     var(--era-brushed),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(0, 0, 0, 0.05) 100%);
+    linear-gradient(180deg, var(--era-grad-top) 0%, var(--era-grad-bot) 100%);
   z-index: 0;
 }
 
@@ -121,19 +154,19 @@
 .ds-stage[data-era="2010"] .ds-terminal-bar {
   background-image:
     var(--era-brushed),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.07) 100%);
+    linear-gradient(180deg, var(--era-grad-top) 0%, var(--era-grad-bot) 100%);
+  border-bottom-color: var(--era-border-soft);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 1px 2px rgba(0, 0, 0, 0.08);
+    inset 0 1px 0 var(--era-sheen-soft),
+    0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-/* Subtle tactile traffic-light controls (soft matte marble, not shiny candy) */
+/* Subtle tactile traffic-light controls (soft matte marble) */
 .ds-stage[data-era="2010"] .app-set-dot,
 .ds-stage[data-era="2010"] .ds-terminal-dots span {
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.38),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.25),
-    0 1px 0 rgba(255, 255, 255, 0.16);
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.22);
 }
 
 /* ---------- Hero: Matte Woven Surface & Soft Overhead Light ---------- */
@@ -141,11 +174,16 @@
 .ds-stage[data-era="2010"] .ds-hero {
   position: relative;
   overflow: hidden;
+  border-color: var(--era-border-soft);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-    0 2px 6px rgba(0, 0, 0, 0.09),
-    0 10px 24px rgba(0, 0, 0, 0.07);
+    0 2px 6px rgba(0, 0, 0, 0.07),
+    0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-hero {
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.26),
+    0 12px 28px rgba(0, 0, 0, 0.20);
 }
 
 .ds-stage[data-era="2010"] .ds-hero::before {
@@ -155,8 +193,8 @@
   pointer-events: none;
   background-image:
     var(--era-paper-grain),
-    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.09) 0%, transparent 72%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.055) 100%);
+    radial-gradient(ellipse 85% 50% at 50% 0%, var(--era-grad-top) 0%, transparent 72%),
+    linear-gradient(180deg, transparent 0%, var(--era-grad-bot) 100%);
   z-index: 0;
 }
 
@@ -167,7 +205,7 @@
 
 .ds-stage[data-era="2010"] .ds-hero .ds-display,
 .ds-stage[data-era="2010"] .ds-hero .ds-h1 {
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.10);
 }
 
 /* ---------- Cards, Panels & Windows: Heavy Matte Cardstock ---------- */
@@ -175,20 +213,19 @@
 .ds-stage[data-era="2010"] .ds-card,
 .ds-stage[data-era="2010"] .ds-panel {
   position: relative;
+  border-color: var(--era-border-soft);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.52),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.04),
-    0 1px 2px rgba(0, 0, 0, 0.08),
-    0 3px 10px rgba(0, 0, 0, 0.05);
+    inset 0 1px 0 var(--era-sheen-soft),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
 .ds-stage[data-era="2010"][data-design-mode="dark"] .ds-card,
 .ds-stage[data-era="2010"][data-design-mode="dark"] .ds-panel {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.38),
-    0 1px 3px rgba(0, 0, 0, 0.36),
-    0 6px 16px rgba(0, 0, 0, 0.22);
+    inset 0 1px 0 var(--era-sheen-soft),
+    0 2px 6px rgba(0, 0, 0, 0.26),
+    0 8px 18px rgba(0, 0, 0, 0.16);
 }
 
 /* Subtle matte paper tooth overlay on cards (no glossy reflection) */
@@ -201,38 +238,41 @@
   pointer-events: none;
   background-image:
     var(--era-card-tooth),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.025) 100%);
-}
-
-.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-card::after,
-.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-card-featured::after {
-  background-image:
-    var(--era-card-tooth),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.09) 100%);
+    linear-gradient(180deg, var(--era-grad-top) 0%, var(--era-grad-bot) 100%);
 }
 
 .ds-stage[data-era="2010"] .ds-card-featured {
   position: relative;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.10),
-    0 2px 6px rgba(0, 0, 0, 0.11),
-    0 8px 22px rgba(0, 0, 0, 0.08);
+    inset 0 1px 0 var(--era-sheen-soft),
+    0 2px 6px rgba(0, 0, 0, 0.09),
+    0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-card-featured {
+  box-shadow:
+    inset 0 1px 0 var(--era-sheen-soft),
+    0 3px 10px rgba(0, 0, 0, 0.30),
+    0 10px 24px rgba(0, 0, 0, 0.20);
 }
 
 .ds-stage[data-era="2010"] .ds-window,
 .ds-stage[data-era="2010"] .app-dash-shell {
+  border-color: var(--era-border-soft);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 1px 4px rgba(0, 0, 0, 0.14),
-    0 14px 36px rgba(0, 0, 0, 0.20);
+    0 2px 6px rgba(0, 0, 0, 0.10),
+    0 14px 34px rgba(0, 0, 0, 0.16);
 }
 
-/* ---------- Soft-Touch Matte Beveled Buttons (Preserves Brand 3D Shadows) ---------- */
+/* ---------- Soft-Touch Matte Beveled Buttons ---------- */
 
 .ds-stage[data-era="2010"] .ds-btn {
   position: relative;
   overflow: hidden;
+}
+
+.ds-stage[data-era="2010"] .ds-btn-secondary {
+  border-color: var(--era-border-soft);
 }
 
 .ds-stage[data-era="2010"] .ds-btn::after {
@@ -243,10 +283,16 @@
   pointer-events: none;
   background-image:
     var(--era-card-tooth),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.08) 100%);
+    linear-gradient(180deg, var(--era-btn-top) 0%, var(--era-btn-bot) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+    inset 0 1px 0 var(--era-sheen-soft),
+    inset 0 -1px 0 var(--era-bottom-shade);
+}
+
+.ds-stage[data-era="2010"] .ds-btn-primary::after,
+.ds-stage[data-era="2010"] .ds-btn-danger::after {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.08) 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.14);
 }
 
 .ds-stage[data-era="2010"] .ds-btn-ghost::after {
@@ -255,13 +301,13 @@
 
 .ds-stage[data-era="2010"] .ds-btn-primary,
 .ds-stage[data-era="2010"] .ds-btn-danger {
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.16);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.12);
 }
 
 .ds-stage[data-era="2010"] .ds-btn:active::after {
   box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.22),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+    inset 0 2px 4px rgba(0, 0, 0, 0.18),
+    inset 0 -1px 0 var(--era-sheen-soft);
 }
 
 /* ---------- Debossed / Recessed Inputs, Wells & Segmented Controls ---------- */
@@ -269,25 +315,17 @@
 .ds-stage[data-era="2010"] .ds-input,
 .ds-stage[data-era="2010"] .ds-select,
 .ds-stage[data-era="2010"] .ds-textarea {
+  border-color: var(--era-border-soft);
   box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.13),
-    inset 0 1px 0 rgba(0, 0, 0, 0.05),
-    0 1px 0 rgba(255, 255, 255, 0.48);
-}
-
-.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-input,
-.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-select,
-.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-textarea {
-  box-shadow:
-    inset 0 1px 3px rgba(0, 0, 0, 0.48),
-    0 1px 0 rgba(255, 255, 255, 0.07);
+    inset 0 1px 2px var(--era-recess-shadow),
+    0 1px 0 var(--era-recess-lip);
 }
 
 .ds-stage[data-era="2010"] .ds-input:focus,
 .ds-stage[data-era="2010"] .ds-select:focus,
 .ds-stage[data-era="2010"] .ds-textarea:focus {
   box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.12),
+    inset 0 1px 2px var(--era-recess-shadow),
     var(--ds-focus-ring);
 }
 
@@ -296,100 +334,89 @@
 .ds-stage[data-era="2010"] .app-web-env-tabs,
 .ds-stage[data-era="2010"] .app-set-segmented {
   background-image: var(--era-card-tooth);
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.36);
+  border-color: var(--era-border-faint);
+  box-shadow: inset 0 1px 2px var(--era-recess-shadow);
 }
 
 .ds-stage[data-era="2010"] .ds-segmented > button.is-active,
 .ds-stage[data-era="2010"] .app-web-env-btn.is-active,
 .ds-stage[data-era="2010"] .app-set-seg-btn.is-active {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.04) 100%);
+  background-image: linear-gradient(180deg, var(--era-grad-top) 0%, var(--era-grad-bot) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 1px 2px rgba(0, 0, 0, 0.14);
+    inset 0 1px 0 var(--era-sheen-ctrl),
+    0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
-/* ---------- Matte Tactile Switches, Badges & Recessed Progress Channels ---------- */
+/* ---------- Matte Tactile Switches, Quiet Badges & Recessed Progress Channels ---------- */
 
 .ds-stage[data-era="2010"] .ds-toggle,
 .ds-stage[data-era="2010"] .app-set-toggle {
-  box-shadow:
-    inset 0 1px 3px rgba(0, 0, 0, 0.28),
-    0 1px 0 rgba(255, 255, 255, 0.36);
+  border-color: var(--era-border-soft);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 .ds-stage[data-era="2010"] .ds-toggle::after,
 .ds-stage[data-era="2010"] .app-set-toggle-knob {
-  background: linear-gradient(180deg, #fafbfc 0%, #e6e8ec 100%);
+  background: var(--era-knob-bg);
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 var(--era-sheen-knob);
 }
 
-/* Debossed Checkboxes, Radios & Matte Top-Lit Range Sliders */
+/* Debossed Checkboxes, Radios & Satin Range Sliders */
 .ds-stage[data-era="2010"] .ds-checkbox,
 .ds-stage[data-era="2010"] .ds-radio {
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.18),
-    0 1px 0 rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 1px 2px var(--era-recess-shadow);
 }
 
-.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-checkbox,
-.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-radio {
-  box-shadow:
-    inset 0 1px 3px rgba(0, 0, 0, 0.48),
-    0 1px 0 rgba(255, 255, 255, 0.08);
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-checkbox:not(:checked),
+.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-radio:not(:checked) {
+  border-color: color-mix(in srgb, var(--ds-text) 28%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-text) 5%, var(--ds-surface-inset));
 }
 
 .ds-stage[data-era="2010"] .ds-checkbox:checked,
 .ds-stage[data-era="2010"] .ds-radio:checked {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.10) 100%);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0.08) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    0 1px 2px rgba(0, 0, 0, 0.22);
+    inset 0 1px 0 var(--era-sheen-soft),
+    0 1px 2px rgba(0, 0, 0, 0.16);
 }
 
 .ds-stage[data-era="2010"] .ds-slider::-webkit-slider-runnable-track {
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.24),
-    0 1px 0 rgba(255, 255, 255, 0.30);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.20);
 }
 
 .ds-stage[data-era="2010"] .ds-slider::-moz-range-track {
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.24),
-    0 1px 0 rgba(255, 255, 255, 0.30);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.20);
 }
 
 .ds-stage[data-era="2010"] .ds-slider::-webkit-slider-thumb {
-  background: linear-gradient(180deg, #fafbfc 0%, #e4e7ec 100%);
+  background: var(--era-knob-bg);
   box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 1px 3px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 var(--era-sheen-knob);
 }
 
 .ds-stage[data-era="2010"] .ds-slider::-moz-range-thumb {
-  background: linear-gradient(180deg, #fafbfc 0%, #e4e7ec 100%);
+  background: var(--era-knob-bg);
   box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 1px 3px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 var(--era-sheen-knob);
 }
 
+/* Quiet matte badges — zero glossy capsules or bright rings */
 .ds-stage[data-era="2010"] .ds-badge {
   position: relative;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0.04) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 1px 1px rgba(0, 0, 0, 0.07);
+  border-color: var(--era-border-faint);
+  background-image: none;
+  box-shadow: none;
 }
 
 .ds-stage[data-era="2010"] .ds-progress,
 .ds-stage[data-era="2010"] .app-set-progress-track,
 .ds-stage[data-era="2010"] .app-dash-progress {
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.20),
-    0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 
 .ds-stage[data-era="2010"] .ds-progress > span,
@@ -397,76 +424,69 @@
 .ds-stage[data-era="2010"] .app-dash-progress-fill,
 .ds-stage[data-era="2010"] .app-web-bar,
 .ds-stage[data-era="2010"] .app-dash-bar-fill {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.09) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.06) 100%);
+  box-shadow: none;
 }
 
-/* ---------- Source-List Sidebar, Etched Dividers, Tables & Keycaps ---------- */
+/* ---------- Source-List Sidebar, Quiet Dividers, Flat Matte Tables & Keycaps ---------- */
 
 .ds-stage[data-era="2010"] .ds-sidebar {
   background-image:
     var(--era-paper-grain),
     var(--era-linen-light);
-  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.05);
+  border-right-color: var(--era-border-faint);
+  box-shadow: inset -1px 0 4px rgba(0, 0, 0, 0.04);
 }
 
 .ds-stage[data-era="2010"][data-design-mode="dark"] .ds-sidebar {
   background-image:
     var(--era-paper-grain),
     var(--era-linen-dark);
-  box-shadow: inset -2px 0 8px rgba(0, 0, 0, 0.28);
+  box-shadow: inset -1px 0 5px rgba(0, 0, 0, 0.20);
 }
 
 .ds-stage[data-era="2010"] .ds-sidebar-item.is-active {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0.06) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 1px 2px rgba(0, 0, 0, 0.10);
+  background-image: linear-gradient(180deg, var(--era-grad-top) 0%, var(--era-grad-bot) 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.07);
 }
 
 .ds-stage[data-era="2010"] .ds-divider {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
-}
-
-.ds-stage[data-era="2010"][data-design-mode="dark"] .ds-divider {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: 0 1px 0 var(--era-recess-lip);
 }
 
 .ds-stage[data-era="2010"] .ds-table th {
-  background-image:
-    var(--era-brushed),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.04) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  background-image: none;
+  border-bottom-color: var(--era-border-soft);
+  box-shadow: none;
 }
 
 .ds-stage[data-era="2010"] .ds-kbd {
+  border-color: var(--era-border-soft);
   background-image:
     var(--era-card-tooth),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(0, 0, 0, 0.06) 100%);
+    linear-gradient(180deg, var(--era-grad-top) 0%, var(--era-grad-bot) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 1px 0 rgba(0, 0, 0, 0.20);
+    inset 0 1px 0 var(--era-sheen-ctrl),
+    0 1px 0 rgba(0, 0, 0, 0.14);
 }
 
 .ds-stage[data-era="2010"] .ds-blockquote {
   background-image:
     var(--era-paper-grain),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.025) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.40),
-    0 1px 2px rgba(0, 0, 0, 0.06);
+    linear-gradient(180deg, var(--era-grad-top) 0%, var(--era-grad-bot) 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 /* ---------- Terminal: Matte Anodized Shell & Fine Grain Well ---------- */
 
 .ds-stage[data-era="2010"] .ds-terminal {
+  border-color: var(--era-border-soft);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 4px 16px rgba(0, 0, 0, 0.36),
-    0 14px 40px rgba(0, 0, 0, 0.24);
+    0 4px 16px rgba(0, 0, 0, 0.28),
+    0 14px 36px rgba(0, 0, 0, 0.18);
 }
 
 .ds-stage[data-era="2010"] .ds-terminal-body {
   background-image: var(--era-card-tooth);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.30);
 }

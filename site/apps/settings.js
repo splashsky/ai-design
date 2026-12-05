@@ -1626,7 +1626,7 @@ export default {
         /* Left Recessed Sidebar */
         .ms-sidebar {
           background: var(--ds-bg-subtle);
-          border-right: var(--ds-border-width, 1px) solid var(--ds-border);
+          border-right: var(--ds-border-width, 1px) solid var(--ds-hairline);
           display: flex;
           flex-direction: column;
           min-width: 0;
@@ -1947,7 +1947,7 @@ export default {
           gap: var(--ds-space-3);
           padding: var(--ds-space-2) var(--ds-card-pad);
           background: color-mix(in srgb, var(--ds-bg) 88%, var(--ds-surface));
-          border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          border-bottom: var(--ds-border-width, 1px) solid var(--ds-hairline);
           backdrop-filter: blur(12px);
           position: sticky;
           top: 0;
@@ -2069,7 +2069,7 @@ export default {
         }
         .ms-group {
           background: var(--ds-surface);
-          border: var(--ds-border-width, 1px) solid var(--ds-border);
+          border: var(--ds-border-width, 1px) solid var(--ds-border-subtle);
           border-radius: var(--ds-radius-md);
           overflow: hidden;
           min-width: 0;
@@ -2079,7 +2079,7 @@ export default {
         }
         .ms-divider {
           height: var(--ds-border-width, 1px);
-          background: var(--ds-border);
+          background: var(--ds-divider-soft);
           margin-left: var(--ds-panel-pad);
         }
         .ms-row {
@@ -2251,7 +2251,7 @@ export default {
         }
         .ms-mode-tile {
           appearance: none;
-          border: 2px solid var(--ds-border);
+          border: 1px solid var(--ds-hairline);
           border-radius: var(--ds-radius-md);
           background: var(--ds-bg-subtle);
           color: var(--ds-text);
@@ -2263,11 +2263,11 @@ export default {
           gap: calc(6px * var(--ds-density, 1));
           font-family: var(--ds-font-sans);
           min-width: 0;
-          transition: border-color 130ms ease, background 130ms ease;
+          transition: border-color 130ms ease, box-shadow 130ms ease, background 130ms ease;
         }
         .ms-mode-tile:hover { background: var(--ds-surface-hover); }
         .ms-mode-tile.is-selected {
-          border-color: var(--ds-accent);
+          border-color: transparent; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ds-accent) 70%, transparent);
           background: color-mix(in srgb, var(--ds-accent) 7%, var(--ds-surface));
         }
         .ms-mode-label { font-size: var(--ds-text-xs); font-weight: 600; }
@@ -2421,7 +2421,7 @@ export default {
         .ms-drawer {
           padding: var(--ds-space-3) var(--ds-panel-pad);
           background: var(--ds-bg-subtle);
-          border-top: var(--ds-border-width, 1px) solid var(--ds-border);
+          border-top: var(--ds-border-width, 1px) solid var(--ds-divider-soft);
         }
         .ms-kv-grid {
           display: grid;
@@ -2470,7 +2470,7 @@ export default {
           padding: 5px 6px;
           border-radius: 5px;
           background: var(--ds-surface);
-          border: 1px solid var(--ds-border-strong);
+          border: 1px solid var(--ds-hairline);
           box-shadow: var(--ds-shadow-sm);
           display: flex;
           align-items: center;
@@ -2659,7 +2659,7 @@ export default {
         }
         .ms-scale-tile {
           appearance: none;
-          border: 2px solid var(--ds-border);
+          border: 1px solid var(--ds-hairline);
           border-radius: var(--ds-radius-md);
           background: var(--ds-bg-subtle);
           color: var(--ds-text);
@@ -2673,7 +2673,7 @@ export default {
           min-width: 0;
         }
         .ms-scale-tile.is-selected {
-          border-color: var(--ds-accent);
+          border-color: transparent; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ds-accent) 70%, transparent);
           background: color-mix(in srgb, var(--ds-accent) 8%, var(--ds-surface));
         }
         .ms-scale-aa {
@@ -2702,7 +2702,7 @@ export default {
           font-family: var(--ds-font-mono);
           border-radius: 5px;
           background: var(--ds-surface-inset);
-          border: 1px solid var(--ds-border-strong);
+          border: 1px solid var(--ds-hairline);
           color: var(--ds-text);
           box-shadow: 0 1px 0 var(--ds-border-strong);
         }

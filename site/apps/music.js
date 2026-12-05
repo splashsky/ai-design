@@ -2394,6 +2394,46 @@ export default {
             right: var(--ds-space-3);
           }
         }
+
+        /* ---- Soft surface refinements ---- */
+        .app-mus-tag,
+        .app-mus-hero-badges .ds-badge,
+        .app-mus-count-badge,
+        .app-mus .ds-badge,
+        .app-mus-stage .ds-badge {
+          border-color: transparent !important;
+          box-shadow: none !important;
+          background: color-mix(in srgb, var(--ds-accent) 14%, transparent);
+        }
+        .app-mus-tag:not(.ds-badge-accent) {
+          background: color-mix(in srgb, var(--ds-text) 10%, transparent);
+          color: var(--ds-text-secondary);
+        }
+        .app-mus-count-badge { box-shadow: none !important; }
+        .app-mus-playlist-item.is-active,
+        .app-mus-nav-item.is-active {
+          border-color: transparent !important;
+          box-shadow: none !important;
+          background: color-mix(in srgb, var(--ds-accent) 14%, transparent) !important;
+          color: var(--ds-text) !important;
+        }
+        .app-mus-hero-actions .is-toggled {
+          border-color: transparent !important;
+          box-shadow: none !important;
+          background: color-mix(in srgb, var(--ds-accent) 16%, transparent);
+          color: var(--ds-accent);
+        }
+        .app-mus-titlebar,
+        .app-mus-toolbar { border-bottom-color: var(--ds-divider-soft); }
+        .app-mus-hero { border-bottom-color: var(--ds-hairline); }
+        .app-mus-table th { border-bottom-color: var(--ds-hairline) !important; }
+        .app-mus-row td { border-bottom-color: var(--ds-divider-soft); }
+        .app-mus-transport {
+          border-top: var(--ds-border-width, 1px) solid var(--ds-divider-soft);
+          box-shadow: 0 -6px 18px -10px color-mix(in srgb, #000 28%, transparent);
+          position: relative;
+          z-index: 1;
+        }
       </style>
 
       <div class="app-mus-stage">

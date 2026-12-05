@@ -1501,6 +1501,33 @@ export default {
             text-align: center;
           }
         }
+
+        /* ---- Soft surface refinements ---- */
+        .app-mail-rail { border-right-color: var(--ds-hairline) !important; }
+        .app-mail-list-pane { border-right-color: var(--ds-hairline); }
+        .app-mail-titlebar,
+        .app-mail-list-header,
+        .app-mail-toolbar,
+        .app-mail-subject-block,
+        .app-mail-compose-head { border-bottom-color: var(--ds-divider-soft); }
+        .app-mail-row { border-bottom-color: var(--ds-divider-soft); }
+        .app-mail-quick-reply,
+        .app-mail-compose-foot { border-top-color: var(--ds-divider-soft); }
+        .app-mail-search-input {
+          border-color: var(--ds-hairline) !important;
+          background: color-mix(in srgb, var(--ds-text) 5%, var(--ds-surface)) !important;
+        }
+        .app-mail-search-input:focus { border-color: var(--ds-accent) !important; }
+        .app-mail-toolbar .ds-btn-secondary,
+        .app-mail-list-header .ds-btn-secondary { border-color: var(--ds-hairline); }
+        .app-mail-account-pill,
+        .app-mail-storage,
+        .app-mail-callout,
+        .app-mail-attach-chip { border-color: var(--ds-hairline); }
+        .app-mail-attach-chip:hover { border-color: color-mix(in srgb, var(--ds-accent) 45%, var(--ds-border)); }
+        .app-mail-reply-card { border-color: color-mix(in srgb, var(--ds-accent) 22%, var(--ds-hairline)); }
+        .app-mail-compose-sheet { border-color: var(--ds-border-subtle); }
+        .app-mail-quoted { border-left: 2px solid color-mix(in srgb, var(--ds-accent) 45%, var(--ds-border)); }
       </style>
 
       <div class="app-mail-stage">

@@ -205,7 +205,7 @@ export default {
           flex-wrap: wrap;
           padding: var(--ds-space-2) var(--ds-space-3);
           background: var(--ds-term-header);
-          border-bottom: 1px solid var(--ds-term-border);
+          border-bottom: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           font-family: var(--ds-font-mono);
           font-size: var(--ds-text-xs);
           min-width: 0;
@@ -269,7 +269,7 @@ export default {
         .app-term-tab.is-active {
           color: var(--ds-term-cmd);
           background: var(--ds-term-bg);
-          border-color: var(--ds-term-border);
+          border-color: color-mix(in srgb, var(--ds-term-border) 55%, transparent);
         }
         .app-term-tab-dot {
           width: 6px;
@@ -296,7 +296,7 @@ export default {
         }
         .app-term-copy-btn {
           appearance: none;
-          border: 1px solid var(--ds-term-border);
+          border: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           background: var(--ds-term-bg);
           color: var(--ds-term-text);
           font-family: var(--ds-font-mono);
@@ -323,7 +323,7 @@ export default {
         .app-term-size-ctrl {
           display: inline-flex;
           align-items: center;
-          border: 1px solid var(--ds-term-border);
+          border: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           border-radius: var(--ds-radius-sm);
           overflow: hidden;
           background: var(--ds-term-bg);
@@ -350,8 +350,8 @@ export default {
           font-size: var(--ds-text-2xs);
           font-variant-numeric: tabular-nums;
           color: var(--ds-term-muted);
-          border-left: 1px solid var(--ds-term-border);
-          border-right: 1px solid var(--ds-term-border);
+          border-left: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
+          border-right: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           white-space: nowrap;
         }
         .app-term-body {
@@ -435,7 +435,7 @@ export default {
           width: 24px;
           height: 14px;
           border-radius: 3px;
-          border: 1px solid var(--ds-term-border);
+          border: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           display: inline-block;
           flex-shrink: 0;
         }
@@ -544,7 +544,7 @@ export default {
           flex-wrap: wrap;
           margin-bottom: var(--ds-space-3);
           padding-bottom: var(--ds-space-2);
-          border-bottom: 1px solid var(--ds-term-border);
+          border-bottom: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
         }
         .app-term-log-filters {
           display: inline-flex;
@@ -583,7 +583,7 @@ export default {
           gap: var(--ds-space-2);
           padding: var(--ds-space-2) var(--ds-space-3);
           border-radius: var(--ds-radius-sm);
-          border: 1px solid var(--ds-term-border);
+          border: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           background: var(--ds-term-header);
           min-width: 0;
         }
@@ -591,7 +591,7 @@ export default {
           width: 24px;
           height: 24px;
           border-radius: var(--ds-radius-sm);
-          border: 1px solid var(--ds-term-border);
+          border: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           flex-shrink: 0;
         }
         .app-term-token-info {
@@ -613,7 +613,7 @@ export default {
           flex-wrap: wrap;
           padding: var(--ds-space-2) var(--ds-space-3);
           background: var(--ds-term-header);
-          border-top: 1px solid var(--ds-term-border);
+          border-top: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           font-family: var(--ds-font-mono);
           font-size: var(--ds-text-2xs);
           font-variant-numeric: tabular-nums;
@@ -635,7 +635,7 @@ export default {
           padding: 2px var(--ds-space-2);
           border-radius: var(--ds-radius-sm);
           background: var(--ds-term-bg);
-          border: 1px solid var(--ds-term-border);
+          border: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           color: var(--ds-term-text);
           white-space: nowrap;
           max-width: 100%;
@@ -644,7 +644,7 @@ export default {
         }
         .app-term-quick-cmd {
           appearance: none;
-          border: 1px solid var(--ds-term-border);
+          border: 1px solid color-mix(in srgb, var(--ds-term-border) 55%, transparent);
           background: var(--ds-term-bg);
           color: var(--ds-term-accent);
           font-family: var(--ds-font-mono);

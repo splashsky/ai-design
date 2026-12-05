@@ -251,8 +251,8 @@
   --ds-text-muted: #9AA0AA;
   --ds-text-on-accent: #080A0F;
   --ds-text-inverse: #0D1014;
-  --ds-border: #2C343F;
-  --ds-border-strong: #444F5F;
+  --ds-border: #242A32;
+  --ds-border-strong: #353D48;
   --ds-accent: #0089F5;
   --ds-accent-hover: #1598FF;
   --ds-accent-soft: rgba(0, 137, 245, 0.18);
@@ -265,24 +265,26 @@
   --ds-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.42);
   --ds-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.54);
   --ds-shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.68);
+  background: var(--ds-bg);
+  color: var(--ds-text);
 }
 
 .ds-stage[data-design-mode="dark"] .ds-nav {
   background: color-mix(in srgb, var(--ds-surface) 92%, transparent);
   color: var(--ds-text);
-  border-color: var(--ds-border);
+  border-color: var(--ds-hairline, var(--ds-border));
 }
 
 .ds-stage[data-design-mode="dark"] .ds-card {
   background: var(--ds-surface);
   color: var(--ds-text);
-  border-color: var(--ds-border);
+  border-color: var(--ds-border-subtle, var(--ds-border));
 }
 
 .ds-stage[data-design-mode="dark"] .ds-card-featured {
   background: var(--ds-surface-elevated);
   color: var(--ds-text);
-  border-color: color-mix(in srgb, var(--ds-accent) 55%, var(--ds-border-strong));
+  border-color: color-mix(in srgb, var(--ds-accent) 32%, var(--ds-border));
 }
 
 .ds-stage[data-design-mode="dark"] .ds-card-featured .ds-h1,
@@ -304,7 +306,7 @@
 .ds-stage[data-design-mode="dark"] .ds-sidebar {
   background: var(--ds-bg-subtle);
   color: var(--ds-text);
-  border-color: var(--ds-border);
+  border-color: var(--ds-hairline, var(--ds-border));
 }
 
 .ds-stage[data-design-mode="dark"] .ds-sidebar .ds-sidebar-item {
@@ -325,7 +327,7 @@
 .ds-stage[data-design-mode="dark"] .ds-panel {
   background: var(--ds-surface);
   color: var(--ds-text);
-  border-color: var(--ds-border);
+  border-color: var(--ds-border-subtle, var(--ds-border));
 }
 
 .ds-stage[data-design-mode="dark"] .ds-well,
@@ -334,7 +336,7 @@
 .ds-stage[data-design-mode="dark"] .ds-table th {
   background: var(--ds-surface-inset);
   color: var(--ds-text);
-  border-color: var(--ds-border);
+  border-color: var(--ds-divider-soft, var(--ds-border));
 }
 
 .ds-stage[data-design-mode="dark"] .ds-input,
@@ -342,13 +344,13 @@
 .ds-stage[data-design-mode="dark"] .ds-textarea {
   background: var(--ds-surface-inset);
   color: var(--ds-text);
-  border-color: var(--ds-border-strong);
+  border-color: var(--ds-border);
 }
 
 .ds-stage[data-design-mode="dark"] .ds-btn-primary {
   background: var(--ds-accent);
   color: var(--ds-text-on-accent);
-  border-color: var(--ds-accent);
+  border-color: transparent;
 }
 
 .ds-stage[data-design-mode="dark"] .ds-btn-primary:hover {
@@ -359,7 +361,7 @@
 .ds-stage[data-design-mode="dark"] .ds-btn-secondary {
   background: var(--ds-surface-elevated);
   color: var(--ds-text);
-  border-color: var(--ds-border-strong);
+  border-color: var(--ds-border);
 }
 
 .ds-stage[data-design-mode="dark"] .ds-btn-secondary:hover {
@@ -377,16 +379,16 @@
   color: var(--ds-text);
 }
 
-.ds-stage[data-design-mode="dark"] .ds-badge {
+.ds-stage[data-design-mode="dark"] .ds-badge:not(.ds-badge-accent):not(.ds-badge-success):not(.ds-badge-warning):not(.ds-badge-danger) {
   background: var(--ds-surface-elevated);
   color: var(--ds-text-secondary);
-  border-color: var(--ds-border);
+  border-color: var(--ds-divider-soft, var(--ds-border));
 }
 
 .ds-stage[data-design-mode="dark"] .ds-badge-accent {
   background: var(--ds-accent-soft);
   color: var(--ds-accent-secondary);
-  border-color: color-mix(in srgb, var(--ds-accent) 32%, transparent);
+  border-color: transparent;
 }
 
 .ds-stage[data-design-mode="dark"] .ds-tab.is-active {
@@ -396,13 +398,13 @@
 
 .ds-stage[data-design-mode="dark"] .ds-toggle {
   background: var(--ds-surface-elevated);
-  border-color: var(--ds-border-strong);
+  border-color: var(--ds-border);
 }
 
 .ds-stage[data-design-mode="dark"] .ds-toggle.is-on,
 .ds-stage[data-design-mode="dark"] .ds-toggle[aria-checked="true"] {
   background: var(--ds-accent);
-  border-color: var(--ds-accent);
+  border-color: transparent;
 }
 
 .ds-stage[data-design-mode="dark"] .ds-hero {

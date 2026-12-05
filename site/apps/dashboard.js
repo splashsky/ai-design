@@ -296,7 +296,7 @@ export default {
           max-width: 100%;
         }
         .app-dash-rail {
-          border-right: var(--ds-border-width, 1px) solid var(--ds-border);
+          border-right: var(--ds-border-width, 1px) solid var(--ds-hairline);
           padding: var(--ds-space-4) var(--ds-space-3);
           display: flex;
           flex-direction: column;
@@ -312,7 +312,7 @@ export default {
           align-items: center;
           gap: var(--ds-space-2);
           padding: var(--ds-space-1) var(--ds-space-1) var(--ds-space-3);
-          border-bottom: 1px solid var(--ds-border);
+          border-bottom: 1px solid var(--ds-hairline);
           min-width: 0;
         }
         .app-dash-brand-meta {
@@ -403,7 +403,7 @@ export default {
           border-radius: var(--ds-radius-md);
           background: var(--ds-surface-hover);
           color: var(--ds-text);
-          border: 1px solid var(--ds-border);
+          border: 1px solid var(--ds-border-subtle);
           font-size: var(--ds-text-xs);
           min-width: 0;
         }
@@ -434,7 +434,7 @@ export default {
           flex-wrap: wrap;
           padding: var(--ds-space-3) var(--ds-space-5);
           background: var(--ds-surface);
-          border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+          border-bottom: var(--ds-border-width, 1px) solid var(--ds-hairline);
           min-width: 0;
         }
         .app-dash-topbar-left {
@@ -462,7 +462,7 @@ export default {
           width: 36px;
           height: 36px;
           border-radius: var(--ds-radius-btn);
-          border: 1px solid var(--ds-border);
+          border: 1px solid var(--ds-border-subtle);
           background: var(--ds-surface);
           color: var(--ds-text);
           cursor: pointer;
@@ -615,7 +615,7 @@ export default {
           gap: var(--ds-space-3);
           flex-wrap: wrap;
           padding: var(--ds-space-3) var(--ds-space-4);
-          border-bottom: 1px solid var(--ds-border);
+          border-bottom: 1px solid var(--ds-divider-soft);
           min-width: 0;
         }
         .app-dash-table-hint {
@@ -701,7 +701,7 @@ export default {
           letter-spacing: var(--ds-label-tracking, 0.04em);
           color: var(--ds-text-muted);
           background: var(--ds-surface-inset);
-          border-bottom: 1px solid var(--ds-border);
+          border-bottom: 1px solid var(--ds-divider-soft);
           white-space: nowrap;
         }
         .app-dash-sort-btn {
@@ -733,7 +733,7 @@ export default {
         }
         .app-dash-table td {
           padding: var(--ds-space-3);
-          border-bottom: 1px solid var(--ds-border);
+          border-bottom: 1px solid var(--ds-divider-soft);
           vertical-align: middle;
         }
         .app-dash-table tbody tr[data-issue-row] {
@@ -1033,7 +1033,7 @@ export default {
           font-variant-numeric: tabular-nums;
           color: var(--ds-text-muted);
           padding-top: var(--ds-space-2);
-          border-top: 1px solid var(--ds-border);
+          border-top: 1px solid var(--ds-divider-soft);
         }
         .app-dash-notice {
           padding: var(--ds-space-3) var(--ds-space-4);
@@ -1064,7 +1064,7 @@ export default {
           height: 100%;
           background: var(--ds-surface-elevated, var(--ds-surface));
           color: var(--ds-text);
-          border-left: var(--ds-border-width, 1px) solid var(--ds-border);
+          border-left: var(--ds-border-width, 1px) solid var(--ds-hairline);
           box-shadow: var(--ds-shadow-lg);
           display: flex;
           flex-direction: column;
@@ -1081,7 +1081,7 @@ export default {
           justify-content: space-between;
           gap: var(--ds-space-2);
           padding: var(--ds-space-3) var(--ds-space-4);
-          border-bottom: 1px solid var(--ds-border);
+          border-bottom: 1px solid var(--ds-divider-soft);
           background: var(--ds-surface);
         }
         .app-dash-drawer-close {
@@ -1089,7 +1089,7 @@ export default {
           width: 32px;
           height: 32px;
           border-radius: var(--ds-radius-sm);
-          border: 1px solid var(--ds-border);
+          border: 1px solid var(--ds-divider-soft);
           background: var(--ds-surface);
           color: var(--ds-text);
           font-size: var(--ds-text-md);
@@ -1189,7 +1189,7 @@ export default {
           padding: var(--ds-space-3);
           border-radius: var(--ds-radius-md);
           background: var(--ds-bg-subtle, var(--ds-surface-inset));
-          border: 1px solid var(--ds-border);
+          border: 1px solid var(--ds-divider-soft);
           font-size: var(--ds-text-sm);
         }
         .app-dash-comment-head {
@@ -1244,7 +1244,7 @@ export default {
           }
           .app-dash-rail {
             border-right: none;
-            border-bottom: var(--ds-border-width, 1px) solid var(--ds-border);
+            border-bottom: var(--ds-border-width, 1px) solid var(--ds-hairline);
             padding: var(--ds-space-3) var(--ds-space-4);
             gap: var(--ds-space-2);
           }

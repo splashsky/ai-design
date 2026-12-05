@@ -1404,8 +1404,8 @@ export default {
         .app-chat-user-footer {
           position: relative;
           padding: var(--ds-space-2) var(--ds-space-3);
-          border-top: var(--ds-border-width, 1px) solid var(--ds-border);
-          background: var(--ds-surface-inset);
+          border-top: var(--ds-border-width, 1px) solid var(--ds-divider-soft);
+          background: color-mix(in srgb, var(--ds-text) 6%, transparent);
         }
 
         .app-chat-user-row {
@@ -2593,6 +2593,62 @@ export default {
             padding: var(--ds-space-2) var(--ds-space-3);
           }
         }
+
+        /* ---- Soft surface refinements ---- */
+        .app-chat-sidebar { border-right-color: var(--ds-hairline); }
+        .app-chat-right-panel { border-left-color: var(--ds-hairline); }
+        .app-chat-ws-head,
+        .app-chat-header,
+        .app-chat-panel-head { border-bottom-color: var(--ds-divider-soft); }
+        .app-chat-thread-composer { border-top-color: var(--ds-divider-soft); }
+        .app-chat-sidebar .ds-badge:empty,
+        .app-chat-unread:empty { display: none; }
+        .app-chat-unread {
+          border: none !important;
+          background: var(--ds-accent) !important;
+          color: var(--ds-text-on-accent, #fff) !important;
+          font-weight: 700;
+          box-shadow: none !important;
+        }
+        .app-chat-search-input {
+          background: color-mix(in srgb, var(--ds-text) 8%, transparent) !important;
+          border-color: var(--ds-divider-soft) !important;
+          box-shadow: none !important;
+        }
+        .app-chat-search-input:focus {
+          border-color: color-mix(in srgb, var(--ds-accent) 55%, var(--ds-border)) !important;
+        }
+        .app-chat-icon-action,
+        .app-chat-thread-toggle,
+        .app-chat-close-panel,
+        .app-chat-mobile-menu-btn {
+          border-color: transparent !important;
+          background: transparent !important;
+          box-shadow: none !important;
+        }
+        .app-chat-icon-action:hover,
+        .app-chat-thread-toggle:hover,
+        .app-chat-close-panel:hover,
+        .app-chat-mobile-menu-btn:hover,
+        .app-chat-icon-action.is-active,
+        .app-chat-thread-toggle.is-active {
+          background: var(--ds-surface-hover) !important;
+        }
+        .app-chat-composer-box { border-color: var(--ds-hairline); }
+        .app-chat-composer-box:focus-within { border-color: var(--ds-accent); }
+        .app-chat-composer-toolbar { border-bottom-color: var(--ds-divider-soft); }
+        .app-chat-day-divider::before,
+        .app-chat-day-divider::after { background: var(--ds-divider-soft); }
+        .app-chat-attachment,
+        .app-chat-code-block { border-color: var(--ds-hairline) !important; }
+        .app-chat-inline-code { border-color: var(--ds-divider-soft); }
+        .app-chat-thread-parent,
+        .app-chat-detail-pin,
+        .app-chat-avatar-stack,
+        .app-chat-react-pill { border-color: var(--ds-hairline); }
+        .app-chat-react-pill.is-reacted { border-color: color-mix(in srgb, var(--ds-accent) 32%, transparent); }
+        .app-chat-status-menu,
+        .app-chat-emoji-bar { border-color: var(--ds-border-subtle); }
       </style>
 
       <div class="app-chat-stage">

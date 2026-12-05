@@ -200,7 +200,7 @@ export default {
         }
         .app-spec-banner {
           padding-block: var(--ds-stage-pad-y);
-          border-bottom: var(--ds-border-width) solid var(--ds-border);
+          border-bottom: var(--ds-border-width) solid var(--ds-divider-soft);
           background: var(--ds-bg-subtle);
         }
         .app-spec-banner-card {
@@ -304,7 +304,7 @@ export default {
           width: 36px;
           height: 36px;
           border-radius: var(--ds-radius-sm);
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-hairline);
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -338,7 +338,7 @@ export default {
           height: calc(58px * var(--ds-density, 1));
           min-height: 48px;
           width: 100%;
-          border-bottom: var(--ds-border-width) solid var(--ds-border);
+          border-bottom: var(--ds-border-width) solid var(--ds-divider-soft);
           position: relative;
         }
         .app-spec-swatch-copied {
@@ -351,7 +351,7 @@ export default {
           border-radius: var(--ds-radius-pill);
           background: var(--ds-surface);
           color: var(--ds-text);
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-hairline);
         }
         .app-spec-swatch-meta {
           padding: var(--ds-space-3);
@@ -419,7 +419,7 @@ export default {
           padding: var(--ds-panel-pad);
           border-radius: var(--ds-radius-md);
           background: var(--ds-surface-elevated);
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-hairline);
           display: flex;
           flex-direction: column;
           gap: var(--ds-space-1);
@@ -443,7 +443,7 @@ export default {
           gap: var(--ds-space-5);
           align-items: center;
           padding: var(--ds-card-pad);
-          border-bottom: var(--ds-border-width) solid var(--ds-border);
+          border-bottom: var(--ds-border-width) solid var(--ds-divider-soft);
         }
         .app-spec-type-row:last-child {
           border-bottom: none;
@@ -454,7 +454,7 @@ export default {
           gap: var(--ds-space-1);
           min-width: 0;
           padding-right: var(--ds-space-3);
-          border-right: var(--ds-border-width) solid var(--ds-border);
+          border-right: var(--ds-border-width) solid var(--ds-divider-soft);
         }
         .app-spec-type-label {
           font-size: var(--ds-text-sm);
@@ -573,7 +573,7 @@ export default {
           gap: var(--ds-space-3);
           padding: var(--ds-panel-pad);
           border-radius: var(--ds-radius-md);
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-hairline);
           background: var(--ds-bg-subtle);
           min-width: 0;
         }
@@ -758,7 +758,7 @@ export default {
             padding-right: 0;
             padding-bottom: var(--ds-space-2);
             border-right: none;
-            border-bottom: var(--ds-border-width) solid var(--ds-border);
+            border-bottom: var(--ds-border-width) solid var(--ds-divider-soft);
           }
           .app-spec-form-grid {
             grid-template-columns: 1fr;

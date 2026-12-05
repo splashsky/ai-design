@@ -34,6 +34,9 @@
 
   --ds-border: #E5E5E5;
   --ds-border-strong: #CCCCCC;
+  --ds-border-subtle: color-mix(in srgb, var(--ds-border) 68%, transparent);
+  --ds-hairline: color-mix(in srgb, var(--ds-border) 56%, transparent);
+  --ds-divider-soft: color-mix(in srgb, var(--ds-border) 40%, transparent);
   --ds-border-width: 1px;
   --ds-focus-ring: 0 0 0 3px rgba(0, 102, 255, 0.25);
 
@@ -349,21 +352,21 @@
   padding: clamp(10px, 1.3cqi, calc(14px * var(--ds-density, 1))) var(--ds-stage-pad-x);
   background: var(--ds-surface);
   color: var(--ds-text);
-  border-bottom: var(--ds-border-width) solid var(--ds-border);
+  border-bottom: var(--ds-border-width) solid var(--ds-hairline);
 }
 
 .ds-stage .ds-hero {
   padding: clamp(24px, 4.4cqi, calc(52px * var(--ds-density, 1))) clamp(16px, 3.2cqi, calc(36px * var(--ds-density, 1)));
   border-radius: var(--ds-hero-radius);
   background: var(--ds-bg-subtle);
-  border: var(--ds-border-width) solid var(--ds-border);
+  border: var(--ds-border-width) solid var(--ds-border-subtle);
   color: var(--ds-text);
 }
 
 .ds-stage .ds-card {
   background: var(--ds-surface);
   color: var(--ds-text);
-  border: var(--ds-border-width) solid var(--ds-border);
+  border: var(--ds-border-width) solid var(--ds-border-subtle);
   border-radius: var(--ds-radius-lg);
   padding: var(--ds-card-padding);
   box-shadow: var(--ds-shadow-sm);
@@ -373,7 +376,7 @@
 .ds-stage .ds-card-featured {
   background: var(--ds-surface-elevated);
   color: var(--ds-text);
-  border: var(--ds-border-width) solid var(--ds-accent);
+  border: var(--ds-border-width) solid color-mix(in srgb, var(--ds-accent) 34%, var(--ds-border));
   border-radius: var(--ds-radius-lg);
   padding: clamp(16px, 2.4cqi, calc(24px * var(--ds-density, 1)));
   box-shadow: var(--ds-shadow-md);
@@ -382,30 +385,40 @@
 
 .ds-stage .ds-panel {
   background: var(--ds-surface);
-  border: var(--ds-border-width) solid var(--ds-border);
+  border: var(--ds-border-width) solid var(--ds-hairline);
   border-radius: var(--ds-radius-md);
   padding: var(--ds-panel-pad);
 }
 
 .ds-stage .ds-well {
   background: var(--ds-surface-inset);
-  border: var(--ds-border-width) solid var(--ds-border);
+  border: var(--ds-border-width) solid var(--ds-divider-soft);
   border-radius: var(--ds-radius-md);
   padding: calc(14px * var(--ds-density, 1));
 }
 
 .ds-stage .ds-window {
   background: var(--ds-surface);
-  border: var(--ds-border-width) solid var(--ds-border);
+  border: var(--ds-border-width) solid var(--ds-border-subtle);
   border-radius: var(--ds-radius-lg);
   box-shadow: var(--ds-shadow-lg);
   overflow: hidden;
 }
 
+/* Nested surfaces blend via tonal fill rather than stacked hard borders */
+:where(.ds-stage .ds-card, .ds-stage .ds-card-featured, .ds-stage .ds-panel, .ds-stage .ds-hero)
+:where(.ds-well, .ds-code, .ds-panel, .ds-segmented) {
+  border-color: var(--ds-divider-soft);
+}
+
+:where(.ds-stage .ds-hero) :where(.ds-card, .ds-card-featured) {
+  border-color: var(--ds-hairline);
+}
+
 .ds-stage .ds-sidebar {
   background: var(--ds-bg-subtle);
   color: var(--ds-text);
-  border-right: var(--ds-border-width) solid var(--ds-border);
+  border-right: var(--ds-border-width) solid var(--ds-hairline);
   padding: calc(14px * var(--ds-density, 1));
   display: flex;
   flex-direction: column;
@@ -444,7 +457,7 @@
 .ds-stage .ds-divider {
   height: var(--ds-border-width);
   width: 100%;
-  background: var(--ds-border);
+  background: var(--ds-divider-soft);
   border: none;
   margin-block: calc(16px * var(--ds-density, 1));
 }
@@ -459,7 +472,7 @@
   min-height: calc(var(--ds-btn-height) * var(--ds-density, 1));
   padding: 0 calc(18px * var(--ds-density, 1));
   border-radius: var(--ds-radius-btn);
-  border: 1px solid var(--ds-border);
+  border: 1px solid var(--ds-border-subtle);
   background: var(--ds-surface);
   color: var(--ds-text);
   font-family: var(--ds-font-sans);
@@ -484,25 +497,25 @@
 
 :where(.ds-stage .ds-btn-primary) {
   background: var(--ds-accent);
-  border-color: var(--ds-accent);
+  border-color: transparent;
   color: var(--ds-text-on-accent);
 }
 
 :where(.ds-stage .ds-btn-primary:hover) {
   background: var(--ds-accent-hover);
-  border-color: var(--ds-accent-hover);
+  border-color: transparent;
   color: var(--ds-text-on-accent);
 }
 
 :where(.ds-stage .ds-btn-secondary) {
   background: var(--ds-surface);
-  border-color: var(--ds-border);
+  border-color: var(--ds-border-subtle);
   color: var(--ds-text);
 }
 
 :where(.ds-stage .ds-btn-secondary:hover) {
   background: var(--ds-surface-hover);
-  border-color: var(--ds-border-strong);
+  border-color: var(--ds-border);
 }
 
 :where(.ds-stage .ds-btn-ghost) {
@@ -548,7 +561,7 @@
   min-height: calc(40px * var(--ds-density, 1));
   padding: calc(8px * var(--ds-density, 1)) calc(12px * var(--ds-density, 1));
   border-radius: var(--ds-radius-input);
-  border: var(--ds-border-width) solid var(--ds-border-strong);
+  border: var(--ds-border-width) solid var(--ds-border);
   background: var(--ds-surface);
   color: var(--ds-text);
   font-family: var(--ds-font-sans);
@@ -605,16 +618,16 @@
   height: var(--ds-toggle-h);
   padding: 0 1px;
   border-radius: var(--ds-toggle-radius);
-  border: var(--ds-toggle-border-w) solid var(--ds-border-strong);
-  background: color-mix(in srgb, var(--ds-text) 16%, var(--ds-surface-inset));
+  border: var(--ds-toggle-border-w) solid var(--ds-border);
+  background: color-mix(in srgb, var(--ds-text) 14%, var(--ds-surface-inset));
   cursor: pointer;
   transition: background 160ms ease, border-color 160ms ease, box-shadow 140ms ease, filter 140ms ease;
   flex-shrink: 0;
 }
 
 .ds-stage:where([data-design-mode="dark"]) .ds-toggle {
-  background: color-mix(in srgb, var(--ds-text) 20%, var(--ds-surface-inset));
-  border-color: color-mix(in srgb, var(--ds-text) 26%, var(--ds-border-strong));
+  background: color-mix(in srgb, var(--ds-text) 16%, var(--ds-surface-inset));
+  border-color: color-mix(in srgb, var(--ds-text) 12%, var(--ds-border));
 }
 
 .ds-stage .ds-toggle:hover:not(:disabled) {
@@ -680,24 +693,22 @@
   height: var(--ds-slider-track-h);
   border-radius: var(--ds-slider-track-radius);
   background: color-mix(in srgb, var(--ds-text) 15%, var(--ds-surface-inset));
-  border: 1px solid var(--ds-border);
+  border: none;
 }
 
 .ds-stage .ds-slider::-moz-range-track {
   height: var(--ds-slider-track-h);
   border-radius: var(--ds-slider-track-radius);
   background: color-mix(in srgb, var(--ds-text) 15%, var(--ds-surface-inset));
-  border: 1px solid var(--ds-border);
+  border: none;
 }
 
 .ds-stage:where([data-design-mode="dark"]) .ds-slider::-webkit-slider-runnable-track {
-  background: color-mix(in srgb, var(--ds-text) 20%, var(--ds-surface-inset));
-  border-color: color-mix(in srgb, var(--ds-text) 24%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-text) 18%, var(--ds-surface-inset));
 }
 
 .ds-stage:where([data-design-mode="dark"]) .ds-slider::-moz-range-track {
-  background: color-mix(in srgb, var(--ds-text) 20%, var(--ds-surface-inset));
-  border-color: color-mix(in srgb, var(--ds-text) 24%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-text) 18%, var(--ds-surface-inset));
 }
 
 .ds-stage .ds-slider::-webkit-slider-thumb {
@@ -762,8 +773,8 @@
 
 .ds-stage:where([data-design-mode="dark"]) .ds-checkbox,
 .ds-stage:where([data-design-mode="dark"]) .ds-radio {
-  border-color: color-mix(in srgb, var(--ds-text) 32%, var(--ds-border-strong));
-  background: var(--ds-surface-inset);
+  border-color: color-mix(in srgb, var(--ds-text) 28%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-text) 4%, var(--ds-surface-inset));
 }
 
 .ds-stage .ds-checkbox {
@@ -843,7 +854,7 @@
   padding: 3px;
   border-radius: var(--ds-radius-md);
   background: var(--ds-surface-inset);
-  border: var(--ds-border-width) solid var(--ds-border);
+  border: var(--ds-border-width) solid var(--ds-hairline);
 }
 
 .ds-stage .ds-segmented > button {
@@ -873,7 +884,7 @@
   gap: 5px;
   padding: 3px 9px;
   border-radius: var(--ds-badge-radius);
-  border: var(--ds-border-width) solid var(--ds-border);
+  border: var(--ds-border-width) solid var(--ds-divider-soft);
   background: var(--ds-surface-inset);
   color: var(--ds-text-secondary);
   font-size: 0.75rem;
@@ -882,6 +893,10 @@
   letter-spacing: var(--ds-label-tracking);
   line-height: 1.3;
   white-space: nowrap;
+}
+
+.ds-stage .ds-badge:empty {
+  display: none;
 }
 
 .ds-stage .ds-badge-accent {
@@ -913,7 +928,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  border-bottom: var(--ds-border-width) solid var(--ds-border);
+  border-bottom: var(--ds-border-width) solid var(--ds-hairline);
   overflow-x: auto;
   font-family: var(--ds-font-sans);
 }
@@ -966,12 +981,12 @@
   font-weight: 600;
   text-transform: var(--ds-label-transform);
   letter-spacing: var(--ds-label-tracking);
-  border-bottom: var(--ds-border-width) solid var(--ds-border);
+  border-bottom: var(--ds-border-width) solid var(--ds-hairline);
 }
 
 .ds-stage .ds-table td {
   padding: calc(12px * var(--ds-density, 1)) calc(14px * var(--ds-density, 1));
-  border-bottom: var(--ds-border-width) solid var(--ds-border);
+  border-bottom: var(--ds-border-width) solid var(--ds-divider-soft);
   color: var(--ds-text);
   vertical-align: middle;
 }
@@ -986,7 +1001,7 @@
   margin: 0;
   padding: calc(16px * var(--ds-density, 1));
   border-radius: var(--ds-radius-md);
-  border: var(--ds-border-width) solid var(--ds-border);
+  border: var(--ds-border-width) solid var(--ds-divider-soft);
   background: var(--ds-surface-inset);
   color: var(--ds-text);
   font-family: var(--ds-font-mono);
@@ -1014,7 +1029,7 @@
   gap: 12px;
   padding: calc(14px * var(--ds-density, 1)) calc(16px * var(--ds-density, 1));
   border-radius: var(--ds-radius-md);
-  border: var(--ds-border-width) solid var(--ds-border);
+  border: var(--ds-border-width) solid var(--ds-hairline);
   background: var(--ds-bg-subtle);
   color: var(--ds-text);
   font-size: 0.9rem;
@@ -1059,7 +1074,7 @@
   justify-content: center;
   padding: 2px 6px;
   border-radius: var(--ds-radius-sm);
-  border: var(--ds-border-width) solid var(--ds-border-strong);
+  border: var(--ds-border-width) solid var(--ds-border);
   background: var(--ds-surface-inset);
   color: var(--ds-text-secondary);
   font-family: var(--ds-font-mono);

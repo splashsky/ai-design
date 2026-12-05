@@ -376,7 +376,7 @@ export default {
           gap: var(--ds-space-2) var(--ds-space-3);
           flex-wrap: wrap;
           padding-bottom: var(--ds-space-3);
-          border-bottom: var(--ds-border-width) solid var(--ds-border);
+          border-bottom: var(--ds-border-width) solid var(--ds-hairline);
           min-width: 0;
         }
         .app-web-preview-status {
@@ -425,7 +425,7 @@ export default {
         }
         .app-web-mini-stat {
           background: var(--ds-bg-subtle);
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-divider-soft);
           border-radius: var(--ds-radius-sm);
           padding: var(--ds-space-2) var(--ds-space-3);
           min-width: 0;
@@ -453,7 +453,7 @@ export default {
           height: clamp(64px, 8cqi, 78px);
           padding: var(--ds-space-2) var(--ds-space-3);
           background: var(--ds-bg-subtle);
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-divider-soft);
           border-radius: var(--ds-radius-sm);
         }
         .app-web-bar {
@@ -469,7 +469,7 @@ export default {
         .app-web-code-wrap {
           display: flex;
           flex-direction: column;
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-border-subtle);
           border-radius: var(--ds-radius-md);
           overflow: hidden;
           background: var(--ds-surface-inset);
@@ -482,7 +482,7 @@ export default {
           justify-content: space-between;
           gap: var(--ds-space-2);
           padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-1) var(--ds-space-3);
-          border-bottom: var(--ds-border-width) solid var(--ds-border);
+          border-bottom: var(--ds-border-width) solid var(--ds-divider-soft);
           background: var(--ds-bg-subtle);
           font-family: var(--ds-font-mono);
           font-size: var(--ds-text-2xs);
@@ -495,6 +495,7 @@ export default {
           font-size: var(--ds-text-2xs) !important;
           gap: 5px !important;
           flex-shrink: 0;
+          color: var(--ds-text-secondary);
         }
         .app-web-code {
           margin: 0;
@@ -534,7 +535,7 @@ export default {
         }
         .app-web-section {
           padding-block: var(--ds-section-gap);
-          border-top: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
         }
         .app-web-section-head {
           max-width: 640px;
@@ -621,7 +622,7 @@ export default {
           align-items: center;
           gap: var(--ds-space-2);
           padding-top: var(--ds-space-3);
-          border-top: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
           min-width: 0;
         }
         .app-web-quote-meta {
@@ -651,7 +652,7 @@ export default {
           gap: var(--ds-space-1);
           padding: var(--ds-space-1);
           background: var(--ds-surface-inset);
-          border: var(--ds-border-width) solid var(--ds-border);
+          border: var(--ds-border-width) solid var(--ds-border-subtle);
           border-radius: var(--ds-radius-btn);
           max-width: 100%;
         }
@@ -685,7 +686,7 @@ export default {
           transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
         }
         .app-web-plan-card.is-selected {
-          border-color: var(--ds-accent);
+          border-color: color-mix(in srgb, var(--ds-accent) 45%, var(--ds-border));
           box-shadow: var(--ds-focus-ring), var(--ds-shadow-md);
           background: color-mix(in srgb, var(--ds-accent) 4%, var(--ds-surface-elevated));
         }
@@ -763,7 +764,7 @@ export default {
           justify-content: space-between;
           flex-wrap: wrap;
           gap: var(--ds-space-3);
-          border-color: var(--ds-accent);
+          border-color: color-mix(in srgb, var(--ds-accent) 45%, var(--ds-border));
           background: color-mix(in srgb, var(--ds-accent) 7%, var(--ds-surface));
         }
         .app-web-plan-summary-price {
@@ -798,7 +799,7 @@ export default {
           gap: var(--ds-space-3);
           margin-top: var(--ds-space-4);
           padding-top: var(--ds-space-4);
-          border-top: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
         }
         .app-web-radio-group {
           display: flex;
@@ -830,7 +831,7 @@ export default {
           margin-top: var(--ds-space-3);
         }
         .app-web-footer {
-          border-top: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
           background: var(--ds-bg-subtle);
           padding: var(--ds-section-gap) 0 var(--ds-space-8);
         }
@@ -874,7 +875,7 @@ export default {
           gap: var(--ds-space-3);
           flex-wrap: wrap;
           padding: var(--ds-space-4) 0;
-          border-top: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
         }
         .app-web-footer-apps-label {
           font-size: var(--ds-text-xs);
@@ -896,7 +897,7 @@ export default {
           gap: var(--ds-space-3) var(--ds-space-4);
           flex-wrap: wrap;
           padding-top: var(--ds-space-4);
-          border-top: var(--ds-border-width) solid var(--ds-border);
+          border-top: var(--ds-border-width) solid var(--ds-divider-soft);
           font-size: var(--ds-text-sm);
           color: var(--ds-text-muted);
         }
@@ -927,7 +928,7 @@ export default {
             flex-basis: 100%;
             gap: var(--ds-space-4);
             padding-top: var(--ds-space-2);
-            border-top: var(--ds-border-width) solid var(--ds-border);
+            border-top: var(--ds-border-width) solid var(--ds-divider-soft);
           }
           .app-web-hero-grid {
             grid-template-columns: 1fr;
