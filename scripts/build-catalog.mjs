@@ -84,15 +84,27 @@ function hexSaturation(hex) {
   return (max - min) / (max === 0 ? 1 : max);
 }
 
-/** Parse CSS custom properties from design.css and resolve var() references */
+/** Parse base CSS custom properties from :root / .ds-stage blocks only
+ *  (ignoring [data-design-mode="..."] alternate mode blocks and component overrides)
+ *  and resolve var() references. */
 function parseCssVars(cssText) {
   const raw = new Map();
   // Strip comments
   const cleaned = cssText.replace(/\/\*[\s\S]*?\*\//g, '');
+  const blockRe = /([^{}]+)\{([^{}]*)\}/g;
   const propRe = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;{}]+);/g;
-  let m;
-  while ((m = propRe.exec(cleaned)) !== null) {
-    raw.set(m[1].trim(), m[2].trim());
+  let bm;
+  while ((bm = blockRe.exec(cleaned)) !== null) {
+    const selectors = bm[1].split(',').map((s) => s.trim());
+    const isBaseRoot = selectors.some(
+      (s) => s === ':root' || s === '.ds-stage'
+    );
+    if (!isBaseRoot) continue;
+    const body = bm[2];
+    let pm;
+    while ((pm = propRe.exec(body)) !== null) {
+      raw.set(pm[1].trim(), pm[2].trim());
+    }
   }
 
   function resolve(key, depth = 0) {
@@ -307,6 +319,7 @@ function buildCatalog() {
     let swatches = [...mdFallback.swatches];
     let fontSummary = mdFallback.fontSummary;
     let density = mdFallback.density;
+    let widgetLanguage = 'enterprise-utilitarian';
 
     if (hasCss) {
       const cssText = fs.readFileSync(cssFile, 'utf8');
@@ -343,6 +356,11 @@ function buildCatalog() {
         else if (cssDensity >= 1.1) density = 'airy';
         else density = 'normal';
       }
+
+      const cssWidgetLang = resolve('--ds-widget-language');
+      if (cssWidgetLang) {
+        widgetLanguage = cssWidgetLang.replace(/^['"]|['"]$/g, '').trim();
+      }
     }
 
     if (mode === 'dark') darkCount++;
@@ -357,6 +375,7 @@ function buildCatalog() {
       swatches,
       fontSummary,
       density,
+      widgetLanguage,
       cssPath: `design-md/${slug}/design.css`,
       mdPath: `design-md/${slug}/DESIGN.md`,
     });
