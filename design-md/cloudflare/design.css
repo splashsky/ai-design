@@ -666,3 +666,295 @@
   letter-spacing: 0.04em;
   border-bottom: 2px solid var(--ds-border);
 }
+
+/* === Bespoke Widget Language === */
+:root,
+.ds-stage {
+  --ds-widget-language: "cloudflare-edge-blueprint";
+  --ds-toggle-w: 40px;
+  --ds-toggle-h: 20px;
+  --ds-toggle-knob: 14px;
+  --ds-toggle-border-w: 1px;
+  --ds-toggle-radius: 5px;
+  --ds-toggle-knob-radius: 3px;
+  --ds-slider-track-h: 4px;
+  --ds-slider-thumb-w: 12px;
+  --ds-slider-thumb-h: 18px;
+  --ds-badge-radius: 4px;
+}
+
+/* Structured 6px Edge Infrastructure Buttons */
+.ds-stage .ds-btn,
+.ds-stage .ds-btn-primary,
+.ds-stage .ds-btn-secondary {
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ds-stage .ds-btn-primary {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border: 1px solid color-mix(in srgb, var(--ds-accent) 82%, #000000);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.ds-stage .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  border-color: color-mix(in srgb, var(--ds-accent-hover) 82%, #000000);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 3px 10px color-mix(in srgb, var(--ds-accent) 32%, transparent);
+  transform: translateY(-0.5px);
+}
+
+.ds-stage .ds-btn-primary:active,
+.ds-stage .ds-btn-secondary:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ds-text) 8%, transparent);
+}
+
+.ds-stage .ds-btn-secondary:hover {
+  background: var(--ds-surface-hover);
+  border-color: color-mix(in srgb, var(--ds-accent) 55%, var(--ds-border-strong));
+}
+
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary {
+  background: var(--ds-surface-elevated);
+  border-color: var(--ds-border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Crisp 40x20 Rectangular-Rounded Edge-Rule Switch */
+.ds-stage .ds-toggle {
+  width: var(--ds-toggle-w);
+  height: var(--ds-toggle-h);
+  padding: 0 2px;
+  border-radius: var(--ds-toggle-radius);
+  border: var(--ds-toggle-border-w) solid var(--ds-border-strong);
+  background: color-mix(in srgb, var(--ds-text) 14%, var(--ds-surface-inset));
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.ds-stage .ds-toggle::after {
+  width: var(--ds-toggle-knob);
+  height: var(--ds-toggle-knob);
+  border-radius: var(--ds-toggle-knob-radius);
+  background: var(--ds-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: var(--ds-accent);
+  border-color: color-mix(in srgb, var(--ds-accent) 84%, #000000);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px color-mix(in srgb, var(--ds-accent) 25%, transparent);
+}
+
+.ds-stage .ds-toggle.is-on::after,
+.ds-stage .ds-toggle[aria-checked="true"]::after {
+  transform: translateX(calc(var(--ds-toggle-w) - var(--ds-toggle-knob) - var(--ds-toggle-border-w) * 2 - 4px));
+  background: #FFFFFF;
+}
+
+/* Precision 4px Slider Rail with 12x18 Vertical Rounded-Bar Thumb */
+.ds-stage .ds-slider::-webkit-slider-runnable-track {
+  height: var(--ds-slider-track-h);
+  border-radius: 2px;
+  border: none;
+  background: color-mix(in srgb, var(--ds-text) 18%, var(--ds-surface-inset));
+}
+
+.ds-stage .ds-slider::-moz-range-track {
+  height: var(--ds-slider-track-h);
+  border-radius: 2px;
+  border: none;
+  background: color-mix(in srgb, var(--ds-text) 18%, var(--ds-surface-inset));
+}
+
+.ds-stage .ds-slider::-webkit-slider-thumb {
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
+  margin-top: calc((var(--ds-slider-track-h) - var(--ds-slider-thumb-h)) / 2);
+  border-radius: 3px;
+  background: var(--ds-surface);
+  border: 2px solid var(--ds-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.ds-stage .ds-slider::-moz-range-thumb {
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
+  border-radius: 3px;
+  background: var(--ds-surface);
+  border: 2px solid var(--ds-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.ds-stage .ds-slider:hover::-webkit-slider-thumb,
+.ds-stage .ds-slider:hover::-moz-range-thumb {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+}
+
+/* Crisp 4px Technical Checkboxes & Radios */
+.ds-stage .ds-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border-width: 1.5px;
+}
+
+.ds-stage .ds-radio {
+  width: 16px;
+  height: 16px;
+  border-width: 1.5px;
+}
+
+/* Blueprint Inputs */
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  border-radius: 6px;
+  border: 1px solid var(--ds-border-strong);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ds-text) 5%, transparent);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--ds-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-accent) 26%, transparent);
+}
+
+/* Edge-Rule Segmented Control & Tabs */
+.ds-stage .ds-segmented {
+  border-radius: 6px;
+  padding: 2px;
+  background: var(--ds-surface-inset);
+  border: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-segmented > button {
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.ds-stage .ds-segmented > button.is-active {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.ds-stage .ds-tabs {
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab.is-active {
+  color: var(--ds-text);
+  border-bottom: 2px solid var(--ds-accent);
+  font-weight: 600;
+}
+
+/* Technical Mono Badges & Progress Bar */
+.ds-stage .ds-badge {
+  border-radius: 4px;
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-badge-accent {
+  border-radius: 4px;
+  border-color: color-mix(in srgb, var(--ds-accent) 42%, transparent);
+}
+
+.ds-stage .ds-progress {
+  height: 5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ds-text) 12%, var(--ds-surface-inset));
+}
+
+.ds-stage .ds-progress > span,
+.ds-stage .ds-progress > div {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ds-accent);
+}
+
+/* Blueprint 8px Cards with Crisp 2px Orange Top Accent on Featured */
+.ds-stage .ds-card {
+  border-radius: 8px;
+  border: 1px solid var(--ds-border);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ds-text) 6%, transparent);
+}
+
+.ds-stage .ds-card:hover {
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-card-featured,
+.ds-stage[data-design-mode="dark"] .ds-card-featured {
+  border-radius: 8px;
+  border-top: 2px solid var(--ds-accent);
+  box-shadow: var(--ds-shadow-md);
+}
+
+/* Technical Keycap, Left-Bar Sidebar, Blockquote, Alert & Table Header */
+.ds-stage .ds-kbd {
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  border-radius: 4px;
+  background: var(--ds-surface-inset);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  box-shadow: inset 0 -1px 0 var(--ds-border-strong);
+}
+
+.ds-stage .ds-sidebar-item {
+  border-radius: 0 6px 6px 0;
+  border-left: 3px solid transparent;
+}
+
+.ds-stage .ds-sidebar-item.is-active {
+  border-left: 3px solid var(--ds-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--ds-accent-soft);
+  color: var(--ds-text);
+  font-weight: 600;
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 3px solid var(--ds-accent);
+  border-radius: 0 6px 6px 0;
+}
+
+.ds-stage .ds-alert {
+  border-radius: 6px;
+  border: 1px solid var(--ds-border);
+  border-left: 3px solid var(--ds-accent);
+}
+
+.ds-stage .ds-table th {
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ds-text-muted);
+  border-bottom: 2px solid var(--ds-border-strong);
+}
