@@ -621,3 +621,339 @@
   letter-spacing: 0.04em;
   border-bottom: 2px solid var(--ds-border);
 }
+
+/* === Bespoke Widget Language === */
+
+:root,
+.ds-stage {
+  --ds-widget-language: "github-primer-crisp";
+  --ds-toggle-w: 36px;
+  --ds-toggle-h: 20px;
+  --ds-toggle-knob: 14px;
+  --ds-toggle-border-w: 1px;
+  --ds-toggle-radius: 9999px;
+  --ds-toggle-knob-radius: 9999px;
+  --ds-slider-track-h: 4px;
+  --ds-slider-track-radius: 3px;
+  --ds-slider-thumb-w: 14px;
+  --ds-slider-thumb-h: 14px;
+  --ds-slider-thumb-radius: 4px;
+  --ds-slider-thumb-border-w: 1.5px;
+  --ds-check-size: 16px;
+  --ds-check-radius: 4px;
+  --ds-check-border-w: 1px;
+  --ds-progress-h: 6px;
+  --ds-progress-radius: 6px;
+  --ds-badge-radius: 9999px;
+}
+
+/* Primer Crisp Buttons: 6px structured chrome with subtle vertical sheen & 1px top highlight */
+.ds-stage .ds-btn {
+  border-radius: 6px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ds-stage .ds-btn-primary,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary {
+  background-color: var(--ds-accent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.05) 100%);
+  color: var(--ds-text-on-accent);
+  border: 1px solid color-mix(in srgb, var(--ds-accent) 78%, var(--ds-text));
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.ds-stage .ds-btn-primary:hover,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary:hover {
+  background-color: var(--ds-accent-hover);
+  box-shadow: 0 1px 0 rgba(31, 35, 40, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.ds-stage .ds-btn-primary:active,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary:active {
+  transform: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.ds-stage .ds-btn-secondary,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary {
+  background-color: var(--ds-bg-subtle);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--ds-surface) 60%, transparent) 0%, color-mix(in srgb, var(--ds-text) 3%, transparent) 100%);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ds-text) 6%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ds-surface) 75%, transparent);
+}
+
+.ds-stage .ds-btn-secondary:hover,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary:hover {
+  background-color: var(--ds-surface-hover);
+  border-color: color-mix(in srgb, var(--ds-text) 28%, var(--ds-border));
+}
+
+.ds-stage .ds-btn-secondary:active,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary:active {
+  background-color: var(--ds-surface-inset);
+  box-shadow: inset 0 1px 1px color-mix(in srgb, var(--ds-text) 10%, transparent);
+}
+
+/* Compact 36x20 Primer Toggles */
+.ds-stage .ds-toggle {
+  width: var(--ds-toggle-w);
+  height: var(--ds-toggle-h);
+  padding: 0 2px;
+  border-radius: var(--ds-toggle-radius);
+  border: var(--ds-toggle-border-w) solid var(--ds-border-strong);
+  background: var(--ds-surface-inset);
+  box-shadow: inset 0 1px 1px color-mix(in srgb, var(--ds-text) 8%, transparent);
+}
+
+.ds-stage .ds-toggle::after {
+  width: var(--ds-toggle-knob);
+  height: var(--ds-toggle-knob);
+  border-radius: var(--ds-toggle-knob-radius);
+  background: var(--ds-surface);
+  border: 1px solid color-mix(in srgb, var(--ds-text) 14%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage[data-design-mode="dark"] .ds-toggle.is-on,
+.ds-stage[data-design-mode="dark"] .ds-toggle[aria-checked="true"] {
+  background: var(--ds-accent);
+  border-color: color-mix(in srgb, var(--ds-accent) 82%, var(--ds-text));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ds-stage .ds-toggle.is-on::after,
+.ds-stage .ds-toggle[aria-checked="true"]::after {
+  transform: translateX(calc(var(--ds-toggle-w) - var(--ds-toggle-knob) - var(--ds-toggle-border-w) * 2 - 4px));
+  background: var(--ds-text-on-accent);
+  border-color: transparent;
+}
+
+/* Primer Crisp Slider */
+.ds-stage .ds-slider::-webkit-slider-runnable-track {
+  height: var(--ds-slider-track-h);
+  border-radius: var(--ds-slider-track-radius);
+  background: var(--ds-surface-inset);
+  border: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-slider::-moz-range-track {
+  height: var(--ds-slider-track-h);
+  border-radius: var(--ds-slider-track-radius);
+  background: var(--ds-surface-inset);
+  border: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-slider::-webkit-slider-thumb {
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
+  margin-top: calc((var(--ds-slider-track-h) - var(--ds-slider-thumb-h)) / 2 - 1px);
+  border-radius: var(--ds-slider-thumb-radius);
+  background: var(--ds-surface);
+  border: var(--ds-slider-thumb-border-w) solid var(--ds-accent);
+  box-shadow: 0 1px 2px rgba(31, 35, 40, 0.18);
+}
+
+.ds-stage .ds-slider::-moz-range-thumb {
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
+  border-radius: var(--ds-slider-thumb-radius);
+  background: var(--ds-surface);
+  border: var(--ds-slider-thumb-border-w) solid var(--ds-accent);
+  box-shadow: 0 1px 2px rgba(31, 35, 40, 0.18);
+}
+
+/* Primer Checkbox & Radio */
+.ds-stage .ds-checkbox {
+  width: var(--ds-check-size);
+  height: var(--ds-check-size);
+  border-radius: var(--ds-check-radius);
+  border: var(--ds-check-border-w) solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ds-text) 6%, transparent);
+}
+
+.ds-stage .ds-radio {
+  width: var(--ds-check-size);
+  height: var(--ds-check-size);
+  border-radius: 9999px;
+  border: var(--ds-check-border-w) solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ds-text) 6%, transparent);
+}
+
+/* Crisp Recessed Inputs with Primer Blue Focus Border */
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea,
+.ds-stage[data-design-mode="dark"] .ds-input,
+.ds-stage[data-design-mode="dark"] .ds-select,
+.ds-stage[data-design-mode="dark"] .ds-textarea {
+  background-color: var(--ds-surface-inset);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ds-text) 6%, transparent);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus,
+.ds-stage[data-design-mode="dark"] .ds-input:focus,
+.ds-stage[data-design-mode="dark"] .ds-select:focus,
+.ds-stage[data-design-mode="dark"] .ds-textarea:focus {
+  background-color: var(--ds-surface);
+  border-color: var(--ds-accent);
+  box-shadow: inset 0 0 0 1px var(--ds-accent), var(--ds-focus-ring);
+  outline: none;
+}
+
+/* Primer Segmented Control */
+.ds-stage .ds-segmented {
+  background: var(--ds-surface-inset);
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.ds-stage .ds-segmented > button {
+  border-radius: 4px;
+  font-weight: 500;
+  color: var(--ds-text-secondary);
+}
+
+.ds-stage .ds-segmented > button.is-active {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--ds-text) 8%, transparent);
+  font-weight: 600;
+}
+
+/* Primer Underline Tabs with Bold Active Bar & Soft Pill Hover */
+.ds-stage .ds-tabs {
+  border-bottom: 1px solid var(--ds-border);
+  gap: 4px;
+}
+
+.ds-stage .ds-tab {
+  border-radius: 6px 6px 0 0;
+  color: var(--ds-text-muted);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.ds-stage .ds-tab:hover {
+  background: var(--ds-surface-hover);
+  color: var(--ds-text);
+}
+
+.ds-stage .ds-tab.is-active,
+.ds-stage[data-design-mode="dark"] .ds-tab.is-active {
+  color: var(--ds-text);
+  font-weight: 600;
+  border-bottom: 2px solid var(--ds-accent);
+}
+
+/* Crisp Counter Pill Badges */
+.ds-stage .ds-badge {
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.74rem;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface-inset);
+  color: var(--ds-text-secondary);
+}
+
+.ds-stage .ds-badge-accent,
+.ds-stage[data-design-mode="dark"] .ds-badge-accent {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
+  border-color: color-mix(in srgb, var(--ds-accent) 36%, transparent);
+}
+
+/* Structured Progress Rail */
+.ds-stage .ds-progress {
+  height: var(--ds-progress-h);
+  border-radius: var(--ds-progress-radius);
+  background: var(--ds-surface-inset);
+  border: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-progress > span,
+.ds-stage .ds-progress > div {
+  height: 100%;
+  border-radius: var(--ds-progress-radius);
+}
+
+/* Workbench Cards */
+.ds-stage .ds-card,
+.ds-stage[data-design-mode="dark"] .ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ds-text) 4%, transparent);
+}
+
+.ds-stage .ds-card-featured,
+.ds-stage[data-design-mode="dark"] .ds-card-featured {
+  background: var(--ds-bg-subtle);
+  border: 1px solid color-mix(in srgb, var(--ds-accent) 52%, var(--ds-border));
+  border-top: 2px solid var(--ds-accent);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ds-text) 6%, transparent);
+}
+
+/* Tactile Primer Keycaps */
+.ds-stage .ds-kbd {
+  font-family: var(--ds-font-mono);
+  font-size: 0.72rem;
+  background: var(--ds-bg-subtle);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 6px;
+  box-shadow: inset 0 -1px 0 var(--ds-border-strong);
+}
+
+/* Left-Accented Primer Sidebar Item */
+.ds-stage .ds-sidebar-item {
+  border-radius: 6px;
+}
+
+.ds-stage .ds-sidebar-item.is-active,
+.ds-stage[data-design-mode="dark"] .ds-sidebar-item.is-active {
+  background: var(--ds-surface-hover);
+  color: var(--ds-text);
+  font-weight: 600;
+  border-left: 3px solid var(--ds-accent);
+  border-radius: 0 6px 6px 0;
+}
+
+/* Primer Markdown Blockquote & Alert */
+.ds-stage .ds-blockquote {
+  background: transparent;
+  border-left: 4px solid var(--ds-border-strong);
+  color: var(--ds-text-muted);
+  border-radius: 0;
+}
+
+.ds-stage .ds-alert {
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+  border-left: 4px solid var(--ds-accent);
+  border-radius: 6px;
+  color: var(--ds-text);
+}
+
+/* Dense Structured Primer Tables */
+.ds-stage .ds-table th {
+  background: var(--ds-bg-subtle);
+  color: var(--ds-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--ds-border);
+}

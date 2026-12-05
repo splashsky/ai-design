@@ -658,3 +658,349 @@
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
+
+/* === Bespoke Widget Language === */
+
+:root,
+.ds-stage {
+  --ds-widget-language: "notion-paper-blocks";
+  --ds-toggle-w: 34px;
+  --ds-toggle-h: 18px;
+  --ds-toggle-knob: 12px;
+  --ds-toggle-border-w: 1px;
+  --ds-toggle-radius: 9999px;
+  --ds-toggle-knob-radius: 9999px;
+  --ds-slider-track-h: 2px;
+  --ds-slider-track-radius: 9999px;
+  --ds-slider-thumb-w: 12px;
+  --ds-slider-thumb-h: 12px;
+  --ds-slider-thumb-radius: 9999px;
+  --ds-slider-thumb-border-w: 0px;
+  --ds-check-size: 16px;
+  --ds-check-radius: 3px;
+  --ds-check-border-w: 1.5px;
+  --ds-progress-h: 3px;
+  --ds-progress-radius: 2px;
+  --ds-badge-radius: 4px;
+}
+
+/* Understated 4px Paper & Ink Buttons */
+.ds-stage .ds-btn {
+  border-radius: 4px;
+  box-shadow: none;
+  font-weight: 500;
+  letter-spacing: 0;
+  transition: background-color 110ms ease, border-color 110ms ease;
+}
+
+.ds-stage .ds-btn-primary,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary {
+  background: var(--ds-accent);
+  color: var(--ds-text-on-accent);
+  border: 1px solid var(--ds-accent);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-primary:hover,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary:hover {
+  background: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+}
+
+.ds-stage .ds-btn-secondary,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary {
+  background: transparent;
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary:hover,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary:hover {
+  background: var(--ds-surface-hover);
+  border-color: color-mix(in srgb, var(--ds-text) 32%, var(--ds-border));
+}
+
+/* Quiet Minimal Flat Toggles */
+.ds-stage .ds-toggle {
+  width: var(--ds-toggle-w);
+  height: var(--ds-toggle-h);
+  padding: 0 2px;
+  border-radius: var(--ds-toggle-radius);
+  border: var(--ds-toggle-border-w) solid var(--ds-border-strong);
+  background: var(--ds-surface-inset);
+  box-shadow: none;
+}
+
+.ds-stage .ds-toggle::after {
+  width: var(--ds-toggle-knob);
+  height: var(--ds-toggle-knob);
+  border-radius: var(--ds-toggle-knob-radius);
+  background: var(--ds-text-muted);
+  box-shadow: none;
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"],
+.ds-stage[data-design-mode="dark"] .ds-toggle.is-on,
+.ds-stage[data-design-mode="dark"] .ds-toggle[aria-checked="true"] {
+  background: var(--ds-info);
+  border-color: var(--ds-info);
+}
+
+.ds-stage .ds-toggle.is-on::after,
+.ds-stage .ds-toggle[aria-checked="true"]::after {
+  transform: translateX(calc(var(--ds-toggle-w) - var(--ds-toggle-knob) - var(--ds-toggle-border-w) * 2 - 4px));
+  background: #FFFFFF;
+}
+
+/* Whisper-Thin 2px Slider Track with Crisp Compact Circle Knob */
+.ds-stage .ds-slider::-webkit-slider-runnable-track {
+  height: var(--ds-slider-track-h);
+  border-radius: var(--ds-slider-track-radius);
+  border: none;
+  background: var(--ds-border-strong);
+}
+
+.ds-stage .ds-slider::-moz-range-track {
+  height: var(--ds-slider-track-h);
+  border-radius: var(--ds-slider-track-radius);
+  border: none;
+  background: var(--ds-border-strong);
+}
+
+.ds-stage .ds-slider::-webkit-slider-thumb {
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
+  margin-top: calc((var(--ds-slider-track-h) - var(--ds-slider-thumb-h)) / 2);
+  border-radius: var(--ds-slider-thumb-radius);
+  background: var(--ds-text);
+  border: none;
+  box-shadow: none;
+}
+
+.ds-stage .ds-slider::-moz-range-thumb {
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
+  border-radius: var(--ds-slider-thumb-radius);
+  background: var(--ds-text);
+  border: none;
+  box-shadow: none;
+}
+
+/* Minimal Paper-Block Checkbox & Radio */
+.ds-stage .ds-checkbox {
+  width: var(--ds-check-size);
+  height: var(--ds-check-size);
+  border-radius: var(--ds-check-radius);
+  border: var(--ds-check-border-w) solid var(--ds-border-strong);
+  background: transparent;
+}
+
+.ds-stage .ds-radio {
+  width: var(--ds-check-size);
+  height: var(--ds-check-size);
+  border-radius: 9999px;
+  border: var(--ds-check-border-w) solid var(--ds-border-strong);
+  background: transparent;
+}
+
+/* Crisp Flat 4px Notion Inputs (restoring full clean box border) */
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea,
+.ds-stage[data-design-mode="dark"] .ds-input,
+.ds-stage[data-design-mode="dark"] .ds-select,
+.ds-stage[data-design-mode="dark"] .ds-textarea {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  border-radius: 4px;
+  padding-left: 10px;
+  box-shadow: none;
+}
+
+.ds-stage .ds-input:hover,
+.ds-stage .ds-select:hover,
+.ds-stage .ds-textarea:hover {
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus,
+.ds-stage[data-design-mode="dark"] .ds-input:focus,
+.ds-stage[data-design-mode="dark"] .ds-select:focus,
+.ds-stage[data-design-mode="dark"] .ds-textarea:focus {
+  background: var(--ds-surface);
+  border-color: var(--ds-info);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ds-info) 20%, transparent);
+  outline: none;
+}
+
+/* Quiet Ghost-First Segmented Control */
+.ds-stage .ds-segmented {
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.ds-stage .ds-segmented > button {
+  border-radius: 3px;
+  color: var(--ds-text-muted);
+  font-weight: 500;
+}
+
+.ds-stage .ds-segmented > button:hover {
+  background: var(--ds-surface-hover);
+  color: var(--ds-text);
+}
+
+.ds-stage .ds-segmented > button.is-active {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+/* Clean Minimal Underline Tabs */
+.ds-stage .ds-tabs {
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-tab {
+  color: var(--ds-text-muted);
+  border-radius: 4px 4px 0 0;
+}
+
+.ds-stage .ds-tab:hover {
+  background: var(--ds-surface-hover);
+  color: var(--ds-text);
+}
+
+.ds-stage .ds-tab.is-active,
+.ds-stage[data-design-mode="dark"] .ds-tab.is-active {
+  color: var(--ds-text);
+  border-bottom: 2px solid var(--ds-text);
+  font-weight: 600;
+}
+
+/* Delicate 4px Notion Database Block Tags */
+.ds-stage .ds-badge,
+.ds-stage[data-design-mode="dark"] .ds-badge {
+  border-radius: var(--ds-badge-radius);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  background: var(--ds-surface-inset);
+  color: var(--ds-text-secondary);
+  border: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-badge-accent,
+.ds-stage[data-design-mode="dark"] .ds-badge-accent {
+  background: color-mix(in srgb, var(--ds-info) 14%, var(--ds-surface));
+  color: var(--ds-text);
+  border-color: color-mix(in srgb, var(--ds-info) 26%, var(--ds-border));
+}
+
+/* Whisper-Thin Progress Indicator */
+.ds-stage .ds-progress {
+  height: var(--ds-progress-h);
+  border-radius: var(--ds-progress-radius);
+  background: var(--ds-surface-inset);
+  border: none;
+}
+
+.ds-stage .ds-progress > span,
+.ds-stage .ds-progress > div {
+  height: 100%;
+  border-radius: var(--ds-progress-radius);
+}
+
+/* Zero-Shadow Flat Paper Cards with Hairline Dividers */
+.ds-stage .ds-card,
+.ds-stage[data-design-mode="dark"] .ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.ds-stage .ds-card:hover,
+.ds-stage[data-design-mode="dark"] .ds-card:hover {
+  background: var(--ds-surface-hover);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-card-featured,
+.ds-stage[data-design-mode="dark"] .ds-card-featured {
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border-strong);
+  border-top: 1px solid var(--ds-border-strong);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* Subtle Inline Shortcut Keycaps */
+.ds-stage .ds-kbd {
+  font-family: var(--ds-font-mono);
+  font-size: 0.72rem;
+  background: var(--ds-surface-inset);
+  color: var(--ds-text-muted);
+  border: 1px solid var(--ds-border);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* Quiet Ghost-Fill Sidebar Item */
+.ds-stage .ds-sidebar-item {
+  border-radius: 4px;
+}
+
+.ds-stage .ds-sidebar-item:hover {
+  background: var(--ds-surface-hover);
+}
+
+.ds-stage .ds-sidebar-item.is-active,
+.ds-stage[data-design-mode="dark"] .ds-sidebar-item.is-active {
+  background: var(--ds-surface-hover);
+  color: var(--ds-text);
+  border-left: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Notion Blockquote & Tinted Paper Callout Block */
+.ds-stage .ds-blockquote {
+  font-family: var(--ds-font-sans);
+  font-style: normal;
+  font-size: 0.96rem;
+  background: transparent;
+  border-left: 3px solid var(--ds-text);
+  border-radius: 0;
+  color: var(--ds-text-secondary);
+}
+
+.ds-stage .ds-alert {
+  background: var(--ds-bg-subtle);
+  border: 1px solid var(--ds-border);
+  border-left: 1px solid var(--ds-border);
+  border-radius: 6px;
+  box-shadow: none;
+  color: var(--ds-text);
+}
+
+/* Calm Database Table Header */
+.ds-stage .ds-table th {
+  background: var(--ds-bg-subtle);
+  color: var(--ds-text-muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  border-bottom: 1px solid var(--ds-border);
+}
