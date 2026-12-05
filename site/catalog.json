@@ -10,10 +10,11 @@
       "#FFFFFF",
       "#2563EB",
       "#13233A",
-      "#FFFFFF"
+      "#172033"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/1password/design.css",
     "mdPath": "design-md/1password/DESIGN.md"
   },
@@ -28,10 +29,11 @@
       "#FFFFFF",
       "#83B81A",
       "#1E1E1E",
-      "#FFFFFF"
+      "#111111"
     ],
     "fontSummary": "Acer Foco",
     "density": "normal",
+    "widgetLanguage": "luxury-atelier",
     "cssPath": "design-md/acer/design.css",
     "mdPath": "design-md/acer/DESIGN.md"
   },
@@ -43,13 +45,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#2C2C2C",
-      "#FA0F00",
+      "#FFFFFF",
+      "#E60E00",
       "#7B61FF",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "Adobe Clean",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/adobe/design.css",
     "mdPath": "design-md/adobe/DESIGN.md"
   },
@@ -68,6 +71,7 @@
     ],
     "fontSummary": "Plus Jakarta Sans",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/adp/design.css",
     "mdPath": "design-md/adp/DESIGN.md"
   },
@@ -82,10 +86,11 @@
       "#FFFFFF",
       "#1A5CFF",
       "#102A43",
-      "#FFFFFF"
+      "#102A43"
     ],
     "fontSummary": "Calibre",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/affirm/design.css",
     "mdPath": "design-md/affirm/DESIGN.md"
   },
@@ -104,6 +109,7 @@
     ],
     "fontSummary": "Airbnb Cereal VF",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/airbnb/design.css",
     "mdPath": "design-md/airbnb/DESIGN.md"
   },
@@ -122,6 +128,7 @@
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/airbyte/design.css",
     "mdPath": "design-md/airbyte/DESIGN.md"
   },
@@ -140,6 +147,7 @@
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/airtable/design.css",
     "mdPath": "design-md/airtable/DESIGN.md"
   },
@@ -158,6 +166,7 @@
     ],
     "fontSummary": "Red Hat Display",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/aiven/design.css",
     "mdPath": "design-md/aiven/DESIGN.md"
   },
@@ -172,10 +181,11 @@
       "#FFFFFF",
       "#3369E7",
       "#00AEFF",
-      "#FFFFFF"
+      "#050F2C"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/algolia/design.css",
     "mdPath": "design-md/algolia/DESIGN.md"
   },
@@ -190,10 +200,11 @@
       "#FFFFFF",
       "#FFD814",
       "#007185",
-      "#FFFFFF"
+      "#0F1111"
     ],
     "fontSummary": "Amazon Ember Display",
     "density": "compact",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/amazon/design.css",
     "mdPath": "design-md/amazon/DESIGN.md"
   },
@@ -206,12 +217,13 @@
     "swatches": [
       "#000000",
       "#111111",
-      "#ED1C24",
+      "#E7121A",
       "#FF5A5F",
       "#FFFFFF"
     ],
     "fontSummary": "AMD Sans",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/amd/design.css",
     "mdPath": "design-md/amd/DESIGN.md"
   },
@@ -230,6 +242,7 @@
     ],
     "fontSummary": "Plus Jakarta Sans",
     "density": "compact",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/amplitude/design.css",
     "mdPath": "design-md/amplitude/DESIGN.md"
   },
@@ -242,12 +255,13 @@
     "swatches": [
       "#FAF9F5",
       "#FFFFFE",
-      "#C4553D",
+      "#BD513A",
       "#DA7756",
       "#1F1915"
     ],
     "fontSummary": "Tiempos Text",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/anthropic/design.css",
     "mdPath": "design-md/anthropic/DESIGN.md"
   },
@@ -259,13 +273,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#FFFFFF",
+      "#F5F5F7",
       "#0071E3",
       "#1D1D1F",
-      "#FFFFFF"
+      "#1D1D1F"
     ],
     "fontSummary": "SF Pro Display",
     "density": "airy",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/apple/design.css",
     "mdPath": "design-md/apple/DESIGN.md"
   },
@@ -278,12 +293,13 @@
     "swatches": [
       "#F9FAFB",
       "#FFFFFF",
-      "#E03444",
+      "#DF2B3C",
       "#3B82F6",
-      "#FFFFFF"
+      "#1A1D2E"
     ],
     "fontSummary": "DM Sans",
     "density": "compact",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/applovin/design.css",
     "mdPath": "design-md/applovin/DESIGN.md"
   },
@@ -296,12 +312,13 @@
     "swatches": [
       "#19191D",
       "#232329",
-      "#E6285E",
+      "#E01A52",
       "#FD366E",
-      "#FFFFFF"
+      "#EDEDF0"
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/appwrite/design.css",
     "mdPath": "design-md/appwrite/DESIGN.md"
   },
@@ -314,12 +331,13 @@
     "swatches": [
       "#141432",
       "#F5F5F7",
-      "#5C6BFF",
+      "#5262FF",
       "#A78BFA",
       "#FFFFFF"
     ],
     "fontSummary": "Bricolage Grotesque",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/arc/design.css",
     "mdPath": "design-md/arc/DESIGN.md"
   },
@@ -338,6 +356,7 @@
     ],
     "fontSummary": "Chakra Petch",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/arm/design.css",
     "mdPath": "design-md/arm/DESIGN.md"
   },
@@ -356,6 +375,7 @@
     ],
     "fontSummary": "Lausanne",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/asana/design.css",
     "mdPath": "design-md/asana/DESIGN.md"
   },
@@ -374,6 +394,7 @@
     ],
     "fontSummary": "Syne",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/assemblyai/design.css",
     "mdPath": "design-md/assemblyai/DESIGN.md"
   },
@@ -388,10 +409,11 @@
       "#FFFFFF",
       "#005BFF",
       "#0E1420",
-      "#FFFFFF"
+      "#0E1420"
     ],
     "fontSummary": "TT Norms Pro",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/asus/design.css",
     "mdPath": "design-md/asus/DESIGN.md"
   },
@@ -410,6 +432,7 @@
     ],
     "fontSummary": "Charlie Display",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/atlassian/design.css",
     "mdPath": "design-md/atlassian/DESIGN.md"
   },
@@ -421,13 +444,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#16214D",
+      "#FFFFFF",
       "#EB5424",
       "#16214D",
-      "#FFFFFF"
+      "#1A1F36"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/auth0/design.css",
     "mdPath": "design-md/auth0/DESIGN.md"
   },
@@ -442,10 +466,11 @@
       "#FFFFFF",
       "#000000",
       "#0696D7",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "Artifakt Legend",
     "density": "airy",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/autodesk/design.css",
     "mdPath": "design-md/autodesk/DESIGN.md"
   },
@@ -460,10 +485,11 @@
       "#161B22",
       "#00D4FF",
       "#7EE787",
-      "#FFFFFF"
+      "#E6EDF3"
     ],
     "fontSummary": "Inter Tight",
     "density": "compact",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/axiom/design.css",
     "mdPath": "design-md/axiom/DESIGN.md"
   },
@@ -476,12 +502,13 @@
     "swatches": [
       "#FFFFFF",
       "#FFFFFF",
-      "#5A8F28",
+      "#507F24",
       "#73AC39",
       "#1F2D3D"
     ],
     "fontSummary": "Proxima Nova",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/bamboohr/design.css",
     "mdPath": "design-md/bamboohr/DESIGN.md"
   },
@@ -500,6 +527,7 @@
     ],
     "fontSummary": "Calibre",
     "density": "airy",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/basecamp/design.css",
     "mdPath": "design-md/basecamp/DESIGN.md"
   },
@@ -518,6 +546,7 @@
     ],
     "fontSummary": "Cal Sans",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/beehiiv/design.css",
     "mdPath": "design-md/beehiiv/DESIGN.md"
   },
@@ -536,6 +565,7 @@
     ],
     "fontSummary": "Adobe Clean",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/behance/design.css",
     "mdPath": "design-md/behance/DESIGN.md"
   },
@@ -550,10 +580,11 @@
       "#FFFFFF",
       "#0046BE",
       "#FFF200",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Human BBY",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/bestbuy/design.css",
     "mdPath": "design-md/bestbuy/DESIGN.md"
   },
@@ -572,6 +603,7 @@
     ],
     "fontSummary": "GT America",
     "density": "airy",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/betterment/design.css",
     "mdPath": "design-md/betterment/DESIGN.md"
   },
@@ -586,10 +618,11 @@
       "#FFFFFF",
       "#175DDC",
       "#0891B2",
-      "#FFFFFF"
+      "#0F172A"
     ],
     "fontSummary": "DM Sans",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/bitwarden/design.css",
     "mdPath": "design-md/bitwarden/DESIGN.md"
   },
@@ -608,6 +641,7 @@
     ],
     "fontSummary": "IBM Plex Mono",
     "density": "compact",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/bloomberg/design.css",
     "mdPath": "design-md/bloomberg/DESIGN.md"
   },
@@ -626,6 +660,7 @@
     ],
     "fontSummary": "Rubik",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/bluesky/design.css",
     "mdPath": "design-md/bluesky/DESIGN.md"
   },
@@ -640,10 +675,11 @@
       "#FFFFFF",
       "#FEBB02",
       "#0071C2",
-      "#FFFFFF"
+      "#262626"
     ],
     "fontSummary": "BlinkMacSystemFont",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/booking/design.css",
     "mdPath": "design-md/booking/DESIGN.md"
   },
@@ -662,6 +698,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/box/design.css",
     "mdPath": "design-md/box/DESIGN.md"
   },
@@ -673,13 +710,14 @@
     "mode": "light",
     "swatches": [
       "#F6F6F8",
-      "#343546",
+      "#FFFFFF",
       "#FB542B",
       "#4F30AB",
-      "#FFFFFF"
+      "#222330"
     ],
     "fontSummary": "Poppins",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/brave/design.css",
     "mdPath": "design-md/brave/DESIGN.md"
   },
@@ -691,13 +729,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#161D33",
-      "#2F6BFF",
+      "#FFFFFF",
+      "#2A67FF",
       "#0B1020",
-      "#FFFFFF"
+      "#0B1020"
     ],
     "fontSummary": "Brex Sans",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/brex/design.css",
     "mdPath": "design-md/brex/DESIGN.md"
   },
@@ -716,6 +755,7 @@
     ],
     "fontSummary": "Public Sans",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/buffer/design.css",
     "mdPath": "design-md/buffer/DESIGN.md"
   },
@@ -730,10 +770,11 @@
       "#1E1E22",
       "#FBBC05",
       "#61AFEF",
-      "#FFFFFF"
+      "#FAFAFA"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/bun/design.css",
     "mdPath": "design-md/bun/DESIGN.md"
   },
@@ -752,6 +793,7 @@
     ],
     "fontSummary": "TikTok Display",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/bytedance/design.css",
     "mdPath": "design-md/bytedance/DESIGN.md"
   },
@@ -764,12 +806,13 @@
     "swatches": [
       "#09090B",
       "#18181B",
-      "#6366F1",
+      "#5E61F1",
       "#10B981",
       "#FFFFFF"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/calcom/design.css",
     "mdPath": "design-md/calcom/DESIGN.md"
   },
@@ -788,6 +831,7 @@
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/calendly/design.css",
     "mdPath": "design-md/calendly/DESIGN.md"
   },
@@ -806,6 +850,7 @@
     ],
     "fontSummary": "Lexend Deca",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/canny/design.css",
     "mdPath": "design-md/canny/DESIGN.md"
   },
@@ -824,6 +869,7 @@
     ],
     "fontSummary": "Canva Sans",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/canva/design.css",
     "mdPath": "design-md/canva/DESIGN.md"
   },
@@ -835,13 +881,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#D03027",
+      "#FFFFFF",
       "#D03027",
       "#0A7EA4",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Optimist",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/capitalone/design.css",
     "mdPath": "design-md/capitalone/DESIGN.md"
   },
@@ -856,10 +903,11 @@
       "#FFFFFF",
       "#1E3A5F",
       "#2563EB",
-      "#FFFFFF"
+      "#1E293B"
     ],
     "fontSummary": "Space Grotesk",
     "density": "compact",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/carta/design.css",
     "mdPath": "design-md/carta/DESIGN.md"
   },
@@ -878,6 +926,7 @@
     ],
     "fontSummary": "At Hauss",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/characterai/design.css",
     "mdPath": "design-md/characterai/DESIGN.md"
   },
@@ -889,13 +938,14 @@
     "mode": "light",
     "swatches": [
       "#F0FDF4",
-      "#1C2B4A",
+      "#FFFFFF",
       "#00D64F",
       "#1C2B4A",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Circular",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/chime/design.css",
     "mdPath": "design-md/chime/DESIGN.md"
   },
@@ -910,10 +960,11 @@
       "#FFFFFF",
       "#00B871",
       "#2563EB",
-      "#FFFFFF"
+      "#111111"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/circleci/design.css",
     "mdPath": "design-md/circleci/DESIGN.md"
   },
@@ -925,13 +976,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#0F1F33",
+      "#FFFFFF",
       "#027CAD",
       "#6CCFF6",
-      "#FFFFFF"
+      "#16202A"
     ],
     "fontSummary": "CiscoSansTT",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/cisco/design.css",
     "mdPath": "design-md/cisco/DESIGN.md"
   },
@@ -950,6 +1002,7 @@
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/clerk/design.css",
     "mdPath": "design-md/clerk/DESIGN.md"
   },
@@ -968,6 +1021,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "compact",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/clickhouse/design.css",
     "mdPath": "design-md/clickhouse/DESIGN.md"
   },
@@ -986,6 +1040,7 @@
     ],
     "fontSummary": "Axiforma",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/clickup/design.css",
     "mdPath": "design-md/clickup/DESIGN.md"
   },
@@ -1000,10 +1055,11 @@
       "#FFFFFF",
       "#F38020",
       "#111111",
-      "#FFFFFF"
+      "#1D1D1F"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/cloudflare/design.css",
     "mdPath": "design-md/cloudflare/DESIGN.md"
   },
@@ -1022,6 +1078,7 @@
     ],
     "fontSummary": "Red Hat Display",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/cloudinary/design.css",
     "mdPath": "design-md/cloudinary/DESIGN.md"
   },
@@ -1040,6 +1097,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/coda/design.css",
     "mdPath": "design-md/coda/DESIGN.md"
   },
@@ -1051,13 +1109,14 @@
     "mode": "light",
     "swatches": [
       "#F7F4EA",
-      "#11130F",
+      "#FFFFFF",
       "#1F4D3A",
       "#F06A4D",
-      "#FFFFFF"
+      "#11130F"
     ],
     "fontSummary": "Suisse Intl",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/cohere/design.css",
     "mdPath": "design-md/cohere/DESIGN.md"
   },
@@ -1076,6 +1135,7 @@
     ],
     "fontSummary": "Coinbase Sans",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/coinbase/design.css",
     "mdPath": "design-md/coinbase/DESIGN.md"
   },
@@ -1087,13 +1147,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#FFE7E1",
+      "#FFFFFF",
       "#FF5F46",
       "#3B82F6",
-      "#FFFFFF"
+      "#132238"
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/confluent/design.css",
     "mdPath": "design-md/confluent/DESIGN.md"
   },
@@ -1108,10 +1169,11 @@
       "#FFFFFF",
       "#0059C8",
       "#7B4FBD",
-      "#FFFFFF"
+      "#0A2540"
     ],
     "fontSummary": "Avenir Next",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/contentful/design.css",
     "mdPath": "design-md/contentful/DESIGN.md"
   },
@@ -1123,13 +1185,14 @@
     "mode": "light",
     "swatches": [
       "#FFF8F3",
-      "#111827",
+      "#FFFFFF",
       "#FF6A3D",
       "#7C3AED",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/convex/design.css",
     "mdPath": "design-md/convex/DESIGN.md"
   },
@@ -1148,6 +1211,7 @@
     ],
     "fontSummary": "Barlow",
     "density": "compact",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/costco/design.css",
     "mdPath": "design-md/costco/DESIGN.md"
   },
@@ -1166,6 +1230,7 @@
     ],
     "fontSummary": "Source Sans 3",
     "density": "normal",
+    "widgetLanguage": "toyetic-3d",
     "cssPath": "design-md/coursera/design.css",
     "mdPath": "design-md/coursera/DESIGN.md"
   },
@@ -1184,6 +1249,7 @@
     ],
     "fontSummary": "SF Pro Text",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/craft/design.css",
     "mdPath": "design-md/craft/DESIGN.md"
   },
@@ -1202,6 +1268,7 @@
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/crowdstrike/design.css",
     "mdPath": "design-md/crowdstrike/DESIGN.md"
   },
@@ -1220,6 +1287,7 @@
     ],
     "fontSummary": "Geist",
     "density": "compact",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/cursor/design.css",
     "mdPath": "design-md/cursor/DESIGN.md"
   },
@@ -1231,13 +1299,14 @@
     "mode": "light",
     "swatches": [
       "#F7FAFC",
-      "#FFE8E2",
+      "#FFFFFF",
       "#FF5F46",
       "#17B5C4",
-      "#FFFFFF"
+      "#1B3139"
     ],
     "fontSummary": "Red Hat Display",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/databricks/design.css",
     "mdPath": "design-md/databricks/DESIGN.md"
   },
@@ -1252,10 +1321,11 @@
       "#FFFFFF",
       "#632CA6",
       "#7F56D9",
-      "#FFFFFF"
+      "#1D2939"
     ],
     "fontSummary": "National 2",
     "density": "compact",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/datadog/design.css",
     "mdPath": "design-md/datadog/DESIGN.md"
   },
@@ -1270,10 +1340,11 @@
       "#FFFFFF",
       "#0052CC",
       "#00B8D9",
-      "#FFFFFF"
+      "#172B4D"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/deel/design.css",
     "mdPath": "design-md/deel/DESIGN.md"
   },
@@ -1285,13 +1356,14 @@
     "mode": "light",
     "swatches": [
       "#F8F9FF",
-      "#0A0A23",
+      "#FFFFFF",
       "#3C3CCC",
       "#7C3AED",
-      "#FFFFFF"
+      "#0A0A23"
     ],
     "fontSummary": "Google Sans",
     "density": "airy",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/deepmind/design.css",
     "mdPath": "design-md/deepmind/DESIGN.md"
   },
@@ -1310,6 +1382,7 @@
     ],
     "fontSummary": "Roboto",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/dell/design.css",
     "mdPath": "design-md/dell/DESIGN.md"
   },
@@ -1328,6 +1401,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/deno/design.css",
     "mdPath": "design-md/deno/DESIGN.md"
   },
@@ -1339,13 +1413,14 @@
     "mode": "light",
     "swatches": [
       "#FAFAFA",
-      "#1A1A2E",
+      "#FFFFFF",
       "#1DB954",
       "#7C3AED",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Outfit",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/descript/design.css",
     "mdPath": "design-md/descript/DESIGN.md"
   },
@@ -1360,10 +1435,11 @@
       "#FFFFFF",
       "#0069D9",
       "#0080FF",
-      "#FFFFFF"
+      "#0F172A"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/digitalocean/design.css",
     "mdPath": "design-md/digitalocean/DESIGN.md"
   },
@@ -1382,6 +1458,7 @@
     ],
     "fontSummary": "Poppins",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/discord/design.css",
     "mdPath": "design-md/discord/DESIGN.md"
   },
@@ -1396,10 +1473,11 @@
       "#FFFFFF",
       "#1D63ED",
       "#2496ED",
-      "#FFFFFF"
+      "#0F172A"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/docker/design.css",
     "mdPath": "design-md/docker/DESIGN.md"
   },
@@ -1411,13 +1489,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#F5F5F7",
+      "#FFFFFF",
       "#E02906",
       "#5C2D91",
-      "#FFFFFF"
+      "#191919"
     ],
     "fontSummary": "DD-TTNorms",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/doordash/design.css",
     "mdPath": "design-md/doordash/DESIGN.md"
   },
@@ -1432,10 +1511,11 @@
       "#FFFFFF",
       "#6941C6",
       "#026AA2",
-      "#FFFFFF"
+      "#101828"
     ],
     "fontSummary": "Inter Tight",
     "density": "compact",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/doppler/design.css",
     "mdPath": "design-md/doppler/DESIGN.md"
   },
@@ -1450,10 +1530,11 @@
       "#FFFFFF",
       "#1B4FD8",
       "#7C3AED",
-      "#FFFFFF"
+      "#0F172A"
     ],
     "fontSummary": "Red Hat Display",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/drata/design.css",
     "mdPath": "design-md/drata/DESIGN.md"
   },
@@ -1472,6 +1553,7 @@
     ],
     "fontSummary": "Mona Sans",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/dribbble/design.css",
     "mdPath": "design-md/dribbble/DESIGN.md"
   },
@@ -1483,13 +1565,14 @@
     "mode": "light",
     "swatches": [
       "#F7FAFC",
-      "#0B1B2B",
+      "#FFFFFF",
       "#00C4CC",
       "#2B6CB0",
-      "#FFFFFF"
+      "#1A202C"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/drift/design.css",
     "mdPath": "design-md/drift/DESIGN.md"
   },
@@ -1508,6 +1591,7 @@
     ],
     "fontSummary": "Sharp Grotesk",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/dropbox/design.css",
     "mdPath": "design-md/dropbox/DESIGN.md"
   },
@@ -1526,6 +1610,7 @@
     ],
     "fontSummary": "Sora",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/duckduckgo/design.css",
     "mdPath": "design-md/duckduckgo/DESIGN.md"
   },
@@ -1544,6 +1629,7 @@
     ],
     "fontSummary": "din-round",
     "density": "normal",
+    "widgetLanguage": "toyetic-3d",
     "cssPath": "design-md/duolingo/design.css",
     "mdPath": "design-md/duolingo/DESIGN.md"
   },
@@ -1562,6 +1648,7 @@
     ],
     "fontSummary": "Market Sans",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/ebay/design.css",
     "mdPath": "design-md/ebay/DESIGN.md"
   },
@@ -1580,6 +1667,7 @@
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "compact",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/elastic/design.css",
     "mdPath": "design-md/elastic/DESIGN.md"
   },
@@ -1598,6 +1686,7 @@
     ],
     "fontSummary": "Waldenburg",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/elevenlabs/design.css",
     "mdPath": "design-md/elevenlabs/DESIGN.md"
   },
@@ -1616,6 +1705,7 @@
     ],
     "fontSummary": "Brutal Type",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/epicgames/design.css",
     "mdPath": "design-md/epicgames/DESIGN.md"
   },
@@ -1634,6 +1724,7 @@
     ],
     "fontSummary": "Guardian Egyptian Web",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/etsy/design.css",
     "mdPath": "design-md/etsy/DESIGN.md"
   },
@@ -1648,10 +1739,11 @@
       "#FFFFFF",
       "#00A82D",
       "#0081C2",
-      "#FFFFFF"
+      "#333333"
     ],
     "fontSummary": "Graphik",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/evernote/design.css",
     "mdPath": "design-md/evernote/DESIGN.md"
   },
@@ -1670,6 +1762,7 @@
     ],
     "fontSummary": "Rubik",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/expedia/design.css",
     "mdPath": "design-md/expedia/DESIGN.md"
   },
@@ -1681,13 +1774,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#000020",
+      "#FFFFFF",
       "#4630EB",
       "#00D4FF",
-      "#FFFFFF"
+      "#000020"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/expo/design.css",
     "mdPath": "design-md/expo/DESIGN.md"
   },
@@ -1706,6 +1800,7 @@
     ],
     "fontSummary": "Inter Tight",
     "density": "compact",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/fastly/design.css",
     "mdPath": "design-md/fastly/DESIGN.md"
   },
@@ -1724,6 +1819,7 @@
     ],
     "fontSummary": "ABCWhytePlusVariable",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/figma/design.css",
     "mdPath": "design-md/figma/DESIGN.md"
   },
@@ -1742,6 +1838,7 @@
     ],
     "fontSummary": "Google Sans",
     "density": "compact",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/firebase/design.css",
     "mdPath": "design-md/firebase/DESIGN.md"
   },
@@ -1753,13 +1850,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#0B0F14",
+      "#FFFFFF",
       "#2563EB",
       "#0E7490",
-      "#FFFFFF"
+      "#0B0F14"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/flyio/design.css",
     "mdPath": "design-md/flyio/DESIGN.md"
   },
@@ -1778,6 +1876,7 @@
     ],
     "fontSummary": "Syne",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/framer/design.css",
     "mdPath": "design-md/framer/DESIGN.md"
   },
@@ -1796,6 +1895,7 @@
     ],
     "fontSummary": "Plus Jakarta Sans",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/freshdesk/design.css",
     "mdPath": "design-md/freshdesk/DESIGN.md"
   },
@@ -1807,13 +1907,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#15171A",
+      "#FFFFFF",
       "#15171A",
       "#FF6D00",
-      "#FFFFFF"
+      "#15171A"
     ],
     "fontSummary": "Georgia",
     "density": "airy",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/ghost/design.css",
     "mdPath": "design-md/ghost/DESIGN.md"
   },
@@ -1826,12 +1927,13 @@
     "swatches": [
       "#F8FAFC",
       "#FFFFFF",
-      "#346DFF",
+      "#2A66FF",
       "#8B5CF6",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Newsreader",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/gitbook/design.css",
     "mdPath": "design-md/gitbook/DESIGN.md"
   },
@@ -1850,6 +1952,7 @@
     ],
     "fontSummary": "Mona Sans",
     "density": "compact",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/github/design.css",
     "mdPath": "design-md/github/DESIGN.md"
   },
@@ -1864,10 +1967,11 @@
       "#FFFFFF",
       "#FC6D26",
       "#554488",
-      "#FFFFFF"
+      "#1F1F2D"
     ],
     "fontSummary": "GitLab Sans",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/gitlab/design.css",
     "mdPath": "design-md/gitlab/DESIGN.md"
   },
@@ -1886,6 +1990,7 @@
     ],
     "fontSummary": "Red Hat Display",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/godaddy/design.css",
     "mdPath": "design-md/godaddy/DESIGN.md"
   },
@@ -1900,10 +2005,11 @@
       "#FFFFFF",
       "#6B21A8",
       "#8B5CF6",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Plus Jakarta Sans",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/gong/design.css",
     "mdPath": "design-md/gong/DESIGN.md"
   },
@@ -1922,6 +2028,7 @@
     ],
     "fontSummary": "Google Sans",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/google/design.css",
     "mdPath": "design-md/google/DESIGN.md"
   },
@@ -1940,6 +2047,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "compact",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/grafana/design.css",
     "mdPath": "design-md/grafana/DESIGN.md"
   },
@@ -1954,10 +2062,11 @@
       "#FFFFFF",
       "#15C39A",
       "#0E101A",
-      "#FFFFFF"
+      "#0E101A"
     ],
     "fontSummary": "Styrene A Web",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/grammarly/design.css",
     "mdPath": "design-md/grammarly/DESIGN.md"
   },
@@ -1976,6 +2085,7 @@
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/greenhouse/design.css",
     "mdPath": "design-md/greenhouse/DESIGN.md"
   },
@@ -1994,6 +2104,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/groq/design.css",
     "mdPath": "design-md/groq/DESIGN.md"
   },
@@ -2012,6 +2123,7 @@
     ],
     "fontSummary": "Tiempos Text",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/gusto/design.css",
     "mdPath": "design-md/gusto/DESIGN.md"
   },
@@ -2023,13 +2135,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#F5F5F5",
+      "#FFFFFF",
       "#000000",
       "#844FBA",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "HashiCorp Sans",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/hashicorp/design.css",
     "mdPath": "design-md/hashicorp/DESIGN.md"
   },
@@ -2044,10 +2157,11 @@
       "#FFFFFF",
       "#0061EF",
       "#FF7E1D",
-      "#FFFFFF"
+      "#2D2C2B"
     ],
     "fontSummary": "Headspace Apercu",
     "density": "airy",
+    "widgetLanguage": "toyetic-3d",
     "cssPath": "design-md/headspace/design.css",
     "mdPath": "design-md/headspace/DESIGN.md"
   },
@@ -2059,13 +2173,14 @@
     "mode": "light",
     "swatches": [
       "#F6F2FB",
-      "#300B60",
+      "#FFFFFF",
       "#5A1BA9",
       "#0176D3",
-      "#FFFFFF"
+      "#1F1233"
     ],
     "fontSummary": "Salesforce Sans",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/heroku/design.css",
     "mdPath": "design-md/heroku/DESIGN.md"
   },
@@ -2084,6 +2199,7 @@
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/hex/design.css",
     "mdPath": "design-md/hex/DESIGN.md"
   },
@@ -2102,6 +2218,7 @@
     ],
     "fontSummary": "Oswald",
     "density": "compact",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/homedepot/design.css",
     "mdPath": "design-md/homedepot/DESIGN.md"
   },
@@ -2120,6 +2237,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "compact",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/hoppscotch/design.css",
     "mdPath": "design-md/hoppscotch/DESIGN.md"
   },
@@ -2138,6 +2256,7 @@
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/hotjar/design.css",
     "mdPath": "design-md/hotjar/DESIGN.md"
   },
@@ -2156,6 +2275,7 @@
     ],
     "fontSummary": "Forma DJR",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/hp/design.css",
     "mdPath": "design-md/hp/DESIGN.md"
   },
@@ -2174,6 +2294,7 @@
     ],
     "fontSummary": "Huawei Sans",
     "density": "normal",
+    "widgetLanguage": "luxury-atelier",
     "cssPath": "design-md/huawei/design.css",
     "mdPath": "design-md/huawei/DESIGN.md"
   },
@@ -2192,6 +2313,7 @@
     ],
     "fontSummary": "Lexend Deca",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/hubspot/design.css",
     "mdPath": "design-md/hubspot/DESIGN.md"
   },
@@ -2210,6 +2332,7 @@
     ],
     "fontSummary": "Syne",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/huggingface/design.css",
     "mdPath": "design-md/huggingface/DESIGN.md"
   },
@@ -2224,10 +2347,11 @@
       "#FFFFFF",
       "#0F62FE",
       "#8A3FFC",
-      "#FFFFFF"
+      "#161616"
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/ibm/design.css",
     "mdPath": "design-md/ibm/DESIGN.md"
   },
@@ -2246,6 +2370,7 @@
     ],
     "fontSummary": "Noto IKEA",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/ikea/design.css",
     "mdPath": "design-md/ikea/DESIGN.md"
   },
@@ -2258,12 +2383,13 @@
     "swatches": [
       "#FFFFFF",
       "#FFFFFF",
-      "#2F8B1E",
+      "#2C831C",
       "#43B02A",
       "#1F2937"
     ],
     "fontSummary": "Averta",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/instacart/design.css",
     "mdPath": "design-md/instacart/DESIGN.md"
   },
@@ -2282,6 +2408,7 @@
     ],
     "fontSummary": "Plus Jakarta Sans",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/instagram/design.css",
     "mdPath": "design-md/instagram/DESIGN.md"
   },
@@ -2300,6 +2427,7 @@
     ],
     "fontSummary": "Intel Clear",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/intel/design.css",
     "mdPath": "design-md/intel/DESIGN.md"
   },
@@ -2318,6 +2446,7 @@
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/intercom/design.css",
     "mdPath": "design-md/intercom/DESIGN.md"
   },
@@ -2336,6 +2465,7 @@
     ],
     "fontSummary": "Avenir Next for Intuit",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/intuit/design.css",
     "mdPath": "design-md/intuit/DESIGN.md"
   },
@@ -2350,10 +2480,11 @@
       "#181A22",
       "#6B57FF",
       "#087CFA",
-      "#FFFFFF"
+      "#F5F6FA"
     ],
     "fontSummary": "JetBrains Sans",
     "density": "compact",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/jetbrains/design.css",
     "mdPath": "design-md/jetbrains/DESIGN.md"
   },
@@ -2372,6 +2503,7 @@
     ],
     "fontSummary": "Google Sans",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/kaggle/design.css",
     "mdPath": "design-md/kaggle/DESIGN.md"
   },
@@ -2390,6 +2522,7 @@
     ],
     "fontSummary": "Moderat",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/kickstarter/design.css",
     "mdPath": "design-md/kickstarter/DESIGN.md"
   },
@@ -2408,6 +2541,7 @@
     ],
     "fontSummary": "Klarna Title",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/klarna/design.css",
     "mdPath": "design-md/klarna/DESIGN.md"
   },
@@ -2426,6 +2560,7 @@
     ],
     "fontSummary": "Lexend Deca",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/lattice/design.css",
     "mdPath": "design-md/lattice/DESIGN.md"
   },
@@ -2437,13 +2572,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#1A2744",
+      "#FFFFFF",
       "#097D82",
       "#7C3AED",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/launchdarkly/design.css",
     "mdPath": "design-md/launchdarkly/DESIGN.md"
   },
@@ -2462,6 +2598,7 @@
     ],
     "fontSummary": "Bricolage Grotesque",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/lemonsqueezy/design.css",
     "mdPath": "design-md/lemonsqueezy/DESIGN.md"
   },
@@ -2480,6 +2617,7 @@
     ],
     "fontSummary": "Lato",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/lenovo/design.css",
     "mdPath": "design-md/lenovo/DESIGN.md"
   },
@@ -2498,6 +2636,7 @@
     ],
     "fontSummary": "LG Smart",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/lg/design.css",
     "mdPath": "design-md/lg/DESIGN.md"
   },
@@ -2512,10 +2651,11 @@
       "#0F1011",
       "#5E6AD2",
       "#828FFF",
-      "#FFFFFF"
+      "#F7F8F8"
     ],
     "fontSummary": "Inter Variable",
     "density": "compact",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/linear/design.css",
     "mdPath": "design-md/linear/DESIGN.md"
   },
@@ -2534,6 +2674,7 @@
     ],
     "fontSummary": "System UI",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/linkedin/design.css",
     "mdPath": "design-md/linkedin/DESIGN.md"
   },
@@ -2546,12 +2687,13 @@
     "swatches": [
       "#0A0A0B",
       "#141415",
-      "#6366F1",
+      "#5E61F1",
       "#3B82F6",
-      "#FFFFFF"
+      "#FAFAFA"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/liveblocks/design.css",
     "mdPath": "design-md/liveblocks/DESIGN.md"
   },
@@ -2570,6 +2712,7 @@
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/loom/design.css",
     "mdPath": "design-md/loom/DESIGN.md"
   },
@@ -2588,6 +2731,7 @@
     ],
     "fontSummary": "Outfit",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/lottiefiles/design.css",
     "mdPath": "design-md/lottiefiles/DESIGN.md"
   },
@@ -2602,10 +2746,11 @@
       "#FFFFFF",
       "#004990",
       "#0B63CE",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Outfit",
     "density": "normal",
+    "widgetLanguage": "luxury-atelier",
     "cssPath": "design-md/lowes/design.css",
     "mdPath": "design-md/lowes/DESIGN.md"
   },
@@ -2618,12 +2763,13 @@
     "swatches": [
       "#F8F8F8",
       "#FFFFFF",
-      "#EA0B8C",
+      "#E00B86",
       "#7B2D8B",
       "#1A1A1A"
     ],
     "fontSummary": "Rubik",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/lyft/design.css",
     "mdPath": "design-md/lyft/DESIGN.md"
   },
@@ -2642,6 +2788,7 @@
     ],
     "fontSummary": "Avenir",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/mailchimp/design.css",
     "mdPath": "design-md/mailchimp/DESIGN.md"
   },
@@ -2656,10 +2803,11 @@
       "#232323",
       "#1DAADC",
       "#38BDF8",
-      "#FFFFFF"
+      "#F2F2F2"
     ],
     "fontSummary": "Space Grotesk",
     "density": "compact",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/mapbox/design.css",
     "mdPath": "design-md/mapbox/DESIGN.md"
   },
@@ -2672,12 +2820,13 @@
     "swatches": [
       "#191B22",
       "#282C37",
-      "#6364FF",
+      "#5E5FFF",
       "#2B90D9",
       "#FFFFFF"
     ],
     "fontSummary": "Poppins",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/mastodon/design.css",
     "mdPath": "design-md/mastodon/DESIGN.md"
   },
@@ -2696,6 +2845,7 @@
     ],
     "fontSummary": "Speedee",
     "density": "normal",
+    "widgetLanguage": "toyetic-3d",
     "cssPath": "design-md/mcdonalds/design.css",
     "mdPath": "design-md/mcdonalds/DESIGN.md"
   },
@@ -2714,6 +2864,7 @@
     ],
     "fontSummary": "Charter",
     "density": "airy",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/medium/design.css",
     "mdPath": "design-md/medium/DESIGN.md"
   },
@@ -2728,10 +2879,11 @@
       "#FFFFFF",
       "#1A2744",
       "#0D9488",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Söhne",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/mercury/design.css",
     "mdPath": "design-md/mercury/DESIGN.md"
   },
@@ -2744,12 +2896,13 @@
     "swatches": [
       "#F0F2F5",
       "#FFFFFF",
-      "#1877F2",
+      "#0D6FED",
       "#0099FF",
       "#1C1E21"
     ],
     "fontSummary": "Optimistic Display",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/meta/design.css",
     "mdPath": "design-md/meta/DESIGN.md"
   },
@@ -2768,6 +2921,7 @@
     ],
     "fontSummary": "DM Sans",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/metamask/design.css",
     "mdPath": "design-md/metamask/DESIGN.md"
   },
@@ -2786,6 +2940,7 @@
     ],
     "fontSummary": "Segoe UI Variable Display",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/microsoft/design.css",
     "mdPath": "design-md/microsoft/DESIGN.md"
   },
@@ -2800,10 +2955,11 @@
       "#1A1A1A",
       "#C9A227",
       "#8B5CF6",
-      "#FFFFFF"
+      "#F0F0F0"
     ],
     "fontSummary": "Syne",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/midjourney/design.css",
     "mdPath": "design-md/midjourney/DESIGN.md"
   },
@@ -2822,6 +2978,7 @@
     ],
     "fontSummary": "Roobert",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/miro/design.css",
     "mdPath": "design-md/miro/DESIGN.md"
   },
@@ -2833,13 +2990,14 @@
     "mode": "light",
     "swatches": [
       "#FFFAEB",
-      "#FFF0C3",
+      "#FFFFFF",
       "#FA500F",
       "#FF8205",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "Sora",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/mistral/design.css",
     "mdPath": "design-md/mistral/DESIGN.md"
   },
@@ -2858,6 +3016,7 @@
     ],
     "fontSummary": "Lexend Deca",
     "density": "compact",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/mixpanel/design.css",
     "mdPath": "design-md/mixpanel/DESIGN.md"
   },
@@ -2876,6 +3035,7 @@
     ],
     "fontSummary": "Poppins",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/monday/design.css",
     "mdPath": "design-md/monday/DESIGN.md"
   },
@@ -2887,13 +3047,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#E3FCF7",
+      "#FFFFFF",
       "#00ED64",
       "#016BF8",
-      "#FFFFFF"
+      "#001E2B"
     ],
     "fontSummary": "Euclid Circular A",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/mongodb/design.css",
     "mdPath": "design-md/mongodb/DESIGN.md"
   },
@@ -2905,13 +3066,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#FF5A5F",
+      "#FFFFFF",
       "#FF5A5F",
       "#2D6CDF",
-      "#FFFFFF"
+      "#1F2A37"
     ],
     "fontSummary": "Monzo Sans",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/monzo/design.css",
     "mdPath": "design-md/monzo/DESIGN.md"
   },
@@ -2930,6 +3092,7 @@
     ],
     "fontSummary": "Mozilla Headline",
     "density": "normal",
+    "widgetLanguage": "luxury-atelier",
     "cssPath": "design-md/mozilla/design.css",
     "mdPath": "design-md/mozilla/DESIGN.md"
   },
@@ -2944,10 +3107,11 @@
       "#1C1C1C",
       "#FA50B5",
       "#34D399",
-      "#FFFFFF"
+      "#F5F5F5"
     ],
     "fontSummary": "Chakra Petch",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/mux/design.css",
     "mdPath": "design-md/mux/DESIGN.md"
   },
@@ -2962,10 +3126,11 @@
       "#FFFFFF",
       "#1F7F76",
       "#2AA89B",
-      "#FFFFFF"
+      "#111111"
     ],
     "fontSummary": "N26 Sans",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/n26/design.css",
     "mdPath": "design-md/n26/DESIGN.md"
   },
@@ -2980,10 +3145,11 @@
       "#1E2227",
       "#FF6D5A",
       "#5C9DF5",
-      "#FFFFFF"
+      "#F0F2F5"
     ],
     "fontSummary": "Space Grotesk",
     "density": "compact",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/n8n/design.css",
     "mdPath": "design-md/n8n/DESIGN.md"
   },
@@ -3002,6 +3168,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/neon/design.css",
     "mdPath": "design-md/neon/DESIGN.md"
   },
@@ -3020,6 +3187,7 @@
     ],
     "fontSummary": "Netflix Sans",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/netflix/design.css",
     "mdPath": "design-md/netflix/DESIGN.md"
   },
@@ -3034,10 +3202,11 @@
       "#FFFFFF",
       "#00C7B7",
       "#0F172A",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/netlify/design.css",
     "mdPath": "design-md/netlify/DESIGN.md"
   },
@@ -3052,10 +3221,11 @@
       "#FFFFFF",
       "#00AC69",
       "#007DC3",
-      "#FFFFFF"
+      "#1D2433"
     ],
     "fontSummary": "Space Grotesk",
     "density": "compact",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/newrelic/design.css",
     "mdPath": "design-md/newrelic/DESIGN.md"
   },
@@ -3074,6 +3244,7 @@
     ],
     "fontSummary": "Futura Condensed Extra Bold",
     "density": "normal",
+    "widgetLanguage": "luxury-atelier",
     "cssPath": "design-md/nike/design.css",
     "mdPath": "design-md/nike/DESIGN.md"
   },
@@ -3085,13 +3256,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#071A2B",
+      "#FFFFFF",
       "#169BFF",
       "#25D0C5",
-      "#FFFFFF"
+      "#16202A"
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/nokia/design.css",
     "mdPath": "design-md/nokia/DESIGN.md"
   },
@@ -3103,13 +3275,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#F2F2F2",
+      "#FFFFFF",
       "#000000",
       "#D71921",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "NDot",
     "density": "airy",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/nothing/design.css",
     "mdPath": "design-md/nothing/DESIGN.md"
   },
@@ -3128,6 +3301,7 @@
     ],
     "fontSummary": "Notion Inter",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/notion/design.css",
     "mdPath": "design-md/notion/DESIGN.md"
   },
@@ -3142,10 +3316,11 @@
       "#1A1A24",
       "#7C3AED",
       "#60A5FA",
-      "#FFFFFF"
+      "#F4F4F8"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/novu/design.css",
     "mdPath": "design-md/novu/DESIGN.md"
   },
@@ -3157,13 +3332,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#F3E8FF",
+      "#FFFFFF",
       "#7C3AED",
       "#4B1F6F",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/nutanix/design.css",
     "mdPath": "design-md/nutanix/DESIGN.md"
   },
@@ -3182,6 +3358,7 @@
     ],
     "fontSummary": "NVIDIA Sans",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/nvidia/design.css",
     "mdPath": "design-md/nvidia/DESIGN.md"
   },
@@ -3196,10 +3373,11 @@
       "#252525",
       "#7C6DF5",
       "#61AFEF",
-      "#FFFFFF"
+      "#DCDDDE"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/obsidian/design.css",
     "mdPath": "design-md/obsidian/DESIGN.md"
   },
@@ -3218,6 +3396,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/okta/design.css",
     "mdPath": "design-md/okta/DESIGN.md"
   },
@@ -3229,13 +3408,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#000000",
+      "#FFFFFF",
       "#EB0029",
       "#000000",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "OnePlus Sans",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/oneplus/design.css",
     "mdPath": "design-md/oneplus/DESIGN.md"
   },
@@ -3250,10 +3430,11 @@
       "#FFFFFF",
       "#10A37F",
       "#202123",
-      "#FFFFFF"
+      "#202123"
     ],
     "fontSummary": "Söhne",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/openai/design.css",
     "mdPath": "design-md/openai/DESIGN.md"
   },
@@ -3265,13 +3446,14 @@
     "mode": "light",
     "swatches": [
       "#F7F7F8",
-      "#111111",
+      "#FFFFFF",
       "#FF1B2D",
       "#9B5CFF",
-      "#FFFFFF"
+      "#111111"
     ],
     "fontSummary": "Outfit",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/opera/design.css",
     "mdPath": "design-md/opera/DESIGN.md"
   },
@@ -3286,10 +3468,11 @@
       "#FFFFFF",
       "#C74634",
       "#161513",
-      "#FFFFFF"
+      "#1F1F1F"
     ],
     "fontSummary": "Oracle Sans",
     "density": "compact",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/oracle/design.css",
     "mdPath": "design-md/oracle/DESIGN.md"
   },
@@ -3304,10 +3487,11 @@
       "#FFFFFF",
       "#0B4FFF",
       "#00B87A",
-      "#FFFFFF"
+      "#0A0F2C"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/paddle/design.css",
     "mdPath": "design-md/paddle/DESIGN.md"
   },
@@ -3322,10 +3506,11 @@
       "#FFFFFF",
       "#06AC38",
       "#3D70D6",
-      "#FFFFFF"
+      "#1F2937"
     ],
     "fontSummary": "Inter Tight",
     "density": "compact",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/pagerduty/design.css",
     "mdPath": "design-md/pagerduty/DESIGN.md"
   },
@@ -3340,10 +3525,11 @@
       "#293742",
       "#137CBD",
       "#2B95D6",
-      "#FFFFFF"
+      "#F5F8FA"
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "compact",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/palantir/design.css",
     "mdPath": "design-md/palantir/DESIGN.md"
   },
@@ -3356,12 +3542,13 @@
     "swatches": [
       "#FFFFFF",
       "#FFFFFF",
-      "#E24329",
+      "#D9381D",
       "#00A3A3",
-      "#FFFFFF"
+      "#111111"
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/paloaltonetworks/design.css",
     "mdPath": "design-md/paloaltonetworks/DESIGN.md"
   },
@@ -3380,6 +3567,7 @@
     ],
     "fontSummary": "ABC Favorit",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/patreon/design.css",
     "mdPath": "design-md/patreon/DESIGN.md"
   },
@@ -3391,13 +3579,14 @@
     "mode": "light",
     "swatches": [
       "#F5F7FA",
-      "#003087",
+      "#FFFFFF",
       "#0070E0",
       "#003087",
-      "#FFFFFF"
+      "#0C0C0D"
     ],
     "fontSummary": "PayPal Pro",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/paypal/design.css",
     "mdPath": "design-md/paypal/DESIGN.md"
   },
@@ -3416,6 +3605,7 @@
     ],
     "fontSummary": "Sailec",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/peloton/design.css",
     "mdPath": "design-md/peloton/DESIGN.md"
   },
@@ -3434,6 +3624,7 @@
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/pendo/design.css",
     "mdPath": "design-md/pendo/DESIGN.md"
   },
@@ -3448,10 +3639,11 @@
       "#272727",
       "#7C3AED",
       "#A78BFA",
-      "#FFFFFF"
+      "#F0F0F0"
     ],
     "fontSummary": "Work Sans",
     "density": "compact",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/penpot/design.css",
     "mdPath": "design-md/penpot/DESIGN.md"
   },
@@ -3470,6 +3662,7 @@
     ],
     "fontSummary": "pplxSans",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/perplexity/design.css",
     "mdPath": "design-md/perplexity/DESIGN.md"
   },
@@ -3484,10 +3677,11 @@
       "#141420",
       "#E040FB",
       "#7B2FBE",
-      "#FFFFFF"
+      "#F2F2FF"
     ],
     "fontSummary": "Sora",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/pika/design.css",
     "mdPath": "design-md/pika/DESIGN.md"
   },
@@ -3502,10 +3696,11 @@
       "#161929",
       "#00C18A",
       "#4AE3B5",
-      "#FFFFFF"
+      "#F0F2FF"
     ],
     "fontSummary": "Syne",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/pinecone/design.css",
     "mdPath": "design-md/pinecone/DESIGN.md"
   },
@@ -3524,6 +3719,7 @@
     ],
     "fontSummary": "Outfit",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/pinterest/design.css",
     "mdPath": "design-md/pinterest/DESIGN.md"
   },
@@ -3536,12 +3732,13 @@
     "swatches": [
       "#F5F5F5",
       "#FFFFFF",
-      "#1D9148",
+      "#1A8442",
       "#25B85D",
-      "#FFFFFF"
+      "#1A1A1A"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/pipedrive/design.css",
     "mdPath": "design-md/pipedrive/DESIGN.md"
   },
@@ -3556,10 +3753,11 @@
       "#222222",
       "#FF4D4D",
       "#7C4DFF",
-      "#FFFFFF"
+      "#F5F5F5"
     ],
     "fontSummary": "Clash Display",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/pitch/design.css",
     "mdPath": "design-md/pitch/DESIGN.md"
   },
@@ -3571,13 +3769,14 @@
     "mode": "light",
     "swatches": [
       "#F7FAFC",
-      "#162033",
+      "#FFFFFF",
       "#0A85FF",
       "#275EF1",
-      "#FFFFFF"
+      "#0B1020"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/plaid/design.css",
     "mdPath": "design-md/plaid/DESIGN.md"
   },
@@ -3596,6 +3795,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/planetscale/design.css",
     "mdPath": "design-md/planetscale/DESIGN.md"
   },
@@ -3614,6 +3814,7 @@
     ],
     "fontSummary": "SST",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/playstation/design.css",
     "mdPath": "design-md/playstation/DESIGN.md"
   },
@@ -3632,6 +3833,7 @@
     ],
     "fontSummary": "Matter",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/posthog/design.css",
     "mdPath": "design-md/posthog/DESIGN.md"
   },
@@ -3643,13 +3845,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#FFE7DE",
+      "#FFFFFF",
       "#FF6C37",
       "#2563EB",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/postman/design.css",
     "mdPath": "design-md/postman/DESIGN.md"
   },
@@ -3668,6 +3871,7 @@
     ],
     "fontSummary": "Lexend Deca",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/productboard/design.css",
     "mdPath": "design-md/productboard/DESIGN.md"
   },
@@ -3679,13 +3883,14 @@
     "mode": "light",
     "swatches": [
       "#F6F7FB",
-      "#1B1340",
+      "#FFFFFF",
       "#6D4AFF",
       "#8B5CF6",
-      "#FFFFFF"
+      "#1B1340"
     ],
     "fontSummary": "Sora",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/proton/design.css",
     "mdPath": "design-md/proton/DESIGN.md"
   },
@@ -3700,10 +3905,11 @@
       "#FFFFFF",
       "#0066FF",
       "#00C2C7",
-      "#FFFFFF"
+      "#081A35"
     ],
     "fontSummary": "Qualcomm Sans",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/qualcomm/design.css",
     "mdPath": "design-md/qualcomm/DESIGN.md"
   },
@@ -3722,6 +3928,7 @@
     ],
     "fontSummary": "Poppins",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/qualtrics/design.css",
     "mdPath": "design-md/qualtrics/DESIGN.md"
   },
@@ -3734,12 +3941,13 @@
     "swatches": [
       "#0B0D12",
       "#151821",
-      "#8B5CF6",
+      "#8452F5",
       "#EC4899",
-      "#FFFFFF"
+      "#F8FAFC"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/railway/design.css",
     "mdPath": "design-md/railway/DESIGN.md"
   },
@@ -3751,13 +3959,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#0A0A0A",
+      "#FFFFFF",
       "#27AE60",
       "#2563EB",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/ramp/design.css",
     "mdPath": "design-md/ramp/DESIGN.md"
   },
@@ -3776,6 +3985,7 @@
     ],
     "fontSummary": "Inter Tight",
     "density": "compact",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/raycast/design.css",
     "mdPath": "design-md/raycast/DESIGN.md"
   },
@@ -3790,10 +4000,11 @@
       "#242428",
       "#F2A635",
       "#4B9FE1",
-      "#FFFFFF"
+      "#F0EDEA"
     ],
     "fontSummary": "Lora",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/readwise/design.css",
     "mdPath": "design-md/readwise/DESIGN.md"
   },
@@ -3808,10 +4019,11 @@
       "#FFFFFF",
       "#FFD600",
       "#3B82F6",
-      "#FFFFFF"
+      "#111111"
     ],
     "fontSummary": "realme Sans",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/realme/design.css",
     "mdPath": "design-md/realme/DESIGN.md"
   },
@@ -3826,10 +4038,11 @@
       "#FFFFFF",
       "#0066CC",
       "#EE0000",
-      "#FFFFFF"
+      "#151515"
     ],
     "fontSummary": "Red Hat Display",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/redhat/design.css",
     "mdPath": "design-md/redhat/DESIGN.md"
   },
@@ -3848,6 +4061,7 @@
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "compact",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/reddit/design.css",
     "mdPath": "design-md/reddit/DESIGN.md"
   },
@@ -3859,13 +4073,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#111111",
+      "#FFFFFF",
       "#DC382D",
       "#111111",
-      "#FFFFFF"
+      "#171717"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/redis/design.css",
     "mdPath": "design-md/redis/DESIGN.md"
   },
@@ -3877,13 +4092,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#0F172A",
+      "#FFFFFF",
       "#2563EB",
       "#38BDF8",
-      "#FFFFFF"
+      "#0F172A"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/render/design.css",
     "mdPath": "design-md/render/DESIGN.md"
   },
@@ -3898,10 +4114,11 @@
       "#1C1C1C",
       "#4F46E5",
       "#7DD3FC",
-      "#FFFFFF"
+      "#F5F5F5"
     ],
     "fontSummary": "Space Grotesk",
     "density": "compact",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/replicate/design.css",
     "mdPath": "design-md/replicate/DESIGN.md"
   },
@@ -3916,10 +4133,11 @@
       "#FFFFFF",
       "#FF3C00",
       "#2563EB",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "ABC Diatype",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/replit/design.css",
     "mdPath": "design-md/replit/DESIGN.md"
   },
@@ -3934,10 +4152,11 @@
       "#FFFFFF",
       "#000000",
       "#3B82F6",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Geist",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/resend/design.css",
     "mdPath": "design-md/resend/DESIGN.md"
   },
@@ -3952,10 +4171,11 @@
       "#FFFFFF",
       "#3B82F6",
       "#4F46E5",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Space Grotesk",
     "density": "compact",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/retool/design.css",
     "mdPath": "design-md/retool/DESIGN.md"
   },
@@ -3970,10 +4190,11 @@
       "#FFFFFF",
       "#2563FF",
       "#0B0D12",
-      "#FFFFFF"
+      "#0B0D12"
     ],
     "fontSummary": "Aeonik",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/revolut/design.css",
     "mdPath": "design-md/revolut/DESIGN.md"
   },
@@ -3985,13 +4206,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#0F1C2E",
+      "#FFFFFF",
       "#0B5FFF",
       "#7C3AED",
-      "#FFFFFF"
+      "#0F172A"
     ],
     "fontSummary": "Lexend Deca",
     "density": "compact",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/rippling/design.css",
     "mdPath": "design-md/rippling/DESIGN.md"
   },
@@ -4010,6 +4232,7 @@
     ],
     "fontSummary": "Inter Display",
     "density": "airy",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/rive/design.css",
     "mdPath": "design-md/rive/DESIGN.md"
   },
@@ -4028,6 +4251,7 @@
     ],
     "fontSummary": "Graphik",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/robinhood/design.css",
     "mdPath": "design-md/robinhood/DESIGN.md"
   },
@@ -4046,6 +4270,7 @@
     ],
     "fontSummary": "Builder Sans",
     "density": "normal",
+    "widgetLanguage": "toyetic-3d",
     "cssPath": "design-md/roblox/design.css",
     "mdPath": "design-md/roblox/DESIGN.md"
   },
@@ -4060,10 +4285,11 @@
       "#FFFFFF",
       "#000000",
       "#3B82F6",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/runway/design.css",
     "mdPath": "design-md/runway/DESIGN.md"
   },
@@ -4082,6 +4308,7 @@
     ],
     "fontSummary": "Salesforce Sans",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/salesforce/design.css",
     "mdPath": "design-md/salesforce/DESIGN.md"
   },
@@ -4100,6 +4327,7 @@
     ],
     "fontSummary": "Samsung Sharp Sans",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/samsung/design.css",
     "mdPath": "design-md/samsung/DESIGN.md"
   },
@@ -4111,13 +4339,14 @@
     "mode": "light",
     "swatches": [
       "#F7F7F5",
-      "#101112",
+      "#FFFFFF",
       "#F03E2F",
       "#2563EB",
-      "#FFFFFF"
+      "#101112"
     ],
     "fontSummary": "Newsreader",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/sanity/design.css",
     "mdPath": "design-md/sanity/DESIGN.md"
   },
@@ -4132,10 +4361,11 @@
       "#FFFFFF",
       "#0070F2",
       "#0064D9",
-      "#FFFFFF"
+      "#223548"
     ],
     "fontSummary": "72",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/sap/design.css",
     "mdPath": "design-md/sap/DESIGN.md"
   },
@@ -4154,6 +4384,7 @@
     ],
     "fontSummary": "Syne",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/scaleai/design.css",
     "mdPath": "design-md/scaleai/DESIGN.md"
   },
@@ -4168,10 +4399,11 @@
       "#FFFFFF",
       "#52BD95",
       "#0891B2",
-      "#FFFFFF"
+      "#0F172A"
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/segment/design.css",
     "mdPath": "design-md/segment/DESIGN.md"
   },
@@ -4190,6 +4422,7 @@
     ],
     "fontSummary": "Dammit Sans",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/sentry/design.css",
     "mdPath": "design-md/sentry/DESIGN.md"
   },
@@ -4208,6 +4441,7 @@
     ],
     "fontSummary": "Lato",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/servicenow/design.css",
     "mdPath": "design-md/servicenow/DESIGN.md"
   },
@@ -4222,10 +4456,11 @@
       "#FFFFFF",
       "#008060",
       "#005BD3",
-      "#FFFFFF"
+      "#303030"
     ],
     "fontSummary": "Plus Jakarta Sans",
     "density": "compact",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/shopify/design.css",
     "mdPath": "design-md/shopify/DESIGN.md"
   },
@@ -4244,6 +4479,7 @@
     ],
     "fontSummary": "Sketch Sans",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/sketch/design.css",
     "mdPath": "design-md/sketch/DESIGN.md"
   },
@@ -4258,10 +4494,11 @@
       "#FFFFFF",
       "#4A154B",
       "#2EB67D",
-      "#FFFFFF"
+      "#1D1C1D"
     ],
     "fontSummary": "Larsseit",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/slack/design.css",
     "mdPath": "design-md/slack/DESIGN.md"
   },
@@ -4280,6 +4517,7 @@
     ],
     "fontSummary": "Avenir Next",
     "density": "normal",
+    "widgetLanguage": "toyetic-3d",
     "cssPath": "design-md/snapchat/design.css",
     "mdPath": "design-md/snapchat/DESIGN.md"
   },
@@ -4298,6 +4536,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/snowflake/design.css",
     "mdPath": "design-md/snowflake/DESIGN.md"
   },
@@ -4312,10 +4551,11 @@
       "#FFFFFF",
       "#145CFF",
       "#7C3AED",
-      "#FFFFFF"
+      "#0B1220"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/snyk/design.css",
     "mdPath": "design-md/snyk/DESIGN.md"
   },
@@ -4334,6 +4574,7 @@
     ],
     "fontSummary": "Apercu",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/sofi/design.css",
     "mdPath": "design-md/sofi/DESIGN.md"
   },
@@ -4348,10 +4589,11 @@
       "#FFFFFF",
       "#236AFA",
       "#FF7A1A",
-      "#FFFFFF"
+      "#0B1F33"
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/sonar/design.css",
     "mdPath": "design-md/sonar/DESIGN.md"
   },
@@ -4366,10 +4608,11 @@
       "#FFFFFF",
       "#111111",
       "#000000",
-      "#FFFFFF"
+      "#111111"
     ],
     "fontSummary": "SST",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/sony/design.css",
     "mdPath": "design-md/sony/DESIGN.md"
   },
@@ -4384,10 +4627,11 @@
       "#FFFFFF",
       "#FF5500",
       "#0066CC",
-      "#FFFFFF"
+      "#222222"
     ],
     "fontSummary": "Oswald",
     "density": "compact",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/soundcloud/design.css",
     "mdPath": "design-md/soundcloud/DESIGN.md"
   },
@@ -4406,6 +4650,7 @@
     ],
     "fontSummary": "Inter Display",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/spline/design.css",
     "mdPath": "design-md/spline/DESIGN.md"
   },
@@ -4424,6 +4669,7 @@
     ],
     "fontSummary": "SpotifyMixUITitle",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/spotify/design.css",
     "mdPath": "design-md/spotify/DESIGN.md"
   },
@@ -4442,6 +4688,7 @@
     ],
     "fontSummary": "Square Sans Display",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/square/design.css",
     "mdPath": "design-md/square/DESIGN.md"
   },
@@ -4453,13 +4700,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#000000",
+      "#FFFFFF",
       "#000000",
       "#24313F",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "Clarkson",
     "density": "airy",
+    "widgetLanguage": "luxury-atelier",
     "cssPath": "design-md/squarespace/design.css",
     "mdPath": "design-md/squarespace/DESIGN.md"
   },
@@ -4478,6 +4726,7 @@
     ],
     "fontSummary": "Lander",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/starbucks/design.css",
     "mdPath": "design-md/starbucks/DESIGN.md"
   },
@@ -4496,6 +4745,7 @@
     ],
     "fontSummary": "Motiva Sans",
     "density": "compact",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/steam/design.css",
     "mdPath": "design-md/steam/DESIGN.md"
   },
@@ -4514,6 +4764,7 @@
     ],
     "fontSummary": "Newsreader",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/storyblok/design.css",
     "mdPath": "design-md/storyblok/DESIGN.md"
   },
@@ -4532,6 +4783,7 @@
     ],
     "fontSummary": "Boathouse",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/strava/design.css",
     "mdPath": "design-md/strava/DESIGN.md"
   },
@@ -4550,6 +4802,7 @@
     ],
     "fontSummary": "Sohne",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/stripe/design.css",
     "mdPath": "design-md/stripe/DESIGN.md"
   },
@@ -4564,10 +4817,11 @@
       "#FFFFFF",
       "#7B5EA7",
       "#4F87F7",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/stytch/design.css",
     "mdPath": "design-md/stytch/DESIGN.md"
   },
@@ -4586,6 +4840,7 @@
     ],
     "fontSummary": "Georgia",
     "density": "airy",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/substack/design.css",
     "mdPath": "design-md/substack/DESIGN.md"
   },
@@ -4604,6 +4859,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/supabase/design.css",
     "mdPath": "design-md/supabase/DESIGN.md"
   },
@@ -4618,10 +4874,11 @@
       "#1A1A1A",
       "#F5A623",
       "#D4881A",
-      "#FFFFFF"
+      "#F0F0F0"
     ],
     "fontSummary": "Inter Tight",
     "density": "compact",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/superhuman/design.css",
     "mdPath": "design-md/superhuman/DESIGN.md"
   },
@@ -4634,12 +4891,13 @@
     "swatches": [
       "#F8FAFC",
       "#FFFFFF",
-      "#3B6DF6",
+      "#3669F6",
       "#5EEAD4",
       "#111827"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/tailscale/design.css",
     "mdPath": "design-md/tailscale/DESIGN.md"
   },
@@ -4658,6 +4916,7 @@
     ],
     "fontSummary": "Outfit",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/target/design.css",
     "mdPath": "design-md/target/DESIGN.md"
   },
@@ -4670,12 +4929,13 @@
     "swatches": [
       "#FFFFFF",
       "#FFFFFF",
-      "#2481CC",
+      "#2279BF",
       "#26A5E4",
       "#000000"
     ],
     "fontSummary": "System UI",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/telegram/design.css",
     "mdPath": "design-md/telegram/DESIGN.md"
   },
@@ -4687,13 +4947,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#0D0F14",
+      "#FFFFFF",
       "#6EEB83",
       "#7C3AED",
-      "#FFFFFF"
+      "#0D0F14"
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/temporal/design.css",
     "mdPath": "design-md/temporal/DESIGN.md"
   },
@@ -4705,13 +4966,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#000000",
+      "#FFFFFF",
       "#171A20",
       "#3E6AE1",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "Gotham",
     "density": "airy",
+    "widgetLanguage": "luxury-atelier",
     "cssPath": "design-md/tesla/design.css",
     "mdPath": "design-md/tesla/DESIGN.md"
   },
@@ -4730,6 +4992,7 @@
     ],
     "fontSummary": "System UI",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/threads/design.css",
     "mdPath": "design-md/threads/DESIGN.md"
   },
@@ -4748,6 +5011,7 @@
     ],
     "fontSummary": "TikTok Sans",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/tiktok/design.css",
     "mdPath": "design-md/tiktok/DESIGN.md"
   },
@@ -4760,12 +5024,13 @@
     "swatches": [
       "#FEFDFC",
       "#FFFFFF",
-      "#DC4C3E",
+      "#D83828",
       "#246FE0",
       "#202020"
     ],
     "fontSummary": "Graphik",
     "density": "normal",
+    "widgetLanguage": "cupertino-glass",
     "cssPath": "design-md/todoist/design.css",
     "mdPath": "design-md/todoist/DESIGN.md"
   },
@@ -4780,10 +5045,11 @@
       "#111120",
       "#5865F2",
       "#A855F7",
-      "#FFFFFF"
+      "#F0F0FF"
     ],
     "fontSummary": "Sora",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/togetherai/design.css",
     "mdPath": "design-md/togetherai/DESIGN.md"
   },
@@ -4802,6 +5068,7 @@
     ],
     "fontSummary": "Charlie Display",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/trello/design.css",
     "mdPath": "design-md/trello/DESIGN.md"
   },
@@ -4820,6 +5087,7 @@
     ],
     "fontSummary": "Trip Sans",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/tripadvisor/design.css",
     "mdPath": "design-md/tripadvisor/DESIGN.md"
   },
@@ -4831,13 +5099,14 @@
     "mode": "light",
     "swatches": [
       "#FAFAFA",
-      "#050505",
+      "#FFFFFF",
       "#C7FF00",
       "#22C55E",
-      "#FFFFFF"
+      "#050505"
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/turso/design.css",
     "mdPath": "design-md/turso/DESIGN.md"
   },
@@ -4856,6 +5125,7 @@
     ],
     "fontSummary": "Twilio Sans Display",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/twilio/design.css",
     "mdPath": "design-md/twilio/DESIGN.md"
   },
@@ -4870,10 +5140,11 @@
       "#18181B",
       "#9146FF",
       "#BF94FF",
-      "#FFFFFF"
+      "#EFEFF1"
     ],
     "fontSummary": "Roobert",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/twitch/design.css",
     "mdPath": "design-md/twitch/DESIGN.md"
   },
@@ -4888,10 +5159,11 @@
       "#FFFFFF",
       "#2A222B",
       "#EF6451",
-      "#FFFFFF"
+      "#2A222B"
     ],
     "fontSummary": "Tobias",
     "density": "airy",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/typeform/design.css",
     "mdPath": "design-md/typeform/DESIGN.md"
   },
@@ -4906,10 +5178,11 @@
       "#FFFFFF",
       "#000000",
       "#0A7F5A",
-      "#FFFFFF"
+      "#000000"
     ],
     "fontSummary": "Uber Move Display",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/uber/design.css",
     "mdPath": "design-md/uber/DESIGN.md"
   },
@@ -4924,10 +5197,11 @@
       "#FFFFFF",
       "#A435F0",
       "#5624D0",
-      "#FFFFFF"
+      "#1C1D1F"
     ],
     "fontSummary": "Udemy Sans",
     "density": "normal",
+    "widgetLanguage": "toyetic-3d",
     "cssPath": "design-md/udemy/design.css",
     "mdPath": "design-md/udemy/DESIGN.md"
   },
@@ -4946,6 +5220,7 @@
     ],
     "fontSummary": "Space Grotesk",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/unity/design.css",
     "mdPath": "design-md/unity/DESIGN.md"
   },
@@ -4964,6 +5239,7 @@
     ],
     "fontSummary": "Scto Grotesk",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/venmo/design.css",
     "mdPath": "design-md/venmo/DESIGN.md"
   },
@@ -4982,6 +5258,7 @@
     ],
     "fontSummary": "Geist",
     "density": "normal",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/vercel/design.css",
     "mdPath": "design-md/vercel/DESIGN.md"
   },
@@ -4993,13 +5270,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#F8F8F8",
+      "#FFFFFF",
       "#1AB7EA",
       "#00ADEF",
-      "#FFFFFF"
+      "#1A1A1A"
     ],
     "fontSummary": "Graphik",
     "density": "normal",
+    "widgetLanguage": "neobrutalist-ink",
     "cssPath": "design-md/vimeo/design.css",
     "mdPath": "design-md/vimeo/DESIGN.md"
   },
@@ -5014,10 +5292,11 @@
       "#FFFFFF",
       "#0065C4",
       "#137CBD",
-      "#FFFFFF"
+      "#182026"
     ],
     "fontSummary": "Red Hat Display",
     "density": "compact",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/vmware/design.css",
     "mdPath": "design-md/vmware/DESIGN.md"
   },
@@ -5032,10 +5311,11 @@
       "#FFFFFF",
       "#0071DC",
       "#FFC220",
-      "#FFFFFF"
+      "#2E2F32"
     ],
     "fontSummary": "Bogle",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/walmart/design.css",
     "mdPath": "design-md/walmart/DESIGN.md"
   },
@@ -5054,6 +5334,7 @@
     ],
     "fontSummary": "Rubik",
     "density": "normal",
+    "widgetLanguage": "luxury-atelier",
     "cssPath": "design-md/wayfair/design.css",
     "mdPath": "design-md/wayfair/DESIGN.md"
   },
@@ -5068,10 +5349,11 @@
       "#1A2230",
       "#00D2A0",
       "#818CF8",
-      "#FFFFFF"
+      "#E2E8F0"
     ],
     "fontSummary": "IBM Plex Sans",
     "density": "compact",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/weaviate/design.css",
     "mdPath": "design-md/weaviate/DESIGN.md"
   },
@@ -5086,10 +5368,11 @@
       "#FFFFFF",
       "#146EF5",
       "#4353FF",
-      "#FFFFFF"
+      "#0A0A0A"
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/webflow/design.css",
     "mdPath": "design-md/webflow/DESIGN.md"
   },
@@ -5104,10 +5387,11 @@
       "#1A1D2E",
       "#FFBE00",
       "#42A5F5",
-      "#FFFFFF"
+      "#E8EBF4"
     ],
     "fontSummary": "Source Sans 3",
     "density": "compact",
+    "widgetLanguage": "terminal-hacker",
     "cssPath": "design-md/wandb/design.css",
     "mdPath": "design-md/wandb/DESIGN.md"
   },
@@ -5122,10 +5406,11 @@
       "#FFFFFF",
       "#25D366",
       "#128C7E",
-      "#FFFFFF"
+      "#111B21"
     ],
     "fontSummary": "Outfit",
     "density": "compact",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/whatsapp/design.css",
     "mdPath": "design-md/whatsapp/DESIGN.md"
   },
@@ -5144,6 +5429,7 @@
     ],
     "fontSummary": "Fraunces",
     "density": "normal",
+    "widgetLanguage": "editorial-ink",
     "cssPath": "design-md/whimsical/design.css",
     "mdPath": "design-md/whimsical/DESIGN.md"
   },
@@ -5155,13 +5441,14 @@
     "mode": "light",
     "swatches": [
       "#FFFFFF",
-      "#163300",
+      "#FFFFFF",
       "#9FE870",
       "#163300",
-      "#FFFFFF"
+      "#163300"
     ],
     "fontSummary": "Wise Sans",
     "density": "normal",
+    "widgetLanguage": "swiss-precision",
     "cssPath": "design-md/wise/design.css",
     "mdPath": "design-md/wise/DESIGN.md"
   },
@@ -5180,6 +5467,7 @@
     ],
     "fontSummary": "Wix Madefor Display",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/wix/design.css",
     "mdPath": "design-md/wix/DESIGN.md"
   },
@@ -5198,6 +5486,7 @@
     ],
     "fontSummary": "Workday Sans",
     "density": "airy",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/workday/design.css",
     "mdPath": "design-md/workday/DESIGN.md"
   },
@@ -5209,13 +5498,14 @@
     "mode": "light",
     "swatches": [
       "#F8FAFC",
-      "#3730A3",
+      "#FFFFFF",
       "#6363F1",
       "#7C3AED",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Inter Tight",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/workos/design.css",
     "mdPath": "design-md/workos/DESIGN.md"
   },
@@ -5230,10 +5520,11 @@
       "#16181C",
       "#1D9BF0",
       "#E7E9EA",
-      "#FFFFFF"
+      "#E7E9EA"
     ],
     "fontSummary": "Chirp",
     "density": "compact",
+    "widgetLanguage": "obsidian-glass",
     "cssPath": "design-md/x/design.css",
     "mdPath": "design-md/x/DESIGN.md"
   },
@@ -5252,6 +5543,7 @@
     ],
     "fontSummary": "Segoe UI Display",
     "density": "normal",
+    "widgetLanguage": "cyber-chamfer",
     "cssPath": "design-md/xbox/design.css",
     "mdPath": "design-md/xbox/DESIGN.md"
   },
@@ -5270,6 +5562,7 @@
     ],
     "fontSummary": "Manrope",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/xero/design.css",
     "mdPath": "design-md/xero/DESIGN.md"
   },
@@ -5288,6 +5581,7 @@
     ],
     "fontSummary": "MiSans",
     "density": "normal",
+    "widgetLanguage": "hardware-dot",
     "cssPath": "design-md/xiaomi/design.css",
     "mdPath": "design-md/xiaomi/DESIGN.md"
   },
@@ -5300,12 +5594,13 @@
     "swatches": [
       "#FFFFFF",
       "#FFFFFF",
-      "#FF0000",
+      "#EB0000",
       "#0F0F0F",
       "#0F0F0F"
     ],
     "fontSummary": "Oswald",
     "density": "compact",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/youtube/design.css",
     "mdPath": "design-md/youtube/DESIGN.md"
   },
@@ -5324,6 +5619,7 @@
     ],
     "fontSummary": "Degular",
     "density": "normal",
+    "widgetLanguage": "fintech-crisp",
     "cssPath": "design-md/zapier/design.css",
     "mdPath": "design-md/zapier/DESIGN.md"
   },
@@ -5338,10 +5634,11 @@
       "#FFFFFF",
       "#4F8CFF",
       "#8B5CF6",
-      "#FFFFFF"
+      "#111827"
     ],
     "fontSummary": "Archivo",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/zenbrowser/design.css",
     "mdPath": "design-md/zenbrowser/DESIGN.md"
   },
@@ -5353,13 +5650,14 @@
     "mode": "light",
     "swatches": [
       "#F8F9F9",
-      "#ECF9F9",
+      "#FFFFFF",
       "#1F73B7",
       "#4A9999",
-      "#FFFFFF"
+      "#293239"
     ],
     "fontSummary": "Plus Jakarta Sans",
     "density": "normal",
+    "widgetLanguage": "enterprise-utilitarian",
     "cssPath": "design-md/zendesk/design.css",
     "mdPath": "design-md/zendesk/DESIGN.md"
   },
@@ -5378,6 +5676,7 @@
     ],
     "fontSummary": "Zillow Sans",
     "density": "normal",
+    "widgetLanguage": "consumer-plush",
     "cssPath": "design-md/zillow/design.css",
     "mdPath": "design-md/zillow/DESIGN.md"
   },
@@ -5396,6 +5695,7 @@
     ],
     "fontSummary": "Happy Display",
     "density": "normal",
+    "widgetLanguage": "material-tonal",
     "cssPath": "design-md/zoom/design.css",
     "mdPath": "design-md/zoom/DESIGN.md"
   }
