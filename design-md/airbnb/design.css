@@ -578,3 +578,331 @@
 .ds-stage .ds-kbd {
   border-radius: 8px;
 }
+
+/* === Bespoke Widget Language === */
+:root,
+.ds-stage {
+  --ds-widget-language: "airbnb-cereal-warmth";
+  --ds-toggle-w: 48px;
+  --ds-toggle-h: 28px;
+  --ds-toggle-knob: 22px;
+  --ds-toggle-border-w: 1px;
+}
+
+/* Buttons: hospitable 8px geometry, generous touch feel & gentle press */
+.ds-stage .ds-btn {
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  transition: transform 110ms ease, box-shadow 180ms ease, background-color 160ms ease, border-color 160ms ease, filter 160ms ease;
+}
+
+.ds-stage .ds-btn-primary,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary {
+  background: var(--ds-accent-gradient, var(--ds-accent));
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ds-accent) 28%, transparent);
+}
+
+.ds-stage .ds-btn-primary:hover,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary:hover {
+  background: var(--ds-accent-gradient, var(--ds-accent-hover));
+  color: #FFFFFF;
+  filter: brightness(0.95);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ds-accent) 36%, transparent);
+  transform: translateY(-1px);
+}
+
+.ds-stage .ds-btn-primary:active,
+.ds-stage[data-design-mode="dark"] .ds-btn-primary:active {
+  filter: brightness(0.90);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ds-accent) 26%, transparent);
+  transform: scale(0.975);
+}
+
+.ds-stage .ds-btn-secondary,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.ds-stage .ds-btn-secondary:hover,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary:hover {
+  background: var(--ds-surface-hover);
+  color: var(--ds-text);
+  border-color: var(--ds-text);
+}
+
+.ds-stage .ds-btn-secondary:active,
+.ds-stage[data-design-mode="dark"] .ds-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Toggle: friendly 48x28 pill with bold dark/accent ON fill */
+.ds-stage .ds-toggle {
+  width: var(--ds-toggle-w);
+  height: var(--ds-toggle-h);
+  padding: 0 2px;
+  border-radius: 9999px;
+  border: var(--ds-toggle-border-w) solid var(--ds-border-strong);
+  background: color-mix(in srgb, var(--ds-text) 24%, var(--ds-surface-inset));
+}
+
+.ds-stage .ds-toggle::after {
+  width: var(--ds-toggle-knob);
+  height: var(--ds-toggle-knob);
+  border-radius: 9999px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.ds-stage .ds-toggle.is-on,
+.ds-stage .ds-toggle[aria-checked="true"] {
+  background: var(--ds-text);
+  border-color: var(--ds-text);
+}
+
+.ds-stage[data-design-mode="dark"] .ds-toggle {
+  background: color-mix(in srgb, var(--ds-text) 18%, var(--ds-surface-elevated));
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage[data-design-mode="dark"] .ds-toggle.is-on,
+.ds-stage[data-design-mode="dark"] .ds-toggle[aria-checked="true"] {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+}
+
+.ds-stage .ds-toggle.is-on::after,
+.ds-stage .ds-toggle[aria-checked="true"]::after {
+  background: #FFFFFF;
+  transform: translateX(calc(var(--ds-toggle-w) - var(--ds-toggle-knob) - var(--ds-toggle-border-w) * 2 - 4px));
+}
+
+/* Slider: smooth 4px track with oversized 24px crisp circular handle */
+.ds-stage .ds-slider {
+  height: 28px;
+}
+
+.ds-stage .ds-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  border: none;
+  background: color-mix(in srgb, var(--ds-text) 18%, var(--ds-surface-inset));
+}
+
+.ds-stage .ds-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  border: none;
+  background: color-mix(in srgb, var(--ds-text) 18%, var(--ds-surface-inset));
+}
+
+.ds-stage .ds-slider::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid color-mix(in srgb, var(--ds-text) 18%, transparent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20), 0 0 0 1px color-mix(in srgb, var(--ds-text) 6%, transparent);
+}
+
+.ds-stage .ds-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid color-mix(in srgb, var(--ds-text) 18%, transparent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20), 0 0 0 1px color-mix(in srgb, var(--ds-text) 6%, transparent);
+}
+
+.ds-stage[data-design-mode="dark"] .ds-slider::-webkit-slider-thumb {
+  background: var(--ds-text);
+  border-color: var(--ds-accent);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.50);
+}
+
+.ds-stage[data-design-mode="dark"] .ds-slider::-moz-range-thumb {
+  background: var(--ds-text);
+  border-color: var(--ds-accent);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.50);
+}
+
+/* Checkboxes & Radios */
+.ds-stage .ds-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--ds-border-strong);
+}
+
+.ds-stage .ds-radio {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--ds-border-strong);
+}
+
+/* Inputs: warm rounded fields with crisp 2px ink focus outline */
+.ds-stage .ds-input,
+.ds-stage .ds-select,
+.ds-stage .ds-textarea {
+  border-radius: 10px;
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.ds-stage[data-design-mode="dark"] .ds-input,
+.ds-stage[data-design-mode="dark"] .ds-select,
+.ds-stage[data-design-mode="dark"] .ds-textarea {
+  background: var(--ds-surface-inset);
+  color: var(--ds-text);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-textarea {
+  border-radius: 12px;
+}
+
+.ds-stage .ds-input:focus,
+.ds-stage .ds-select:focus,
+.ds-stage .ds-textarea:focus {
+  border-color: var(--ds-text);
+  box-shadow: 0 0 0 1px var(--ds-text);
+  outline: none;
+}
+
+/* Segmented Bar: signature Airbnb pill search shell with soft floating depth */
+.ds-stage .ds-segmented {
+  border-radius: 9999px;
+  padding: 4px;
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-segmented > button {
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.ds-stage .ds-segmented > button.is-active {
+  background: var(--ds-text);
+  color: var(--ds-text-inverse);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+/* Tabs: bold underline active tab (2px solid ink) */
+.ds-stage .ds-tabs {
+  border-bottom: 1px solid var(--ds-border);
+  gap: 18px;
+}
+
+.ds-stage .ds-tab {
+  border-radius: 0;
+  background: transparent;
+  color: var(--ds-text-muted);
+  border-bottom: 2px solid transparent;
+  padding-bottom: 10px;
+  font-weight: 500;
+}
+
+.ds-stage .ds-tab:hover {
+  color: var(--ds-text);
+  background: transparent;
+}
+
+.ds-stage .ds-tab.is-active,
+.ds-stage[data-design-mode="dark"] .ds-tab.is-active {
+  background: transparent;
+  color: var(--ds-text);
+  border-radius: 0;
+  border-bottom: 2px solid var(--ds-text);
+  font-weight: 600;
+}
+
+/* Badges & Progress */
+.ds-stage .ds-badge {
+  border-radius: 9999px;
+  padding: 4px 11px;
+  font-weight: 600;
+  border: 1px solid var(--ds-border);
+}
+
+.ds-stage .ds-progress {
+  height: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--ds-text) 12%, var(--ds-surface-inset));
+}
+
+.ds-stage .ds-progress > span,
+.ds-stage .ds-progress > div {
+  border-radius: 9999px;
+  background: var(--ds-accent-gradient, var(--ds-accent));
+}
+
+/* Cards: soft plush 16px hospitality cards with warm gentle floating shadows */
+.ds-stage .ds-card {
+  border-radius: 16px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-strong);
+}
+
+.ds-stage .ds-card-featured {
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--ds-accent) 28%, var(--ds-border));
+  border-top: 1px solid color-mix(in srgb, var(--ds-accent) 28%, var(--ds-border));
+  box-shadow: var(--ds-shadow-md);
+}
+
+/* Supporting Controls */
+.ds-stage .ds-kbd {
+  border-radius: 6px;
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-bg-subtle);
+  box-shadow: 0 1px 0 var(--ds-border-strong);
+  font-weight: 600;
+}
+
+.ds-stage .ds-sidebar-item {
+  border-radius: 10px;
+}
+
+.ds-stage .ds-sidebar-item.is-active,
+.ds-stage[data-design-mode="dark"] .ds-sidebar .ds-sidebar-item.is-active {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ds-text) 8%, transparent);
+  color: var(--ds-text);
+  font-weight: 600;
+}
+
+.ds-stage .ds-blockquote {
+  border-left: 3px solid var(--ds-accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--ds-bg-subtle);
+}
+
+.ds-stage .ds-alert {
+  border-radius: 12px;
+  border: 1px solid var(--ds-border);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-stage .ds-table th {
+  font-weight: 600;
+  color: var(--ds-text-muted);
+  border-bottom: 1px solid var(--ds-border-strong);
+}
