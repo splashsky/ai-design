@@ -60,6 +60,26 @@
   --ds-badge-radius: var(--ds-radius-pill);
   --ds-hero-radius: var(--ds-radius-lg);
 
+  /* Widget-Language Semantic Tokens */
+  --ds-widget-language: "standard";
+  --ds-toggle-w: 40px;
+  --ds-toggle-h: 22px;
+  --ds-toggle-knob: 18px;
+  --ds-toggle-knob-radius: var(--ds-toggle-radius);
+  --ds-toggle-border-w: 1px;
+  --ds-slider-track-h: 5px;
+  --ds-slider-track-radius: var(--ds-toggle-radius, 9999px);
+  --ds-slider-thumb-w: 17px;
+  --ds-slider-thumb-h: 17px;
+  --ds-slider-thumb-radius: var(--ds-toggle-radius, 9999px);
+  --ds-slider-thumb-border-w: 2px;
+  --ds-check-size: 17px;
+  --ds-check-radius: min(var(--ds-radius-sm), 5px);
+  --ds-check-border-w: 1.5px;
+  --ds-progress-h: 8px;
+  --ds-progress-radius: var(--ds-radius-pill);
+  --ds-tab-indicator-h: 2px;
+
   /* Density-aware spacing scale (4px rhythm) */
   --ds-space-1: calc(4px * var(--ds-density, 1));
   --ds-space-2: calc(8px * var(--ds-density, 1));
@@ -549,7 +569,7 @@
   background-size: 12px 12px;
 }
 
-.ds-stage[data-design-mode="dark"] .ds-select {
+.ds-stage:where([data-design-mode="dark"]) .ds-select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='rgba(220,226,238,0.72)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
@@ -581,15 +601,20 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  width: 40px;
-  height: 22px;
+  width: var(--ds-toggle-w);
+  height: var(--ds-toggle-h);
   padding: 0 1px;
   border-radius: var(--ds-toggle-radius);
-  border: 1px solid var(--ds-border-strong);
+  border: var(--ds-toggle-border-w) solid var(--ds-border-strong);
   background: color-mix(in srgb, var(--ds-text) 16%, var(--ds-surface-inset));
   cursor: pointer;
   transition: background 160ms ease, border-color 160ms ease, box-shadow 140ms ease, filter 140ms ease;
   flex-shrink: 0;
+}
+
+.ds-stage:where([data-design-mode="dark"]) .ds-toggle {
+  background: color-mix(in srgb, var(--ds-text) 20%, var(--ds-surface-inset));
+  border-color: color-mix(in srgb, var(--ds-text) 26%, var(--ds-border-strong));
 }
 
 .ds-stage .ds-toggle:hover:not(:disabled) {
@@ -610,9 +635,9 @@
 
 .ds-stage .ds-toggle::after {
   content: '';
-  width: 18px;
-  height: 18px;
-  border-radius: var(--ds-toggle-radius);
+  width: var(--ds-toggle-knob);
+  height: var(--ds-toggle-knob);
+  border-radius: var(--ds-toggle-knob-radius);
   background: var(--ds-surface);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
   transition: transform 180ms cubic-bezier(0.34, 1.35, 0.64, 1), background 160ms ease;
@@ -626,7 +651,7 @@
 
 .ds-stage .ds-toggle.is-on::after,
 .ds-stage .ds-toggle[aria-checked="true"]::after {
-  transform: translateX(18px);
+  transform: translateX(calc(var(--ds-toggle-w) - var(--ds-toggle-knob) - var(--ds-toggle-border-w) * 2 - 2px));
   background: var(--ds-text-on-accent);
 }
 
@@ -636,7 +661,7 @@
   appearance: none;
   -webkit-appearance: none;
   background: transparent;
-  height: 22px;
+  height: max(22px, calc(var(--ds-slider-thumb-h) + 4px));
   margin: 0;
   cursor: pointer;
 }
@@ -652,39 +677,49 @@
 }
 
 .ds-stage .ds-slider::-webkit-slider-runnable-track {
-  height: 5px;
-  border-radius: var(--ds-toggle-radius, 9999px);
+  height: var(--ds-slider-track-h);
+  border-radius: var(--ds-slider-track-radius);
   background: color-mix(in srgb, var(--ds-text) 15%, var(--ds-surface-inset));
   border: 1px solid var(--ds-border);
 }
 
 .ds-stage .ds-slider::-moz-range-track {
-  height: 5px;
-  border-radius: var(--ds-toggle-radius, 9999px);
+  height: var(--ds-slider-track-h);
+  border-radius: var(--ds-slider-track-radius);
   background: color-mix(in srgb, var(--ds-text) 15%, var(--ds-surface-inset));
   border: 1px solid var(--ds-border);
+}
+
+.ds-stage:where([data-design-mode="dark"]) .ds-slider::-webkit-slider-runnable-track {
+  background: color-mix(in srgb, var(--ds-text) 20%, var(--ds-surface-inset));
+  border-color: color-mix(in srgb, var(--ds-text) 24%, var(--ds-border));
+}
+
+.ds-stage:where([data-design-mode="dark"]) .ds-slider::-moz-range-track {
+  background: color-mix(in srgb, var(--ds-text) 20%, var(--ds-surface-inset));
+  border-color: color-mix(in srgb, var(--ds-text) 24%, var(--ds-border));
 }
 
 .ds-stage .ds-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 17px;
-  height: 17px;
-  margin-top: -7px;
-  border-radius: var(--ds-toggle-radius, 9999px);
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
+  margin-top: calc((var(--ds-slider-track-h) - var(--ds-slider-thumb-h)) / 2 - 1px);
+  border-radius: var(--ds-slider-thumb-radius);
   background: var(--ds-surface);
-  border: 2px solid var(--ds-accent);
+  border: var(--ds-slider-thumb-border-w) solid var(--ds-accent);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
   transition: transform 120ms ease, box-shadow 120ms ease;
 }
 
 .ds-stage .ds-slider::-moz-range-thumb {
-  width: 17px;
-  height: 17px;
+  width: var(--ds-slider-thumb-w);
+  height: var(--ds-slider-thumb-h);
   box-sizing: border-box;
-  border-radius: var(--ds-toggle-radius, 9999px);
+  border-radius: var(--ds-slider-thumb-radius);
   background: var(--ds-surface);
-  border: 2px solid var(--ds-accent);
+  border: var(--ds-slider-thumb-border-w) solid var(--ds-accent);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
   transition: transform 120ms ease, box-shadow 120ms ease;
 }
@@ -712,11 +747,11 @@
 .ds-stage .ds-radio {
   appearance: none;
   -webkit-appearance: none;
-  width: 17px;
-  height: 17px;
+  width: var(--ds-check-size);
+  height: var(--ds-check-size);
   margin: 0;
   flex-shrink: 0;
-  border: 1.5px solid var(--ds-border-strong);
+  border: var(--ds-check-border-w) solid var(--ds-border-strong);
   background: var(--ds-surface);
   display: inline-grid;
   place-content: center;
@@ -725,8 +760,14 @@
   transition: background 130ms ease, border-color 130ms ease, box-shadow 130ms ease, transform 90ms ease;
 }
 
+.ds-stage:where([data-design-mode="dark"]) .ds-checkbox,
+.ds-stage:where([data-design-mode="dark"]) .ds-radio {
+  border-color: color-mix(in srgb, var(--ds-text) 32%, var(--ds-border-strong));
+  background: var(--ds-surface-inset);
+}
+
 .ds-stage .ds-checkbox {
-  border-radius: min(var(--ds-radius-sm), 5px);
+  border-radius: var(--ds-check-radius);
 }
 
 .ds-stage .ds-radio {
@@ -881,7 +922,7 @@
   position: relative;
   padding: calc(10px * var(--ds-density, 1)) calc(14px * var(--ds-density, 1));
   border: none;
-  border-bottom: 2px solid transparent;
+  border-bottom: var(--ds-tab-indicator-h) solid transparent;
   margin-bottom: calc(-1 * var(--ds-border-width));
   background: transparent;
   color: var(--ds-text-muted);
@@ -982,8 +1023,8 @@
 /* Progress Bar */
 .ds-stage .ds-progress {
   width: 100%;
-  height: 8px;
-  border-radius: var(--ds-radius-pill);
+  height: var(--ds-progress-h);
+  border-radius: var(--ds-progress-radius);
   background: var(--ds-surface-inset);
   overflow: hidden;
 }
@@ -992,7 +1033,7 @@
 .ds-stage .ds-progress > div {
   display: block;
   height: 100%;
-  border-radius: var(--ds-radius-pill);
+  border-radius: var(--ds-progress-radius);
   background: var(--ds-accent);
 }
 

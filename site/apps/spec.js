@@ -77,6 +77,19 @@ function wcagGrade(ratio) {
   return { label: 'Low', badgeClass: 'ds-badge-danger' };
 }
 
+function formatWidgetLanguage(raw) {
+  const cleaned = String(raw ?? '')
+    .trim()
+    .replace(/^['"]+|['"]+$/g, '')
+    .trim();
+  if (!cleaned) return 'Standard';
+  return cleaned
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
 const COLOR_TOKENS = [
   { token: '--ds-bg', role: 'Page Canvas' },
   { token: '--ds-bg-subtle', role: 'Subtle Canvas' },
@@ -163,6 +176,7 @@ export default {
     let isLoadingDemo = false;
     let buttonClicks = 0;
     let activeSegmented = 'Comfortable';
+    let progressPct = 68;
     let rafId = null;
 
     const styles = `
@@ -616,6 +630,19 @@ export default {
           color: var(--ds-text-secondary);
           overflow-wrap: break-word;
         }
+        .app-spec-kbd-list {
+          display: flex;
+          align-items: center;
+          gap: var(--ds-space-3);
+          flex-wrap: wrap;
+        }
+        .app-spec-kbd-item {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--ds-space-1);
+          font-size: var(--ds-text-xs);
+          color: var(--ds-text-secondary);
+        }
         .app-spec-alerts {
           display: flex;
           flex-direction: column;
@@ -756,7 +783,8 @@ export default {
               <div class="app-spec-banner-copy">
                 <div class="app-spec-banner-badges">
                   ${theme.category ? `<span class="ds-badge">${esc(theme.category)}</span>` : ''}
-                  <span class="ds-badge ds-badge-accent">${esc(theme.mode || 'light')} mode</span>
+                  <span class="ds-badge ds-badge-accent" data-mode-badge>${esc(theme.mode || 'light')} mode</span>
+                  <span class="ds-badge" data-widget-lang-badge>Widget: Standard</span>
                 </div>
                 <h1 class="ds-h1 app-spec-banner-title">${esc(theme.name)} Design System</h1>
                 <p class="app-spec-banner-sub">
@@ -1043,6 +1071,28 @@ export default {
                   <strong>${esc(TAB_PANELS.overview.title)}</strong>
                   <p class="app-spec-tab-body">${esc(TAB_PANELS.overview.body)}</p>
                 </div>
+
+                <div class="app-spec-control-block">
+                  <div class="app-spec-control-head">
+                    <span class="app-spec-field-label">Progress Indicator</span>
+                    <div class="app-spec-panel-actions">
+                      <span class="ds-badge ds-badge-accent app-spec-mono-badge" data-progress-val>68%</span>
+                      <button type="button" class="ds-btn ds-btn-ghost ds-btn-sm app-spec-reset-btn" data-progress-step>Step +16%</button>
+                    </div>
+                  </div>
+                  <div class="ds-progress" role="progressbar" aria-label="Token coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" data-demo-progress>
+                    <span style="width:68%;transition:width 220ms ease;"></span>
+                  </div>
+                </div>
+
+                <div class="app-spec-control-block">
+                  <span class="app-spec-field-label">Keyboard Shortcuts</span>
+                  <div class="app-spec-kbd-list">
+                    <span class="app-spec-kbd-item"><kbd class="ds-kbd">⌘</kbd><kbd class="ds-kbd">K</kbd> <span>Search</span></span>
+                    <span class="app-spec-kbd-item"><kbd class="ds-kbd">⇧</kbd><kbd class="ds-kbd">D</kbd> <span>Light / Dark</span></span>
+                    <span class="app-spec-kbd-item"><kbd class="ds-kbd">R</kbd> <span>Random</span></span>
+                  </div>
+                </div>
               </div>
 
               <div class="ds-card app-spec-panel">
@@ -1143,10 +1193,29 @@ export default {
     `;
 
     const resolvedColors = new Map();
+    const stageEl = container.closest('.ds-stage') || container;
 
     const measureLiveTokens = () => {
-      const stageEl = container.closest('.ds-stage') || container;
       const computed = getComputedStyle(stageEl);
+
+      // Live Active Mode & Widget Design Language Badges
+      const activeMode = (
+        stageEl.getAttribute('data-design-mode') ||
+        computed.getPropertyValue('--ds-mode').trim() ||
+        theme.mode ||
+        'light'
+      ).toLowerCase();
+      const nativeMode = (theme.mode || 'light').toLowerCase();
+      const modeBadge = container.querySelector('[data-mode-badge]');
+      if (modeBadge) {
+        const modeLabel = activeMode.charAt(0).toUpperCase() + activeMode.slice(1);
+        modeBadge.textContent = activeMode !== nativeMode ? `${modeLabel} Mode (Alt)` : `${modeLabel} Mode`;
+      }
+      const widgetLangRaw = computed.getPropertyValue('--ds-widget-language');
+      const widgetBadge = container.querySelector('[data-widget-lang-badge]');
+      if (widgetBadge) {
+        widgetBadge.textContent = `Widget: ${formatWidgetLanguage(widgetLangRaw)}`;
+      }
 
       COLOR_TOKENS.forEach(({ token }) => {
         const raw = computed.getPropertyValue(token).trim() || 'unset';
@@ -1223,6 +1292,16 @@ export default {
 
     measureLiveTokens();
     rafId = requestAnimationFrame(measureLiveTokens);
+
+    stageEl.addEventListener(
+      'ds:modechange',
+      () => {
+        measureLiveTokens();
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(measureLiveTokens);
+      },
+      { signal }
+    );
 
     const rangeInput = container.querySelector('[data-range-input]');
     if (rangeInput) {
@@ -1348,6 +1427,17 @@ export default {
             statusEl.textContent = next ? 'On' : 'Off';
             statusEl.className = next ? 'ds-badge ds-badge-success' : 'ds-badge';
           }
+          return;
+        }
+
+        if (e.target.closest('[data-progress-step]')) {
+          progressPct = progressPct >= 100 ? 20 : Math.min(100, progressPct + 16);
+          const bar = container.querySelector('[data-demo-progress]');
+          const fill = bar?.querySelector('span');
+          const readout = container.querySelector('[data-progress-val]');
+          if (bar) bar.setAttribute('aria-valuenow', String(progressPct));
+          if (fill) fill.style.width = `${progressPct}%`;
+          if (readout) readout.textContent = `${progressPct}%`;
           return;
         }
 
